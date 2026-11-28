@@ -2213,7 +2213,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 582</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 583</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -6454,6 +6454,11 @@ PX.bandoarch = (add, T, col, M) => {            // a ruined archway: two thick p
    so the windows stay open to fly through. Gates: model gates scaled to the game's gate size.
    ============================================================ */
 let _DL = null;
+const DLW = { time: { value: 0 }, depth: {} };   // build 583: the wind clock, ticked by the game loop
+function dlDepth(mat) {                          // a shadow that follows the cut-out leaves, not the whole card
+  if (!mat || Array.isArray(mat) || !(mat.alphaTest > 0) || !mat.map) return null;
+  return DLW.depth[mat.uuid] || (DLW.depth[mat.uuid] = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: mat.map, alphaTest: mat.alphaTest }));
+}
 function DL() { if (!_DL) _DL = dlInit(); return _DL; }
 function dlInit() {
 const SM = (o) => { const q = Object.assign({}, o); delete q.roughness; delete q.metalness; return new THREE.MeshLambertMaterial(q); };
@@ -6472,7 +6477,19 @@ function vn(x, y) { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, y
 function fbm(x, y, o) { let a = 0, f = 1, w = 0.5, t = 0; for (let i = 0; i < (o || 5); i++) { a += vn(x * f, y * f) * w; t += w; f *= 2.03; w *= 0.5; } return a / t; }
 function canvasTex(w, h, draw, rep) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.anisotropy = 8; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); } return t; }
 function noiseFill(g, w, h, sc, f) { const d = g.getImageData(0, 0, w, h); if (!d || !d.data) return; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const n = fbm(x / sc, y / sc), c = f(n, x, y), i = (y * w + x) * 4; d.data[i] = c[0]; d.data[i + 1] = c[1]; d.data[i + 2] = c[2]; d.data[i + 3] = c[3] === undefined ? 255 : c[3]; } g.putImageData(d, 0, 0); }
-function windy(mat) { return mat; }
+function windy(mat, amp, hgt) {                  // build 583: leaves sway in the wind (the tips more than the base); the shadow uses the leaf's cut-out shape
+  if (!amp) return mat;
+  mat.onBeforeCompile = (sh) => { sh.uniforms.time = DLW.time; sh.vertexShader = 'uniform float time;\n' + sh.vertexShader.replace('#include <begin_vertex>',
+  `#include <begin_vertex>
+  #ifdef USE_INSTANCING
+  vec3 wp = (instanceMatrix * vec4(0.0,0.0,0.0,1.0)).xyz;
+  #else
+  vec3 wp = (modelMatrix * vec4(0.0,0.0,0.0,1.0)).xyz;
+  #endif
+  float k = clamp(position.y / ${(hgt || 1).toFixed(2)}, 0.0, 1.0); float wv = sin(time * 1.7 + wp.x * 0.15 + wp.z * 0.11) + 0.5 * sin(time * 3.1 + wp.x * 0.4 + position.x * 0.7);
+  transformed.x += wv * ${amp.toFixed(3)} * k * k; transformed.z += wv * ${(amp * 0.6).toFixed(3)} * k * k;`); };
+  mat.customProgramCacheKey = () => 'dlwind' + amp + '|' + hgt;
+  return mat; }
 function mergeGeos(list) { const pos = [], nor = [], uv = [], idx = []; let off = 0;
   list.forEach((g) => { const gi = g.index ? g : g; const P2 = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv;
     for (let i = 0; i < P2.count; i++) { pos.push(P2.getX(i), P2.getY(i), P2.getZ(i)); nor.push(N.getX(i), N.getY(i), N.getZ(i)); uv.push(U ? U.getX(i) : 0, U ? U.getY(i) : 0); }
@@ -7170,7 +7187,7 @@ Object.keys(DLP).forEach((t) => {
   PX[t] = (add, T, col) => {
     const tint = /^#[0-9a-f]{6}$/i.test(col || '') && col.toLowerCase() !== '#ffffff' ? col : null;
     dlProto(t).forEach((e) => { const m = add(e.geo, tint && e.tint ? dlTint(e.mat, tint) : e.mat, 0, 0, 0); e.mx.decompose(m.position, m.quaternion, m.scale);
-      if (e.nc) m.userData.nc = true; if (e.hid) m.visible = false; m.castShadow = !e.hid; m.receiveShadow = !e.hid; });
+      if (e.nc) m.userData.nc = true; if (e.hid) m.visible = false; m.castShadow = !e.hid; m.receiveShadow = !e.hid; const dm = dlDepth(e.mat); if (dm) m.customDepthMaterial = dm; });
   };
 });
 /* ---------- the new library: gates (model gates at the game's gate size; the opening is 2 x GATE_INNER wide) ---------- */
@@ -7255,7 +7272,7 @@ function dmInstance(g, entries, list) {
     if (e.hid) return;
     const im = new THREE.InstancedMesh(e.geo, e.mat, list.length);
     list.forEach((q, i) => im.setMatrixAt(i, dmMatrix(q.x, q.y || 0, q.z, q.yaw || 0, q.s || 1).multiply(e.mx)));
-    im.instanceMatrix.needsUpdate = true; im.frustumCulled = false; im.castShadow = im.receiveShadow = true; g.add(im);
+    im.instanceMatrix.needsUpdate = true; im.frustumCulled = false; im.castShadow = im.receiveShadow = true; const dm = dlDepth(e.mat); if (dm) im.customDepthMaterial = dm; g.add(im);
   });
 }
 /* everything added is merged, one mesh per material */
@@ -7285,7 +7302,7 @@ function dmBaker() {
         geo.setAttribute('position', new THREE.Float32BufferAttribute(b.pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(b.nor, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(b.uv, 2));
         if (b.mat.vertexColors) geo.setAttribute('color', new THREE.Float32BufferAttribute(b.col, 3));
         geo.computeBoundingSphere();
-        const m = new THREE.Mesh(geo, b.mat); m.castShadow = m.receiveShadow = true; g.add(m);
+        const m = new THREE.Mesh(geo, b.mat); m.castShadow = m.receiveShadow = true; const dm = dlDepth(b.mat); if (dm) m.customDepthMaterial = dm; g.add(m);
       });
       B.clear();
     }
@@ -16598,6 +16615,7 @@ function gfxGrass() {                                             // tint only t
   } catch (e) {}
 }
 function gfxFrame(dt) {
+  if (typeof DLW !== 'undefined') DLW.time.value += dt || 0;   // build 583: the trees' wind
   gfxGrass();                                           // called every frame: keeps the shadow box around the viewer, marks new objects
   if (!GFX.shadows) return;
   try {
