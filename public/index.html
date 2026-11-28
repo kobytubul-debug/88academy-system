@@ -2213,7 +2213,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 581</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 582</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -7113,7 +7113,8 @@ const API = {
   rocks, pole: (k) => ({ wood: poleWood, utility: poleUtility, city: poleCity, lamp: () => lamp(0, 0, 0) }[k]()),
   gate: (k, c) => ({ banner: () => bannerGate({ top: c }), arch: () => archGate({ ink: c }), flag: () => featherFlag({ red: c }), infl: () => inflatableGate({ red: c }),
     inflCube: () => inflatableCube(), frame: () => frameGate({ red: c }), banCube: () => bannerCube() }[k]()),
-  seed: (v) => { seed = v; }
+  seed: (v) => { seed = v; },
+  building, lamp, U: { canvasTex, noiseFill, fbm, rr, rnd: () => rnd(), M, box, beam, IRON, ROOF, woodM, concM, rustM, STAIN, CONC }   // build 582: for the maps
 };
 return API;
 }
@@ -7141,19 +7142,23 @@ function dlProto(t) {                            // the model of a type, built o
   if (DLC.proto[t]) return DLC.proto[t];
   const q = DLP[t], L = DL(); L.seed(1 + t.length * 97 + t.charCodeAt(2) * 13);
   const root = q[1] === 'tree' ? L.tree(q[2]) : q[1] === 'city' ? L.city(q[2]) : q[1] === 'ruin' ? L.ruin(q[2]) : q[1] === 'rock' ? L.rocks(q[2]) : L.pole(q[2]);
+  const out = dlFlatten(root, q[1] === 'tree' ? 'tree' : q[1] === 'rock' ? 'rock' : 'all');
+  const bb = new THREE.Box3().setFromObject(root), T = PROP_TYPES[t];       // the real size, for the selection ring and the collision check
+  if (isFinite(bb.max.y)) { T.h = Math.max(0.5, Math.round(bb.max.y * 10) / 10); if (T.len) { T.len = Math.max(1, Math.round((bb.max.x - bb.min.x) * 10) / 10); T.dep = Math.max(1, Math.round((bb.max.z - bb.min.z) * 10) / 10); } else T.r = Math.max(0.3, Math.round(Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z) * 5) / 10); }
+  DLC.proto[t] = out; return out;
+}
+function dlFlatten(root, tintMode) {             // a built model laid out flat: one entry per mesh, with its matrix inside the model
   root.position.set(0, 0, 0); root.rotation.set(0, 0, 0); root.updateMatrixWorld(true);
   const out = [], inv = new THREE.Matrix4().copy(root.matrixWorld).invert();
   root.traverse((o) => {
     if (!o.isMesh) return;
     const mx = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld), sol = o.userData.solid, mats = Array.isArray(o.material) ? o.material : [o.material];
-    const tint = q[1] === 'tree' ? mats.some((m) => m && m.alphaTest > 0) : q[1] !== 'rock' || o.userData.tint;
+    const tint = tintMode === 'tree' ? mats.some((m) => m && m.alphaTest > 0) : tintMode !== 'rock' || o.userData.tint;
     out.push({ geo: o.geometry, mat: o.material, mx, nc: !!(sol || o.userData.nc), tint });
     if (sol) sol.rects.forEach((r) => out.push({ geo: new THREE.BoxGeometry(r[1] - r[0], r[3] - r[2], sol.z1 - sol.z0), mat: DL_INVIS, hid: true,
       mx: new THREE.Matrix4().multiplyMatrices(mx, new THREE.Matrix4().makeTranslation((r[0] + r[1]) / 2, (r[2] + r[3]) / 2, (sol.z0 + sol.z1) / 2)) }));
   });
-  const bb = new THREE.Box3().setFromObject(root), T = PROP_TYPES[t];       // the real size, for the selection ring and the collision check
-  if (isFinite(bb.max.y)) { T.h = Math.max(0.5, Math.round(bb.max.y * 10) / 10); if (T.len) { T.len = Math.max(1, Math.round((bb.max.x - bb.min.x) * 10) / 10); T.dep = Math.max(1, Math.round((bb.max.z - bb.min.z) * 10) / 10); } else T.r = Math.max(0.3, Math.round(Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z) * 5) / 10); }
-  DLC.proto[t] = out; return out;
+  return out;
 }
 function dlTint(mat, col) {                      // the element's colour multiplies its own textures (white = as drawn)
   if (Array.isArray(mat)) return mat.map((m) => dlTint(m, col));
@@ -7232,6 +7237,228 @@ function todSync() { if (typeof document === 'undefined') return; const s = docu
   const s = document.getElementById('selTod'); if (!s) return;
   s.value = TOD.v; s.addEventListener('change', () => { todSet(s.value); s.blur(); });
 })();
+/* ============================================================
+   build 582: THE MAPS GET THE NEW ELEMENTS - the forest, the city, the open field, the town, the abandoned city and the bando
+   are dressed with the realism-demo trees, buildings, roads, traffic lights, poles, rocks and grass.
+   The layouts (where the solid things stand, so where the gates fit) stay as they were.
+   Many copies of one model are drawn as one instanced mesh; the city's buildings are baked into one mesh per material.
+   ============================================================ */
+const DMAP = { cityProto: {}, tex: {} };
+const _v3 = () => new THREE.Vector3(), _UP = new THREE.Vector3(0, 1, 0);
+function dmMatrix(x, y, z, yawRad, s) { return new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromAxisAngle(_UP, yawRad || 0), new THREE.Vector3(s, s, s)); }
+function dmColl(c) { delete c.prop; world.colliders.push(c); }
+function dmCollide(t, x, z, yawDeg, s, y) { propColliders({ t, x, z, yaw: yawDeg || 0, s: s || 1, y: y || 0 }).forEach(dmColl); }
+/* many copies of one library model: one InstancedMesh per part of the model */
+function dmInstance(g, entries, list) {
+  if (!list.length) return;
+  entries.forEach((e) => {
+    if (e.hid) return;
+    const im = new THREE.InstancedMesh(e.geo, e.mat, list.length);
+    list.forEach((q, i) => im.setMatrixAt(i, dmMatrix(q.x, q.y || 0, q.z, q.yaw || 0, q.s || 1).multiply(e.mx)));
+    im.instanceMatrix.needsUpdate = true; im.frustumCulled = false; im.castShadow = im.receiveShadow = true; g.add(im);
+  });
+}
+/* everything added is merged, one mesh per material */
+function dmBaker() {
+  const B = new Map(), v = new THREE.Vector3(), nm = new THREE.Matrix3();
+  const push = (geo, mat, mx, start, count) => {
+    if (!mat || mat.visible === false || !geo || !geo.attributes || !geo.attributes.position) return;
+    let b = B.get(mat); if (!b) { b = { mat, pos: [], nor: [], uv: [], col: [] }; B.set(mat, b); }
+    const P = geo.attributes.position, N = geo.attributes.normal, U = geo.attributes.uv, C = geo.attributes.color, I = geo.index;
+    nm.getNormalMatrix(mx);
+    const end = Math.min(start + count, I ? I.count : P.count);
+    for (let k = start; k < end; k++) {
+      const i = I ? I.getX(k) : k;
+      v.fromBufferAttribute(P, i).applyMatrix4(mx); b.pos.push(v.x, v.y, v.z);
+      if (N) { v.fromBufferAttribute(N, i).applyMatrix3(nm).normalize(); b.nor.push(v.x, v.y, v.z); } else b.nor.push(0, 1, 0);
+      b.uv.push(U ? U.getX(i) : 0, U ? U.getY(i) : 0);
+      if (C) b.col.push(C.getX(i), C.getY(i), C.getZ(i)); else b.col.push(1, 1, 1);
+    }
+  };
+  return {
+    add(geo, mat, mx) { if (Array.isArray(mat)) (geo.groups && geo.groups.length ? geo.groups : [{ start: 0, count: Infinity, materialIndex: 0 }]).forEach((gr) => push(geo, mat[gr.materialIndex], mx, gr.start, gr.count)); else push(geo, mat, mx, 0, Infinity); },
+    entries(list, mx) { list.forEach((e) => { if (!e.hid) this.add(e.geo, e.mat, new THREE.Matrix4().multiplyMatrices(mx, e.mx)); }); },
+    finish(g) {
+      B.forEach((b) => {
+        if (!b.pos.length) return;
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.Float32BufferAttribute(b.pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(b.nor, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(b.uv, 2));
+        if (b.mat.vertexColors) geo.setAttribute('color', new THREE.Float32BufferAttribute(b.col, 3));
+        geo.computeBoundingSphere();
+        const m = new THREE.Mesh(geo, b.mat); m.castShadow = m.receiveShadow = true; g.add(m);
+      });
+      B.clear();
+    }
+  };
+}
+function dmPut(bk, t, x, z, yawDeg, s, solid) { bk.entries(dlProto(t), dmMatrix(x, 0, z, (yawDeg || 0) * DEG, s || 1)); if (solid !== false) dmCollide(t, x, z, yawDeg, s); }
+function dmCityProto(kind, floors, w, d) {       // a city building on a w x d lot, built once per kind and height
+  const key = kind + floors + 'x' + w + 'x' + d; if (DMAP.cityProto[key]) return DMAP.cityProto[key];
+  const L = DL(); L.seed(floors * 31 + kind.length * 7 + w);
+  return (DMAP.cityProto[key] = dlFlatten(L.building(0, 0, w, d, floors, kind, 0), 'all'));
+}
+/* ---------- textures: the demo's grass, asphalt and paving ---------- */
+function dmTex(key, fn) { return DMAP.tex[key] || (DMAP.tex[key] = fn()); }
+function dmGrassTex() {
+  return dmTex('grass', () => { const U = DL().U; return U.canvasTex(1024, 1024, (g, w, h) => {
+    U.noiseFill(g, w, h, 40, (n, x, y) => { const m = U.fbm(x / 6, y / 6, 3); return [30 + m * 22, 62 + m * 40 + n * 16, 18 + m * 12]; });
+    for (let i = 0; i < 60000; i++) { const x = U.rnd() * w, y = U.rnd() * h, a = U.rr(-2.2, -0.9), L = U.rr(3, 6);
+      g.strokeStyle = `hsl(${U.rr(90, 108)},${U.rr(48, 66)}%,${U.rr(18, 34)}%)`; g.lineWidth = U.rr(1, 2); g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); g.stroke(); }
+    for (let i = 0; i < 3500; i++) { g.fillStyle = `rgba(${U.rr(150, 200)},${U.rr(210, 235)},${U.rr(120, 160)},.35)`; g.fillRect(U.rnd() * w, U.rnd() * h, U.rr(1, 3), 1); } }, 800); });
+}
+function dmAsphalt(rx, ry) { const t = dmTex('asphalt', () => { const U = DL().U; return U.canvasTex(512, 512, (g, w, h) => U.noiseFill(g, w, h, 3, (n, x, y) => { const v = 52 + n * 30 + U.fbm(x / 60, y / 60, 3) * 18; return [v, v, v + 3]; }), 1); }).clone(); t.needsUpdate = true; t.repeat.set(rx, ry); return t; }
+function dmPave(rx, ry) { const t = dmTex('pave', () => { const U = DL().U; return U.canvasTex(512, 512, (g, w, h) => { U.noiseFill(g, w, h, 6, (n) => { const v = 168 + n * 40; return [v, v - 4, v - 12]; });
+  g.strokeStyle = 'rgba(60,55,50,.55)'; g.lineWidth = 3; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 128, 0); g.lineTo(i * 128, h); g.stroke(); g.beginPath(); g.moveTo(0, i * 128); g.lineTo(w, i * 128); g.stroke(); } }, 1); }).clone(); t.needsUpdate = true; t.repeat.set(rx, ry); return t; }
+if (typeof groundTexture === 'function') {        // every grass map gets the demo's grass
+  const _gt = groundTexture;
+  groundTexture = function (kind) { if (kind === 'grass') { try { return dmGrassTex(); } catch (e) { /* the old grass */ } } return _gt(kind); };   // eslint-disable-line no-func-assign
+}
+/* ---------- street furniture (the demo's traffic lights, stop signs, hydrants, bins, poles and lamps) ---------- */
+function dmFurniture() {
+  if (DMAP.furn) return DMAP.furn;
+  const U = DL().U, M = U.M, box = U.box, metal = M(0x3c4248, 0.5, 0.6), F = {};
+  const mk = (fn) => { const g = new THREE.Group(); fn(g); return dlFlatten(g, 'all'); };
+  F.light = mk((g) => { box(g, 0.18, 5.5, 0.18, metal, 0, 2.75, 0); box(g, 1.2, 0.14, 0.14, metal, 0.6, 5.4, 0); box(g, 0.45, 1.3, 0.45, M(0xd4b11d, 0.6), 1.1, 4.7, 0);
+    [0.4, 0, -0.4].forEach((dy, k) => { const l = new THREE.Mesh(new THREE.CircleGeometry(0.15, 12), new THREE.MeshBasicMaterial({ color: [0x551010, 0x554410, 0x22ff66][k] })); l.position.set(1.1, 4.7 + dy, 0.23); g.add(l); }); });
+  F.stop = mk((g) => { box(g, 0.08, 2.6, 0.08, metal, 0, 1.3, 0); const s = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.04, 8), M(0xc0262d, 0.6)); s.rotation.set(Math.PI / 2, Math.PI / 8, 0); s.position.y = 2.7; g.add(s); });
+  F.hyd = mk((g) => { const h = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.7, 10), M(0xc8302a, 0.6)); h.position.y = 0.35; g.add(h); });
+  F.bin = mk((g) => { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.28, 0.95, 12), M(0x3d4a3f, 0.7, 0.3)); b.position.y = 0.48; g.add(b); });
+  return (DMAP.furn = F);
+}
+/* ---------- the forest: the same trees in the same places, now real conifers, with bushes and rocks between them ---------- */
+if (typeof buildForest === 'function') {
+  const _bf = buildForest;
+  buildForest = function (gts) {   // eslint-disable-line no-func-assign
+    let g;
+    try {
+      g = new THREE.Group(); const rnd = mulberry(2024), trees = [], n = gts.length;
+      const cx = gts.reduce((s, q) => s + q.x, 0) / n, cz = gts.reduce((s, q) => s + q.z, 0) / n;
+      const near = (x, z, minD) => { for (const t of trees) if (Math.hypot(t.x - x, t.z - z) < minD + t.r) return true; return false; };
+      for (let i = 0; i < n; i++) { const a = gts[i], b = gts[(i + 1) % n], dx = b.x - a.x, dz = b.z - a.z, L = Math.hypot(dx, dz); if (L < 14) continue;
+        trees.push({ x: (a.x + b.x) / 2 + (-dz / L) * (i % 2 ? 1.6 : -1.6), z: (a.z + b.z) / 2 + (dx / L) * (i % 2 ? 1.6 : -1.6), r: 1.5 + rnd() * 0.4, h: 55 + rnd() * 20 }); }
+      let tries = 0;
+      while (trees.length < 210 && tries < 4000) { tries++;
+        const near_ = trees.length < 150, ang = rnd() * Math.PI * 2, dist = near_ ? rnd() * 120 : 120 + rnd() * 160, x = cx + Math.cos(ang) * dist * 1.15, z = cz + Math.sin(ang) * dist;
+        if (polyDist(x, z, gts) < 9) continue; let tc = false; for (const q of gts) if (Math.hypot(q.x - x, q.z - z) < 12) { tc = true; break; } if (tc) continue;
+        const r = 1.0 + rnd() * 1.4; if (near(x, z, 4.5 + r)) continue; trees.push({ x, z, r, h: 45 + rnd() * 45 }); }
+      const kinds = ['dmSpruce', 'dmPine', 'dmSpruce', 'dmPine', 'dmCypress'], byKind = {};
+      trees.forEach((t, i) => { const k = kinds[i % kinds.length], H = PROP_TYPES[k].h || 20; dlProto(k); (byKind[k] = byKind[k] || []).push({ x: t.x, z: t.z, yaw: rnd() * 6.28, s: t.h / (PROP_TYPES[k].h || H) });
+        world.colliders.push({ t: 0, x: t.x, z: t.z, r: t.r * 1.1, h: t.h }); });
+      Object.keys(byKind).forEach((k) => dmInstance(g, dlProto(k), byKind[k]));
+      const under = { dmBush: [], dmShrub: [], dmRockM: [], dmRockS: [] }, uk = Object.keys(under);   // undergrowth, off the racing line
+      for (let i = 0, t2 = 0; i < 140 && t2 < 3000; t2++) { const ang = rnd() * Math.PI * 2, dist = 20 + rnd() * 220, x = cx + Math.cos(ang) * dist, z = cz + Math.sin(ang) * dist;
+        if (polyDist(x, z, gts) < 11 || near(x, z, 3)) continue; const k = uk[i % uk.length], s = 0.8 + rnd() * 0.8; under[k].push({ x, z, yaw: rnd() * 6.28, s }); dmCollide(k, x, z, 0, s); i++; }
+      uk.forEach((k) => dmInstance(g, dlProto(k), under[k]));
+      const mm = new THREE.MeshLambertMaterial({ color: 0x4a6b88 });
+      for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2 + rnd() * 0.3, d = 1000 + rnd() * 200, h = 260 + rnd() * 240, mt = new THREE.Mesh(new THREE.ConeGeometry(180 + rnd() * 140, h, 7), mm); mt.position.set(cx + Math.cos(a) * d, h / 2 - 5, cz + Math.sin(a) * d); g.add(mt); }
+    } catch (e) { console.warn('[FPV maps] forest', e); world.colliders = []; g = _bf(gts); }
+    return g;
+  };
+}
+/* ---------- the city: the same blocks, now the demo's buildings, with roads, sidewalks, crossings, traffic lights, lamps and street trees ---------- */
+if (typeof buildCity === 'function') {
+  const _bc = buildCity;
+  buildCity = function () {   // eslint-disable-line no-func-assign
+    let g;
+    try {
+      g = new THREE.Group(); const rnd = mulberry(4242), bk = dmBaker(), PITCH = 28, LOT = 14, kinds = ['brick', 'limestone', 'glass', 'tan', 'deco', 'plaster'];
+      const F = dmFurniture(), walk = new THREE.MeshLambertMaterial({ map: dmPave(4.5, 4.5) }), paint = new THREE.MeshBasicMaterial({ color: 0xeeeeea });
+      const lamps = [], trees = [];
+      for (let i = -4; i <= 6; i++) for (let j = -5; j <= 6; j++) {
+        const x = i * PITCH, z = j * PITCH, h0 = 16 + rnd() * 34, k = kinds[Math.floor(rnd() * kinds.length)], floors = Math.max(4, Math.round(h0 / 3.2 / 2) * 2), yaw = [0, Math.PI / 2, Math.PI, -Math.PI / 2][Math.floor(rnd() * 4)];
+        bk.entries(dmCityProto(k, floors, LOT, LOT), dmMatrix(x, 0, z, yaw, 1));
+        world.colliders.push({ t: 1, minx: x - LOT / 2, maxx: x + LOT / 2, minz: z - LOT / 2, maxz: z + LOT / 2, h: floors * 3.2 + 0.6 });
+        const sw = new THREE.Mesh(new THREE.BoxGeometry(LOT + 4, 0.22, LOT + 4), walk); sw.position.set(x, 0.11, z); bk.add(sw.geometry, walk, (sw.updateMatrix(), sw.matrix));   // the sidewalk around the block
+        [[-1, -1], [1, 1]].forEach(([a, b]) => { if (rnd() < 0.6) bk.entries(F.light, dmMatrix(x + a * (LOT / 2 + 1.6), 0.22, z + b * (LOT / 2 + 1.6), a > 0 ? Math.PI : 0, 1)); });
+        if (rnd() < 0.5) bk.entries(F.hyd, dmMatrix(x + LOT / 2 + 1.5, 0.22, z - 3, 0, 1));
+        if (rnd() < 0.5) bk.entries(F.bin, dmMatrix(x - LOT / 2 - 1.5, 0.22, z + 3, 0, 1));
+        if (rnd() < 0.3) bk.entries(F.stop, dmMatrix(x - LOT / 2 - 1.4, 0.22, z - LOT / 2 - 1.4, 0, 1));
+        if (rnd() < 0.55) lamps.push({ x: x + (LOT / 2 + 1.5) * (rnd() < 0.5 ? -1 : 1), y: 0.22, z: z + LOT * 0.25, yaw: rnd() < 0.5 ? 0 : Math.PI, s: 1 });
+        if (rnd() < 0.35) trees.push({ x: x + (rnd() < 0.5 ? -1 : 1) * (LOT / 2 + 1.2), y: 0.22, z: z - LOT * 0.25, yaw: rnd() * 6, s: 0.5 });
+      }
+      const paintAt = (w, l, x, z) => { const pg = new THREE.PlaneGeometry(w, l); pg.rotateX(-Math.PI / 2); bk.add(pg, paint, dmMatrix(x, 0.03, z, 0, 1)); };
+      for (let i = -5; i <= 6; i++) for (let j = -5; j <= 6; j++) {          // lane dashes along the streets and zebra crossings at some corners
+        const sx = i * PITCH + PITCH / 2, sz = j * PITCH;
+        paintAt(0.25, 4, sx, sz); paintAt(4, 0.25, i * PITCH, sz + PITCH / 2);
+        if ((i + j) % 3 === 0) for (let k = -3; k <= 3; k++) paintAt(0.6, 3.2, sx + k * 1.15, sz - LOT / 2 + 1.8);
+      }
+      const lampE = dlProto('dmLamp'); lamps.forEach((q) => { bk.entries(lampE, dmMatrix(q.x, q.y, q.z, q.yaw, 1)); world.colliders.push({ t: 0, x: q.x, z: q.z, r: 0.15, h: 7.2 }); });
+      dmInstance(g, dlProto('dmOak'), trees); trees.forEach((q) => world.colliders.push({ t: 0, x: q.x, z: q.z, r: 0.3, h: 4 }));
+      bk.finish(g);
+      const farMat = new THREE.MeshLambertMaterial({ color: 0x8a8f96, map: windowTexture() });   // the skyline far away stays simple
+      for (let k = 0; k < 34; k++) { const a = (k / 34) * Math.PI * 2, d = 380 + rnd() * 140, h = 70 + rnd() * 160, bd = cityBox(30 + rnd() * 30, h, 30 + rnd() * 30, farMat); bd.position.set(28 + Math.cos(a) * d, h / 2, 28 + Math.sin(a) * d); g.add(bd); }
+    } catch (e) { console.warn('[FPV maps] city', e); world.colliders = []; g = _bc(); }
+    return g;
+  };
+}
+/* ---------- the open field: the far tree clumps become the demo's trees ---------- */
+if (typeof buildOpenMap === 'function') {
+  const _om = buildOpenMap;
+  buildOpenMap = function (base, gts) {   // eslint-disable-line no-func-assign
+    const g = _om(base, gts);
+    if (base !== 'field') return g;
+    try {
+      const kinds = ['dmOak', 'dmLinden', 'dmMaple', 'dmPoplar', 'dmBirch', 'dmDome'], by = {}, rnd = mulberry(55);
+      g.children.slice().forEach((o, i) => { if (!o.isGroup || o.children.length !== 2) return; const k = kinds[i % kinds.length]; (by[k] = by[k] || []).push({ x: o.position.x, z: o.position.z, yaw: rnd() * 6, s: 1.1 + rnd() * 0.6 }); g.remove(o); });
+      Object.keys(by).forEach((k) => dmInstance(g, dlProto(k), by[k]));
+    } catch (e) { console.warn('[FPV maps] field', e); }
+    return g;
+  };
+}
+/* ---------- the town, the abandoned city and the bando ---------- */
+if (typeof NEW_BASES !== 'undefined') {
+  const B = NEW_BASES;
+  if (B.town) { const _tb = B.town.build; B.town.build = function () {         // town: demo trees and lamps, asphalt roads, traffic lights at the crossings, power poles
+    const queue = [], _nt = nbTree, _np = nbPost;
+    nbTree = function (g, x, z, rnd, big) { const h = (big ? 9 : 6) + rnd() * 4; queue.push({ x, z, h, big }); world.colliders.push({ t: 0, x, z, r: 0.5, h: h * 0.45 }); world.colliders.push({ t: 0, x, z, r: h * 0.3, h: h * 0.95 }); };   // eslint-disable-line no-global-assign
+    const posts = []; nbPost = function (g, r, h, m, x, z) { posts.push({ x, z }); world.colliders.push({ t: 0, x, z, r, h }); };   // eslint-disable-line no-global-assign
+    let g; try { g = _tb.call(this); } finally { nbTree = _nt; nbPost = _np; }   // eslint-disable-line no-global-assign
+    try {
+      const rnd = mulberry(7002), kinds = ['dmOak', 'dmLinden', 'dmMaple', 'dmBirch', 'dmAutumn'], by = {};
+      queue.forEach((q, i) => { const k = q.big ? kinds[i % kinds.length] : (i % 2 ? 'dmMaple' : 'dmColumnar'), H = (dlProto(k), PROP_TYPES[k].h); (by[k] = by[k] || []).push({ x: q.x, z: q.z, yaw: rnd() * 6, s: q.h / H }); });
+      Object.keys(by).forEach((k) => dmInstance(g, dlProto(k), by[k]));
+      dmInstance(g, dlProto('dmLamp'), posts.map((p) => ({ x: p.x, z: p.z, yaw: p.x > 0 ? Math.PI : 0, s: 0.86 })));
+      g.traverse((o) => { if (o.isMesh && o.geometry && o.geometry.type === 'PlaneGeometry' && o.material && o.material.color && o.material.color.getHex() === 0x3a3d42) { const p = o.geometry.parameters; o.material = new THREE.MeshLambertMaterial({ map: dmAsphalt(p.width / 8, p.height / 8) }); } });
+      const F = dmFurniture(), bk = dmBaker();
+      for (let z = 20; z > -700; z -= 110) [[-1, 1], [1, -1]].forEach(([a, b]) => { const x = a * 9.6, zz = z + b * 5.6; bk.entries(F.light, dmMatrix(x, 0, zz, a > 0 ? Math.PI : 0, 1)); world.colliders.push({ t: 0, x, z: zz, r: 0.15, h: 5.5 }); });
+      for (let z = -12; z > -700; z -= 55) [-1, 1].forEach((s) => { const x = s * 14.5; dmPut(bk, 'dmPoleW', x, z, 90, 1); });
+      bk.finish(g);
+    } catch (e) { console.warn('[FPV maps] town', e); }
+    return g; }; }
+  if (B.ghost) B.ghost.build = function () {                                  // abandoned city: the same lots, now the demo's ruins, wrecks and leaning poles
+    const g = new THREE.Group(), rnd = mulberry(9917), bk = dmBaker(), PITCH = 100, LOT = 30;
+    try {
+      const big = ['dmSkel', 'dmFacade', 'dmBlock', 'dmHall', 'dmGraf', 'dmHead', 'dmStone', 'dmGas', 'dmShed', 'dmHouse', 'dmRuins'];
+      for (let i = -5; i <= 5; i++) for (let j = -9; j <= 3; j++) {
+        const x = i * PITCH, z = j * PITCH - 20;
+        if (Math.abs(i) <= 0) continue; if (Math.abs(i) === 1 && Math.abs(z) < 90) continue;
+        if (rnd() < 0.42) { if (rnd() < 0.5) dmPut(bk, 'dmRubble', x + (rnd() - 0.5) * 24, z + (rnd() - 0.5) * 24, 0, 1.2); continue; }
+        const t = big[Math.floor(rnd() * big.length)]; dlProto(t); const T = PROP_TYPES[t], s = Math.min(1.4, (LOT + 4) / Math.max(T.len || 10, T.dep || 10)), yaw = i < 0 ? 90 : -90;
+        dmPut(bk, t, x, z, yaw, s);
+        if (rnd() < 0.5) dmPut(bk, rnd() < 0.5 ? 'dmRubble' : 'dmRocks', x + (i < 0 ? 1 : -1) * (LOT / 2 + 8), z + (rnd() - 0.5) * 16, 0, 1);
+        if (rnd() < 0.4) dmPut(bk, ['dmBare', 'dmBush', 'dmShrub'][Math.floor(rnd() * 3)], x + (rnd() - 0.5) * 40, z + LOT / 2 + 6, 0, 1);
+      }
+      const carC = [0x5a4a3a, 0x4a5058, 0x6a5238, 0x52463e];
+      for (let k = 0; k < 28; k++) { const x = (rnd() < 0.5 ? -1 : 1) * (76 + rnd() * 3), z = 40 - rnd() * 800; nbSolid(g, 2, 1.4, 4.4, nbMat(carC[k % 4]), x, z); }
+      for (let z = 20; z > -900; z -= 60) [-1, 1].forEach((s) => { dmPut(bk, s < 0 ? 'dmPoleW' : 'dmPoleU', s * 80, z, s * 90, 1); });
+      bk.finish(g);
+    } catch (e) { console.warn('[FPV maps] ghost', e); }
+    return g;
+  };
+  if (B.bando) { const _bb = B.bando.build; B.bando.build = function () {      // bando: the same concrete frames, now in weathered concrete, with rubble, bushes and poles around
+    const g = _bb.call(this);
+    try {
+      const U = DL().U, tex = U.STAIN.clone(); tex.needsUpdate = true; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(3, 3);
+      const cm = new THREE.MeshLambertMaterial({ map: tex });
+      g.traverse((o) => { if (o.isMesh && o.geometry && o.geometry.type === 'BoxGeometry' && o.material && o.material.color && !o.material.map) { const c = o.material.color; if (Math.abs(c.r - c.g) < 0.05 && Math.abs(c.g - c.b) < 0.06 && c.r < 0.5) { const m = cm.clone(); m.color = c.clone().multiplyScalar(1.6); o.material = m; } } });
+      const rnd = mulberry(2025), bk = dmBaker();
+      for (let k = 0; k < 40; k++) { const side = rnd() < 0.5 ? -1 : 1, x = side * (120 + rnd() * 120), z = 30 - rnd() * 640, t = ['dmBush', 'dmShrub', 'dmRubble', 'dmRockM', 'dmBare', 'dmRocks'][k % 6]; dmPut(bk, t, x, z, rnd() * 360, 0.9 + rnd() * 0.5); }
+      for (let z = 20; z > -640; z -= 50) dmPut(bk, 'dmPoleU', -112, z, 90, 1);
+      dmPut(bk, 'dmGas', 150, -120, -90, 1); dmPut(bk, 'dmHead', -170, -330, 90, 1); dmPut(bk, 'dmShed', 160, -480, -90, 1);
+      bk.finish(g);
+    } catch (e) { console.warn('[FPV maps] bando', e); }
+    return g; }; }
+}
 /* ============================================================
    ADVANCED QUAD SETUP (Betaflight-style PID / rates / angle / TPA / anti-gravity / throttle curve)
    Three profiles, saved in localStorage, applied live to the flight model.
