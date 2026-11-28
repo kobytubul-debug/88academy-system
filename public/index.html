@@ -2213,7 +2213,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 583</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 584</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -7475,6 +7475,40 @@ if (typeof NEW_BASES !== 'undefined') {
       bk.finish(g);
     } catch (e) { console.warn('[FPV maps] bando', e); }
     return g; }; }
+}
+/* ---------- build 584: birds - small flocks circling over the outdoor maps, flapping (from the demo) ---------- */
+const DBIRDS = { list: [], mat: null };
+function dmBird() {
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0.25, 0, 0, -0.25, -1.1, 0, 0, 0, 0, 0.25, 0, 0, -0.25, 1.1, 0, 0], 3)); g.computeVertexNormals();
+  if (!DBIRDS.mat) DBIRDS.mat = new THREE.MeshBasicMaterial({ color: 0x1c1f24, side: THREE.DoubleSide });
+  const m = new THREE.Mesh(g, DBIRDS.mat); m.userData.noShadow = true; m.castShadow = false; return m;
+}
+function dmFlocks(grp, cx, cz, rnd) {
+  [[cx + 40, 34, cz - 60, 9, 30], [cx - 120, 46, cz + 80, 6, 24], [cx + 160, 40, cz + 140, 7, 28]].forEach(([x, y, z, n, R]) => {
+    for (let i = 0; i < n; i++) { const b = dmBird(); b.userData.fl = { cx: x, cy: y + (rnd() - 0.5) * 8, cz: z, R: R + (rnd() - 0.5) * 16, a: rnd() * 6.28, sp: 0.18 + rnd() * 0.08, ph: rnd() * 6 };
+      b.scale.setScalar(1.2 + rnd() * 0.6); grp.add(b); DBIRDS.list.push(b); }
+  });
+}
+function dmBirdsTick(dt) {
+  if (!DBIRDS.list.length) return;
+  DBIRDS.list = DBIRDS.list.filter((b) => b.parent && b.parent.parent);            // the map they belonged to is gone
+  const t = DLW.time.value;
+  DBIRDS.list.forEach((b) => { const u = b.userData.fl; u.a += u.sp * dt;
+    b.position.set(u.cx + Math.cos(u.a) * u.R, u.cy + Math.sin(u.a * 2 + u.ph) * 2, u.cz + Math.sin(u.a) * u.R); b.rotation.set(0, -u.a, 0);
+    const f = Math.sin(t * 9 + u.ph) * 0.6, p = b.geometry.attributes.position; p.setY(2, f); p.setY(5, f); p.needsUpdate = true; });
+}
+if (typeof loadEnvironment === 'function') {
+  const _le = loadEnvironment;
+  loadEnvironment = function (stage, gts) {   // eslint-disable-line no-func-assign
+    _le(stage, gts);
+    try {
+      const base = stage && (stage.base || stage.id);
+      if (sky.visible && world.group && ['redwood', 'city', 'field', 'town', 'ghost', 'bando', 'snow', 'football'].indexOf(base) >= 0) {
+        const n = gts && gts.length ? gts.length : 0, cx = n ? gts.reduce((s, q) => s + q.x, 0) / n : 0, cz = n ? gts.reduce((s, q) => s + q.z, 0) / n : 0;
+        dmFlocks(world.group, cx, cz, mulberry(base.length * 131 + 7));
+      }
+    } catch (e) { console.warn('[FPV maps] birds', e); }
+  };
 }
 /* ============================================================
    ADVANCED QUAD SETUP (Betaflight-style PID / rates / angle / TPA / anti-gravity / throttle curve)
@@ -16616,6 +16650,7 @@ function gfxGrass() {                                             // tint only t
 }
 function gfxFrame(dt) {
   if (typeof DLW !== 'undefined') DLW.time.value += dt || 0;   // build 583: the trees' wind
+  if (typeof dmBirdsTick === 'function') { try { dmBirdsTick(dt || 0); } catch (e) { /* no birds */ } }   // build 584: the birds fly
   gfxGrass();                                           // called every frame: keeps the shadow box around the viewer, marks new objects
   if (!GFX.shadows) return;
   try {
