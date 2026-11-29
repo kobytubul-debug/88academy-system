@@ -2213,7 +2213,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 590</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 591</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -10897,6 +10897,7 @@ function buildDroneCards(keep) {
   wrap.querySelectorAll('#dRates button').forEach((x) => x.addEventListener('click', () => { Sound.ui(); applyQuickRates(x.dataset.q); drSync(); }));
   drSync();
   $('dGo').addEventListener('click', () => { setPreset(droneSel); Sound.ui(); showScreen('missions'); });
+  if (typeof nxTextsReapply === 'function') nxTextsReapply();   // build 591: the manager's texts for this screen
   selectDrone(keep && (ids.indexOf(droneSel) >= 0 || droneUsable(droneSel)) ? droneSel : (ids.indexOf(settings.preset) >= 0 || droneUsable(settings.preset)) ? settings.preset : ids[0]);   // keep: a rebuild after an admin edit stays on the drone being looked at
 }
 
@@ -12145,15 +12146,14 @@ const NX_FONTS = {
   mono: ['מונוספייס טכני', "'Share Tech Mono',Consolas,Menlo,monospace"],
   impact: ['Impact (כותרתי)', "Impact,'Arial Black',sans-serif"]
 };
-const NX_TX = [
-  ['logoA', 'לוגו - חלק ראשון', '#logoA'], ['logoB', 'לוגו - חלק שני (צבעוני)', '#logoB'],
-  ['sub', 'כותרת משנה', '#scrMain .logo2'], ['tag', 'תגית קטנה', '#scrMain .tag'],
-  ['start', 'כפתור: התחל', '#btnStart .hlbl'], ['settings', 'כפתור: הגדרות', '#btnSettings .hlbl'],
-  ['osdEd', 'כפתור: עורך OSD', '#btnOsdEd .hlbl'], ['controls', 'כפתור: מדריך מקשים', '#btnControls .hlbl'],
-  ['hint', 'שורת הרמז בתחתית', '#scrMain .hint'],
-  ['droneH', 'כותרת בחירת רחפן', '#scrDrone h2'], ['droneS', 'תת-כותרת בחירת רחפן', '#scrDrone .sub'],
-  ['backD', 'כפתור חזרה (רחפן)', '#btnBackD .l'], ['backM', 'כפתור חזרה (מסלול)', '#btnBackM .l'],
-  ['trkInfo', 'שורת מידע במסלולים', '.trkinfo'], ['newTrk', 'כפתור מפה חדשה', '#btnNewTrack']
+const NX_TX = [                                   // build 591: only texts the player really sees in the current screens, by screen
+  ['logoA', 'לוגו - חלק ראשון', '#logoA', 'תפריט ראשי'], ['logoB', 'לוגו - חלק שני (צבעוני)', '#logoB', 'תפריט ראשי'],
+  ['sub', 'כותרת משנה', '#scrMain .logo2', 'תפריט ראשי'], ['tag', 'תגית קטנה', '#scrMain .tag', 'תפריט ראשי'],
+  ['start', 'כפתור: התחל משחק', '#btnStart .hlbl', 'תפריט ראשי'], ['quit', 'כפתור: יציאה', '#btnQuit .hlbl', 'תפריט ראשי'],
+  ['settings', 'כפתור: הגדרות', '#btnSettings .hlbl', 'תפריט ראשי'], ['rcHelp', 'כפתור: הסבר על השלט', '#btnRcHelp .hlbl', 'תפריט ראשי'],
+  ['controls', 'כפתור: מדריך מקשים', '#btnControls .hlbl', 'תפריט ראשי'], ['osdEd', 'כפתור: עורך OSD', '#btnOsdEd .hlbl', 'תפריט ראשי'],
+  ['dGo', 'כפתור: בחר רחפן', '#dGo .l', 'בחירת רחפן'], ['dSetup', 'כפתור: הגדרות רחפן', '#dSetup', 'בחירת רחפן'],
+  ['dStats', 'כותרת: נתוני הרחפן', '#droneCards .dph', 'בחירת רחפן'], ['dLevel', 'כותרת: רמה', '#droneCards .drates .dsh', 'בחירת רחפן']
 ];
 const NX_HIDE = [
   ['btnSettings', 'כפתור הגדרות', '#btnSettings'], ['btnOsdEd', 'כפתור עורך OSD', '#btnOsdEd'],
@@ -12787,6 +12787,7 @@ const NX_DCOL = {
   cine25: [['p1', 'מגני הפרופלורים (פלסטיק)', '#4a4846'], ['f', 'שלדת פחמן (גוון)', '#ffffff'], ['m', 'מנועים', '#2a2d32'], ['p2', 'פרופלורים', '#f2f5f8'], ['c', 'מצלמה, כלוב TPU ועדשה', '#0f1012']],
   whoop: [['p1', 'שלדה ותעלות', '#26282c'], ['a', 'כיפת המצלמה', '#eef2f6'], ['p2', 'פרופלורים', '#f4f8fb'], ['m', 'מנועים', '#c9ced4'], ['c', 'גוף המצלמה', '#0f1113'], ['b', 'סוללה', '#2a2d33']]
 };
+function nxTextsReapply() { if (typeof NX === 'undefined' || !NX.eff || !NX.eff.tx) return; NX_TX.forEach((r) => { const el = document.querySelector(r[2]); if (!el) return; if (el.dataset.d0 === undefined) el.dataset.d0 = el.textContent; el.textContent = NX.eff.tx[r[0]] ? NX.eff.tx[r[0]] : el.dataset.d0; }); }   // build 591: screens built later (the drone screen) take the texts too
 function nxApplyTexts(c, ghost) {
   NX_TX.forEach((r) => {
     const el = document.querySelector(r[2]); if (!el) return;
@@ -13642,8 +13643,10 @@ function nxLookParts(t) {
   h = '<div class="nxchk">';
   NX_HIDE.forEach((r) => { h += '<label><input type="checkbox" data-k="hide.' + r[0] + '"' + (NX.draft.hide[r[0]] ? ' checked' : '') + '> הסתר: ' + r[1] + '</label>'; });
   P.hide = h + '</div>'; h = '';
+  let grp0 = '';
   NX_TX.forEach((r) => {
     const el = document.querySelector(r[2]);
+    if (r[3] && r[3] !== grp0) { grp0 = r[3]; h += '<div class="nxn" style="margin:10px 0 2px;font-weight:700;color:var(--ac)">' + r[3] + '</div>'; }
     h += nxF(r[1], '<input type="text" data-k="tx.' + r[0] + '" placeholder="' + nxEsc(el && el.dataset.d0 !== undefined ? el.dataset.d0 : '') + '" value="' + nxEsc(NX.draft.tx[r[0]] || '') + '">');
   });
   P.tx = h;
