@@ -2213,7 +2213,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 587</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 588</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -4957,7 +4957,7 @@ var GATE_MODELS = {};
 /* the gate spec of a model gate: it stands on the ground like the feather flag (the gate's height only says where the opening's middle is drawn) */
 function gateModelSpec(kind, d, s) {
   const M = GATE_MODELS[kind], o = M.spec(s), gy = 0.6, t = o.t || 0.4 * s;   // build 587: the whole model rises with the gate's height (at the lowest height it stands on the ground)
-  const ih = Math.max(1, o.top - gy), iw = o.iw;
+  const ih = Math.max(M.real ? 0.05 : 1, o.top - gy), iw = o.iw;   // build 588: real-size (PVC) gates keep their true top
   return { kind, mdl: kind, ring: false, arch: false, hex: false, dbl: false, banner: false, flag: true, white: false, ox: (o.ox || 0) * (d && d.sd === -1 ? -1 : 1), y0: o.y0 || 0, circ: o.circ || null,
     div: [], race: false, s, t, tp: t, tb: t, dz: t, gy, iw, ih, ow: iw + t, oh: ih + t, bars: o.bars.map((b) => ({ cx: b.cx, cy: b.cy - gy, a: b.a, hl: b.hl, ht: b.ht })) };
 }
@@ -7208,16 +7208,44 @@ Object.keys(DLP).forEach((t) => {
     dmInfl: ['infl', 'שער מתנפח', '#e0262e', 0.78, 1.22, 2.28, 0.34, [post(-0.95, 0, 2.45, 0.17), post(0.95, 0, 2.45, 0.17), beam(2.45, 0.95, 0.17), beam(1.05, 0.95, 0.17)]],
     dmInflCube: ['inflCube', 'קובייה מתנפחת', '#e0262e', 0.78, 0.84, 2.4, 2.24, [post(-0.95, 0, 2.57, 0.17), post(0.95, 0, 2.57, 0.17), beam(2.57, 0.95, 0.17), beam(0.67, 0.95, 0.17)]],
     dmFrame: ['frame', 'מסגרת מרופדת מרובעת', '#e0262e', 0.675, 0.2, 1.55, 0.07, [post(-0.775, 0, 1.75, 0.1), post(0.775, 0, 1.75, 0.1), beam(1.65, 0.875, 0.1), beam(0.1, 0.875, 0.1)]],
-    dmBanCube: ['banCube', 'קוביית באנר', '#1f43a8', 0.8, 0, 1.6, 2.2, [post(-0.95, 0, 1.6, 0.15), post(0.95, 0, 1.6, 0.15), beam(1.76, 1.1, 0.16)]]
+    dmBanCube: ['banCube', 'קוביית באנר', '#1f43a8', 0.8, 0, 1.6, 2.2, [post(-0.95, 0, 1.6, 0.15), post(0.95, 0, 1.6, 0.15), beam(1.76, 1.1, 0.16)]],
+    /* build 588: white PVC pipe gates at their real size - a 60 x 60 cm opening (like the photos) */
+    dmPvcSq: ['pvcSq', 'שער PVC מרובע 60×60', '#f2f2ee', 0.3, 0.65, 1.25, 0.04, [post(-0.3165, 0, 1.283, 0.0165), post(0.3165, 0, 1.283, 0.0165), beam(1.2665, 0.333, 0.0165), beam(0.6335, 0.333, 0.0165), beam(0.12, 0.333, 0.0165)], false, true],
+    dmPvcCube: ['pvcCube', 'קוביית PVC 60×60×60', '#f2f2ee', 0.3, 0.65, 1.25, 0.67, [post(-0.3165, 0, 1.283, 0.0165), post(0.3165, 0, 1.283, 0.0165), beam(1.2665, 0.333, 0.0165), beam(0.6335, 0.333, 0.0165), beam(0.12, 0.333, 0.0165)], false, true],
+    dmPvcPole: ['pvcPole', 'עמוד PVC (עוברים לידו)', '#f2f2ee', 0.3, 0, 2.4, 0.04, [post(0, 0, 2.4, 0.0165)], true, true]
   };
   Object.keys(G).forEach((k) => {
-    const [key, name, c, hw, y0, top, dep, bars, side] = G[k], K = (s) => (side ? 2 * s : W * s / hw);
-    GATE_MODELS[k] = { name, c,
-      spec(s) { const k2 = K(s); return { iw: W * s, y0: y0 * k2, top: top * k2, ox: side ? W * s + 0.9 * k2 : 0, bars: bars.map((b) => ({ cx: b[0] * k2, cy: b[1] * k2, a: b[2], hl: b[3] * k2, ht: Math.max(0.15, b[4] * k2) })), t: Math.max(0.4 * s, dep * k2) }; },
-      build(h, s, col) { const ck = key + '|' + col; if (!cache[ck]) cache[ck] = DL().gate(key, col); const g = cache[ck].clone(); g.scale.setScalar(K(s)); h.grp.add(g); } };
+    const [key, name, c, hw, y0, top, dep, bars, side, real] = G[k], K = (s) => (real ? s : side ? 2 * s : W * s / hw), IW = (s) => (real ? hw * s : W * s);
+    GATE_MODELS[k] = { name, c, real: !!real,
+      spec(s) { const k2 = K(s); return { iw: IW(s), y0: y0 * k2, top: top * k2, ox: side ? (real ? IW(s) + 0.05 * s : W * s + 0.9 * k2) : 0, bars: bars.map((b) => ({ cx: b[0] * k2, cy: b[1] * k2, a: b[2], hl: b[3] * k2, ht: real ? b[4] * k2 : Math.max(0.15, b[4] * k2) })), t: real ? Math.max(0.3 * s, dep * k2) : Math.max(0.4 * s, dep * k2) }; },
+      build(h, s, col) { const ck = key + '|' + col; if (!cache[ck]) cache[ck] = real ? pvcGate(key, col) : DL().gate(key, col); const g = cache[ck].clone(); g.scale.setScalar(K(s)); h.grp.add(g); } };
     GATE_KINDS[k] = name;
   });
 })();
+/* ---------- build 588: PVC pipe gates (white pipe, T and elbow fittings, feet with red end caps) ---------- */
+function pvcGate(key, col) {
+  const g = new THREE.Group(), R = 0.0165, X = 0.3 + R, white = new THREE.MeshLambertMaterial({ color: col || '#f2f2ee' }), fit = new THREE.MeshLambertMaterial({ color: new THREE.Color(col || '#f2f2ee').multiplyScalar(0.93) }), cap = new THREE.MeshLambertMaterial({ color: 0xc81e28 });
+  const V = (x, y, z) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0);
+  const pipe = (a, b, r, m) => { const d = b.clone().sub(a), L = a.distanceTo(b), c = new THREE.Mesh(new THREE.CylinderGeometry(r || R, r || R, L, 12), m || white); c.position.copy(a).addScaledVector(d, 0.5); c.quaternion.setFromUnitVectors(UP, d.normalize()); g.add(c); return c; };
+  const joint = (p) => { const j = new THREE.Mesh(new THREE.BoxGeometry(R * 2.9, R * 2.9, R * 2.9), fit); j.position.copy(p); g.add(j); };
+  const endCap = (p, dir) => { pipe(p, p.clone().addScaledVector(dir, 0.035), R * 1.3, cap); };
+  const frame = (z) => { const yt = 1.25 + R, ym = 0.65 - R, yb = 0.12;
+    [-X, X].forEach((x) => { pipe(V(x, R, z), V(x, yt, z)); [yt, ym, yb].forEach((y) => joint(V(x, y, z))); });
+    [yt, ym, yb].forEach((y) => pipe(V(-X, y, z), V(X, y, z))); };
+  if (key === 'pvcPole') {
+    pipe(V(0, R, 0), V(0, 2.4, 0)); endCap(V(0, 2.4, 0), UP); joint(V(0, R, 0));
+    [[V(-0.25, R, 0), V(0.25, R, 0)], [V(0, R, -0.25), V(0, R, 0.25)]].forEach(([a, b]) => { pipe(a, b); endCap(b, b.clone().sub(a).normalize()); endCap(a, a.clone().sub(b).normalize()); });
+  } else if (key === 'pvcCube') {
+    const Z = 0.3 + R; frame(-Z); frame(Z);
+    [-X, X].forEach((x) => [1.25 + R, 0.65 - R, 0.12].forEach((y) => pipe(V(x, y, -Z), V(x, y, Z))));
+    [-X, X].forEach((x) => [-Z, Z].forEach((z) => endCap(V(x, R, z), V(0, -1, 0))));
+  } else {
+    frame(0);
+    [-X, X].forEach((x) => { const a = V(x, R, -0.25), b = V(x, R, 0.25); pipe(a, b); joint(V(x, R, 0)); endCap(b, V(0, 0, 1)); endCap(a, V(0, 0, -1)); });
+  }
+  g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  return g;
+}
 /* ---------- sunset: the time of day, picked in the editor (kept in this browser, like the grass colour) ---------- */
 const TOD = { v: 'day', base: null };
 try { if (localStorage.getItem('fpvNexusTod') === 'sunset') TOD.v = 'sunset'; } catch (e) { /* ignore */ }
@@ -15593,7 +15621,7 @@ function edAlignUndo() {
 }
 const ED_CATS = [                                                  // build 581: the library is the new element set, by subject
   { name: 'עצים ושיחים', items: edPropItems(['dmOak', 'dmBirch', 'dmAutumn', 'dmPoplar', 'dmWillow', 'dmPine', 'dmSpruce', 'dmLinden', 'dmColumnar', 'dmMaple', 'dmDome', 'dmAcacia', 'dmCypress', 'dmBare', 'dmBush', 'dmShrub']) },
-  { name: 'שערים', items: ['dmBanner', 'dmArch', 'dmFlag', 'dmInfl', 'dmInflCube', 'dmFrame', 'dmBanCube'].map((k) => ({ id: 'g:' + k, kind: 'gate', k, name: GATE_KINDS[k] })) },
+  { name: 'שערים', items: ['dmBanner', 'dmArch', 'dmFlag', 'dmInfl', 'dmInflCube', 'dmFrame', 'dmBanCube', 'dmPvcSq', 'dmPvcCube', 'dmPvcPole'].map((k) => ({ id: 'g:' + k, kind: 'gate', k, name: GATE_KINDS[k] })) },
   { name: 'מבנים ומבנים נטושים', items: edPropItems(['dmBrick', 'dmLime', 'dmGlass', 'dmTan', 'dmDeco', 'dmPlaster', 'dmSkel', 'dmRuins', 'dmHouse', 'dmHead', 'dmShed', 'dmFacade', 'dmBlock', 'dmGas', 'dmStone', 'dmGraf', 'dmHall']) },
   { name: 'סלעים', items: edPropItems(['dmRockS', 'dmRockM', 'dmRockL', 'dmRocks', 'dmRubble']) },
   { name: 'עמודי חשמל', items: edPropItems(['dmPoleW', 'dmPoleU', 'dmPoleC', 'dmLamp']) }
@@ -15895,7 +15923,8 @@ function edPlaceAt(it, x, z) {
     const n = { x: p[0], y: b ? b.y : 8, z: p[1], yaw: b ? round2(yawFromDir(p[0] - b.x, p[1] - b.z)) : 0, pitch: 0 };
     if (!b || Math.hypot(p[0] - b.x, p[1] - b.z) < 1) n.yaw = b ? (b.yaw || 0) : 0;
     n.k = it.k;
-    if (b && b.sz) n.sz = b.sz;
+    if (b && b.sz && (!GATE_MODELS[n.k] || GATE_MODELS[n.k].real === (GATE_MODELS[b.k] || {}).real)) n.sz = b.sz;
+    n.y = minGateY(n);                                 // build 588: a new gate stands on the ground
     gates.splice(idx + 1, 0, n);
     selected = idx + 1; selProp = -1;
     markCustom(); rebuildTrack();
