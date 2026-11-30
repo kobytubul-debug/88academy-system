@@ -2217,7 +2217,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 593</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 594</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -4220,7 +4220,7 @@ function makeLabelTexture(n, st) {                               // game-style n
    meshes so they can glow in different colours. The drone must fly through in local -Z direction. */
 /* per-gate shape and size: d.k = ring | square | arch | wide | tall (default: the map's type), d.sz = size multiplier */
 const GATE_KINDS = { ring: 'טבעת', square: 'ריבוע', arch: 'קשת (ללא בסיס)', wide: 'רחב ושטוח', tall: 'גבוה וצר', hex: 'משושה', double: 'שער כפול', triple: 'שער משולש', archwide: 'קשת רחבה', archtall: 'קשת גבוהה', slit: 'חריץ צר וגבוה', ledge: 'פס רחב נמוך', race: 'שער מירוץ לבן (עומד על הקרקע)', banner: 'שער באנר (עמודים משובצים)', flag: 'דגל נוצה (עוברים לידו מצד אחד)', wsq: 'ריבוע לבן חלק', wh: 'ח לבן חלק (עומד על הקרקע)', none: 'נסתר (קו מדידה בלבד)' };
-function gateSzMax(k) { return k === 'flag' ? 6 : 1.8; }   // build 572: the feather-flag gate can grow up to ×6
+function gateSzMax(k) { return k === 'flag' ? 6 : (typeof GATE_MODELS !== 'undefined' && GATE_MODELS[k] && GATE_MODELS[k].szMax) || 1.8; }   // build 572: the feather-flag gate can grow up to ×6; build 594: the new race gates up to ×3
 function gateSpec(d) {
   let kind = d && d.k && GATE_KINDS[d.k] ? d.k : GATE_TYPE;
   if (!GATE_KINDS[kind]) kind = 'square';
@@ -4415,7 +4415,7 @@ function buildGateObj(i, d) {
   let label = null;
   if (!ns.h && sp.kind !== 'none') {
     label = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeLabelTexture(i + 1, ns), transparent: true, depthTest: false }));
-    const kl = GATE_MODELS[sp.mdl] && GATE_MODELS[sp.mdl].parts ? Math.min(k, 1.2 * MG_K) : k;   // build 592: a tall narrow race gate (a tower, the flag) keeps a moderate number
+    const kl = GATE_MODELS[sp.mdl] && GATE_MODELS[sp.mdl].parts ? Math.min(k, 3) : k;   // no bigger than on the game's other gates   // build 592: a tall narrow race gate (a tower, the flag) keeps a moderate number
     const sc = 1.55 * kl * (ns.s || 1);
     label.scale.set(sc, sc, 1);
     label.position.set((ns.x || 0) + (sp.ox || 0), (ns.p === 'm' ? 0 : ns.p === 'b' ? -oh - 1.5 * kl : oh + 1.5 * kl) + (ns.y || 0), 0);
@@ -7569,7 +7569,8 @@ if (typeof loadEnvironment === 'function') {
    it stays one gate number; its passes show as 5.1, 5.2 ... and are flown one after the other.
    ============================================================ */
 const MGT = { O: 1.524, CC: 1.594, R: 0.035, tex: new Map(), lab: {} };
-const MG_K = 2;                                                  // build 593: drawn twice the real size in the game (opening about 3 m), so they look right next to everything else; size 0.5 = the real size
+const MG_K = 4.1 / (MGT.O / 2);                                  // build 594: the opening as big as every other gate in the game (8.2 m); build 593 drew them twice the real size
+const MG_KF = 2;                                                 // the swoosh flag stays twice its real size (7.6 m tall, as in build 593)
 const MG_DIRS = { z: ['קדימה', 'אחורה'], x: ['ימינה', 'שמאלה'], y: ['למטה', 'למעלה'] };   // forward: along the gate's arrow / to the right / down
 const MGE = { gate: -1, focus: 0, key: '' };                     // the pass picked in the editor's list: the marker preview shows it
 const _mgUp = new THREE.Vector3(0, 1, 0), _mgZ = new THREE.Vector3(0, 0, 1), _mgN = new THREE.Vector3();
@@ -7689,12 +7690,12 @@ function mgFlagBuild(g, d, P) {                                  // the swoosh f
   const pipeMats = (d) => { const a = mgCol(d, 'c', PIPE[0][1]); return [lam(a), lam(a), new THREE.MeshLambertMaterial({ map: mgStripeTex(a, mgCol(d, 'c2', PIPE[1][1]), mgCol(d, 'c3', PIPE[2][1])) })]; };
   const boardMats = (d) => [lam(mgCol(d, 'c', BOARD[0][1])), lam(mgCol(d, 'c2', BOARD[1][1])), lam(mgCol(d, 'c', BOARD[0][1]))];
   const put = (h, s, fill) => { const g = new THREE.Group(); fill(g); g.scale.setScalar(s); h.grp.add(g); };
-  const multi = (name, L, P, dst) => ({ name, c: P[0][1], real: true, parts: P, dst,   // a gate with openings flown in an order
+  const multi = (name, L, P, dst) => ({ name, c: P[0][1], real: true, parts: P, dst, szMax: 3,   // a gate with openings flown in an order
     spec(s0) { const s = s0 * MG_K; return { iw: L.hw * s, y0: 0, top: L.top * s, t: 0.2 * s, hd: L.hd * s, bars: [], c3: mgC3(L, s),
       ops: L.ops.map((o) => ({ n: o.n, x: o.x * s, y: o.y * s, z: o.z * s, hw: o.hw * s, hh: o.hh * s, nm: o.nm })) }; },
     build(h, s, col, d) { put(h, s * MG_K, (g) => mgBuildLayout(g, L, P === PIPE ? pipeMats(d) : boardMats(d))); } });
   const M = {
-    mgPanel: { name: 'שער פאנלים (ח עם פס כחול)', c: BOARD[0][1], real: true, parts: BOARD,
+    mgPanel: { name: 'שער פאנלים (ח עם פס כחול)', c: BOARD[0][1], real: true, parts: BOARD, szMax: 3,
       spec(s0) { const s = s0 * MG_K, pw = 0.26, x = (O / 2 + pw / 2) * s; return { iw: O / 2 * s, y0: 0, top: O * s, t: 0.12 * s, hd: 0.1 * s,
         bars: [{ cx: -x, cy: O / 2 * s, a: PI / 2, hl: O / 2 * s, ht: pw / 2 * s }, { cx: x, cy: O / 2 * s, a: PI / 2, hl: O / 2 * s, ht: pw / 2 * s }, { cx: 0, cy: (O + 0.16) * s, a: 0, hl: (O / 2 + pw) * s, ht: 0.16 * s }] }; },
       build(h, s, col, d) { put(h, s * MG_K, (g) => mgBuildLayout(g, MG_L.panel, boardMats(d))); } },
@@ -7702,9 +7703,9 @@ function mgFlagBuild(g, d, P) {                                  // the swoosh f
     mgTower2: multi('מגדל צינורות 2 ריבועים', MG_L.tower2, PIPE, [{ o: 0 }, { o: 1, r: 1 }]),
     mgTower3: multi('סולם צינורות 3 קומות', MG_L.tower3, PIPE, [{ o: 0 }, { o: 1, r: 1 }, { o: 2 }]),
     mgCube2: multi('קובייה כפולה מצינורות', MG_L.cube, PIPE, [{ o: 0 }, { o: 1 }]),
-    mgFlag: { name: 'דגל סוויש FPV NEXUS (עוברים לידו)', c: FLAG[0][1], real: true, parts: FLAG,
-      spec(s0) { const s = s0 * MG_K; return { iw: 1.35 * s, ox: 1.4 * s, y0: 0, top: 3.8 * s, t: 0.3 * s, bars: [{ cx: 0, cy: 1.9 * s, a: PI / 2, hl: 1.9 * s, ht: 0.03 * s }] }; },
-      build(h, s, col, d) { put(h, s * MG_K, (g) => mgFlagBuild(g, d, FLAG)); } }
+    mgFlag: { name: 'דגל סוויש FPV NEXUS (עוברים לידו)', c: FLAG[0][1], real: true, parts: FLAG, szMax: 3,
+      spec(s0) { const s = s0 * MG_KF; return { iw: 1.35 * s, ox: 1.4 * s, y0: 0, top: 3.8 * s, t: 0.3 * s, bars: [{ cx: 0, cy: 1.9 * s, a: PI / 2, hl: 1.9 * s, ht: 0.03 * s }] }; },
+      build(h, s, col, d) { put(h, s * MG_KF, (g) => mgFlagBuild(g, d, FLAG)); } }
   };
   Object.keys(M).forEach((k) => { GATE_MODELS[k] = M[k]; GATE_KINDS[k] = M[k].name; });
 })();
