@@ -973,6 +973,10 @@ body.ed-on:not(.edop) #edTop{left:0}
 #edCtl .edcb2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px}#edCtl .edcb2 .b{height:34px;font-size:12.5px;padding:0 4px;margin:0}
 #edcFly{background:#3fae22!important;color:#eaffc9!important}
 #edCtl .edcsd{display:grid;grid-template-columns:1fr 1fr;gap:6px}#edCtl .edcsd .b{height:32px;margin:0;font-size:12.5px}#edCtl .edcsd .b.on{background:var(--acfill,var(--ac));color:var(--ot,#06222b)}
+#edCtl .edccl{display:grid;grid-template-columns:1fr 56px;gap:4px 8px;align-items:center;margin-bottom:6px}#edCtl .edccl label{font-size:12.5px;color:var(--mu)}#edCtl .edccl input{width:56px;height:28px;padding:0;border:0;background:none;cursor:pointer}
+#edCtl .edcst{display:grid;grid-template-columns:28px minmax(0,1fr) 26px 26px;grid-template-areas:"n o o o" ". r u x";gap:3px;align-items:center;margin:4px 0;padding:3px 2px;border-radius:3px;cursor:pointer}#edCtl .edcst b{grid-area:n}#edCtl .edcst [data-f=o]{grid-area:o}#edCtl .edcst [data-f=r]{grid-area:r}#edCtl .edcst [data-f=up]{grid-area:u}#edCtl .edcst [data-f=x]{grid-area:x}#edCtl .edcst.on{background:rgba(255,255,255,.09);box-shadow:inset 3px 0 0 var(--ac)}
+#edCtl .edcst b{font:800 12px var(--mono,monospace);color:var(--am);text-align:center}#edCtl .edcst select{min-width:0;height:28px;padding:2px 4px;font-size:11.5px}#edCtl .edcst .b{height:26px;min-width:0;width:26px;padding:0;margin:0;font-size:12px}#edCtl .edcst .b:disabled{opacity:.35}
+#edcMg .edcsd{margin:6px 0 2px}
 #edcMsg{min-height:16px;margin-top:8px;font-size:12px}
 #edcCount{color:var(--mu);font-size:11.5px;margin-top:6px}
 
@@ -2213,7 +2217,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 591</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 592</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -4321,6 +4325,8 @@ function gateCopy(g) {
   if (g.c && /^#[0-9a-f]{6}$/i.test(g.c)) o.c = g.c;
   if (g.p && GATE_PATS[g.p]) o.p = g.p;
   if (g.sd === -1) o.sd = -1;                                     // build 573: a side-pass gate (flag, pole ...) passed on its other side
+  ['c2', 'c3'].forEach((k) => { if (mgHex(g[k])) o[k] = g[k]; });   // build 592: the colours of its other parts
+  const st = mgCleanSt(g.st); if (st) o.st = st;                  // and the order of its passes
   const nn = cleanNum(g.n); if (nn) o.n = nn;
   return o;
 }
@@ -4373,7 +4379,7 @@ function buildGateObj(i, d) {
     halo(new THREE.TorusGeometry(Rr, tube * 1.9, 12, 96), 0, 0, tube * 0.45);
   } else if (sp.mdl) {
     try { buildGateModel(grp, sp, d, i, bars); } catch (e) { console.warn('[FPV gates] model', sp.mdl, e); }
-    halo(new THREE.BoxGeometry(2 * sp.ow, sp.ih + sp.gy, 0.8), sp.ox, (sp.ih - sp.gy) / 2, 0);
+    halo(new THREE.BoxGeometry(2 * sp.ow, sp.ih + sp.gy, sp.hd ? 2 * sp.hd + 0.2 : 0.8), sp.ox, (sp.ih - sp.gy) / 2, 0);   // build 592: as deep as a cube or a tower's base
   } else if (sp.flag) {                                            // build 563: a feather flag beside the opening, its sail pointing away from it
     try {
       const f = buildPropMesh({ t: 'featherflag', c: d.c || '#e5484d' });
@@ -4409,9 +4415,10 @@ function buildGateObj(i, d) {
   let label = null;
   if (!ns.h && sp.kind !== 'none') {
     label = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeLabelTexture(i + 1, ns), transparent: true, depthTest: false }));
-    const sc = 1.55 * k * (ns.s || 1);
+    const kl = GATE_MODELS[sp.mdl] && GATE_MODELS[sp.mdl].parts ? Math.min(k, 1.2) : k;   // build 592: a tall narrow race gate (a tower, the flag) keeps a moderate number
+    const sc = 1.55 * kl * (ns.s || 1);
     label.scale.set(sc, sc, 1);
-    label.position.set((ns.x || 0) + (sp.ox || 0), (ns.p === 'm' ? 0 : ns.p === 'b' ? -oh - 1.5 * k : oh + 1.5 * k) + (ns.y || 0), 0);
+    label.position.set((ns.x || 0) + (sp.ox || 0), (ns.p === 'm' ? 0 : ns.p === 'b' ? -oh - 1.5 * kl : oh + 1.5 * kl) + (ns.y || 0), 0);
     label.renderOrder = 10;
     grp.add(label);
   }
@@ -4428,7 +4435,9 @@ function buildGateObj(i, d) {
   grp.rotation.set(sp.race || sp.flag ? 0 : (d.pitch || 0) * DEG, (d.yaw || 0) * DEG, 0, 'YXZ');      // a race gate always stands upright on the ground
   grp.updateMatrixWorld(true);
   gateGroup.add(grp);
-  return { group: grp, spec: sp, bars, fronts, backs, halos, arrow, label, pat: pat || (sp.banner ? 'banner' : ''), fixed: !!(sp.race || sp.flag || sp.white), inv: new THREE.Matrix4(), center: new THREE.Vector3(d.x, d.y, d.z) };
+  const steps = sp.ops ? mgSteps(d, sp) : null;                   // build 592: a gate of several openings is flown in passes (5.1, 5.2 ...)
+  const smarks = steps && !ns.h && sp.kind !== 'none' ? mgStepMarks(grp, steps, i, sp.s) : null;
+  return { group: grp, spec: sp, bars, fronts, backs, halos, arrow, label, pat: pat || (sp.banner ? 'banner' : ''), fixed: !!(sp.race || sp.flag || sp.white), inv: new THREE.Matrix4(), center: new THREE.Vector3(d.x, d.y, d.z), steps, smarks };
 }
 
 function minGateY(d) {
@@ -4576,6 +4585,7 @@ function refreshGateTransform(i) {
   go.inv.copy(go.group.matrixWorld).invert();
   go.center.set(d.x, d.y, d.z);
   if (go.spec.ox) go.center.set(go.spec.ox, typeof gateOpenCY === 'function' ? gateOpenCY(go.spec) : 0, 0).applyMatrix4(go.group.matrixWorld);   // a flag gate: aim at the opening beside the flag, not at its pole
+  if (go.steps) mgAim(go, !editorMode && (state === 'racing' || state === 'countdown') && i === nextGate ? Math.min(gsub, go.steps.length - 1) : 0);   // build 592: at the pass that is next
 }
 
 function disposeGateObjs() {
@@ -4666,7 +4676,7 @@ function genCity() {
 /* ---------- JSON import / export ---------- */
 function round2(v) { return Math.round(v * 100) / 100; }
 function trackToJSON() {
-  const lines = gates.map((g) => '  {"x":' + round2(g.x) + ',"y":' + round2(g.y) + ',"z":' + round2(g.z) + ',"yaw":' + round2(g.yaw || 0) + ',"pitch":' + round2(g.pitch || 0) + (g.k ? ',"k":"' + g.k + '"' : '') + (g.sz && g.sz !== 1 ? ',"sz":' + round2(g.sz) : '') + (g.c ? ',"c":"' + g.c + '"' : '') + (g.p && GATE_PATS[g.p] ? ',"p":"' + g.p + '"' : '') + (cleanNum(g.n) ? ',"n":' + JSON.stringify(cleanNum(g.n)) : '') + '}');
+  const lines = gates.map((g) => '  {"x":' + round2(g.x) + ',"y":' + round2(g.y) + ',"z":' + round2(g.z) + ',"yaw":' + round2(g.yaw || 0) + ',"pitch":' + round2(g.pitch || 0) + (g.k ? ',"k":"' + g.k + '"' : '') + (g.sz && g.sz !== 1 ? ',"sz":' + round2(g.sz) : '') + (g.c ? ',"c":"' + g.c + '"' : '') + (mgHex(g.c2) ? ',"c2":"' + g.c2 + '"' : '') + (mgHex(g.c3) ? ',"c3":"' + g.c3 + '"' : '') + (g.sd === -1 ? ',"sd":-1' : '') + (mgCleanSt(g.st) ? ',"st":' + JSON.stringify(mgCleanSt(g.st)) : '') + (g.p && GATE_PATS[g.p] ? ',"p":"' + g.p + '"' : '') + (cleanNum(g.n) ? ',"n":' + JSON.stringify(cleanNum(g.n)) : '') + '}');
   const objs = propData.map((p) => '  {"t":"' + p.t + '","x":' + round2(p.x) + ',"z":' + round2(p.z) + ',"yaw":' + round2(p.yaw || 0) + ',"s":' + round2(p.s || 1) + ',"c":"' + p.c + '"' + (p.y > 0.05 ? ',"y":' + round2(p.y) : '') + '}');
   return '{\n "name":' + JSON.stringify(trackName) + ',\n "gates":[\n' + lines.join(',\n') + '\n ]' + (objs.length ? ',\n "objects":[\n' + objs.join(',\n') + '\n ]' : '') + '\n}';
 }
@@ -4690,6 +4700,9 @@ function importJSON(text) {
     if (Number(g.sz) && Number(g.sz) !== 1) ng.sz = clamp(Number(g.sz), 0.5, gateSzMax(g.k));
     if (typeof g.c === 'string' && /^#[0-9a-f]{6}$/i.test(g.c)) ng.c = g.c;
     if (g.p && GATE_PATS[g.p]) ng.p = g.p;
+    if (g.sd === -1) ng.sd = -1;
+    ['c2', 'c3'].forEach((k) => { if (mgHex(g[k])) ng[k] = g[k]; });   // build 592
+    { const st = mgCleanSt(g.st); if (st) ng.st = st; }
     { const nn = cleanNum(g.n); if (nn) ng.n = nn; }
     out.push(ng);
   }
@@ -4786,6 +4799,9 @@ function addGate() {
   if (b.k) n.k = b.k;
   if (b.sz) n.sz = b.sz;
   if (b.c) n.c = b.c;
+  ['c2', 'c3'].forEach((k) => { if (mgHex(b[k])) n[k] = b[k]; });   // build 592: a copy keeps every colour, its side and its passes
+  if (b.sd === -1) n.sd = -1;
+  { const st = mgCleanSt(b.st); if (st) n.st = st; }
   if (b.n) n.n = Object.assign({}, b.n);
   gates.splice(idx + 1, 0, n);
   selected = idx + 1; selProp = -1;
@@ -4959,11 +4975,13 @@ function gateModelSpec(kind, d, s) {
   const M = GATE_MODELS[kind], o = M.spec(s), gy = 0.6, t = o.t || 0.4 * s;   // build 587: the whole model rises with the gate's height (at the lowest height it stands on the ground)
   const ih = Math.max(M.real ? 0.05 : 1, o.top - gy), iw = o.iw;   // build 588: real-size (PVC) gates keep their true top
   return { kind, mdl: kind, ring: false, arch: false, hex: false, dbl: false, banner: false, flag: true, white: false, ox: (o.ox || 0) * (d && d.sd === -1 ? -1 : 1), y0: o.y0 || 0, circ: o.circ || null,
-    div: [], race: false, s, t, tp: t, tb: t, dz: t, gy, iw, ih, ow: iw + t, oh: ih + t, bars: o.bars.map((b) => ({ cx: b.cx, cy: b.cy - gy, a: b.a, hl: b.hl, ht: b.ht })) };
+    div: [], race: false, s, t, tp: t, tb: t, dz: t, gy, iw, ih, ow: iw + t, oh: ih + t, bars: o.bars.map((b) => ({ cx: b.cx, cy: b.cy - gy, a: b.a, hl: b.hl, ht: b.ht })),
+    hd: o.hd || 0, ops: o.ops ? o.ops.map((p) => Object.assign({}, p, { y: p.y - gy })) : null,                          // build 592: the openings of a gate flown in passes,
+    c3: o.c3 ? o.c3.map((q) => Object.assign({}, q, q.k ? { y: q.y - gy } : { ay: q.ay - gy, by: q.by - gy })) : null };   // and its pipes / boards in 3D for the crash test
 }
 function buildGateModel(grp, sp, d, i, bars) {
   const M = GATE_MODELS[sp.mdl], g = new THREE.Group(), h = GATE_MODELS.H(g);
-  M.build(h, sp.s, /^#[0-9a-f]{6}$/i.test(d.c || '') ? d.c : M.c);
+  M.build(h, sp.s, /^#[0-9a-f]{6}$/i.test(d.c || '') ? d.c : M.c, d);   // build 592: the gate itself too (its colours by part, its side)
   g.position.set(0, -sp.gy, 0);
   g.traverse((m) => { if (m.isMesh) { m.userData.gateIndex = i; bars.push(m); } });
   grp.add(g);
@@ -5419,7 +5437,7 @@ function propFromRay(ray) {
     let n = 0;
     if (p) { propData.forEach((q2) => { if (q2.t === p.t) { q2.c = hex; n++; } }); buildProps(); trackEdited(); nxToast('נצבעו ' + n + ' אלמנטים מסוג ' + ((PROP_TYPES[p.t] || {}).name || p.t)); return; }
     const k = g.k || '';
-    gates.forEach((q2) => { if ((q2.k || '') === k) { q2.c = hex; n++; } });
+    gates.forEach((q2) => { if ((q2.k || '') === k) { q2.c = hex; ['c2', 'c3'].forEach((pp) => { if (mgHex(g[pp])) q2[pp] = g[pp]; }); n++; } });   // build 592: and the colours of its other parts
     rebuildTrack(); updateGateColors(); trackEdited(); nxToast('נצבעו ' + n + ' שערים מסוג ' + (GATE_KINDS[k] || GATE_KINDS[GATE_TYPE] || 'שער'));
   });
   if (free) { free.addEventListener('input', () => applyHex(free.value, false)); free.addEventListener('change', () => { applyHex(free.value, true); free.blur(); }); }
@@ -7544,6 +7562,297 @@ if (typeof loadEnvironment === 'function') {
   };
 }
 /* ============================================================
+   BUILD 592: RACE GATES AT THE 5-INCH SIZE - every opening 1.524 x 1.524 m (5 x 5 ft) inside.
+   The panel gate (a white "ח" with a blue top), the dive gate (flown into from above), pipe towers of two and
+   three squares, two striped cubes one on top of the other, and the swoosh flag. Every part has its own colour
+   (d.c, d.c2, d.c3). A gate with several openings keeps the order of its passes in d.st = [{ o: opening, r: 1 = the other way }]:
+   it stays one gate number; its passes show as 5.1, 5.2 ... and are flown one after the other.
+   ============================================================ */
+const MGT = { O: 1.524, CC: 1.594, R: 0.035, tex: new Map(), lab: {} };
+const MG_DIRS = { z: ['קדימה', 'אחורה'], x: ['ימינה', 'שמאלה'], y: ['למטה', 'למעלה'] };   // forward: along the gate's arrow / to the right / down
+const MGE = { gate: -1, focus: 0, key: '' };                     // the pass picked in the editor's list: the marker preview shows it
+const _mgUp = new THREE.Vector3(0, 1, 0), _mgZ = new THREE.Vector3(0, 0, 1), _mgN = new THREE.Vector3();
+let gsub = 0;                                                    // the pass of the next gate that is flown next (0 = its first)
+function mgHex(v) { return typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v); }
+function mgCol(d, k, dflt) { return d && mgHex(d[k]) ? d[k] : dflt; }
+function mgCleanSt(st) {                                         // the order of passes as it is saved: up to 12 of { o, r }
+  if (!Array.isArray(st) || !st.length) return null;
+  const out = [];
+  st.forEach((s) => { const o = Math.round(Number(s && s.o)); if (isFinite(o) && o >= 0 && o < 16 && out.length < 12) out.push(s.r ? { o, r: 1 } : { o }); });
+  return out.length ? out : null;
+}
+function mgTex(key, make) {                                      // canvas textures by colour; the last 24 are kept
+  const c = MGT.tex;
+  if (c.has(key)) { const t = c.get(key); c.delete(key); c.set(key, t); return t; }
+  const t = make(); c.set(key, t);
+  if (c.size > 24) { const k0 = c.keys().next().value, t0 = c.get(k0); c.delete(k0); if (t0 && t0.dispose) t0.dispose(); }
+  return t;
+}
+function mgStripeTex(a, b, c) {                                  // a pipe with two bands every 80 cm (white, red and blue unless picked otherwise)
+  return mgTex('s' + a + b + c, () => {
+    const cv = document.createElement('canvas'); cv.width = 64; cv.height = 256;
+    const g = cv.getContext('2d'); g.fillStyle = a; g.fillRect(0, 0, 64, 256); g.fillStyle = b; g.fillRect(0, 22, 64, 14); g.fillStyle = c; g.fillRect(0, 150, 64, 14);
+    const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+  });
+}
+function mgFlagTex(bg, ink, sw) {                                // the swoosh flag's print: background, the name, the swoosh
+  return mgTex('f' + bg + ink + sw, () => {
+    const cv = document.createElement('canvas'), w = 256, h = 1024; cv.width = w; cv.height = h;
+    const c = cv.getContext('2d'); c.fillStyle = bg; c.fillRect(0, 0, w, h);
+    c.strokeStyle = sw; c.lineWidth = 16; c.beginPath(); c.moveTo(w * 0.15, h * 0.95); c.bezierCurveTo(w * 0.9, h * 0.75, w * 0.1, h * 0.35, w * 0.85, h * 0.12); c.stroke();
+    c.save(); c.translate(w * 0.56, h * 0.55); c.rotate(-Math.PI / 2); c.font = 'italic 900 92px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.lineWidth = 8; c.strokeStyle = 'rgba(0,0,0,.35)'; c.strokeText('FPV NEXUS', 0, 0); c.fillStyle = ink; c.fillText('FPV NEXUS', 0, 0); c.restore();
+    return new THREE.CanvasTexture(cv);
+  });
+}
+function mgLabelTex(txt) {                                       // a pass number: white with a dark outline (tinted green when it is the next pass)
+  if (MGT.lab[txt]) return MGT.lab[txt];
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128;
+  const g = cv.getContext('2d'); g.font = 'italic 900 80px "Arial Black", Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  g.lineWidth = 16; g.strokeStyle = 'rgba(6,10,16,0.92)'; g.strokeText(txt, 128, 66); g.fillStyle = '#ffffff'; g.fillText(txt, 128, 66);
+  return (MGT.lab[txt] = new THREE.CanvasTexture(cv));
+}
+/* the models at size 1, from the approved mock-up: pipes [ax, ay, az, bx, by, bz, radius, striped], joint balls [x, y, z],
+   boards [x, y, z, width, height, depth, part], openings { n: the axis it is flown along, centre, half sizes, name } */
+const MG_L = (function () {
+  const O = MGT.O, S = MGT.CC, W = S / 2, R = MGT.R, hi = O / 2;
+  const mk = () => { const L = { pipes: [], balls: [], boxes: [] }; L.P = (a, b, r, st) => L.pipes.push(a.concat(b, [r || R, st ? 1 : 0])); return L; };
+  function tower(n) {                                            // the pyramid base, striped posts and bars: n equal squares one above the other
+    const L = mk(), y = (k) => 0.04 + k * S, top = y(n), B = 0.75, base = [[-B, -B], [B, -B], [B, B], [-B, B]];
+    [-1, 1].forEach((sx) => { L.P([sx * W, 0.9, 0], [sx * W, top, 0], 0, 1); L.balls.push([sx * W, top, 0], [sx * W, 0.9, 0]); });
+    for (let k = 1; k <= n; k++) L.P([-W, y(k), 0], [W, y(k), 0], 0, 1);
+    base.forEach(([x, z], i) => { const [x2, z2] = base[(i + 1) % 4]; L.P([x, 0.04, z], [x2, 0.04, z2], 0.032, 0); L.balls.push([x, 0.04, z]); });
+    base.forEach(([x, z]) => L.P([x, 0.04, z], [Math.sign(x) * W, 0.9, 0], 0.032, 0));
+    [-1, 1].forEach((sx) => L.P([sx * W, 0.04, 0], [sx * W, 0.9, 0], 0, 1));
+    L.P([-W, 0.04, 0], [W, 0.04, 0], 0.032, 0); [-1, 1].forEach((sx) => L.balls.push([sx * W, 0.04, 0]));
+    L.ops = []; for (let k = 1; k <= n; k++) L.ops.push({ n: 'z', x: 0, y: y(k - 0.5), z: 0, hw: hi, hh: hi, nm: 'קומה ' + k + (k === 1 ? ' (למטה)' : k === n ? ' (למעלה)' : '') });
+    L.top = top + 0.05; L.hw = W + 0.05; L.hd = 0.8; return L;
+  }
+  function cube() {                                              // two cubes of striped pipes, one on the other (no bar across the middle)
+    const L = mk(), h = W, y0 = 0.04, y1 = y0 + S, y2 = y1 + S, c = [[-h, -h], [h, -h], [h, h], [-h, h]];
+    c.forEach(([x, z], i) => { const [x2, z2] = c[(i + 1) % 4]; L.P([x, y0, z], [x2, y0, z2], 0, 1); L.P([x, y1, z], [x2, y1, z2], 0, 1); L.P([x, y0, z], [x, y1, z], 0, 1); L.balls.push([x, y1, z], [x, y0, z]); });
+    c.forEach(([x, z], i) => { const [x2, z2] = c[(i + 1) % 4]; L.P([x, y2, z], [x2, y2, z2], 0, 1); L.P([x, y1, z], [x, y2, z], 0, 1); L.balls.push([x, y2, z]); });
+    L.ops = [];
+    [['תחתונה', (y0 + y1) / 2], ['עליונה', (y1 + y2) / 2]].forEach(([f, yc]) => L.ops.push(
+      { n: 'z', x: 0, y: yc, z: h, hw: hi, hh: hi, nm: f + ' · קדמית' }, { n: 'z', x: 0, y: yc, z: -h, hw: hi, hh: hi, nm: f + ' · אחורית' },
+      { n: 'x', x: -h, y: yc, z: 0, hw: hi, hh: hi, nm: f + ' · שמאל' }, { n: 'x', x: h, y: yc, z: 0, hw: hi, hh: hi, nm: f + ' · ימין' }));
+    L.ops.push({ n: 'y', x: 0, y: y2, z: 0, hw: hi, hh: hi, nm: 'גג (מלמעלה)' }, { n: 'y', x: 0, y: y1, z: 0, hw: hi, hh: hi, nm: 'אמצע (בין הקוביות)' });
+    L.top = y2 + 0.05; L.hw = h + 0.05; L.hd = h + 0.05; return L;
+  }
+  function dive() {                                              // the panel boards laid flat as a square on four thin legs
+    const L = mk(), pw = 0.26, pd = 0.07, bh = 0.32, H = 1.5, y = H - pd / 2;
+    [-1, 1].forEach((sz) => L.boxes.push([0, y, sz * (O / 2 + bh / 2), O + 2 * pw, pd, bh, 1]));
+    [-1, 1].forEach((sx) => L.boxes.push([sx * (O / 2 + pw / 2), y, 0, pw, pd, O, 0]));
+    [-1, 1].forEach((sx) => [-1, 1].forEach((sz) => { const x = sx * (O / 2 + pw - 0.05), z = sz * (O / 2 + bh - 0.05); L.P([x, 0, z], [x, H - pd, z], 0.018, 0); }));
+    L.ops = [{ n: 'y', x: 0, y, z: 0, hw: hi, hh: hi, nm: 'פתח הצלילה' }];
+    L.top = H; L.hw = O / 2 + pw; L.hd = O / 2 + bh; return L;
+  }
+  function panel() {                                             // one flat white "ח" whose top is painted blue, no feet
+    const L = mk(), pw = 0.26, pd = 0.07, bh = 0.32;
+    [-1, 1].forEach((sx) => L.boxes.push([sx * (O / 2 + pw / 2), O / 2, 0, pw, O, pd, 0]));
+    L.boxes.push([0, O + bh / 2, 0, O + 2 * pw, bh, pd, 1]);
+    return L;
+  }
+  return { tower2: tower(2), tower3: tower(3), cube: cube(), dive: dive(), panel: panel() };
+})();
+function mgBuildLayout(g, L, mats) {                             // mats: [plain pipe or part-1 board, part-2 board, striped pipe]
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  L.pipes.forEach((q) => {
+    const a = V(q[0], q[1], q[2]), b = V(q[3], q[4], q[5]), d = b.clone().sub(a), len = a.distanceTo(b), geo = new THREE.CylinderGeometry(q[6], q[6], len, 14);
+    if (q[7]) { const uv = geo.attributes.uv, rep = Math.max(0.3, len / 0.8); for (let i = 0; i < uv.count; i++) uv.setY(i, uv.getY(i) * rep); }   // the bands keep 80 cm apart whatever the pipe's length
+    const m = new THREE.Mesh(geo, q[7] ? mats[2] : mats[0]);
+    m.position.copy(a).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(_mgUp, d.normalize()); m.castShadow = m.receiveShadow = true; g.add(m);
+  });
+  if (L.balls.length) { const bm = new THREE.MeshLambertMaterial({ color: 0x2b2d31 }); L.balls.forEach((p) => { const j = new THREE.Mesh(new THREE.SphereGeometry(MGT.R * 1.35, 12, 10), bm); j.position.set(p[0], p[1], p[2]); j.castShadow = true; g.add(j); }); }
+  L.boxes.forEach((q) => { const m = new THREE.Mesh(new THREE.BoxGeometry(q[3], q[4], q[5]), mats[q[6]]); m.position.set(q[0], q[1], q[2]); m.castShadow = m.receiveShadow = true; g.add(m); });
+}
+function mgC3(L, s) {                                            // the solid parts in 3D for the crash test: pipes as capsules, boards as boxes
+  const out = [];
+  L.pipes.forEach((q) => out.push({ k: 0, ax: q[0] * s, ay: q[1] * s, az: q[2] * s, bx: q[3] * s, by: q[4] * s, bz: q[5] * s, r: q[6] * s }));
+  L.boxes.forEach((q) => out.push({ k: 1, x: q[0] * s, y: q[1] * s, z: q[2] * s, hx: q[3] / 2 * s, hy: q[4] / 2 * s, hz: q[5] / 2 * s }));
+  return out;
+}
+function mgFlagBuild(g, d, P) {                                  // the swoosh flag: its sail on the far side of the pole from the pass zone
+  const bg = mgCol(d, 'c', P[0][1]), ink = mgCol(d, 'c2', P[1][1]), sw = mgCol(d, 'c3', P[2][1]), H = 3.2, W = 0.75, sg = d && d.sd === -1 ? 1 : -1;
+  const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(0, H); sh.quadraticCurveTo(sg * W * 1.1, H * 0.98, sg * W, H * 0.55); sh.lineTo(sg * W * 0.85, 0.05); sh.lineTo(0, 0);
+  const geo = new THREE.ShapeGeometry(sh, 24), uv = geo.attributes.uv, p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i); uv.setXY(i, sg > 0 ? x / W : 1 + x / W, p.getY(i) / H); p.setZ(i, Math.sin(Math.abs(x) / W * Math.PI) * 0.08); }   // the print reads the right way from the front
+  geo.computeVertexNormals();
+  const sail = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map: mgFlagTex(bg, ink, sw), side: THREE.DoubleSide })); sail.position.y = 0.55; sail.castShadow = true; g.add(sail);
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, H + 0.6, 8), new THREE.MeshLambertMaterial({ color: 0x3a3c40 })); pole.position.y = (H + 0.6) / 2; pole.castShadow = true; g.add(pole);
+}
+(function mgRegister() {
+  const PI = Math.PI, O = MGT.O;
+  const lam = (c) => new THREE.MeshLambertMaterial({ color: new THREE.Color(c) });
+  const PIPE = [['צינור', '#f4f5f6'], ['פס 1', '#d7263d'], ['פס 2', '#2a3fd0']], BOARD = [['לוחות', '#eef0f2'], ['פס עליון', '#1a3fd6']], FLAG = [['רקע', '#d4202c'], ['טקסט', '#ffffff'], ['סוויש', '#ffffff']];
+  const pipeMats = (d) => { const a = mgCol(d, 'c', PIPE[0][1]); return [lam(a), lam(a), new THREE.MeshLambertMaterial({ map: mgStripeTex(a, mgCol(d, 'c2', PIPE[1][1]), mgCol(d, 'c3', PIPE[2][1])) })]; };
+  const boardMats = (d) => [lam(mgCol(d, 'c', BOARD[0][1])), lam(mgCol(d, 'c2', BOARD[1][1])), lam(mgCol(d, 'c', BOARD[0][1]))];
+  const put = (h, s, fill) => { const g = new THREE.Group(); fill(g); g.scale.setScalar(s); h.grp.add(g); };
+  const multi = (name, L, P, dst) => ({ name, c: P[0][1], real: true, parts: P, dst,   // a gate with openings flown in an order
+    spec(s) { return { iw: L.hw * s, y0: 0, top: L.top * s, t: 0.2 * s, hd: L.hd * s, bars: [], c3: mgC3(L, s),
+      ops: L.ops.map((o) => ({ n: o.n, x: o.x * s, y: o.y * s, z: o.z * s, hw: o.hw * s, hh: o.hh * s, nm: o.nm })) }; },
+    build(h, s, col, d) { put(h, s, (g) => mgBuildLayout(g, L, P === PIPE ? pipeMats(d) : boardMats(d))); } });
+  const M = {
+    mgPanel: { name: 'שער פאנלים (ח עם פס כחול)', c: BOARD[0][1], real: true, parts: BOARD,
+      spec(s) { const pw = 0.26, x = (O / 2 + pw / 2) * s; return { iw: O / 2 * s, y0: 0, top: O * s, t: 0.12 * s, hd: 0.1 * s,
+        bars: [{ cx: -x, cy: O / 2 * s, a: PI / 2, hl: O / 2 * s, ht: pw / 2 * s }, { cx: x, cy: O / 2 * s, a: PI / 2, hl: O / 2 * s, ht: pw / 2 * s }, { cx: 0, cy: (O + 0.16) * s, a: 0, hl: (O / 2 + pw) * s, ht: 0.16 * s }] }; },
+      build(h, s, col, d) { put(h, s, (g) => mgBuildLayout(g, MG_L.panel, boardMats(d))); } },
+    mgDive: multi('שער צלילה (נכנסים מלמעלה)', MG_L.dive, BOARD, [{ o: 0 }]),
+    mgTower2: multi('מגדל צינורות 2 ריבועים', MG_L.tower2, PIPE, [{ o: 0 }, { o: 1, r: 1 }]),
+    mgTower3: multi('סולם צינורות 3 קומות', MG_L.tower3, PIPE, [{ o: 0 }, { o: 1, r: 1 }, { o: 2 }]),
+    mgCube2: multi('קובייה כפולה מצינורות', MG_L.cube, PIPE, [{ o: 0 }, { o: 1 }]),
+    mgFlag: { name: 'דגל סוויש FPV NEXUS (עוברים לידו)', c: FLAG[0][1], real: true, parts: FLAG,
+      spec(s) { return { iw: 1.35 * s, ox: 1.4 * s, y0: 0, top: 3.8 * s, t: 0.3 * s, bars: [{ cx: 0, cy: 1.9 * s, a: PI / 2, hl: 1.9 * s, ht: 0.03 * s }] }; },
+      build(h, s, col, d) { put(h, s, (g) => mgFlagBuild(g, d, FLAG)); } }
+  };
+  Object.keys(M).forEach((k) => { GATE_MODELS[k] = M[k]; GATE_KINDS[k] = M[k].name; });
+})();
+const MG_KEYS = ['mgPanel', 'mgDive', 'mgTower2', 'mgTower3', 'mgCube2', 'mgFlag'];
+/* ---------- the passes of a gate ---------- */
+function mgSteps(d, sp) {                                        // the gate's passes in their order, each with its opening (null: a gate of one opening as before)
+  if (!sp || !sp.ops || !sp.ops.length) return null;
+  const M = GATE_MODELS[sp.mdl], src = mgCleanSt(d && d.st) || (M && M.dst) || [{ o: 0 }], out = [];
+  src.forEach((s) => { if (s.o < sp.ops.length) out.push({ o: s.o, r: s.r ? 1 : 0, op: sp.ops[s.o] }); });
+  return out.length ? out : [{ o: 0, r: 0, op: sp.ops[0] }];
+}
+const _mA = { s: 0, u: 0, v: 0 }, _mB = { s: 0, u: 0, v: 0 };
+function mgSide(p, op, r, o) {                                   // p (in the gate's space) against an opening: s > 0 = still before it on the way through, u / v = across it
+  const dx = p.x - op.x, dy = p.y - op.y, dz = p.z - op.z, sg = r ? -1 : 1;
+  if (op.n === 'x') { o.s = -dx * sg; o.u = dz; o.v = dy; }       // forward = to the right (+X)
+  else if (op.n === 'y') { o.s = dy * sg; o.u = dx; o.v = dz; }   // forward = down
+  else { o.s = dz * sg; o.u = dx; o.v = dy; }                     // forward = along the gate's arrow (-Z)
+  return o;
+}
+function mgCross(a, b, st, fwd, k) {                             // when this frame the drone went through a pass (the part of the frame), or -1
+  const A = mgSide(a, st.op, st.r, _mA), B = mgSide(b, st.op, st.r, _mB);
+  if (fwd ? !(A.s > 0 && B.s <= 0) : !(A.s < 0 && B.s >= 0)) return -1;
+  const f = A.s / (A.s - B.s), u = A.u + (B.u - A.u) * f, v = A.v + (B.v - A.v) * f;
+  return Math.abs(u) <= st.op.hw * k && Math.abs(v) <= st.op.hh * k ? f : -1;
+}
+function mgAim(go, j) {                                          // the guidance (arrow, dots) points at the pass that is next
+  const st = go && go.steps && go.steps[j];
+  if (st) go.center.set(st.op.x, st.op.y, st.op.z).applyMatrix4(go.group.matrixWorld);
+}
+function mgStepIdx(i) {                                          // the pass the markers show on gate i
+  const go = gateObjs[i]; if (!go || !go.steps) return 0;
+  const j = editorMode ? (MGE.gate === i ? MGE.focus : 0) : i === nextGate ? gsub : 0;
+  return Math.max(0, Math.min(j, go.steps.length - 1));
+}
+function mgPlace(g, st, back) {                                  // a marker on a pass: in the middle of its opening, facing the side it is flown from (back: the side it leaves to)
+  const op = st.op, sg = (st.r ? -1 : 1) * (back ? -1 : 1);
+  g.position.set(op.x, op.y, op.z);
+  _mgN.set(op.n === 'x' ? -sg : 0, op.n === 'y' ? sg : 0, op.n === 'z' ? sg : 0);
+  g.quaternion.setFromUnitVectors(_mgZ, _mgN);
+}
+function mgStepMarks(grp, steps, i, s) {                         // the pass numbers (5.1, 5.2 ...) in their openings, each with a small cone the way it is flown
+  const out = [], seen = {}, cnt = {};
+  steps.forEach((st) => { cnt[st.o] = (cnt[st.o] || 0) + 1; });
+  steps.forEach((st, j) => {
+    const op = st.op, m = seen[st.o] || 0, off = (m - (cnt[st.o] - 1) / 2) * 0.62 * s;   // passes through the same opening stand side by side
+    seen[st.o] = m + 1;
+    const up = op.n === 'y' ? 0.5 * s : op.hh * 0.45, px = op.n === 'x' ? op.x : op.x + off, pz = op.n === 'x' ? op.z + off : op.z;
+    const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: mgLabelTex((i + 1) + '.' + (j + 1)), transparent: true, depthTest: false }));
+    spr.position.set(px, op.y + up, pz); spr.scale.set(0.6 * s, 0.3 * s, 1); spr.renderOrder = 11; grp.add(spr);
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.06 * s, 0.2 * s, 10), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.95 }));
+    const sg = st.r ? -1 : 1;
+    _mgN.set(op.n === 'x' ? sg : 0, op.n === 'y' ? -sg : 0, op.n === 'z' ? -sg : 0);
+    cone.position.set(px, op.y + up - 0.26 * s, pz); cone.quaternion.setFromUnitVectors(_mgUp, _mgN); grp.add(cone);
+    out.push({ j, spr, cone });
+  });
+  return out;
+}
+const MG_C = { cur: null, w: null };
+function mgLabelSync() {                                         // the pass that is next shows green; the passes already flown fade
+  const racing = !editorMode && (state === 'racing' || state === 'countdown'), fin = !editorMode && state === 'finished';
+  if (!MG_C.cur) { MG_C.cur = new THREE.Color(0x5fd08a); MG_C.w = new THREE.Color(0xffffff); }
+  for (let i = 0; i < gateObjs.length; i++) {
+    const go = gateObjs[i]; if (!go || !go.smarks) continue;
+    go.smarks.forEach((m) => {
+      const done = fin || (racing && ((seq > 0 && i < nextGate) || (i === nextGate && m.j < gsub))), cur = racing && i === nextGate && m.j === gsub, c = cur ? MG_C.cur : MG_C.w;
+      m.spr.material.color.copy(c); m.spr.material.opacity = done ? 0.3 : 1;
+      m.cone.material.color.copy(c); m.cone.material.opacity = done ? 0.3 : 0.95;
+    });
+  }
+}
+/* ---------- the editor: colours by part and the order of passes (in the "בקרה" tab, under the scale) ---------- */
+function mgModelOf(d) { const M = d && GATE_MODELS[d.k]; return M && M.parts ? M : null; }
+function mgRebuildOne(i) {                                       // one gate built again (a colour being picked)
+  const old = gateObjs[i]; if (!old || !gates[i]) return;
+  if (old.group.parent) old.group.parent.remove(old.group);
+  old.group.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material && !Array.isArray(o.material) && o.material.dispose) o.material.dispose(); });
+  gateObjs[i] = buildGateObj(i, gates[i]);
+  refreshGateTransform(i);
+  if (typeof GMK !== 'undefined' && GMK.gate === i) GMK.gate = -1;
+  updateGateColors();
+}
+function mgUiBuild(c) {
+  const at = c && c.querySelector('#edcDl'); if (!at || !at.parentNode) return;
+  const w = document.createElement('div'); w.id = 'edcMg';
+  w.innerHTML = '<div class="edsh">צבעים</div><div id="edcCols" class="edccl"></div>' +
+    '<div class="edcsd"><button class="b" type="button" id="edcColAll" title="אותם צבעים לכל השערים מהסוג הזה">החל על כל הסוג</button><button class="b" type="button" id="edcColDef" title="חזרה לצבעים המקוריים">איפוס צבעים</button></div>' +
+    '<div id="edcStW"><div class="edsh">סדר מעברים</div><div class="keys" style="font-size:11px;margin:0 0 4px">כל שורה היא מעבר: דרך איזה פתח ולאיזה כיוון. השחקן עובר אותם לפי הסדר, והשער נספר רק אחרי כולם.</div>' +
+    '<div id="edcSteps"></div><div class="edcsd"><button class="b" type="button" id="edcStAdd">+ הוסף מעבר</button><button class="b" type="button" id="edcStDef" title="חזרה לסדר המעברים המקורי של השער">איפוס סדר</button></div></div>';
+  at.parentNode.insertBefore(w, at);
+  const cur = () => (selected >= 0 && selProp < 0 && gates[selected] && mgModelOf(gates[selected]) ? gates[selected] : null);
+  const done = (rebuild) => { if (rebuild) rebuildTrack(); trackEdited(); mgUiSync(null, true); };
+  const steps = (g) => (mgSteps(g, gateSpec(g)) || []).map((s) => (s.r ? { o: s.o, r: 1 } : { o: s.o }));
+  w.addEventListener('keydown', (e) => e.stopPropagation());
+  w.addEventListener('input', (e) => {                           // a colour, live on the gate
+    const t = e.target, g = cur(); if (!g || !t.dataset || !t.dataset.p || !mgHex(t.value)) return;
+    g[t.dataset.p] = t.value.toLowerCase(); mgRebuildOne(selected);
+  });
+  w.addEventListener('change', (e) => {
+    const t = e.target, g = cur(); if (!g || !t.dataset) return;
+    if (t.dataset.p) { if (mgHex(t.value)) g[t.dataset.p] = t.value.toLowerCase(); t.blur(); done(true); return; }
+    const row = t.closest && t.closest('[data-j]'); if (!row || !t.dataset.f) return;
+    const j = parseInt(row.dataset.j, 10), st = steps(g); if (!st[j]) return;
+    if (t.dataset.f === 'o') st[j].o = parseInt(t.value, 10) || 0;
+    if (t.dataset.f === 'r') { if (t.value === '1') st[j].r = 1; else delete st[j].r; }
+    g.st = mgCleanSt(st); MGE.gate = selected; MGE.focus = j; t.blur(); done(true);
+  });
+  w.addEventListener('click', (e) => {
+    const tg = e.target; if (!tg || tg.tagName === 'SELECT' || tg.tagName === 'OPTION' || tg.tagName === 'INPUT') return;   // a list opening: leave the rows as they are
+    const t = tg.closest ? tg.closest('button,[data-j]') : null, g = cur(); if (!t || !g) return;
+    if (t.tagName === 'BUTTON') t.blur();
+    const M = mgModelOf(g);
+    if (t.id === 'edcColAll') {                                  // every gate of this kind gets these colours
+      let n = 0; gates.forEach((q) => { if (q.k === g.k) { ['c', 'c2', 'c3'].forEach((p) => { if (mgHex(g[p])) q[p] = g[p]; else delete q[p]; }); n++; } });
+      done(true); if (typeof nxToast === 'function') nxToast('נצבעו ' + n + ' שערים מסוג ' + M.name); return;
+    }
+    if (t.id === 'edcColDef') { delete g.c; delete g.c2; delete g.c3; done(true); return; }
+    if (t.id === 'edcStDef') { delete g.st; MGE.focus = 0; done(true); return; }
+    if (t.id === 'edcStAdd') {
+      const st = steps(g), ops = gateSpec(g).ops || [];
+      if (st.length >= 12) { if (typeof nxToast === 'function') nxToast('עד 12 מעברים בשער'); return; }
+      st.push({ o: st.length ? (st[st.length - 1].o + 1) % Math.max(1, ops.length) : 0 }); g.st = mgCleanSt(st); MGE.gate = selected; MGE.focus = st.length - 1; done(true); return;
+    }
+    const row = t.closest('[data-j]'); if (!row) return;
+    const j = parseInt(row.dataset.j, 10), st = steps(g);
+    if (t.dataset.f === 'x') { if (st.length < 2) { if (typeof nxToast === 'function') nxToast('לשער צריך להישאר לפחות מעבר אחד'); return; } st.splice(j, 1); g.st = mgCleanSt(st); MGE.focus = Math.min(j, st.length - 1); MGE.gate = selected; done(true); return; }
+    if (t.dataset.f === 'up') { if (j < 1) return; const a = st[j - 1]; st[j - 1] = st[j]; st[j] = a; g.st = mgCleanSt(st); MGE.focus = j - 1; MGE.gate = selected; done(true); return; }
+    if (t.tagName !== 'BUTTON') { MGE.gate = selected; MGE.focus = j; mgUiSync(null, true); }   // a click on the row: the markers show this pass
+  });
+}
+function mgUiSync(e, force) {                                    // called by edcSync: shown for the new gates only
+  const w = $('edcMg'); if (!w || !w.style) return;
+  const g = selected >= 0 && selProp < 0 ? gates[selected] : null, M = mgModelOf(g);
+  w.style.display = M ? '' : 'none';
+  if (!M) { MGE.key = ''; return; }
+  if (MGE.gate !== selected) { MGE.gate = selected; MGE.focus = 0; }
+  const sp = gateSpec(g), steps = mgSteps(g, sp), key = [selected, g.k, g.c, g.c2, g.c3, JSON.stringify(g.st || ''), MGE.focus].join('|');
+  if (!force && key === MGE.key) return;
+  MGE.key = key;
+  const cols = $('edcCols'), ae = document.activeElement;
+  if (!(ae && ae.dataset && ae.dataset.p && cols.contains && cols.contains(ae))) cols.innerHTML = M.parts.map((p, k) => { const f = k ? 'c' + (k + 1) : 'c'; return '<label>' + p[0] + '</label><input type="color" data-p="' + f + '" value="' + mgCol(g, f, p[1]).toLowerCase() + '" title="' + p[0] + '">'; }).join('');   // not while its colour picker is open
+  $('edcStW').style.display = steps ? '' : 'none';
+  if (!steps) return;
+  if (MGE.focus >= steps.length) MGE.focus = steps.length - 1;
+  $('edcSteps').innerHTML = steps.map((st, j) => '<div class="edcst' + (j === MGE.focus ? ' on' : '') + '" data-j="' + j + '"><b>' + (selected + 1) + '.' + (j + 1) + '</b>' +
+    '<select data-f="o" title="דרך איזה פתח">' + sp.ops.map((o, k) => '<option value="' + k + '"' + (k === st.o ? ' selected' : '') + '>' + o.nm + '</option>').join('') + '</select>' +
+    '<select data-f="r" title="לאיזה כיוון">' + MG_DIRS[st.op.n].map((nm, k) => '<option value="' + k + '"' + (k === st.r ? ' selected' : '') + '>' + nm + '</option>').join('') + '</select>' +
+    '<button class="b" type="button" data-f="up" title="הקדם את המעבר"' + (j ? '' : ' disabled') + '>▲</button><button class="b" type="button" data-f="x" title="מחק את המעבר"' + (steps.length > 1 ? '' : ' disabled') + '>✕</button></div>').join('');
+}
+/* ============================================================
    ADVANCED QUAD SETUP (Betaflight-style PID / rates / angle / TPA / anti-gravity / throttle curve)
    Three profiles, saved in localStorage, applied live to the flight model.
    ============================================================ */
@@ -8088,6 +8397,21 @@ function collideGates() {
       if (d >= tube + R) continue;
       const dd = d || 1e-4;
       nx = qx / dd; ny = qy / dd; nz = qz / dd; pen = tube + R - d;
+    } else if (sp.c3) {                                            // build 592: pipes (capsules) and boards (boxes) in 3D - towers, cubes, the dive gate
+      for (let k = 0; k < sp.c3.length; k++) {
+        const q = sp.c3[k];
+        let ex, ey, ez, rr = 0;
+        if (q.k) { ex = _gp.x - q.x; ey = _gp.y - q.y; ez = _gp.z - q.z; ex -= clamp(ex, -q.hx, q.hx); ey -= clamp(ey, -q.hy, q.hy); ez -= clamp(ez, -q.hz, q.hz); }
+        else {
+          const sx = q.bx - q.ax, sy = q.by - q.ay, sz = q.bz - q.az, u = clamp(((_gp.x - q.ax) * sx + (_gp.y - q.ay) * sy + (_gp.z - q.az) * sz) / (sx * sx + sy * sy + sz * sz || 1), 0, 1);
+          ex = _gp.x - q.ax - sx * u; ey = _gp.y - q.ay - sy * u; ez = _gp.z - q.az - sz * u; rr = q.r;
+        }
+        const d = Math.sqrt(ex * ex + ey * ey + ez * ez);
+        if (d >= R + rr || R + rr - d <= pen) continue;
+        pen = R + rr - d;
+        if (d > 1e-5) { nx = ex / d; ny = ey / d; nz = ez / d; } else { nx = 0; ny = 1; nz = 0; }
+      }
+      if (pen <= 0) continue;
     } else {
       for (let k = 0; k < sp.bars.length; k++) {
         const br = sp.bars[k], ca = Math.cos(br.a), sa = Math.sin(br.a);
@@ -8456,8 +8780,8 @@ function gmkClear() {
 function gmkBuild(i) {
   gmkClear();
   const go = gateObjs[i]; if (!go) return;
-  const sp = go.spec, D = gmDesign(), k = Math.max(sp.ow, sp.oh) / 1.55 * D.size;
-  const g = new THREE.Group(); GMK.key = D.size + D.col;
+  const sp = go.spec, D = gmDesign(), st = go.steps ? go.steps[mgStepIdx(i)] : null, k = (st ? Math.max(st.op.hw, st.op.hh) + 0.1 : Math.max(sp.ow, sp.oh)) / 1.55 * D.size;   // build 592: on the pass that is next
+  const g = new THREE.Group(); GMK.key = gmkKey(i);
   for (let n = 0; n < 4; n++) {
     const m = new THREE.Mesh(new THREE.ConeGeometry(0.16 * k, 0.45 * k, 10),
       new THREE.MeshBasicMaterial({ color: new THREE.Color(D.col), transparent: true, opacity: 1, depthTest: false, depthWrite: false }));
@@ -8465,11 +8789,12 @@ function gmkBuild(i) {
     m.userData.ang = n * Math.PI / 2;          // 0 = right, 90 = up, 180 = left, 270 = down
     g.add(m); GMK.arrows.push(m);
   }
-  g.userData.R = Math.max(0.4, Math.min(sp.iw, gateOpenHH(sp)) * 0.5 * 0.85 * Math.min(1, D.size > 1 ? 1 : 1));
-  g.position.set(sp.ox || 0, gateOpenCY(sp), 0);
+  g.userData.R = Math.max(0.4, Math.min(st ? st.op.hw : sp.iw, st ? st.op.hh : gateOpenHH(sp)) * 0.5 * 0.85 * Math.min(1, D.size > 1 ? 1 : 1));
+  if (st) mgPlace(g, st, false); else g.position.set(sp.ox || 0, gateOpenCY(sp), 0);
   go.group.add(g);
   GMK.grp = g; GMK.gate = i;
 }
+function gmkKey(i) { const D = gmDesign(); return D.size + D.col + '|' + mgStepIdx(i); }
 function gateOpenCY(sp) { return sp.circ ? sp.circ[0].y - sp.gy : sp.race || sp.flag ? (sp.ih + (sp.y0 || 0) - sp.gy) / 2 : 0; }        // the middle of the opening (a race gate opens down to the ground)
 function gateOpenHH(sp) { return sp.circ ? sp.circ[0].r : sp.race || sp.flag ? (sp.ih - (sp.y0 || 0) + sp.gy) / 2 : sp.ih; }
 /* circle markers instead of the arrows (track setting): green = pass this gate, blue with an X = the gate after it,
@@ -8479,36 +8804,43 @@ function grkClear() {
   for (const g of GRK.list) { if (g.parent) g.parent.remove(g); g.traverse((m) => { if (m.geometry) m.geometry.dispose(); if (m.material) m.material.dispose(); }); }
   GRK.list = []; GRK.key = '';
 }
-function grkMark(i, col, cross, back) {
+function grkMark(i, col, cross, back, j) {
   const go = gateObjs[i]; if (!go || go.spec.kind === 'none') return;
-  const sp = go.spec, D = gmDesign(), R = Math.max(0.3, Math.min(sp.iw, gateOpenHH(sp)) * 0.6 * D.size), w = R * 0.17;
+  const st = go.steps ? go.steps[Math.min(j || 0, go.steps.length - 1)] : null;   // build 592: a gate flown in passes shows its pass j
+  const sp = go.spec, D = gmDesign(), R = Math.max(0.3, Math.min(st ? st.op.hw : sp.iw, st ? st.op.hh : gateOpenHH(sp)) * 0.6 * D.size), w = R * 0.17;
   const g = new THREE.Group(), mat = () => new THREE.MeshBasicMaterial({ color: new THREE.Color(col), transparent: true, opacity: 0.95, depthWrite: false });
   const ring = new THREE.Mesh(new THREE.RingGeometry(R - w, R, 64), mat()); ring.renderOrder = 15; g.add(ring);
   if (cross) [1, -1].forEach((sg) => { const b = new THREE.Mesh(new THREE.PlaneGeometry(R * 1.3, w * 0.85), mat()); b.rotation.z = sg * Math.PI / 4; b.renderOrder = 15; g.add(b); });
-  g.position.set(sp.ox || 0, gateOpenCY(sp), 0);
-  if (back) g.rotation.y = Math.PI;                               // faces the exit side: seen only from behind
+  if (st) mgPlace(g, st, back);
+  else {
+    g.position.set(sp.ox || 0, gateOpenCY(sp), 0);
+    if (back) g.rotation.y = Math.PI;                             // faces the exit side: seen only from behind
+  }
   go.group.add(g); GRK.list.push(g);
 }
 function grkFrame() {
   const D = gmDesign(), N = gateObjs.length;
-  let cur = -1, nxt = -1;
+  let cur = -1, nxt = -1, cj = 0, nj = 0;
   if (D.on && D.mk === 'ring' && N) {
     if (editorMode) { cur = selected >= 0 && selected < N ? selected : -1; nxt = cur >= 0 && N > 1 ? (cur + 1) % N : -1; }   // the editor previews it on the selected gate
     else if (!inMenu && (state === 'racing' || state === 'countdown')) { cur = nextGate; nxt = N > 1 && seq + 1 < N * trackLaps() ? (nextGate + 1) % N : -1; }
+    if (cur >= 0) cj = mgStepIdx(cur);
+    const sc = cur >= 0 && gateObjs[cur] && gateObjs[cur].steps;   // build 592: the gate's next pass comes before the next gate
+    if (sc && cj + 1 < sc.length) { nxt = cur; nj = cj + 1; }
   }
   const go = (i) => (i >= 0 && gateObjs[i] ? gateObjs[i].group.uuid : '');
-  const key = cur >= 0 ? [cur, nxt, D.size, D.cg, D.cb, D.cr, go(cur), go(nxt)].join('|') : '';
+  const key = cur >= 0 ? [cur, nxt, cj, nj, D.size, D.cg, D.cb, D.cr, go(cur), go(nxt)].join('|') : '';
   if (key === GRK.key) return;
   grkClear(); GRK.key = key; if (!key) return;
-  grkMark(cur, D.cg, false, false);
-  grkMark(cur, D.cr, true, true);
-  if (nxt >= 0 && nxt !== cur) grkMark(nxt, D.cb, true, false);
+  grkMark(cur, D.cg, false, false, cj);
+  grkMark(cur, D.cr, true, true, cj);
+  if (nxt >= 0 && (nxt !== cur || nj !== cj)) grkMark(nxt, D.cb, true, false, nj);
 }
 function gmkFrame(dt) {
   const D = gmDesign(), ok = (i) => D.on && D.mk !== 'ring' && gateObjs[i] && gateObjs[i].spec.kind !== 'none';
   // flying: the next gate. Editing: a live preview on the selected gate, so the design can be judged on the map
   const want = editorMode ? (selected >= 0 && ok(selected) ? selected : -1) : (!inMenu && (state === 'racing' || state === 'countdown') && ok(nextGate) ? nextGate : -1);
-  if (want !== GMK.gate || (want >= 0 && GMK.key !== D.size + D.col) || (want >= 0 && GMK.grp && GMK.grp.parent !== gateObjs[want].group)) { if (want < 0) gmkClear(); else gmkBuild(want); }
+  if (want !== GMK.gate || (want >= 0 && GMK.key !== gmkKey(want)) || (want >= 0 && GMK.grp && GMK.grp.parent !== gateObjs[want].group)) { if (want < 0) gmkClear(); else gmkBuild(want); }
   if (!GMK.grp) return;
   GMK.t = (GMK.t + dt / 1.1) % 1;               // 1.1 s cycle: converge, vanish, restart
   const t = GMK.t, e = t * t * (3 - 2 * t), R = GMK.grp.userData.R;
@@ -8537,6 +8869,7 @@ function updateGateColors() {
       paintGate(go, gateTint(i, COL.frontIdle), COL.backDim, 0.14);
     }
   }
+  mgLabelSync();                                                  // build 592: the pass numbers (5.1, 5.2 ...)
 }
 
 /* ---------- wrong-way detection + flashing gate ---------- */
@@ -8547,6 +8880,15 @@ function checkWrongWay(prev, cur, dt) {
   if (!go) return;
   _wa.copy(prev).applyMatrix4(go.inv);
   _wb.copy(cur).applyMatrix4(go.inv);
+  const st = go.steps ? go.steps[Math.min(gsub, go.steps.length - 1)] : null;
+  if (st) {                                                       // build 592: the pass that is next, flown the other way (or closed in on from its far side)
+    const A = mgSide(_wa, st.op, st.r, _mA), B = mgSide(_wb, st.op, st.r, _mB), hw = st.op.hw, hh = st.op.hh;
+    let crossing = false;
+    if (A.s < 0 && B.s >= 0) { const f = A.s / (A.s - B.s); crossing = Math.abs(A.u + (B.u - A.u) * f) <= hw * 1.1 && Math.abs(A.v + (B.v - A.v) * f) <= hh * 1.1; }
+    const closing = B.s < 0 && B.s > -26 && Math.abs(B.u) <= hw * 1.25 && Math.abs(B.v) <= hh * 1.25 && (B.s - A.s) / Math.max(dt, 1e-4) > 1.5;
+    if (crossing || closing) { wrongT = 1.1; wrongIdx = seq % N; }
+    return;
+  }
   const ox = go.spec.ow, oy = go.spec.oh;
   // entering / passing through the gate plane from the back (exit) side
   const wx = _wb.x - (go.spec.ox || 0);
@@ -8618,7 +8960,8 @@ function resetRace() {
   kb.throttle = 0; gpRateThrottle = 0; input.throttle = 0;
   resetProps(); restartT = 0; stableT = 0; poseHist.length = 0; respawnPose = null;
   battery = 1; lowBatT = 0; wrongT = 0; wrongLit = false; $('crashMsg').classList.remove('on'); $('wrongWay').classList.remove('on');
-  atCrash = 0; seq = 0; nextGate = 0; lapNo = 1; lapTime = 0; lapRunning = false; laps = []; lastTime = null;
+  atCrash = 0; seq = 0; nextGate = 0; gsub = 0; lapNo = 1; lapTime = 0; lapRunning = false; laps = []; lastTime = null;
+  gateObjs.forEach((go) => { if (go.steps) mgAim(go, 0); });     // build 592: every gate flown in passes starts at its first pass
   rec = []; recAcc = 0;
   cdRemain = 3; cdShown = 4;
   state = flightMode === 'free' ? 'free' : 'countdown';
@@ -8668,27 +9011,31 @@ function checkGate(prev, cur, dt) {
   if (!go) return;
   _a.copy(prev).applyMatrix4(go.inv);
   _b.copy(cur).applyMatrix4(go.inv);
-  // forward travel through the gate plane (gate forward = local -Z)
-  if (_a.z > 0 && _b.z <= 0) {
-    const f = _a.z / (_a.z - _b.z);
+  if (go.steps && gsub >= go.steps.length) gsub = 0;
+  const st = go.steps ? go.steps[gsub] : null;
+  let f = -1;
+  if (st) f = mgCross(_a, _b, st, true, 1);                      // build 592: a gate of several openings - its passes one after the other, each its own way
+  else if (_a.z > 0 && _b.z <= 0) {                               // forward travel through the gate plane (gate forward = local -Z)
+    f = _a.z / (_a.z - _b.z);
     const x = _a.x + (_b.x - _a.x) * f, y = _a.y + (_b.y - _a.y) * f;
     if (!apertureOK(x, y, go.spec)) return;
-    const k = seq;
-    const since = dt * (1 - f);      // time elapsed since the exact crossing instant
-    seq++;
-    nextGate = seq % N;
-    if (k === 0) {
-      startLap(since);
-      Sound.gate(); gxGate();
-    } else if (trackLaps() === 1 && k === N - 1) {
-      Sound.gate(); gxGate(); completeLap(1, lapTime - since, since);                         // single run: the last gate ends the track
-    } else if (k % N === 0) {
-      completeLap(k / N, lapTime - since, since);
-    } else {
-      Sound.gate(); gxGate();
-    }
-    updateGateColors();
   }
+  if (f < 0) return;
+  const k = seq, first = !st || gsub === 0, last = !st || gsub + 1 >= go.steps.length;   // the first pass starts / ends a lap; the gate counts after its last pass
+  const since = dt * (1 - f);      // time elapsed since the exact crossing instant
+  if (last) { seq++; nextGate = seq % N; gsub = 0; } else gsub++;
+  if (st) mgAim(go, gsub);
+  if (first && k === 0) {
+    startLap(since);
+    Sound.gate(); gxGate();
+  } else if (last && trackLaps() === 1 && k === N - 1) {
+    Sound.gate(); gxGate(); completeLap(1, lapTime - since, since);                         // single run: the last gate ends the track
+  } else if (first && k % N === 0) {
+    completeLap(k / N, lapTime - since, since);
+  } else {
+    Sound.gate(); gxGate();
+  }
+  updateGateColors();
 }
 function startLap(since) {
   lapRunning = true;
@@ -9563,7 +9910,7 @@ function updateOSD() {
   osd.speed.textContent = (spd * 3.6).toFixed(0);
   osd.alt.textContent = drone.pos.y.toFixed(1);
   osd.wind.textContent = activeEnv.wind.toFixed(1) + 'M/S ' + Math.round(activeEnv.dir) + '\u00B0';
-  osd.gate.textContent = (seq === 0 ? 0 : ((seq - 1) % N) + 1) + '/' + N;
+  osd.gate.textContent = (gsub > 0 && gateObjs[nextGate] && gateObjs[nextGate].steps ? (nextGate + 1) + '.' + gsub : seq === 0 ? 0 : ((seq - 1) % N) + 1) + '/' + N;   // build 592: inside a gate of passes, the last pass flown (5.1)
   if (flightMode === 'free' || state === 'select') {   // no timing / gates outside a track race
     osd.lapNo.textContent = state === 'select' ? 'בחר מצב טיסה' : state === 'crashed' ? 'התרסקות' : 'טיסה חופשית';
     osd.total.textContent = osd.lap.textContent = osd.best.textContent = osd.last.textContent = fmtTime(null);
@@ -15624,7 +15971,7 @@ function edAlignUndo() {
 }
 const ED_CATS = [                                                  // build 581: the library is the new element set, by subject
   { name: 'עצים ושיחים', items: edPropItems(['dmOak', 'dmBirch', 'dmAutumn', 'dmPoplar', 'dmWillow', 'dmPine', 'dmSpruce', 'dmLinden', 'dmColumnar', 'dmMaple', 'dmDome', 'dmAcacia', 'dmCypress', 'dmBare', 'dmBush', 'dmShrub']) },
-  { name: 'שערים', items: ['dmBanner', 'dmArch', 'dmFlag', 'dmInfl', 'dmInflCube', 'dmFrame', 'dmBanCube', 'dmPvcSq', 'dmPvcCube', 'dmPvcPole'].map((k) => ({ id: 'g:' + k, kind: 'gate', k, name: GATE_KINDS[k] })) },
+  { name: 'שערים', items: ['dmBanner', 'dmArch', 'dmFlag', 'dmInfl', 'dmInflCube', 'dmFrame', 'dmBanCube', 'dmPvcSq', 'dmPvcCube', 'dmPvcPole'].concat(MG_KEYS).map((k) => ({ id: 'g:' + k, kind: 'gate', k, name: GATE_KINDS[k] })) },   // build 592: + the 5-inch race gates and the swoosh flag
   { name: 'מבנים ומבנים נטושים', items: edPropItems(['dmBrick', 'dmLime', 'dmGlass', 'dmTan', 'dmDeco', 'dmPlaster', 'dmSkel', 'dmRuins', 'dmHouse', 'dmHead', 'dmShed', 'dmFacade', 'dmBlock', 'dmGas', 'dmStone', 'dmGraf', 'dmHall']) },
   { name: 'סלעים', items: edPropItems(['dmRockS', 'dmRockM', 'dmRockL', 'dmRocks', 'dmRubble']) },
   { name: 'עמודי חשמל', items: edPropItems(['dmPoleW', 'dmPoleU', 'dmPoleC', 'dmLamp']) }
@@ -16515,6 +16862,7 @@ function edcBuild() {
     '<div class="edcb2"><button class="b" type="button" id="edcCheck">בדיקה</button><button class="b" type="button" id="edcFly">טוס</button><button class="b" type="button" id="edcEnv">תנאי סביבה</button><button class="b" type="button" id="edcMove">מירכוז כמה אלמנטים</button></div>' +
     '<div id="edcMsg" class="keys"></div><div id="edcCount"></div>';
   tabs.after(c);
+  if (typeof mgUiBuild === 'function') mgUiBuild(c);             // build 592: colours by part and the order of passes
   tabs.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { edcTab(b.dataset.t); b.blur(); }));
   c.querySelectorAll('input[name=edcu]').forEach((r) => {
     r.checked = r.value === EDC.unit;
@@ -16595,7 +16943,7 @@ function edcCheck() {                                           // a quick look 
 function edcSync(force) {
   const c = $('edCtl'); if (!c || !editorMode) return;
   const e = edpEntity(), d = e && e.d, dist = e ? edcDist() : null;
-  const key = EDC.unit + '|' + (e ? e.kind + (e.kind === 'gate' ? selected : selProp) + '|' + [d.x, d.y, d.z, d.yaw, d.pitch, d.s, d.sz, d.k, d.t, d.sd].join(',') : '-') + '|' + gates.length + '|' + propData.length + (dist ? '|' + dist.x + dist.z : '');
+  const key = EDC.unit + '|' + (e ? e.kind + (e.kind === 'gate' ? selected : selProp) + '|' + [d.x, d.y, d.z, d.yaw, d.pitch, d.s, d.sz, d.k, d.t, d.sd, d.c, d.c2, d.c3, d.st ? JSON.stringify(d.st) : ''].join(',') : '-') + '|' + gates.length + '|' + propData.length + (dist ? '|' + dist.x + dist.z : '');
   if (!force && key === EDC.key) return;
   EDC.key = key;
   $('edcNone').style.display = e ? 'none' : '';
@@ -16614,6 +16962,7 @@ function edcSync(force) {
   const side = isG && sp.ox;                                      // only gates passed beside them (flag, single pole, pyramid, tower)
   $('edcSide').style.display = side ? '' : 'none';
   if (side) $('edcSide').querySelectorAll('button').forEach((b) => b.classList.toggle('on', (b.dataset.s === '-1') === (d.sd === -1)));
+  if (typeof mgUiSync === 'function') mgUiSync(e, false);       // build 592: redrawn when its own values change
   ['edcX', 'edcY', 'edcZ', 'edcS'].forEach((id) => { $(id).step = id === 'edcS' ? '0.1' : '0.5'; });
   $('edcDl').textContent = dist && dist.gate ? 'מרחק מהשער הקודם' : 'מרחק מהשער הקרוב';
   const u = EDC.unit === 'ft' ? ' ft' : ' m';
