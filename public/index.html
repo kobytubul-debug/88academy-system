@@ -2217,7 +2217,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 599</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 600</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -10712,6 +10712,18 @@ function roundBoxGeo(w, h, d, r, uvTile) {
   } catch (e) { /* keep the plain box */ }
   return geo;
 }
+/* build 600: how black a prop colour is, 0 (any real colour) to 1 (black), from its brightest channel. A black prop must stay black:
+   no warm glow, not see-through, no white spin sweep. Only near-black colours change; every other colour keeps its look. */
+function propHex(c) { return typeof c === 'number' ? c : (typeof c === 'string' && /^#?[0-9a-f]{6}$/i.test(c.trim()) ? parseInt(c.trim().replace('#', ''), 16) : 0xffffff); }
+function propDark(c) {
+  const h = propHex(c), v = Math.max((h >> 16) & 255, (h >> 8) & 255, h & 255) / 255;
+  return Math.max(0, Math.min(1, (0.32 - v) / 0.2));
+}
+function propTone(c, pk) {                                       // a black prop is painted darker still, so that under the bright lights it still reads as black
+  if (!(pk > 0.5)) return c;
+  const h = propHex(c), k = 0.45;
+  return (Math.round(((h >> 16) & 255) * k) << 16) | (Math.round(((h >> 8) & 255) * k) << 8) | Math.round((h & 255) * k);
+}
 function bladeGeo(R, wid, pitch) {
   const sh = new THREE.Shape();
   sh.moveTo(0.03, -wid * 0.35);
@@ -11216,13 +11228,13 @@ function buildDroneModel(id) {
       if (!FR.cut && !race) mk(new THREE.BoxGeometry(0.03, 0.012, 0.03), new THREE.MeshBasicMaterial({ color: i < 2 ? 0xff3b30 : 0x3dff7a }), px * 1.0, -0.02, pz * 1.0 + (pz > 0 ? 0.13 : -0.13));      // nav LED (red front / green back) under the arm tip
       const pg = new THREE.Group(); pg.position.set(px, armTop + MO.top + 0.02, pz);
       MO.rotor.position.y = -(MO.top + 0.02); pg.add(MO.rotor);   // the bell, its top and the shaft turn with the prop
-      const pc = dcl(DC.p || DC.p1, cP1);          // one propeller colour for all four props
-      const mat = new THREE.MeshPhongMaterial({ color: pc, emissive: i % 2 ? 0x2a2000 : 0x2a1000, shininess: 80,
-        transparent: true, opacity: 0.66, side: THREE.DoubleSide, depthWrite: false });
+      const pc = dcl(DC.p || DC.p1, cP1), pk = propDark(pc);          // one propeller colour for all four props; pk: how black it is (build 600)
+      const mat = new THREE.MeshPhongMaterial({ color: propTone(pc, pk), emissive: pk > 0.5 ? 0x000000 : (i % 2 ? 0x2a2000 : 0x2a1000), specular: pk > 0.5 ? 0x0c0c0c : 0x111111, shininess: pk > 0.5 ? 120 : 80,
+        transparent: true, opacity: 0.66 + 0.31 * pk, side: THREE.DoubleSide, depthWrite: false });
       const dirP = (i === 0 || i === 3) ? 1 : -1, bg = dirP > 0 ? bgCCW : bgCW;   // the props that turn the other way carry the mirror-image blades
       const nb = 3;                                             // 3 blades on every 5/10-inch quad
       for (let k = 0; k < nb; k++) { const bl = new THREE.Mesh(bg, mat); bl.rotation.y = k * Math.PI * 2 / nb; pg.add(bl); }
-      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, 0.04, 20), new THREE.MeshPhongMaterial({ color: pc, emissive: 0x141414, shininess: 90, specular: 0x777777, transparent: true, opacity: 0.92 })); pg.add(hub);   // the hub is part of the prop, in its colour
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, 0.04, 20), new THREE.MeshPhongMaterial({ color: propTone(pc, pk), emissive: pk > 0.5 ? 0x000000 : 0x141414, shininess: 90, specular: pk > 0.5 ? 0x1c1c1c : 0x777777, transparent: true, opacity: 0.92 + 0.06 * pk })); pg.add(hub);   // the hub is part of the prop, in its colour
       [[0.048, 0.05, 0.012, 24, 0.026, nutM], [0.037, 0.037, 0.04, 6, 0.052, nutHexM], [0.03, 0.034, 0.016, 24, 0.08, nutM]].forEach((q) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(q[0], q[1], q[2], q[3]), q[5]); m.position.y = q[4]; pg.add(m); });   // black lock nut: flange, hex and nylon collar; the shaft's tip shows above it
       /* spin effect: no disc around the prop. Instead, each blade drags a soft sweep and a bright leading glint behind it, and both fade in only as the prop speeds up */
       const sweepM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
@@ -11234,13 +11246,13 @@ function buildDroneModel(id) {
         const sw = new THREE.Mesh(new THREE.RingGeometry(RR * 0.38, RR * 0.99, 14, 1, ts, sLen), sweepM); sw.rotation.x = -Math.PI / 2; bw.add(sw);
         const gl = new THREE.Mesh(new THREE.RingGeometry(RR * 0.8, RR * 0.99, 10, 1, tg, 0.16), glintM); gl.rotation.x = -Math.PI / 2; gl.position.y = 0.004; bw.add(gl);
       }
-      pg.userData.spinFx = { wg, sweepM, glintM, rot: 0, t: 0, k: 0 };
+      pg.userData.spinFx = { wg, sweepM, glintM, rot: 0, t: 0, k: 0, sk: 1 - 0.85 * pk, gk: 1 - 0.6 * pk };   // the white sweep would grey a black prop
       hub.onBeforeRender = function () {                         // measures how fast this prop is turning, whichever code drives it
         const f = pg.userData.spinFx, now = typeof performance !== 'undefined' ? performance.now() : 0;
         if (now - f.t < 5) return;
         const sp = f.t ? Math.abs(pg.rotation.y - f.rot) / ((now - f.t) / 1000) : 0; f.rot = pg.rotation.y; f.t = now;
         f.k += (Math.min(1, Math.max(0, (sp - 20) / 70)) - f.k) * 0.5;
-        f.wg.visible = f.k > 0.02; f.sweepM.opacity = 0.2 * f.k; f.glintM.opacity = 0.5 * f.k;
+        f.wg.visible = f.k > 0.02; f.sweepM.opacity = 0.2 * f.k * (f.sk === undefined ? 1 : f.sk); f.glintM.opacity = 0.5 * f.k * (f.gk === undefined ? 1 : f.gk);
       };
       pg.userData.dir = (i === 0 || i === 3) ? 1 : -1;
       grp.add(pg); props.push(pg);
@@ -11280,7 +11292,8 @@ function buildDroneModel(id) {
     const fcol = dcl(DC.p1, 0x26282c), ccol = dcl(DC.a, 0xeef2f6);
     const frameM = new THREE.MeshPhongMaterial({ color: fcol, emissive: new THREE.Color(fcol).multiplyScalar(0.12), shininess: 60, specular: 0xd8ecff, transparent: true, opacity: 0.9 });
     const canM = new THREE.MeshPhongMaterial({ color: ccol, emissive: 0x1c2024, shininess: 90, specular: 0xffffff, transparent: true, opacity: 0.78, side: THREE.DoubleSide });
-    const propMat = new THREE.MeshPhongMaterial({ color: dcl(DC.p2, 0xf4f8fb), emissive: 0x1c1e20, shininess: 90, transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthWrite: false });
+    const wpc = dcl(DC.p2, 0xf4f8fb), wpk = propDark(wpc);   // build 600: a black prop stays black
+    const propMat = new THREE.MeshPhongMaterial({ color: propTone(wpc, wpk), emissive: wpk > 0.5 ? 0x000000 : 0x1c1e20, specular: wpk > 0.5 ? 0x0c0c0c : 0x111111, shininess: wpk > 0.5 ? 120 : 90, transparent: true, opacity: 0.6 + 0.37 * wpk, side: THREE.DoubleSide, depthWrite: false });
     const std = (c, r, mt) => new THREE.MeshStandardMaterial({ color: c, roughness: r === undefined ? 0.55 : r, metalness: mt === undefined ? 0.2 : mt });
     const wm = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); grp.add(m); return m; };
     const UP = new THREE.Vector3(0, 1, 0);
@@ -11303,7 +11316,7 @@ function buildDroneModel(id) {
       MW.rotor.position.y = -(MW.top + 0.012); pg.add(MW.rotor);
       const bg = bladeGeo(WD - 0.05, 0.11, 0.3);
       for (let k = 0; k < 3; k++) { const bl = new THREE.Mesh(bg, propMat); bl.rotation.y = k * Math.PI * 2 / 3; pg.add(bl); }   // three clear blades
-      const hubM = new THREE.MeshPhongMaterial({ color: dcl(DC.p2, 0xf4f8fb), shininess: 100, transparent: true, opacity: 0.75 });
+      const hubM = new THREE.MeshPhongMaterial({ color: propTone(wpc, wpk), shininess: 100, specular: wpk > 0.5 ? 0x1c1c1c : 0x111111, transparent: true, opacity: 0.75 + 0.22 * wpk });
       pg.add(new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.044, 0.045, 16), hubM));
       pg.userData.dir = (i === 0 || i === 3) ? 1 : -1;
       grp.add(pg); props.push(pg);
@@ -18295,7 +18308,8 @@ function buildCine25(o) {
   const ductCol = dcl(o.p1, 0x4a4846);                                            // build 486j: smoky warm grey, sampled from the user's photo                                            // build 486f: dark grey see-through plastic
   const duct = new THREE.MeshPhongMaterial({ color: ductCol, emissive: new THREE.Color(ductCol).multiplyScalar(0.18), shininess: 50, specular: 0x8a8a8a, transparent: true, opacity: 0.7, side: THREE.DoubleSide, depthWrite: false });
   const ductRim = new THREE.MeshPhongMaterial({ color: new THREE.Color(ductCol).multiplyScalar(0.92), emissive: new THREE.Color(ductCol).multiplyScalar(0.15), shininess: 60, specular: 0x9a9a9a, transparent: true, opacity: 0.9 });   // the edges look darker: more plastic in the line of sight
-  const propMat = new THREE.MeshPhongMaterial({ color: dcl(o.p2, 0xf2f5f8), emissive: 0x1a1c1e, shininess: 90, transparent: true, opacity: 0.62, side: THREE.DoubleSide, depthWrite: false });
+  const cpc = dcl(o.p2, 0xf2f5f8), cpk = propDark(cpc);   // build 600: a black prop stays black
+  const propMat = new THREE.MeshPhongMaterial({ color: propTone(cpc, cpk), emissive: cpk > 0.5 ? 0x000000 : 0x1a1c1e, specular: cpk > 0.5 ? 0x0c0c0c : 0x111111, shininess: cpk > 0.5 ? 120 : 90, transparent: true, opacity: 0.62 + 0.35 * cpk, side: THREE.DoubleSide, depthWrite: false });
   const wm = (geo, mat, x, y, z, par) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); (par || grp).add(m); return m; };
   const UP = new THREE.Vector3(0, 1, 0);
   const bar = (a, b, r, mat, seg) => { const d = new THREE.Vector3().subVectors(b, a), m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), seg || 10), mat);
@@ -18662,15 +18676,16 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
         between the two front ducts.
      Whoop (75 mm, 40 mm tri-blades just under the top of 43 mm ducts): the duct tops 4 mm under the lens -> the ducts sit in the bottom corners.
    The blade outlines, hubs and colours are the 3D model's own (PROP_PF / propBladeGeo / bladeGeo in q6bn.js), scaled to the real size.
-   The spin is filmed like a digital FPV camera ('dig'): the real rpm sampled 60 times a second (the blades seem to creep, stand still or
-   run backwards), a short exposure smear behind each blade, a rolling shutter that bends them a little from the top of the picture down,
-   and a faint disc. 'blur' shows it the way the eye sees it: a see-through disc in the prop colour.
+   Build 600 (the user's calls after flying it): the open frames' props reach half as far into the picture (vk: their size in the picture,
+   0.4 of the real prop - half the length on 16:9 and 2:1 screens); the spin is smooth instead of the 60 fps strobe; a black prop stays black.
+   'dig' (digital camera): the blades turn smoothly at a visible pace that rises with the throttle, a smooth fading blur trail behind each one,
+   a mild rolling-shutter bend and a faint disc. 'blur' shows it the way the eye sees it: a see-through disc in the prop colour.
    ============================================================ */
 const FPVP_RIG = {
-  fpv5:   { kind: 'open', c: [0.0795, -0.0215], py: 0.011, R: 0.0648, Rm: 0.62, pf: 'p5c', hub: [0.055, 0.065, 0.04], pk: ['p', 'p1'], pd: 0xff8a1a, rpm: [3500, 27000] },
-  race5:  { kind: 'open', c: [0.0742, -0.028], py: 0.005, R: 0.0648, Rm: 0.6, pf: 'p5r', hub: [0.055, 0.065, 0.04], pk: ['p', 'p1'], pd: 0x2f8fd0, rpm: [4000, 31000] },
-  fpv10:  { kind: 'open', c: [0.1485, -0.0535], py: 0.012, R: 0.127, Rm: 0.84, pf: 'p10', hub: [0.055, 0.065, 0.04], pk: ['p', 'p1'], pd: 0xff8a1a, rpm: [1800, 12500] },
-  fpv10w: { kind: 'open', c: [0.1485, -0.0535], py: 0.012, R: 0.127, Rm: 0.84, pf: 'p10', hub: [0.055, 0.065, 0.04], pk: ['p', 'p1'], pd: 0xff8a1a, rpm: [2000, 13500] },
+  fpv5:   { kind: 'open', vk: 0.4, c: [0.0795, -0.0215], py: 0.011, R: 0.0648, Rm: 0.62, pf: 'p5c', hub: [0.055, 0.065, 0.04], pk: ['p', 'p1'], pd: 0xff8a1a, rpm: [3500, 27000] },
+  race5:  { kind: 'open', vk: 0.4, c: [0.0742, -0.028], py: 0.005, R: 0.0648, Rm: 0.6, pf: 'p5r', hub: [0.055, 0.065, 0.04], pk: ['p', 'p1'], pd: 0x2f8fd0, rpm: [4000, 31000] },
+  fpv10:  { kind: 'open', vk: 0.4, c: [0.1485, -0.0535], py: 0.012, R: 0.127, Rm: 0.84, pf: 'p10', hub: [0.055, 0.065, 0.04], pk: ['p', 'p1'], pd: 0xff8a1a, rpm: [1800, 12500] },
+  fpv10w: { kind: 'open', vk: 0.4, c: [0.1485, -0.0535], py: 0.012, R: 0.127, Rm: 0.84, pf: 'p10', hub: [0.055, 0.065, 0.04], pk: ['p', 'p1'], pd: 0xff8a1a, rpm: [2000, 13500] },
   cine25: { kind: 'cine', c: [0.0382, 0.0018], py: -0.022, R: 0.0315, Rm: 0.313, bw: [0.13, 0.32], hub: [0.04, 0.046, 0.04], duct: [0.0335, 0.0347, -0.026, -0.010], pk: ['p2'], pd: 0xf2f5f8, dk: ['p1'], dd: 0x4a4846, rpm: [6000, 36000] },
   whoop:  { kind: 'whoop', c: [0.0265, -0.0125], py: -0.0055, R: 0.0200, Rm: 0.31, bw: [0.11, 0.3], hub: [0.038, 0.044, 0.045], duct: [0.0215, 0.0223, -0.016, -0.004], pk: ['p2'], pd: 0xf4f8fb, dk: ['p1'], dd: 0x26282c, mk: ['m'], md: 0xc9ced4, rpm: [10000, 46000] }
 };
@@ -18712,6 +18727,23 @@ function fpvpDiscTex() {                                         // the time-ave
   FPVP.tex = new THREE.CanvasTexture(cv);
   return FPVP.tex;
 }
+const FPVP_SPAN = 1.6;                                            // the motion-blur trail's geometry spans 1.6 rad behind the blade; its texture shows only the part in use
+function fpvpSweepTex() {                                        // solid at the blade, fading out behind it
+  if (FPVP.stex) return FPVP.stex;
+  const W = 256, cv = document.createElement('canvas'); cv.width = W; cv.height = 4;
+  const g = cv.getContext('2d');
+  try { const gr = g.createLinearGradient(0, 0, W, 0); for (let i = 0; i <= 10; i++) { const u = i / 10; gr.addColorStop(u, 'rgba(255,255,255,' + Math.pow(1 - u, 1.7).toFixed(3) + ')'); } g.fillStyle = gr; g.fillRect(0, 0, W, 4); } catch (e) { /* the trail stays blank */ }
+  const t = new THREE.CanvasTexture(cv); t.wrapS = THREE.ClampToEdgeWrapping; t.wrapT = THREE.ClampToEdgeWrapping;
+  FPVP.stex = t; return t;
+}
+function fpvpSweepGeo(r0, R) {                                   // a flat sector from the blade (angle 0) back FPVP_SPAN radians, the way the blade turns; u runs along it
+  const n = 24, pos = [], uv = [], idx = [];
+  for (let i = 0; i <= n; i++) { const t = -FPVP_SPAN * i / n, c = Math.cos(t), sn = Math.sin(t); pos.push(r0 * c, 0, -r0 * sn, R * c, 0, -R * sn); uv.push(i / n, 0, i / n, 1); }
+  for (let i = 0; i < n; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
+  return geo;
+}
 function fpvpRS(mat, U) {                                        // rolling shutter: each vertex turns on round the prop axis by U radians per picture height, from the top row down
   mat.onBeforeCompile = (sh) => {
     sh.uniforms.uRS = U;
@@ -18727,7 +18759,8 @@ function fpvpBuild(id, DC) {
   const root = new THREE.Group(); S.root = root; S.scene.add(root);
   const G = (geo) => { S.geos.push(geo); return geo; }, Mt = (m) => { S.mats.push(m); return m; };
   const mk = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.renderOrder = -2; root.add(m); return m; };   // the ducts and their parts go first, so the props behind a duct wall stay hidden
-  const pv = fpvpPick(DC, d.pk, d.pd), col = new THREE.Color(pv), cc = (k) => new THREE.Color(pv).multiplyScalar(k), g = d.R / d.Rm;   // g: model units to metres for the blade shapes and the hub
+  const Rv = d.R * (d.vk || 1);                                  // the prop's size in the picture (build 600: 0.4 of the real one on the open frames)
+  const pk = propDark(fpvpPick(DC, d.pk, d.pd)), pv = propTone(fpvpPick(DC, d.pk, d.pd), pk), col = new THREE.Color(pv), cc = (k) => new THREE.Color(pv).multiplyScalar(k), g = Rv / d.Rm;   // pk: how black the prop is; g: model units to metres
   const blade = (flip) => {                                                                      // the 3D model's own blade, in both hands
     let geo;
     if (d.pf) geo = propBladeGeo(PROP_PF[d.pf], d.Rm, flip);
@@ -18736,28 +18769,28 @@ function fpvpBuild(id, DC) {
   };
   const bgCCW = blade(false), bgCW = blade(true);
   const hubGeo = G(new THREE.CylinderGeometry(d.hub[0] * g, d.hub[1] * g, d.hub[2] * g, 20));
-  const discGeo = G(new THREE.RingGeometry(d.hub[1] * g * 1.02, d.R, 72, 1)); discGeo.rotateX(-Math.PI / 2);
-  const tex = fpvpDiscTex();
+  const discGeo = G(new THREE.RingGeometry(d.hub[1] * g * 1.02, Rv, 72, 1)); discGeo.rotateX(-Math.PI / 2);
+  const tex = fpvpDiscTex(), swGeo = G(fpvpSweepGeo(d.hub[1] * g * 1.1, Rv));
   [-1, 1].forEach((sx) => {
     const dir = sx < 0 ? 1 : -1;                                 // front-left and front-right turn opposite ways, as on the 3D model (props out)
     const U = { value: 0 };
-    const pm = (op) => { const m = Mt(new THREE.MeshPhongMaterial({ color: col, emissive: cc(0.12), shininess: 80, specular: 0x666666, transparent: true, opacity: op, side: THREE.DoubleSide, depthWrite: false })); fpvpRS(m, U); return m; };
-    const mB = pm(0.88), mS1 = pm(0), mS2 = pm(0);
+    const pm = (op) => { const m = Mt(new THREE.MeshPhongMaterial({ color: col, emissive: cc(0.12), shininess: pk > 0.5 ? 120 : 80, specular: pk > 0.5 ? 0x0c0c0c : 0x666666, transparent: true, opacity: op, side: THREE.DoubleSide, depthWrite: false })); fpvpRS(m, U); return m; };
+    const mB = pm(0.88);
+    const mW = Mt(new THREE.MeshLambertMaterial({ color: col, emissive: cc(0.25), map: fpvpSweepTex(), transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false })); fpvpRS(mW, U);   // build 600: one smooth blur trail behind each blade
     const pg = new THREE.Group();
     if (d.kind === 'cine') { const hang = new THREE.Group(); hang.position.set(sx * d.c[0], d.py, d.c[1]); hang.rotation.x = Math.PI; root.add(hang); hang.add(pg); }   // a pusher: the prop hangs upside down under its motor
     else { pg.position.set(sx * d.c[0], d.py, d.c[1]); root.add(pg); }
-    const bg = dir > 0 ? bgCCW : bgCW, nb = 3, s1 = [], s2 = [];
+    const bg = dir > 0 ? bgCCW : bgCW, nb = 3, sw = [];
     for (let k = 0; k < nb; k++) {
       const a = k * Math.PI * 2 / nb;
       const b0 = new THREE.Mesh(bg, mB); b0.rotation.y = a; pg.add(b0);
-      const b1 = new THREE.Mesh(bg, mS1); b1.rotation.y = a; pg.add(b1); s1.push(b1);    // the exposure smear: two fainter copies just behind the blade
-      const b2 = new THREE.Mesh(bg, mS2); b2.rotation.y = a; pg.add(b2); s2.push(b2);
+      const w = new THREE.Mesh(swGeo, mW); w.rotation.y = a; w.scale.z = dir > 0 ? 1 : -1; w.renderOrder = -1; pg.add(w); sw.push(w);   // the trail sits behind the blade, whichever way it turns
     }
     const mH = Mt(new THREE.MeshPhongMaterial({ color: col, emissive: cc(0.1), shininess: 90, specular: 0x777777, transparent: true, opacity: 0.92 }));
     pg.add(new THREE.Mesh(hubGeo, mH));
     const mD = Mt(new THREE.MeshLambertMaterial({ color: col, emissive: cc(0.25), map: tex, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
     const disc = new THREE.Mesh(discGeo, mD); disc.renderOrder = -1; pg.add(disc);
-    S.props.push({ pg, disc, dir, U, mB, mS1, mS2, mD, s1, s2, nb, ang: sx * 1.3, k: 1 + sx * 0.011 });
+    S.props.push({ pg, disc, dir, U, mB, mW, mD, sw, nb, pk, ang: sx * 1.3, k: 1 + sx * 0.011 });
   });
   if (d.duct) {
     const dv = fpvpPick(DC, d.dk, d.dd), dc = new THREE.Color(dv), dk = (k) => new THREE.Color(dv).multiplyScalar(k), cine = d.kind === 'cine';
@@ -18784,24 +18817,25 @@ function fpvpBuild(id, DC) {
     }
   }
 }
-function fpvpTick(dt, thr, armed) {                              // the props' speed follows the throttle; the look follows the speed
+function fpvpTick(dt, thr, armed) {                              // the props' speed follows the throttle smoothly; the look follows the speed
   const S = FPVP, d = S.def; if (!d) return;
   const tgt = armed ? d.rpm[0] + (d.rpm[1] - d.rpm[0]) * Math.pow(Math.max(0, Math.min(1, thr || 0)), 0.8) : 0;
-  S.rpm += (tgt - S.rpm) * Math.min(1, dt * 10);
-  const dig = S.style !== 'blur', on = S.rpm > 30, f = Math.min(1, S.rpm / d.rpm[1]), wMax = d.rpm[1] / 60 * Math.PI * 2;
+  S.rpm += (tgt - S.rpm) * Math.min(1, dt * 6);                  // the motors spool up and down over about a sixth of a second
+  const dig = S.style !== 'blur', on = S.rpm > 30, f = Math.min(1, S.rpm / d.rpm[1]);
+  const vis = on ? Math.PI * 2 * (0.8 + 3.4 * f) : 0;            // build 600: a smooth, visible spin (0.8 to 4.2 turns a second) instead of the 60 fps strobe
+  const tr = dig ? 0.35 + 0.65 * f : 0;                          // the length of the motion-blur trail, radians
+  if (S.stex) S.stex.repeat.x = FPVP_SPAN / Math.max(0.05, tr);  // the trail's fade shows only over that length
   S.props.forEach((P) => {
-    const w = S.rpm * P.k / 60 * Math.PI * 2;
-    P.ang = (P.ang + P.dir * w * (dig ? 1 / 60 : dt)) % (Math.PI * 2);   // 'dig': the camera samples the spin 60 times a second, whatever the screen does
+    P.ang = (P.ang + P.dir * vis * P.k * dt) % (Math.PI * 2);
     P.pg.rotation.y = P.ang;
-    const sm = dig && on ? Math.min(0.9, 0.45 * w / wMax) : 0;
-    for (let k = 0; k < P.nb; k++) { const a = k * Math.PI * 2 / P.nb; P.s1[k].rotation.y = a - P.dir * sm * 0.5; P.s2[k].rotation.y = a - P.dir * sm; }
     let ob, od;
     if (!on) { ob = 0.88; od = 0; }
-    else if (dig) { ob = 0.7 - 0.34 * f; od = 0.07 + 0.16 * f; }
-    else { ob = Math.max(0.04, 0.5 - 1.8 * f); od = 0.14 + 0.28 * f; }
-    P.mB.opacity = ob; P.mS1.opacity = dig && on ? ob * 0.45 : 0; P.mS2.opacity = dig && on ? ob * 0.22 : 0; P.mD.opacity = od;
-    P.mS1.visible = P.mS1.opacity > 0.003; P.mS2.visible = P.mS2.opacity > 0.003; P.mD.visible = od > 0.003;
-    P.U.value = dig && on ? P.dir * w * (2.5 / wMax) : 0;
+    else if (dig) { ob = 0.78 - 0.3 * f; od = 0.05 + 0.15 * f; }
+    else { ob = Math.max(0.05, 0.6 - 0.55 * Math.min(1, f * 2)); od = 0.12 + 0.28 * f; }
+    ob += (0.96 - ob) * 0.75 * P.pk; od = Math.min(0.7, od * (1 + 1.5 * P.pk));   // a black prop stays black: firmer blades, a darker disc
+    P.mB.opacity = ob; P.mD.opacity = od; P.mD.visible = od > 0.003;
+    P.mW.opacity = dig && on ? ob * 0.8 : 0; P.mW.visible = P.mW.opacity > 0.003;
+    P.U.value = dig && on ? P.dir * (0.25 + 0.55 * f) : 0;      // a mild rolling-shutter bend that grows with the speed
   });
 }
 function fpvpDraw(renderer, cam, bodyQ, L) {                     // after the world: the rig at the lens, turned with the drone's body (the camera's tilt is in cam)
