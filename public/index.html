@@ -2185,7 +2185,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 603</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 604</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -3868,21 +3868,59 @@ ghostMesh.scale.setScalar(2.4);
 scene.add(ghostMesh);
 
 /* ============================================================
-   WEB AUDIO — brushless motor synthesis + effects
+   WEB AUDIO — the drones' sound (build 604) + effects
    ============================================================ */
-/* build 471: the voice of each drone. idle / max = blade-pass frequency at idle and full throttle, harm = harmonic strengths,
-   det = the four motors' small offsets (beating), mix = how much the sticks spread the motors apart, wr = whine / blade-pass ratio */
+/* build 604: the motor sound rebuilt from how real quads sound (rotor/motor acoustics studies and real RPM numbers):
+   - each of the four motors is its own voice at its own speed, taken from the flight physics (the PID's corrections, flips, punches),
+     with the small speed wander of a real flight controller; the two pairs and the four motors beat against each other;
+   - the tone sits on the shaft rate: the blade-pass frequency (3 blades) and its harmonics, nearly as strong as the fundamental up to
+     the 4th (rotor-airframe interaction) and fading slowly after it, plus faint shaft-rate tones (imbalance) that grow with prop damage;
+   - the motor's own electromagnetic whine (2 x pole pairs, the stator slots, the 6-step commutation), coloured by the bell's resonances;
+   - broadband air noise that grows faster than the tones (tip speed) and pulses at the blade-pass rate (the 'buzz'), more with ducts;
+   - prop wash in fast descents (wobbling speed, flutter, crunch), the rear motors working harder in fast forward flight,
+     wind past the camera at speed, and the ground echo close to the floor.
+   idle / hov / max: the class's real prop RPM when armed on idle, in a hover and at full throttle (thrust-stand and flight data).
+   pp / sl: motor pole pairs and stator slots. res: the bell's two resonances (Hz). bb: air-noise centre at hover / at full (Hz).
+   hk: the first four blade-pass harmonics, hd: how many harmonics the rest take to fade by 1/e. lp: tone low-pass at hover / at full.
+   det: the four motors' small speed offsets. jit / jHz: the flight controller's speed wander (fraction, bandwidth). */
 const SND_PROF = {
-  fpv5:   { idle: 165, max: 1350, harm: [0, 1, 0.72, 0.5, 0.36, 0.26, 0.18, 0.13, 0.09, 0.06, 0.04], det: [0, 0.011, -0.008, 0.017], mix: 0.09, wr: 2.33, whine: 0.05, air: 0.13, airF: [500, 2600], lp: 5200, vol: 0.34 },
-  race5:  { idle: 200, max: 1750, harm: [0, 1, 0.8, 0.62, 0.48, 0.36, 0.28, 0.2, 0.15, 0.1, 0.07, 0.05], det: [0, 0.009, -0.006, 0.014], mix: 0.1, wr: 2.33, whine: 0.07, air: 0.12, airF: [600, 3200], lp: 6500, vol: 0.33 },
-  whoop:  { idle: 430, max: 2700, harm: [0, 1, 0.45, 0.62, 0.3, 0.38, 0.2, 0.24, 0.12, 0.14], det: [0, 0.015, -0.012, 0.022], mix: 0.12, wr: 1.75, whine: 0.09, air: 0.2, airF: [1500, 4500], lp: 8000, vol: 0.27 },
-  cine25: { idle: 270, max: 2050, harm: [0, 1, 0.66, 0.6, 0.4, 0.34, 0.22, 0.17, 0.1, 0.07], det: [0, 0.012, -0.01, 0.019], mix: 0.1, wr: 2.0, whine: 0.075, air: 0.17, airF: [900, 3600], lp: 7200, vol: 0.3 },   // build 486: ducted 2.5" - higher, with more air noise from the ducts
-  fpv10:  { idle: 62, max: 470, harm: [0, 1, 0.88, 0.46, 0.3, 0.17, 0.1, 0.06, 0.035], det: [0, 0.018, -0.014, 0.026], mix: 0.07, wr: 3.5, whine: 0.025, air: 0.17, airF: [220, 1100], lp: 2600, vol: 0.4 },
-  fpv10w: { idle: 58, max: 430, harm: [0, 1, 0.9, 0.48, 0.32, 0.18, 0.1, 0.06, 0.035], det: [0, 0.02, -0.016, 0.028], mix: 0.065, wr: 3.5, whine: 0.022, air: 0.19, airF: [200, 1000], lp: 2400, vol: 0.42 }
+  fpv5:   { idle: 3300, hov: 10500, max: 29500, bl: 3, pp: 7, sl: 12, res: [1250, 5200], bb: [2300, 5600], hk: [1, 0.95, 0.9, 0.84], hd: 9, sh: 0.05,
+            tone: 1, em: 0.15, air: 0.5, duct: 0, lp: [6500, 13500], det: [0, 0.007, -0.005, 0.011], jit: 0.006, jHz: 26, vol: 0.5, wind: 0.2 },
+  race5:  { idle: 3500, hov: 10000, max: 32000, bl: 3, pp: 7, sl: 12, res: [1350, 5600], bb: [2400, 6200], hk: [1, 0.96, 0.92, 0.86], hd: 10, sh: 0.045,
+            tone: 1, em: 0.09, air: 0.32, duct: 0, lp: [7000, 15000], det: [0, 0.006, -0.004, 0.009], jit: 0.006, jHz: 30, vol: 0.55, wind: 0.21 },
+  whoop:  { idle: 5000, hov: 21000, max: 46000, bl: 3, pp: 6, sl: 9, res: [3000, 8500], bb: [4200, 8200], hk: [1, 0.9, 0.78, 0.66], hd: 6, sh: 0.06,
+            tone: 1, em: 0.12, air: 0.62, duct: 1, lp: [9000, 16000], det: [0, 0.012, -0.009, 0.016], jit: 0.01, jHz: 40, vol: 0.4, wind: 0.12 },
+  cine25: { idle: 4500, hov: 22000, max: 44000, bl: 3, pp: 6, sl: 9, res: [2200, 7500], bb: [3400, 7200], hk: [1, 0.92, 0.82, 0.72], hd: 7, sh: 0.05,
+            tone: 1, em: 0.12, air: 0.8, duct: 1, lp: [8500, 15000], det: [0, 0.009, -0.007, 0.013], jit: 0.008, jHz: 34, vol: 0.44, wind: 0.15 },
+  fpv10:  { idle: 2200, hov: 6000, max: 14000, bl: 3, pp: 7, sl: 12, res: [900, 3800], bb: [1500, 3900], hk: [1, 0.96, 0.92, 0.86], hd: 12, sh: 0.05,
+            tone: 1, em: 0.06, air: 0.1, duct: 0, lp: [5000, 10500], det: [0, 0.01, -0.007, 0.014], jit: 0.005, jHz: 14, vol: 0.48, wind: 0.22 },
+  fpv10w: { idle: 2200, hov: 7800, max: 14000, bl: 3, pp: 7, sl: 12, res: [880, 3700], bb: [1600, 3900], hk: [1, 0.96, 0.92, 0.86], hd: 12, sh: 0.055,
+            tone: 1, em: 0.07, air: 0.12, duct: 0, lp: [5200, 10500], det: [0, 0.011, -0.008, 0.015], jit: 0.005, jHz: 12, vol: 0.5, wind: 0.22 }
 };
 FUN_IDS.forEach((id) => { SND_PROF[id] = SND_PROF.fpv5; });   // build 501: the fun drones sound exactly like the 5" freestyle
+const SND_MOT = { pan: [0.55, -0.55, 0.35, -0.35], g: [1, 1, 0.86, 0.86], prop: [1, 3, 0, 2] };   // physics order front-right, front-left, rear-right, rear-left; PROP.h is in Betaflight order
+function sndRpmMap(P, p) {                                       // the physics' prop speed (0..1 of its own top speed) -> the real class's RPM through idle / hover / full
+  const R = p && p.real, rh = R ? Math.sqrt(Math.max(R.m * G / (4 * R.Fmax), 1e-4)) : 1 / Math.sqrt(Math.max((p && p.twr) || 4, 1.05));
+  const ri = R ? Math.min(Math.sqrt(Math.max(R.idle, 1e-4)), rh * 0.8) : rh * 0.3;
+  return { rh: Math.min(rh, 0.95), ri, rpm(r) {
+    if (r <= ri) return P.idle * Math.max(r, 0) / ri;
+    if (r <= this.rh) return Math.exp(Math.log(P.idle) + (Math.log(r / ri) / Math.log(this.rh / ri)) * Math.log(P.hov / P.idle));
+    return Math.exp(Math.log(P.hov) + (Math.log(r / this.rh) / Math.log(1 / this.rh)) * Math.log(P.max / P.hov));
+  } };
+}
+function sndSmoothNoise(ctx, sec, hz, seed) {                    // a looped random signal of about `hz` bandwidth with unit RMS (speed wander, flutter, gusts)
+  const sr = ctx.sampleRate, n = Math.max(2, Math.floor(sr * sec)), b = ctx.createBuffer(1, n, sr), d = b.getChannelData(0);
+  const pts = Math.max(4, Math.round(sec * hz * 2)), v = new Float32Array(pts + 1); let s = seed || 1;
+  const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  for (let i = 0; i < pts; i++) { let g = 0; for (let k = 0; k < 4; k++) g += rnd(); v[i] = (g - 2) * 1.732; }
+  v[pts] = v[0];
+  let e = 0;
+  for (let i = 0; i < n; i++) { const x = i / n * pts, k = Math.floor(x), f = x - k, w = (1 - Math.cos(Math.PI * f)) / 2; d[i] = v[k] * (1 - w) + v[k + 1] * w; e += d[i] * d[i]; }
+  const g = 1 / Math.sqrt(e / n || 1); for (let i = 0; i < n; i++) d[i] *= g;
+  return b;
+}
 const Sound = {
-  ctx: null, master: null, motorGain: null, motorFilter: null, oscs: [], noiseBuf: null, started: false,
+  ctx: null, master: null, motorGain: null, mot: [], noiseBuf: null, started: false,
   init() {
     if (this.ctx) { this.resume(); return; }
     try {
@@ -3892,28 +3930,7 @@ const Sound = {
       this.master = ctx.createGain();
       this.master.gain.value = settings.muted ? 0 : settings.volume;
       this.master.connect(ctx.destination);
-
-      this.motorFilter = ctx.createBiquadFilter();             // build 471: a real-drone voice per drone (see SND_PROF) instead of four plain oscillators
-      this.motorFilter.type = 'lowpass'; this.motorFilter.frequency.value = 6000; this.motorFilter.Q.value = 0.7;
-      this.motorGain = ctx.createGain(); this.motorGain.gain.value = 0;
-      this.motorFilter.connect(this.motorGain); this.motorGain.connect(this.master);
-      for (let m = 0; m < 4; m++) {                            // four motors: each a blade-pass tone with harmonics, panned a little apart, beating against each other
-        const o = ctx.createOscillator(), g = ctx.createGain(); g.gain.value = 0.25;
-        o.frequency.value = 200; o.connect(g); g.connect(this.motorFilter); o.start();
-        this.oscs.push({ o, g, j: 0 });
-      }
-      this.whine = ctx.createOscillator(); this.whine.type = 'triangle'; this.whineG = ctx.createGain(); this.whineG.gain.value = 0;   // the electric whine of the brushless motors
-      this.whineF = ctx.createBiquadFilter(); this.whineF.type = 'bandpass'; this.whineF.Q.value = 4;
-      this.whine.connect(this.whineF); this.whineF.connect(this.whineG); this.whineG.connect(this.motorGain); this.whine.start();
-      const nb = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), nd = nb.getChannelData(0);
-      for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
-      this.air = ctx.createBufferSource(); this.air.buffer = nb; this.air.loop = true;          // air rushing through the props (a band of noise, kept under the tone)
-      this.airF = ctx.createBiquadFilter(); this.airF.type = 'bandpass'; this.airF.Q.value = 0.9; this.airG = ctx.createGain(); this.airG.gain.value = 0;
-      this.air.connect(this.airF); this.airF.connect(this.airG); this.airG.connect(this.motorGain); this.air.start();
-      this.wind = ctx.createBufferSource(); this.wind.buffer = nb; this.wind.loop = true; this.wind.playbackRate.value = 0.5;   // wind past the frame at speed
-      this.windF = ctx.createBiquadFilter(); this.windF.type = 'lowpass'; this.windF.frequency.value = 900; this.windG = ctx.createGain(); this.windG.gain.value = 0;
-      this.wind.connect(this.windF); this.windF.connect(this.windG); this.windG.connect(this.master); this.wind.start();
-      this.sndKey = '';
+      try { this._build(ctx); } catch (e) { this.mot = []; this.motorGain = null; }   // an old browser without the motor voices still gets the menu sounds and beeps
       // noise buffer for crashes
       const len = ctx.sampleRate * 0.6;
       this.noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
@@ -3922,55 +3939,129 @@ const Sound = {
       this.started = true;
     } catch (e) { this.ctx = null; }
   },
+  _build(ctx) {                                                  // the motor voices (build 604), made once; _voice() gives them the current drone's colour
+    const G0 = (v) => { const g = ctx.createGain(); g.gain.value = v === undefined ? 1 : v; return g; };
+    const BQ = (type, f, q, gain) => { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; if (q !== undefined) b.Q.value = q; if (gain !== undefined) b.gain.value = gain; return b; };
+    const loop = (buf, rate, off) => { const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; s.playbackRate.value = rate || 1; s.start(0, off || 0); return s; };
+    const sr = ctx.sampleRate, wb = ctx.createBuffer(2, sr * 3, sr);
+    for (let c = 0; c < 2; c++) { const d = wb.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    const white = (c) => { const b = ctx.createBuffer(1, sr * 3, sr); b.copyToChannel(wb.getChannelData(c), 0); return b; };
+    const wL = white(0), wR = white(1);
+    const jit = sndSmoothNoise(ctx, 6, 30, 7), flt = sndSmoothNoise(ctx, 4, 14, 11), gst = sndSmoothNoise(ctx, 8, 1.2, 13);
+    // the chain: all motor sound -> 35 Hz high-pass -> a soft limiter -> motor volume (armed / disarmed) -> master
+    this.mBus = G0(0.25); this.mHP = BQ('highpass', 35, 0.7);
+    this.mComp = ctx.createDynamicsCompressor(); this.mComp.threshold.value = -14; this.mComp.knee.value = 12; this.mComp.ratio.value = 3.5; this.mComp.attack.value = 0.004; this.mComp.release.value = 0.2;
+    this.motorGain = G0(0);
+    this.mBus.connect(this.mHP); this.mHP.connect(this.mComp); this.mComp.connect(this.motorGain); this.motorGain.connect(this.master);
+    this.echo = ctx.createDelay(0.05); this.echo.delayTime.value = 0.003; this.echoG = G0(0);   // the floor's reflection (comb) when low
+    this.mBus.connect(this.echo); this.echo.connect(this.echoG); this.echoG.connect(this.mHP);
+    this.tone = G0(1); this.tLP = BQ('lowpass', 8000, 0.6); this.tone.connect(this.tLP); this.tLP.connect(this.mBus);   // the rotors' tones and their air noise
+    this.emIn = G0(1); this.emR1 = BQ('peaking', 1250, 2.2, 6); this.emR2 = BQ('peaking', 5200, 2.6, 8); this.emLP = BQ('lowpass', 15000, 0.7);
+    this.emIn.connect(this.emR1); this.emR1.connect(this.emR2); this.emR2.connect(this.emLP); this.emLP.connect(this.mBus);
+    const bb = (buf) => { const s = loop(buf), hp = BQ('highpass', 180, 0.6), bp = BQ('bandpass', 2500, 0.55), hs = BQ('highshelf', 7000, 0.7, -6); s.connect(hp); hp.connect(bp); bp.connect(hs); return { s, hp, bp, hs }; };
+    this.bbL = bb(wL); this.bbR = bb(wR);                        // broadband air noise, one band for each side
+    this.flL = loop(flt, 1, 0); this.flR = loop(flt, 1.13, 1.7);   // prop-wash flutter
+    this.mot = [];
+    for (let i = 0; i < 4; i++) {                               // the four motors (physics order FR, FL, RR, RL)
+      const f = ctx.createConstantSource ? ctx.createConstantSource() : null;   // one shaft-rate signal drives the motor's oscillators (no ConstantSource: each is set on its own)
+      const oA = ctx.createOscillator(), oS = ctx.createOscillator(), oE = ctx.createOscillator(), oM = ctx.createOscillator();
+      const js = loop(jit, 0.94 + i * 0.041, i * 1.37), jG = G0(0), x3 = G0(3); js.connect(jG);   // jG: the flight controller's speed wander
+      if (f) {
+        f.offset.value = 60; f.start();
+        [oA, oS, oE].forEach((o) => { o.frequency.value = 0; f.connect(o.frequency); });
+        oM.frequency.value = 0; f.connect(x3); x3.connect(oM.frequency);   // blade-pass = blades x shaft rate
+        jG.connect(f.offset);
+      } else [oA, oS, oE].forEach((o) => { o.frequency.value = 60; jG.connect(o.frequency); });
+      const gA = G0(0), gS = G0(0), gE = G0(0), pan = ctx.createStereoPanner ? ctx.createStereoPanner() : G0(1), side = SND_MOT.pan[i] > 0 ? this.bbR : this.bbL;
+      if (pan.pan) pan.pan.value = SND_MOT.pan[i];
+      const flG = G0(0); (SND_MOT.pan[i] > 0 ? this.flR : this.flL).connect(flG); flG.connect(gA.gain);   // flutter on the tone in prop wash
+      const bA = G0(0), mG = G0(0); side.hs.connect(bA); oM.connect(mG); mG.connect(bA.gain);   // the air noise pulsing at the blade-pass rate
+      oA.connect(gA); oS.connect(gS); oE.connect(gE); gA.connect(pan); gS.connect(pan); bA.connect(pan); gE.connect(this.emIn); pan.connect(this.tone);
+      [oA, oS, oE, oM].forEach((o) => o.start());
+      this.mot.push({ f, x3, oA, oS, oE, oM, jG, gA, gS, gE, flG, bA, mG, r: 0, rp: 0 });
+    }
+    const ws = loop(wL, 0.5, 0.7); this.windLP = BQ('lowpass', 500, 0.7); this.windG = G0(0); this.windGu = G0(0);   // wind past the camera, gusting
+    ws.connect(this.windLP); this.windLP.connect(this.windG); this.windG.connect(this.mHP);
+    loop(gst, 1, 0.3).connect(this.windGu); this.windGu.connect(this.windG.gain);
+    const cs = loop(wR, 0.8, 1.1); this.washBP = BQ('bandpass', 600, 1.3); this.washG = G0(0); this.washFl = G0(0);   // prop-wash crunch
+    cs.connect(this.washBP); this.washBP.connect(this.washG); this.washG.connect(this.mBus); this.flL.connect(this.washFl); this.washFl.connect(this.washG.gain);
+    this.sndKey = '';
+  },
+  _voice(P) {                                                    // a drone's colour: the blade-pass / shaft-order tone, the shaft rattle, the motor whine
+    const ctx = this.ctx, mk = (parts) => {
+      const N = parts.reduce((m, q) => Math.max(m, q[0]), 1) + 1, re = new Float32Array(N), im = new Float32Array(N);
+      let e = 0; parts.forEach((q) => { e += q[1] * q[1]; });
+      const k = 1 / Math.sqrt(e || 1);
+      parts.forEach((q) => { re[q[0]] += k * q[1] * Math.cos(q[2] || 0); im[q[0]] += k * q[1] * Math.sin(q[2] || 0); });
+      return ctx.createPeriodicWave(re, im, { disableNormalization: true });
+    };
+    let s = 3; const ph = () => { s = (s * 16807) % 2147483647; return s / 2147483647 * Math.PI * 2; };
+    const A = [], B = P.bl;
+    for (let n = 1; n <= B * 42; n++) {
+      if (n % B === 0) { const k = n / B; A.push([n, k <= 4 ? P.hk[k - 1] : P.hk[3] * Math.exp(-(k - 4) / P.hd), Math.PI / 2 + 0.35 * (k - 1)]); }
+      else if (n < B * 6) A.push([n, P.sh * 0.35 / (1 + n * 0.25), ph()]);   // blade-to-blade differences
+    }
+    const S = [[1, 1, 0], [2, 0.55, ph()], [4, 0.3, ph()], [5, 0.22, ph()], [B, 0.4, ph()]];   // imbalance: once and twice per turn, a little more
+    const E = [[2 * P.pp, 1, ph()], [P.sl, 0.45, ph()], [4 * P.pp, 0.35, ph()], [6 * P.pp, P.pp < 7 ? 0.35 : 0.5, ph()]];
+    const wA = mk(A), wS = mk(S), wE = mk(E);
+    this.mot.forEach((m) => { m.oA.setPeriodicWave(wA); m.oS.setPeriodicWave(wS); m.oE.setPeriodicWave(wE); m.x3.gain.value = P.bl; });
+    this.emR1.frequency.value = P.res[0]; this.emR2.frequency.value = P.res[1];
+  },
   resume() { if (this.ctx && this.ctx.state === 'suspended') { try { this.ctx.resume(); } catch (e) {} } },
   setVolume() {
     if (!this.master) return;
     this.master.gain.setTargetAtTime(settings.muted ? 0 : settings.volume, this.ctx.currentTime, 0.03);
   },
-  // thr in 0..1 (real-time throttle input), armed enables idle whine
+  // thr: the throttle (0..1) the game passes; armed: the motors spin. The four motors' speeds come from the flight physics (SNDM, p5n.js)
   updateMotor(thr, armed, speed) {
-    if (!this.started) return;
-    const P = SND_PROF[settings.preset] || SND_PROF.fpv5, t = this.ctx.currentTime, ctx = this.ctx;
-    if (this.sndKey !== settings.preset) {                     // a new drone: its own harmonic colour
-      this.sndKey = settings.preset;
-      const re = new Float32Array(P.harm.length), im = new Float32Array(P.harm.length); P.harm.forEach((a, i) => { im[i] = a; });
-      const w = ctx.createPeriodicWave(re, im); this.oscs.forEach((x) => x.o.setPeriodicWave(w));
-      this.motorFilter.frequency.setTargetAtTime(P.lp, t, 0.05);
+    if (!this.started || !this.mot.length) return;
+    this._upd(this.ctx.currentTime, thr, armed, speed, typeof SNDM !== 'undefined' ? SNDM : null, typeof performance !== 'undefined' ? performance.now() : Date.now());
+  },
+  _upd(t, thr, armed, speed, M, now) {
+    const P = SND_PROF[settings.preset] || SND_PROF.fpv5, p = PRESETS[settings.preset] || PRESETS.fpv5;
+    if (this.sndKey !== settings.preset) { this.sndKey = settings.preset; this._voice(P); this.mapT = -1; }
+    if (this.mapT === undefined || this.mapT < 0 || t - this.mapT > 1 || t < this.mapT) { this.map = sndRpmMap(P, p); this.mapT = t; }   // again every second: the admin may change the drone
+    if (this.muteUntil && t < this.muteUntil) armed = false;     // the short silence before a respawn
+    const map = this.map, dt = Math.min(0.1, Math.max(0.004, t - (this.lt === undefined ? t - 0.016 : this.lt))); this.lt = t;
+    const fresh = !!(M && now - M.t < 300);
+    const rc0 = p.real ? Math.sqrt(Math.pow(Math.max(0, Math.min(1, thr || 0)), p.real.thrExp || 2.5)) : Math.max(0, Math.min(1, thr || 0));
+    const wash = fresh && armed ? Math.max(0, Math.min(1, M.wash || 0)) : 0, fwd = fresh ? Math.max(0, M.fwd || 0) : Math.max(0, speed || 0) * 0.7;
+    const split = Math.min(1, fwd / 18) * 0.1, alt = fresh ? Math.max(0.06, M.alt || 0) : 3;
+    const rs = [0, 0, 0, 0]; let rc = 0;
+    for (let i = 0; i < 4; i++) { rs[i] = Math.max(map.ri, fresh ? M.r[i] : rc0); rc += rs[i] / 4; }
+    let act = 0; for (let i = 0; i < 4; i++) act += Math.abs(rs[i] - rc); act = Math.min(1, act / Math.max(rc, 0.05));
+    const rpmC = map.rpm(rc), tr = Math.max(-1, Math.min(1, Math.log(rpmC / P.hov) / Math.log(P.max / P.hov)));
+    const lerp = (a, b) => (tr >= 0 ? a + (b - a) * tr : a * Math.pow(0.7, -tr));
+    const jit = P.jit * (1 + 2.5 * act) + 0.05 * wash, mAm = 0.22 + 0.3 * Math.min(1, fwd / 20), on = armed ? 1 : 0;
+    for (let i = 0; i < 4; i++) {
+      const m = this.mot[i], r = armed ? rs[i] : 0, rear = i >= 2 ? 1 : -1;
+      const rpm = map.rpm(armed ? rs[i] : 0) * (1 + P.det[i]) * (1 + rear * split / 2), hz = Math.max(1, rpm / 60), n = rpm / P.max;
+      const acc = Math.max(0, Math.min(1, Math.abs(r - m.rp) / dt / 4)); m.rp = r;
+      const dmg = typeof PROP !== 'undefined' && PROP.h ? Math.max(0, 1 - (PROP.h[SND_MOT.prop[i]] === undefined ? 1 : PROP.h[SND_MOT.prop[i]])) : 0;
+      const A = on * P.tone * SND_MOT.g[i] * Math.pow(n, 1.8) * (1 + 0.5 * acc);
+      const Bn = on * P.air * SND_MOT.g[i] * Math.pow(n, 2.6) * (1 + 0.4 * P.duct) * (1 + 1.2 * wash) * (1 + 0.8 * dmg);
+      const ftc = armed ? (this.spin ? 0.012 : 0.12) : 0.25;   // arming: the motors wind up to idle
+      if (m.f) m.f.offset.setTargetAtTime(hz, t, ftc);
+      else { m.oA.frequency.setTargetAtTime(hz, t, ftc); m.oS.frequency.setTargetAtTime(hz, t, ftc); m.oE.frequency.setTargetAtTime(hz, t, ftc); m.oM.frequency.setTargetAtTime(hz * P.bl, t, ftc); }
+      m.jG.gain.setTargetAtTime(jit * hz, t, 0.03);
+      m.gA.gain.setTargetAtTime(A, t, 0.02); m.flG.gain.setTargetAtTime(A * 0.35 * wash, t, 0.05);
+      m.gS.gain.setTargetAtTime(A * (P.sh + 1.6 * dmg), t, 0.03);
+      m.gE.gain.setTargetAtTime(on * P.em * SND_MOT.g[i] * n * (1 + 1.2 * acc), t, 0.02);
+      m.bA.gain.setTargetAtTime(Bn, t, 0.02); m.mG.gain.setTargetAtTime(Bn * mAm, t, 0.02);
     }
-    thr = Math.max(0, Math.min(1, thr || 0)); this.lastThr = thr;
-    const stall = !!(this.stallUntil && t < this.stallUntil), dip = !!(this.dipUntil && t < this.dipUntil);   // build 476: after a crash
-    const rev = !!(this.revUntil && t < this.revUntil);         // build 480: crash rev 50% -> 100%
-    if (rev) { const st = 0.5 + 0.5 * Math.min(1, (t - this.revT0) / this.revDur);   // build 481: exactly the game's throttle sound, stick 50% -> 100%
-      thr = (typeof throttleCurve === 'function') ? throttleCurve(st) : st; armed = true; }
-    if (!stall && !rev && this.muteUntil && t < this.muteUntil) armed = false;   // the short silence before the respawn
-    const rpm = Math.pow(thr, 0.62);                            // prop speed rises fast off idle and flattens at the top, like a real motor under load
-    let bpf = P.idle + (P.max - P.idle) * rpm;                 // blade-pass frequency (Hz)
-    if (dip) bpf *= 0.62;
-    if (stall) {                                               // blocked props: the four tones slide down to a low hum and wobble, no air, muffled
-      this.oscs.forEach((x, m) => { x.o.frequency.setTargetAtTime(P.idle * (0.48 + 0.07 * m) * (1 + 0.04 * Math.sin(t * (5 + m * 1.7))), t, 0.07); });
-      this.whineG.gain.setTargetAtTime(0, t, 0.02); this.airG.gain.setTargetAtTime(0, t, 0.015); this.windG.gain.setTargetAtTime(0, t, 0.015);
-      this.motorFilter.frequency.setTargetAtTime(Math.min(P.lp, 1100), t, 0.03);
-      this.motorGain.gain.setTargetAtTime(0, t, 0.09);          // build 478: no loud hum after a crash - the motors just wind down and go quiet
-      return;
-    }
-    this.motorFilter.frequency.setTargetAtTime(dip ? Math.min(P.lp, 1800) : P.lp, t, 0.04);
-    const r = (typeof input !== 'undefined' && input) ? input : { roll: 0, pitch: 0, yaw: 0 }, k = P.mix;
-    const mixs = [[-1, -1, 1], [-1, 1, -1], [1, -1, -1], [1, 1, 1]];   // M1 rear-right, M2 front-right, M3 rear-left, M4 front-left: roll / pitch / yaw change each motor's speed
-    this.oscs.forEach((x, m) => {
-      x.j += (Math.random() - 0.5) * 0.004; x.j *= 0.96;      // tiny random wander so the four motors never lock together
-      const d = mixs[m][0] * (r.roll || 0) * k + mixs[m][1] * (r.pitch || 0) * k + mixs[m][2] * (r.yaw || 0) * k * 0.7;
-      x.o.frequency.setTargetAtTime(Math.max(20, bpf * (1 + P.det[m] + d + x.j)), t, 0.035);
-    });
-    const ew = bpf * P.wr;                                     // electrical whine: pole pairs over blades
-    this.whine.frequency.setTargetAtTime(ew, t, 0.04); this.whineF.frequency.setTargetAtTime(ew, t, 0.04);
-    this.whineG.gain.setTargetAtTime(armed ? P.whine * (0.25 + 0.75 * rpm) : 0, t, 0.05);
-    this.airF.frequency.setTargetAtTime(P.airF[0] + P.airF[1] * rpm, t, 0.06);
-    this.airG.gain.setTargetAtTime(armed && !dip ? P.air * Math.pow(rpm, 1.6) : 0, t, dip ? 0.015 : 0.06);
-    const sp = Math.min(Math.max(speed || 0, 0), 45) / 45;
-    this.windG.gain.setTargetAtTime(armed ? 0.16 * sp * sp : 0, t, 0.15); this.windF.frequency.setTargetAtTime(500 + 1500 * sp, t, 0.15);
-    let vol = armed ? P.vol * (0.07 + 0.93 * Math.pow(rpm, 1.35)) : 0;
-    if (rev && this.revHard) vol *= Math.max(0, Math.min(1, (this.revUntil - t) / 0.45));   // build 482: the crash rev fades out smoothly
-    this.motorGain.gain.setTargetAtTime(vol, t, 0.05);
+    this.tLP.frequency.setTargetAtTime(lerp(P.lp[0], P.lp[1]), t, 0.05);
+    const bc = lerp(P.bb[0], P.bb[1]), sh = -6 + 6 * Math.max(0, tr);
+    [this.bbL, this.bbR].forEach((b) => { b.bp.frequency.setTargetAtTime(bc, t, 0.05); b.hs.gain.setTargetAtTime(sh, t, 0.08); });
+    this.echo.delayTime.setTargetAtTime(Math.max(0.0004, Math.min(0.02, 2 * alt / 343)), t, 0.06);
+    this.echoG.gain.setTargetAtTime(armed ? 0.5 * Math.exp(-alt / 2) : 0, t, 0.06);
+    const sp = Math.min(Math.max(speed || 0, 0), 40) / 40;
+    this.windG.gain.setTargetAtTime(armed ? P.wind * sp * sp : 0, t, 0.15); this.windGu.gain.setTargetAtTime(armed ? P.wind * sp * sp * 0.45 : 0, t, 0.15);
+    this.windLP.frequency.setTargetAtTime(260 + 900 * sp, t, 0.15);
+    const nc = rpmC / P.max;
+    this.washBP.frequency.setTargetAtTime(350 + 600 * nc, t, 0.05);
+    this.washG.gain.setTargetAtTime(armed ? 0.22 * wash * Math.pow(nc, 0.8) : 0, t, 0.04); this.washFl.gain.setTargetAtTime(armed ? 0.2 * wash * Math.pow(nc, 0.8) : 0, t, 0.04);
+    this.motorGain.gain.setTargetAtTime(armed ? P.vol : 0, t, armed ? (this.spin ? 0.03 : 0.08) : 0.07);
+    this.spin = armed; this.lastThr = rc;
   },
   beep(freq, dur, type, vol) {
     if (!this.started) return;
@@ -8817,6 +8908,7 @@ function lockThr(pr) {                              // throttle command (0..1 mo
 const RQ = { F: [0, 0, 0, 0], I: { x: 0, y: 0, z: 0 }, pw: { x: 0, y: 0, z: 0 }, s1: { x: 0, y: 0, z: 0 }, s2: { x: 0, y: 0, z: 0 }, sp: { x: 0, y: 0, z: 0 }, upT: 0 };
 const RQ_MOT = [[1, -1, -1], [-1, -1, 1], [1, 1, 1], [-1, 1, -1]];   // [x, z, yaw torque sign] in units of the arm: front-right, front-left, rear-right, rear-left
 function realReset() { RQ.F = [0, 0, 0, 0]; ['I', 'pw', 's1', 's2', 'sp'].forEach((k) => { RQ[k] = { x: 0, y: 0, z: 0 }; }); RQ.upT = 0; }
+const SNDM = { r: [0, 0, 0, 0], wash: 0, fwd: 0, alt: 0, t: -1e9 };   // build 604: what the sound hears from the physics: each motor's prop speed (0..1 of its top speed, order FR FL RR RL), prop wash, forward speed, height
 const _rv = new THREE.Vector3(), _rf = new THREE.Vector3();
 function realStep(dt, p, A, LK, armed, thrStick) {
   const Q = p.real;
@@ -8868,6 +8960,8 @@ function realStep(dt, p, A, LK, armed, thrStick) {
     Ft += f; tX += -RQ_MOT[i][1] * r * f; tZ += RQ_MOT[i][0] * r * f; tY += RQ_MOT[i][2] * Q.kQ * RQ.F[i];
   }
   drone.thrAct = Math.pow(clamp(Ft / (4 * Q.Fmax), 0, 1), 1 / Q.thrExp);
+  for (let i = 0; i < 4; i++) SNDM.r[i] = Math.sqrt(Math.max(RQ.F[i], 0) / Q.Fmax);
+  SNDM.wash = armed ? wash : 0; SNDM.fwd = -_rv.z; SNDM.t = performance.now();
   // 6. rotation (Euler's equations, gyroscopic coupling), turbulence
   const w = drone.w;
   w.x += (tX - (Q.Izz - Q.Iyy) * w.y * w.z) / Q.Ixx * dt; w.y += (tY - (Q.Ixx - Q.Izz) * w.z * w.x) / Q.Iyy * dt; w.z += (tZ - (Q.Iyy - Q.Ixx) * w.x * w.y) / Q.Izz * dt;
@@ -8982,6 +9076,12 @@ function stepPhysics(dt) {
   _acc.copy(_up).multiplyScalar(thrustN / p.mass);
   _qi.copy(drone.quat).invert();
   _vl.copy(drone.vel).sub(windVec).applyQuaternion(_qi);   // drag acts on air-relative velocity
+  {                                                  // build 604: the sound's view of the motors: collective speed (thrust ~ speed^2) plus what the rate controller asks of each motor
+    const aR = (p.rate || 600) * DEG / Math.max(p.rateTau || 0.06, 0.02), ux = clamp(drone.wd.x / aR, -1.5, 1.5), uz = clamp(drone.wd.z / aR, -1.5, 1.5), uy = clamp(drone.wd.y / aR, -1.5, 1.5);
+    for (let i = 0; i < 4; i++) { const m = RQ_MOT[i]; SNDM.r[i] = clamp(drone.thrAct + 0.2 * (-m[1] * ux + m[0] * uz + 0.5 * m[2] * uy), 0, 1); }
+    const hs = Math.hypot(_vl.x, _vl.z);
+    SNDM.wash = armed ? clamp((-_vl.y - 2.5) / 6, 0, 1) * clamp(1 - hs / 7, 0, 1) : 0; SNDM.fwd = -_vl.z; SNDM.t = performance.now();
+  }
   _dl.set(
     -(p.cdLin[0] * _vl.x + p.cdQuad[0] * Math.abs(_vl.x) * _vl.x) / p.mass,
     -(p.cdLin[1] * _vl.y + p.cdQuad[1] * Math.abs(_vl.y) * _vl.y) / p.mass,
@@ -9004,6 +9104,7 @@ function stepPhysics(dt) {
   }
   if (currentStage && currentStage.ball && (state === 'racing' || state === 'free')) ballStep(dt, currentStage.ball);   // no drone: a ball rolls forward by itself
 
+  SNDM.alt = drone.pos.y;
   // ----- ground contact -----
   drone.onGround = false;
   if (drone.pos.y < 0.06) {
