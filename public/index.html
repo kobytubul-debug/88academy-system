@@ -2185,7 +2185,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 605</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 606</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -4027,20 +4027,26 @@ const Sound = {
     const map = this.map, dt = Math.min(0.1, Math.max(0.004, t - (this.lt === undefined ? t - 0.016 : this.lt))); this.lt = t;
     const fresh = !!(M && now - M.t < 300);
     const rc0 = p.real ? Math.sqrt(Math.pow(Math.max(0, Math.min(1, thr || 0)), p.real.thrExp || 2.5)) : Math.max(0, Math.min(1, thr || 0));
-    const wash = fresh && armed ? Math.max(0, Math.min(1, M.wash || 0)) : 0, fwd = fresh ? Math.max(0, M.fwd || 0) : Math.max(0, speed || 0) * 0.7;
-    const split = Math.min(1, fwd / 18) * 0.03, alt = fresh ? Math.max(0.06, M.alt || 0) : 3;   // build 605: a real 5" in fast flight shows one line, not two
+    const washP = fresh && armed ? Math.max(0, Math.min(1, M.wash || 0)) : 0, fwd = fresh ? Math.max(0, M.fwd || 0) : Math.max(0, speed || 0) * 0.7;
+    const alt = fresh ? Math.max(0.06, M.alt || 0) : 3;
     const rs = [0, 0, 0, 0]; let rc = 0;
     for (let i = 0; i < 4; i++) { rs[i] = Math.max(map.ri, fresh ? M.r[i] : rc0); rc += rs[i] / 4; }
+    // build 606: with the throttle released the four motors sit near idle and their small speed differences beat into a stutter;
+    // below a hover they draw together, and the prop wash is only heard while the props work in it
+    const ld = Math.max(0, Math.min(1, (rc - map.ri) / Math.max(map.rh - map.ri, 0.01))), wash = washP * ld;
+    for (let i = 0; i < 4; i++) rs[i] = rc + (rs[i] - rc) * (0.25 + 0.75 * ld);
+    const split = Math.min(1, fwd / 18) * 0.03 * ld;   // build 605: a real 5" in fast flight shows one line, not two; 606: none at idle (it beat there)
     let act = 0; for (let i = 0; i < 4; i++) act += Math.abs(rs[i] - rc); act = Math.min(1, act / Math.max(rc, 0.05));
     const rpmC = map.rpm(rc), tr = Math.max(-1, Math.min(1, Math.log(rpmC / P.hov) / Math.log(P.max / P.hov)));
     const lerp = (a, b) => (tr >= 0 ? a + (b - a) * tr : a * Math.pow(0.7, -tr));
     const jit = P.jit * (1 + 2.5 * act) + 0.05 * wash, mAm = P.am[0] + P.am[1] * Math.min(1, fwd / 20), on = armed ? 1 : 0;
     for (let i = 0; i < 4; i++) {
       const m = this.mot[i], r = armed ? rs[i] : 0, rear = i >= 2 ? 1 : -1;
-      const rpm = map.rpm(armed ? rs[i] : 0) * (1 + P.det[i]) * (1 + rear * split / 2), hz = Math.max(1, rpm / 60), n = rpm / P.max;
+      const rpm = map.rpm(armed ? rs[i] : 0) * (1 + P.det[i] * (0.25 + 0.75 * ld)) * (1 + rear * split / 2), hz = Math.max(1, rpm / 60), n = rpm / P.max;
+      const lf = rpm < 0.75 * P.hov ? Math.max(rpm, 1) / (0.75 * P.hov) : 1;   // build 606: an idling prop hums quietly, the air and wind take over
       const acc = Math.max(0, Math.min(1, Math.abs(r - m.rp) / dt / 4)); m.rp = r;
       const dmg = typeof PROP !== 'undefined' && PROP.h ? Math.max(0, 1 - (PROP.h[SND_MOT.prop[i]] === undefined ? 1 : PROP.h[SND_MOT.prop[i]])) : 0;
-      const A = on * P.tone * SND_MOT.g[i] * Math.pow(n, P.ta) * (1 + 0.3 * acc);
+      const A = on * P.tone * SND_MOT.g[i] * Math.pow(n, P.ta) * lf * (1 + 0.3 * acc);
       const Bn = on * P.air * SND_MOT.g[i] * Math.pow(n, P.ba) * (1 + 0.4 * P.duct) * (1 + 1.2 * wash) * (1 + 0.8 * dmg);
       const ftc = armed ? (this.spin ? 0.012 : 0.12) : 0.25;   // arming: the motors wind up to idle
       if (m.f) m.f.offset.setTargetAtTime(hz, t, ftc);
@@ -4048,14 +4054,14 @@ const Sound = {
       m.jG.gain.setTargetAtTime(jit * hz, t, 0.03);
       m.gA.gain.setTargetAtTime(A, t, 0.02); m.flG.gain.setTargetAtTime(A * 0.35 * wash, t, 0.05);
       m.gS.gain.setTargetAtTime(A * (P.sh + 1.6 * dmg), t, 0.03);
-      m.gE.gain.setTargetAtTime(on * P.em * SND_MOT.g[i] * Math.pow(n, P.ta) * (1 + 1.2 * acc), t, 0.02);
+      m.gE.gain.setTargetAtTime(on * P.em * SND_MOT.g[i] * Math.pow(n, P.ta) * lf * (1 + 1.2 * acc), t, 0.02);
       m.bA.gain.setTargetAtTime(Bn, t, 0.02); m.mG.gain.setTargetAtTime(Bn * mAm, t, 0.02);
     }
     this.tLP.frequency.setTargetAtTime(lerp(P.lp[0], P.lp[1]), t, 0.05); this.tHS.gain.setTargetAtTime(P.hb * Math.max(0, tr), t, 0.05);
     const bc = lerp(P.bb[0], P.bb[1]);
     [this.bbL, this.bbR].forEach((b) => { b.bp.frequency.setTargetAtTime(bc, t, 0.05); b.hs.gain.setTargetAtTime(P.bbHs, t, 0.08); });
     this.echo.delayTime.setTargetAtTime(Math.max(0.0004, Math.min(0.02, 2 * alt / 343)), t, 0.06);
-    this.echoG.gain.setTargetAtTime(armed ? 0.5 * Math.exp(-alt / 2) : 0, t, 0.06);
+    this.echoG.gain.setTargetAtTime(armed ? 0.12 * Math.exp(-alt / 1.5) : 0, t, 0.06);   // build 606: the camera sits among the props, so the floor's reflection is faint (a strong one swept like a stutter on the way down)
     const sp = Math.min(Math.max(speed || 0, 0), 40) / 40;
     this.windG.gain.setTargetAtTime(armed ? P.wind * sp * sp : 0, t, 0.15); this.windGu.gain.setTargetAtTime(armed ? P.wind * sp * sp * 0.45 : 0, t, 0.15);
     this.windLP.frequency.setTargetAtTime(P.wLP[0] + P.wLP[1] * sp, t, 0.15); this.windHG.gain.setTargetAtTime(armed ? P.wind * P.wh * sp * sp : 0, t, 0.15);
