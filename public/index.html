@@ -69,18 +69,6 @@ body.hudoff #menuBtn{opacity:0;pointer-events:none}
 #navCanvas{position:absolute;inset:0;width:100%;height:100%}
 #navDist{display:none}
 #editBadge{position:absolute;left:50%;top:14px;transform:translateX(-50%);font-size:14px;color:var(--am);display:none;white-space:nowrap}
-#nxGuide{display:none;position:fixed;inset:0;z-index:70;align-items:center;justify-content:center;background:rgba(8,9,11,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-#nxGuide.on{display:flex}
-#nxGuide .gbox{width:min(560px,92vw);max-height:86vh;overflow:auto;background:var(--p1);color:var(--tx);border:1px solid var(--ln);border-top:4px solid var(--ac);border-radius:10px;padding:22px 26px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-#nxGuide .gk{font:600 12px var(--ui);letter-spacing:.12em;color:var(--ac);margin-bottom:4px}
-#nxGuide h2{margin:0 0 12px;font:700 26px var(--ui);color:var(--ti,var(--tx))}
-#nxGuide ol{margin:0 0 18px;padding:0;list-style:none;counter-reset:g}
-#nxGuide li{counter-increment:g;display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;font:500 18px/1.5 var(--ui)}
-#nxGuide li:before{content:counter(g);flex:0 0 30px;height:30px;border-radius:50%;background:var(--ac);color:var(--bg);font:700 16px/30px var(--ui);text-align:center}
-#nxGuide button{background:var(--ac);color:var(--bg);border:0;padding:12px 26px;font:700 18px var(--ui);cursor:pointer;border-radius:6px}
-#nxGuideBtn{display:none;position:fixed;right:190px;bottom:14px;z-index:30;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:#fff;border:0;font:700 24px var(--ui);cursor:pointer}
-body.hudoff #nxGuideBtn{opacity:0;pointer-events:none}
-body.ed-on #nxGuideBtn{display:none!important}
 body.ed-on #adm,body.ed-on #nxTab,body.ed-on #nxBar{display:none!important}
 #menuBtn{position:fixed;right:18px;bottom:14px;z-index:30;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:#fff;border:0;padding:14px 22px;min-width:150px;font:600 19px var(--ui);letter-spacing:.06em;border-radius:0;cursor:pointer;display:none;align-items:center;justify-content:center;gap:12px}
 #menuBtn:hover{background:rgba(255,255,255,.26)}
@@ -263,8 +251,6 @@ kbd{display:inline-block;min-width:26px;text-align:center;padding:1px 7px;margin
 .stkrow{display:flex;align-items:center;gap:8px;margin:3px 0;direction:ltr}.stkn{width:42px;font-size:12px;text-align:right;direction:rtl}.stksvg{flex:1;height:44px;background:rgba(0,0,0,.25)}.stkl{width:74px;font-size:11px;color:#e5483a;direction:rtl}
 .stknote{font-size:12px;opacity:.75;margin-top:4px}
 #trkPeek{position:fixed;z-index:99999;display:none;width:min(580px,94vw);background:var(--p1,#14161a);border:1px solid var(--ac,#4cc3e6);padding:10px 12px;box-shadow:0 12px 40px rgba(0,0,0,.65);pointer-events:none;direction:rtl}#trkPeek.on{display:block}#trkPeek .pt{font-size:15px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;gap:10px}#trkPeek .pt small{font-weight:400;color:var(--mu,#8b929c);font-size:12px}
-#nxEd{display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.72);align-items:center;justify-content:center;direction:rtl}#nxEd.on{display:flex}#nxEd .box{width:min(820px,95vw);max-height:90vh;display:flex;flex-direction:column;background:var(--p1,#14161a);border:1px solid var(--ac,#4cc3e6);box-shadow:0 20px 60px #000c}#nxEd h3{margin:0;padding:14px 18px 4px;font-size:20px}#nxEd p{margin:0;padding:0 18px 10px;color:var(--mu,#8b929c);font-size:13px}#nxEd .rows{flex:1;overflow:auto;padding:4px 18px}#nxEd .edr{display:grid;grid-template-columns:170px 1fr auto;gap:10px;align-items:start;margin-bottom:10px}#nxEd .edk{display:flex;flex-direction:column;gap:6px}#nxEd .edk select,#nxEd .edk input{font:13px 'Rubik',Arial,sans-serif;color:var(--tx,#d6d9de);background:var(--bg,#0b0c0e);border:1px solid var(--ln,#2d3139);padding:4px 6px;width:100%;box-sizing:border-box}#nxEd .edg{font-size:12px;color:var(--mu,#8b929c);display:flex;flex-direction:column;gap:3px}#nxEd .edg small{font-size:11px}#nxEd .edr.ismid textarea{border-color:#e6b450}#nxEd .edn.mid{color:#e6b450}#nxEd .edn{padding-top:9px;color:var(--ac,#4cc3e6);font-size:13px;font-weight:600}#nxEd textarea{width:100%;box-sizing:border-box;min-height:56px;resize:vertical;font:15px/1.5 'Rubik',Arial,sans-serif;color:var(--tx,#d6d9de);background:var(--bg,#0b0c0e);border:1px solid var(--ln,#2d3139);padding:8px 10px}#nxEd textarea:focus{outline:none;border-color:var(--ac,#4cc3e6)}#nxEd .edc{display:flex;flex-direction:column;gap:4px}#nxEd button{font:500 14px 'Rubik',Arial,sans-serif;color:var(--tx,#d6d9de);background:var(--p2,#1b1e23);border:1px solid var(--ln,#2d3139);padding:6px 12px;cursor:pointer}#nxEd button:hover:not(:disabled){border-color:var(--ac,#4cc3e6)}#nxEd button:disabled{opacity:.35;cursor:default}#nxEd .edc button{padding:2px 10px}#nxEd .ft{display:flex;gap:10px;justify-content:space-between;padding:12px 18px;border-top:1px solid var(--ln,#2d3139)}#nxEd .ft .go{background:#e8751a;border-color:#ff9340;color:#17120d;font-weight:700;min-width:120px}
-.gdsum{width:100%}.gdsum ol{margin:0 0 6px;padding:0 18px 0 0;font-size:13px;color:var(--tx)}.gdsum li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.gdsum li.more{color:var(--mu,#8b929c);list-style:none}.gdsum .gdnone{color:var(--mu,#8b929c);font-size:13px;margin-bottom:6px}
 .stkhead{margin:6px 0 10px;padding:10px 14px;direction:rtl;text-align:right;border-right:4px solid var(--ln);background:rgba(255,255,255,.04)}.stkhead.ok{border-right-color:#5fd08a}.stkhead.bad{border-right-color:#e5483a}.stkhead .vd{font-size:20px;font-weight:700}.stkhead.ok .vd{color:#5fd08a}.stkhead.bad .vd{color:#ff6a5c}.stkhead ul{margin:6px 0 0;padding:0 18px 0 0;font-size:15px;line-height:1.5}.stkhead ul.note{color:#e6b450;font-size:13px}
 .stkv2{display:flex;direction:rtl;gap:10px;align-items:flex-end;padding:4px 0 2px}.stkv2 .c{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center}.stkv2 .vl{font-size:18px;font-weight:700;margin-bottom:4px}.stkv2 .pl{position:relative;width:62%;height:170px;background:rgba(255,255,255,.06);border-bottom:2px solid var(--ln)}.stkv2 .b{position:absolute;left:0;right:0;bottom:0}.stkv2 .dv{position:absolute;left:0;right:0}.stkv2 .tk{position:absolute;left:-14%;right:-14%;height:0;border-top:3px solid #fff}.stkv2 .tk span{position:absolute;right:50%;transform:translateX(50%);top:4px;font-size:12px;font-weight:700;white-space:nowrap;background:rgba(0,0,0,.72);color:#fff;padding:1px 6px}.stkv2 .tk span.up{top:auto;bottom:4px}.stkv2 .nm{text-align:center;margin-top:5px;line-height:1.25}.stkv2 .nm b{display:block;font-size:14px}.stkv2 .nm small{display:block;font-size:11px;color:var(--mu)}.stkv2 .mk{font-size:20px;font-weight:700}.stkv2 .c.ok .mk{color:#5fd08a}.stkv2 .c.bad .mk{color:#e5483a}.stkv2 .c.soft .mk{color:#e6b450}.stkleg{font-size:11px;color:var(--mu);text-align:center;margin-top:6px}
 .stktab{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px;direction:rtl}.stktab th{font-weight:600;font-size:12px;color:var(--mu);text-align:right;padding:4px 8px;border-bottom:1px solid var(--ln)}.stktab td{padding:7px 8px;border-bottom:1px solid #ffffff14;text-align:right}.stktab td.n{font-weight:600}.stktab td[dir=ltr]{text-align:right;direction:ltr;unicode-bidi:plaintext}
@@ -1324,7 +1310,7 @@ body.nx-open #vidPlay,body.nx-open #vidRec{display:none!important}
 .tcsep{display:inline-block;width:2px;height:16px;background:var(--ac);opacity:.7;margin:0 5px;align-self:center}
 .tcNums .tcsep{height:22px}
 #menu.hidden #trkCar,#menu.hidden #trkCar *{pointer-events:none!important}     /* the hidden track screen must never catch a click meant for the editor or the flight */
-body.vid-on #osd,body.vid-on #sticks,body.vid-on #propHud,body.vid-on #btnStartRace,body.vid-on #menuBtn,body.vid-on #nxGuideBtn,body.vid-on #flash{display:none!important}
+body.vid-on #osd,body.vid-on #sticks,body.vid-on #propHud,body.vid-on #btnStartRace,body.vid-on #menuBtn,body.vid-on #flash{display:none!important}
 #vidBox #crosshair{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:128px;height:96px;z-index:2;pointer-events:none}
 
 /* ---------- home + sign-in redesign (build 416): chrome logo, static drone on the right, two picture cards ---------- */
@@ -1831,7 +1817,6 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
   <div id="editBadge">מצב עריכה &mdash; לחץ על שער לבחירה &middot; גרור לסיבוב &middot; גלגלת לזום &middot; Esc ליציאה</div>
 </div>
 
-<div id="nxGuide" dir="rtl"><div class="gbox"><div class="gk" id="nxGuideK"></div><h2 id="nxGuideT"></h2><ol id="nxGuideL"></ol><button id="nxGuideOk">הבנתי, מתחילים</button></div></div><button id="nxGuideBtn" title="הסבר על השלב">?</button>
 <button id="menuBtn"><span>תפריט</span><span class="mi">&#9776;</span></button>
 
 <!-- ============ In-game tools / editor panel ============ -->
@@ -2200,7 +2185,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 602</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 603</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -2228,7 +2213,6 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="vidRec" dir="rtl"></div>
 <div id="vidPlay" dir="rtl"><div class="vcol"><div class="vmain"><div class="vbox" id="vidBox"><div class="vlive"><i class="dot"></i><span>REPLAY · סרטון הסבר</span></div><canvas id="vidMap" width="160" height="160" aria-label="מפה ממבט-על: איפה הרחפן במסלול"></canvas><div class="vgims"><div class="gim"><canvas id="vidGimL" width="264" height="264"></canvas></div><div class="gim"><canvas id="vidGimR" width="264" height="264"></canvas></div></div></div><div class="vctl"><button id="vidPP" aria-label="נגן"><i class="play"></i></button><button id="vidStop" aria-label="עצור"><i class="stop"></i></button><div class="vprog" role="slider" aria-label="מיקום בסרטון"><div id="vidBar"></div></div><div class="vtime" id="vidTime"></div></div><div class="vside" id="vidSide"></div></div><div class="vdesc" id="vidDesc"></div></div></div>
 <div id="nxToast"></div>
-<div id="nxEd"><div class="box"><h3 id="nxEdT"></h3><p id="nxEdH"></p><div class="rows" id="nxEdRows"></div><div class="ft"><button data-ed="add">+ הוסף שורה</button><span style="flex:1"></span><button data-ed="cancel">ביטול</button><button class="go" data-ed="save">שמירה</button></div></div></div>
 <div id="trkPeek"></div>
 <div id="fade"><div id="fadeText">טוען...</div>
   <div id="introBox"><canvas id="introBg" width="480" height="270"></canvas>
@@ -12371,7 +12355,7 @@ document.addEventListener('keydown', unlockAudio, { passive: true });
 /* ---------- keyboard ---------- */
 window.addEventListener('keydown', (e) => {
   if (osdEdOpen) { if (e.code === 'Escape') { e.preventDefault(); closeOsdEd(); } return; }
-  if (typeof NX !== 'undefined' && NX.edWin) { if (e.code === 'Escape' && !($('nxEd') && $('nxEd').classList.contains('on'))) { e.preventDefault(); nxEdWinClose(); } return; }
+  if (typeof NX !== 'undefined' && NX.edWin) { if (e.code === 'Escape') { e.preventDefault(); nxEdWinClose(); } return; }
   if (advOpen) { advKey(e); return; }
   const t = e.target, tag = t && t.tagName;
   const typing = tag === 'TEXTAREA' || (tag === 'INPUT' && t.type !== 'range' && t.type !== 'checkbox');
@@ -14588,14 +14572,14 @@ function nxEdSections(id) {                                      // the per-trac
     fm += nxF('שמירת גובה מלאה', '<label class="nxchk1"><input type="checkbox" data-act="trk-lock" data-f="hold" data-id="' + id + '"' + (Lk && Lk.hold ? ' checked' : '') + (Lk ? '' : ' disabled') + '> הרחפן מחזיק גובה לבד (המצערת רק מוצגת)</label>');
     h += nxTrkSec(tag('lock'), 'מצב טיסה (נעילת צירים)', Lk ? (Lk.axis === 'roll' ? 'רול בלבד' : Lk.axis === 'both' ? 'פיץ׳ ורול' : 'פיץ׳ בלבד') + ' · ' + (Lk.mode === 'acro' ? 'אקרו' : 'אנגל') : 'רגיל', fm);
   }
-  const gd = (D.guides || {})[k] || {}, hasG = !!String(gd.text || '').trim();
-  h += nxTrkSec(tag('guide'), 'כרטיס הסבר לתלמיד', hasG ? (gd.off ? 'מוסתר' : 'יש כרטיס') : 'אין כרטיס', nxGuideFields(k, gd));
+  const gd = (D.guides || {})[k] || {}, hasV = !!(gd.vid && gd.vid.d && gd.vid.d.length);
+  h += nxTrkSec(tag('guide'), 'כרטיס הסבר לתלמיד', hasV ? (gd.vidOn ? 'יש סרטון' : 'סרטון כבוי') : 'אין סרטון', nxGuideFields(k, gd));
   const sk = (D.stick || {})[k] || {}, lm = sk.lim || {}, nsk = nxRuleKeys(sk).length;
   const sg = nxLimUI(k, sk);
   h += nxTrkSec(tag('stick'), 'מגבלות מדידה', nsk ? nsk + ' מגבלות' : 'ללא', sg);
   return h;
 }
-const NX_EDW = { tp_lock: ['מצב טיסה', 'נעילת צירים: הרחפן באוויר, במצערת קבועה'], tp_guide: ['כרטיס הסבר לתלמיד', 'הטקסט שהתלמיד רואה לפני המסלול'], tp_stick: ['מגבלות מדידה', 'מתי הטיסה נחשבת סטייה או פסילה'] };
+const NX_EDW = { tp_lock: ['מצב טיסה', 'נעילת צירים: הרחפן באוויר, במצערת קבועה'], tp_guide: ['כרטיס הסבר לתלמיד', 'הסרטון והטקסט שהתלמיד רואה לפני המסלול'], tp_stick: ['מגבלות מדידה', 'מתי הטיסה נחשבת סטייה או פסילה'] };
 function nxEdWinClose() { NX.edWin = null; nxEdSlotRender(); }
 function nxEdSlotRender() {                                      // dock: three clear buttons; the chosen one opens in a large window
   if (typeof document === 'undefined') return;
@@ -15524,7 +15508,6 @@ function nxAdmWireOn(body) {
     if (a === 'lim-pre') { nxLimPreset(el.dataset.tk, el.dataset.p); nxAdmRender(); return; }
     if (nxCrsAct(a, el)) return;
     if (nxMzAct(a, el)) return;
-    if (a === 'gd-edit') { nxEdOpen(el.dataset.k, el.dataset.f); return; }
     if (a === 'pkg-import') {
       const t = $('admPkg'); let pk = null;
       try { pk = JSON.parse(String(t && t.value || '')); } catch (e) { nxToast('ה-JSON אינו תקין: ' + e.message); return; }
@@ -15869,146 +15852,55 @@ function nxWireWho() {
   $('whoAdm').addEventListener('click', () => nxSetAsPlayer(false));
 }
 
-/* ---------- lesson cards: a short step-by-step explanation shown before a track ---------- */
+/* ---------- the explanation card of a stage is its video and the text beside it (v19video.js); build 603: the written card is gone ---------- */
 const nxGuideKey = (id) => String(id || '').replace(/^pub_/, '');
-function nxGuideOf(id) {                                         /* build 601: the card is its steps (and the stage video, v19video.js); the in-flight notes and the live coach are gone */
+function nxGuideRace(id) {                                       // what is left of the old card: a lesson track starts its race by itself
   const c = NX.role === 'admin' && !NX.preview ? NX.draft : NX.pub, g = c && c.guides && c.guides[nxGuideKey(id)];
-  if (!g || g.off) return null;
-  const steps = String(g.text || '').split('\n').map((x) => x.trim()).filter(Boolean);
-  if (!steps.length && !g.race) return null;                      // a track with only 'auto race' switched on still counts
-  return { title: String(g.title || '').trim() || (STAGES[id] ? STAGES[id].name : ''), steps, race: !!g.race };
+  return !!(g && g.race);
 }
-function nxGuidesClean(c) {                                       // build 601: the old in-flight notes and live-coach switches are deleted from the settings
+function nxGuidesClean(c) {                                       // builds 601/603: the old notes, live-coach switches and the written card leave the settings
   const G = c && c.guides;
-  if (G && typeof G === 'object') Object.keys(G).forEach((k) => { const g = G[k]; if (g && typeof g === 'object') { delete g.fly; delete g.live; delete g.flyV; } });
+  if (G && typeof G === 'object') Object.keys(G).forEach((k) => {
+    const g = G[k]; if (!g || typeof g !== 'object') return;
+    delete g.fly; delete g.live; delete g.flyV;
+    if (!String(g.vidText || '').trim() && String(g.text || '').trim()) g.vidText = String(g.text).trim();   // the text beside the video used to fall back to the card's steps: it keeps them
+    delete g.text; delete g.title; delete g.off;
+  });
   return c;
 }
-let nxGuideIsOpen = false;
-function nxGuideShow(id) {
-  const g = nxGuideOf(id); if (!g || !g.steps.length) return;
-  $('nxGuideK').textContent = 'הסבר לשלב'; $('nxGuideT').textContent = g.title;
-  $('nxGuideL').innerHTML = g.steps.map((x) => '<li><span>' + nxEsc(x) + '</span></li>').join('');
-  $('nxGuide').classList.add('on'); nxGuideIsOpen = true; paused = true;
-}
-function nxGuideClose() {
-  if (!nxGuideIsOpen) return;
-  $('nxGuide').classList.remove('on'); nxGuideIsOpen = false; paused = false;
-  try { canvas.focus(); } catch (e) { /* ignore */ }
-  if (currentStage) nxGuideAutoStart(currentStage.id);
-}
 function nxGuideAutoStart(id) {                                  // a lesson track starts its race (countdown) by itself
-  const g = nxGuideOf(id);
-  if (g && g.race && currentStage && currentStage.id === id && flightMode === 'free' && !inMenu && !editorMode && !paused) { try { startRace(); } catch (e) { /* ignore */ } }
+  if (nxGuideRace(id) && currentStage && currentStage.id === id && flightMode === 'free' && !inMenu && !editorMode && !paused) { try { startRace(); } catch (e) { /* ignore */ } }
 }
-function nxGuideSeen(id, set) {
-  let m = {}; try { m = JSON.parse(localStorage.getItem('fpvNexusGuideSeen') || '{}') || {}; } catch (e) { m = {}; }
-  const k = nxGuideKey(id); if (!set) return !!m[k];
-  m[k] = 1; try { localStorage.setItem('fpvNexusGuideSeen', JSON.stringify(m)); } catch (e) { /* ignore */ }
-  return true;
-}
-(function nxGuideSetup() {
-  const ok = $('nxGuideOk'), btn = $('nxGuideBtn'); if (!ok || !btn || typeof startStage !== 'function') return;
-  ok.addEventListener('click', nxGuideClose);
-  btn.addEventListener('click', () => { if (currentStage) nxGuideShow(currentStage.id); });
-  window.addEventListener('keydown', (e) => { if (nxGuideIsOpen && (e.key === 'Escape' || e.key === 'Enter')) { e.preventDefault(); e.stopImmediatePropagation(); nxGuideClose(); } }, true);
+(function nxGuideSetup() {                                       // no card pops up; a video stage starts its race when the video ends (v19video.js)
+  if (typeof startStage !== 'function') return;
   const ss = startStage;
   startStage = function (id, editNow) {
     ss(id, editNow);
-    btn.style.display = 'none';
     if (editNow) return;
     const t0 = Date.now(), tick = () => {
       if (Date.now() - t0 > 4000) return;
       if (fadeBusy || inMenu || !currentStage || currentStage.id !== id) { setTimeout(tick, 200); return; }
-      const g = nxGuideOf(id); if (!g) return;
-      if (g.steps.length) btn.style.display = 'block';
-      if (typeof vidOn === 'function' && vidOn(id)) { btn.style.display = 'none'; return; }      // the video stage: the recording plays instead, and nothing else pops up
-      if (g.steps.length && !nxGuideSeen(id)) { nxGuideSeen(id, true); nxGuideShow(id); } else nxGuideAutoStart(id);
+      if (typeof vidOn === 'function' && vidOn(id)) return;
+      nxGuideAutoStart(id);
     };
     setTimeout(tick, 300);
   };
-  const gm = goMenu;
-  goMenu = function (screen) { nxGuideClose(); btn.style.display = 'none'; gm(screen); };
-})();
-/* ---------- big list editor for the guide card's steps: one row per line, add / remove / reorder, save or cancel (build 601: no in-flight notes) ---------- */
-const NXED = { k: '', f: '', rows: [] };
-const NXED_TXT = { text: ['צעדים של כרטיס ההסבר', 'כל שורה היא צעד אחד שהתלמיד רואה בכרטיס.', (i) => 'צעד ' + (i + 1), 'לדוגמה: מגבירים גז לאט עד שהרחפן מתרומם'] };
-function nxGdLines(s) { return String(s || '').split('\n').map((x) => x.trim()).filter(Boolean); }
-function nxGdParse(f, s) { return nxGdLines(s).map((x) => ({ m: null, t: x })); }   // lines -> rows
-function nxGdShow(x) { return x; }
-function nxGdSummary(k, f, txt) {                               // what the admin panel shows instead of a tiny text box
-  const L = nxGdLines(txt);
-  return '<div class="gdsum">' + (L.length ? '<ol>' + L.slice(0, 3).map((x) => '<li>' + nxEsc(nxGdShow(x)) + '</li>').join('') + (L.length > 3 ? '<li class="more">… ועוד ' + (L.length - 3) + '</li>' : '') + '</ol>' : '<div class="gdnone">אין עדיין</div>') +
-    '<button data-act="gd-edit" data-k="' + k + '" data-f="' + f + '">' + (L.length ? 'עריכה (' + L.length + ')' : 'הוספה') + '</button></div>';
-}
-function nxEdRender() {
-  const T = NXED_TXT[NXED.f]; if (!T || !$('nxEdRows')) return;
-  $('nxEdT').textContent = T[0]; $('nxEdH').textContent = T[1];
-  $('nxEdRows').innerHTML = NXED.rows.map((r, i) => '<div class="edr"><div class="edk"><span class="edn">' + nxEsc(T[2](i)) + '</span></div><textarea rows="2" data-i="' + i + '" placeholder="' + nxEsc(T[3]) + '">' + nxEsc(r.t) + '</textarea>' +
-    '<div class="edc"><button data-ed="up" data-i="' + i + '"' + (i ? '' : ' disabled') + ' title="הזז למעלה">&uarr;</button><button data-ed="down" data-i="' + i + '"' + (i < NXED.rows.length - 1 ? '' : ' disabled') + ' title="הזז למטה">&darr;</button><button data-ed="del" data-i="' + i + '" title="הסר שורה">&times;</button></div></div>').join('');
-}
-function nxEdOpen(k, f) {
-  const g = (NX.draft.guides || {})[k] || {}; if (!NXED_TXT[f]) return false;
-  NXED.k = k; NXED.f = f; NXED.rows = nxGdParse(f, g[f]); if (!NXED.rows.length) NXED.rows = [{ m: null, t: '' }];
-  nxEdRender(); if ($('nxEd')) $('nxEd').classList.add('on'); return true;
-}
-if (typeof document !== 'undefined' && document.getElementById('nxEd')) document.body.appendChild(document.getElementById('nxEd'));   // the list editor must sit above every window, so it lives directly in the page
-function nxEdClose() { if ($('nxEd')) $('nxEd').classList.remove('on'); NXED.k = ''; NXED.rows = []; }
-function nxEdSave() {
-  if (!NXED.k) return false;
-  const v = NXED.rows.map((r) => String(r.t).replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean).join('\n');
-  nxSetPath(NX.draft, 'guides.' + NXED.k + '.' + NXED.f, v); NX.draft = nxMerge(nxDefault(), NX.draft); nxTouch(); nxEdClose(); nxAdmRender(); return true;
-}
-function nxEdAct(a, i) {
-  const r = NXED.rows;
-  if (a === 'add') { r.push({ m: null, t: '' }); nxEdRender(); const t = $('nxEdRows') && $('nxEdRows').querySelectorAll ? $('nxEdRows').querySelectorAll('textarea') : []; if (t.length) t[t.length - 1].focus(); return; }
-  if (a === 'del') { r.splice(i, 1); if (!r.length) r.push({ m: null, t: '' }); }
-  else if (a === 'up' && i > 0) { const x = r[i]; r[i] = r[i - 1]; r[i - 1] = x; }
-  else if (a === 'down' && i < r.length - 1) { const x = r[i]; r[i] = r[i + 1]; r[i + 1] = x; }
-  else return;
-  nxEdRender();
-}
-(function nxEdWire() {
-  if (typeof document === 'undefined' || !$('nxEd')) return;
-  $('nxEd').addEventListener('input', (e) => { const t = e.target; if (!t || !t.dataset) return; if (t.dataset.i !== undefined && t.tagName === 'TEXTAREA') NXED.rows[+t.dataset.i].t = t.value; });
-  $('nxEd').addEventListener('click', (e) => {
-    if (e.target === $('nxEd')) { nxEdClose(); return; }
-    const b = e.target.closest ? e.target.closest('[data-ed]') : null; if (!b || b.disabled) return;
-    const a = b.dataset.ed; if (a === 'save') nxEdSave(); else if (a === 'cancel') nxEdClose(); else nxEdAct(a, +b.dataset.i);
-  });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('nxEd').classList.contains('on')) nxEdClose(); });
 })();
 function nxVidFields(k, g) {                                     // the stage video: switch, recording, text beside it
   const v = g.vid, id = nxVidStageId(k), has = !!(v && v.d && v.d.length);
   let h = '<div class="vidbox' + (g.vidOn ? ' on' : '') + '">';
-  h += '<label class="nxchk1 vidsw"><input type="checkbox" data-k="guides.' + k + '.vidOn"' + (g.vidOn ? ' checked' : '') + '> <span><b>פתח את השלב עם סרטון הסבר</b><small>דלוק: בזמן הטיסה בשלב הזה לא קופצות הודעות. התלמיד רואה את הסרטון פעם אחת, ויכול לראות שוב מתפריט ההשהיה.</small></span></label>';
+  h += '<label class="nxchk1 vidsw"><input type="checkbox" data-k="guides.' + k + '.vidOn"' + (g.vidOn ? ' checked' : '') + '> <span><b>פתח את השלב עם סרטון הסבר</b><small>התלמיד רואה את הסרטון פעם אחת, ויכול לראות שוב מתפריט ההשהיה.</small></span></label>';
   const prev = typeof VID !== 'undefined' && VID.prev && VID.prev.id === id;
   if (has) h += '<div class="vidwin"><canvas class="vidcv" data-id="' + id + '" width="384" height="216"></canvas><canvas class="vidpvm" width="96" height="96"></canvas><span class="vidpvt">00:00 / ' + vidFmt(vidLen(v)) + '</span>' + (prev ? '' : '<button class="vidbig" data-act="vid-play" data-id="' + id + '" aria-label="נגן לבדיקה"><i></i></button>') + '</div>';
   h += '<div class="vidrow"><div class="vidpv">' + (has ? '<b>' + vidFmt(vidLen(v)) + '</b><small>' + nxEsc(PRESETS[v.drone] ? PRESETS[v.drone].label : '') + ' · ' + new Date(v.at || 0).toLocaleDateString('he-IL') + (v.by ? ' · ' + nxEsc(v.by) : '') + '<br>כולל תנועות סטיקים</small>' : '<small>אין סרטון עדיין.<br>לחץ "הקלט" וטוס את השלב.</small>') + '</div>';
   h += '<div class="vidbtns"><button class="nxb rec" data-act="vid-rec" data-id="' + id + '"' + (id ? '' : ' disabled') + '><i></i>' + (has ? 'הקלט מחדש' : 'הקלט סרטון הסבר') + '</button>' +
     (has ? '<button class="nxb" data-act="' + (prev ? 'vid-pause' : 'vid-play') + '" data-id="' + id + '">' + (prev ? 'עצור' : 'נגן לבדיקה') + '</button><button class="nxb" data-act="vid-student" data-id="' + id + '">צפה כתלמיד</button><button class="nxb danger" data-act="vid-del" data-id="' + id + '">מחק סרטון</button>' : '') + '</div></div>';
-  h += nxF('הטקסט ליד הסרטון', '<textarea data-k="guides.' + k + '.vidText" rows="6" placeholder="' + nxEsc(String(g.text || '').trim() ? 'ריק: יוצגו הצעדים של הכרטיס' : 'איך מבצעים את השלב, בכמה שורות') + '">' + nxEsc(g.vidText || '') + '</textarea>');
+  h += nxF('הטקסט ליד הסרטון', '<textarea data-k="guides.' + k + '.vidText" rows="6" placeholder="איך מבצעים את השלב, בכמה שורות">' + nxEsc(g.vidText || '') + '</textarea>');
+  h += nxF('התחל מרוץ אוטומטית', '<input type="checkbox" data-k="guides.' + k + '.race"' + (g.race ? ' checked' : '') + '>');
   return h + '</div>';
 }
 function nxVidStageId(k) { if (STAGES[k]) return k; if (STAGES['pub_' + k]) return 'pub_' + k; return ''; }
-function nxGuideFields(k, g) {
-  return nxVidFields(k, g) + '<details class="catbox vidold"' + (g.vidOn ? '' : ' open') + '><summary><b>הכרטיס הכתוב</b><span class="catn">' + (g.vidOn ? 'לא בשימוש כשהסרטון דלוק' : 'מוצג לתלמיד') + '</span></summary>' + nxGuideFieldsOld(k, g) + '</details>';
-}
-function nxGuideFieldsOld(k, g) {
-  return nxF('כותרת', '<input type="text" maxlength="60" data-k="guides.' + k + '.title" value="' + nxEsc(g.title || '') + '" placeholder="ברירת מחדל: שם המסלול">') +
-      nxF('צעדים', nxGdSummary(k, 'text', g.text)) +
-      nxF('התחל מרוץ אוטומטית אחרי הכרטיס', '<input type="checkbox" data-k="guides.' + k + '.race"' + (g.race ? ' checked' : '') + '>') +
-      nxF('הסתר את הכרטיס', '<input type="checkbox" data-k="guides.' + k + '.off"' + (g.off ? ' checked' : '') + '>');
-}
-function nxGuidesEditor(ids) {
-  const G = NX.draft.guides || {};
-  let h = '<h4>כרטיסי הסבר לשלבים</h4><p class="nxn">לכל מסלול אפשר להוסיף כרטיס הסבר. הוא נפתח לתלמיד בפעם הראשונה שהוא נכנס למסלול, ואפשר לפתוח אותו שוב בכפתור ? בזמן הטיסה. כל שורה בתיבה היא צעד אחד. מסלול בלי טקסט לא מציג כרטיס.</p>';
-  ids.forEach((id) => {
-    const k = nxGuideKey(id), g = G[k] || {}, has = !!String(g.text || '').trim();
-    h += '<details class="catbox gcard" data-ck="g_' + k + '"' + (NX.openK && NX.openK['g_' + k] ? ' open' : '') + '><summary><b>' + nxEsc(STAGES[id].name) + '</b><span class="catn">' + (has ? (g.off ? 'מוסתר' : 'יש כרטיס') : 'אין כרטיס') + '</span></summary>' +
-      nxGuideFields(k, g) + '</details>';
-  });
-  return h;
-}
+function nxGuideFields(k, g) { return nxVidFields(k, g); }         // build 603: the card is the video, the text beside it and auto race; no written card
 /* ---- ready-made course "FPV skills": 7 topics x 5 levels, every track with its own measurement limits ---- */
 const NX_SKILLS = [{"k":"alt","name":"שמירה על גובה","title":"איך שומרים על גובה","text":"הגז הוא מה ששומר על הגובה.\nאם הרחפן יורד, מוסיפים מעט גז. אם הוא עולה, מורידים מעט.\nעושים תיקונים קטנים ולא חדים.\nעוברים בכל הטבעות באותו גובה, בלי לעלות ולרדת.","lim":[[["altDev",2,0,0],["crashes",3,0,0],["time",60,0,0]],[["altDev",1.2,0,0],["altSd",1.2,1,0],["crashes",2,0,0]],[["altDev",0.8,0,0],["altSd",0.8,0,0],["rate",250,1,0],["crashes",1,0,0]],[["altDev",0.5,0,0],["altSd",0.5,0,0],["spdMax",14,1,0],["crashes",0,0,0]],[["altDev",0.4,0,0],["altSd",0.35,0,0],["sharp",3,0,0],["crashes",0,0,0]]]},{"k":"line","name":"טיסה בקו ישר","title":"איך טסים בקו ישר","text":"מכוונים את האף אל הטבעת הראשונה וטסים ישר דרכה.\nאם הרחפן סוטה הצידה, מתקנים בעדינות לכיוון ההפוך.\nלא מתקנים חזק: תיקון קטן וחוזרים לקו.\nהמטרה: לעבור בכל הטבעות בלי לצאת מהקו.","lim":[[["lineMax",3,1,0],["spdMax",8,1,0],["crashes",3,0,0]],[["lineMax",2,1,0],["spdMax",10,1,0],["crashes",2,0,0]],[["lineMax",1.5,0,0],["fixes",12,1,0],["crashes",1,0,0]],[["lineMax",1,0,0],["fixes",8,0,0],["spdAvg",8,1,1],["crashes",0,0,0]],[["lineMax",0.7,0,0],["fixes",5,0,0],["spdAvg",12,0,1],["crashes",0,0,0]]]},{"k":"brake","name":"האטה ובלימה","title":"איך מאטים ובולמים","text":"מתקרבים אל אזור הסימון בקונוסים במהירות נוחה.\nמאטים מוקדם: מפסיקים לדחוף קדימה, ומטים מעט לכיוון ההפוך.\nבולמים בעדינות כדי לא לאבד גובה.\nעוצרים באוויר בתוך אזור הסימון.","lim":[[["spdMax",10,1,0],["stops",2,1,0],["time",45,1,0]],[["spdMax",14,1,0],["lineMax",3,1,0],["crashes",2,0,0]],[["spdMax",18,0,0],["altDev",1.5,1,0],["crashes",1,0,0]],[["spdMax",22,0,0],["altDev",1,0,0],["crashes",0,0,0]],[["spdMax",26,0,0],["altDev",0.7,0,0],["rollMax",45,1,0],["crashes",0,0,0]]]},{"k":"slalom","name":"סלאלום ימינה ושמאלה","title":"איך עושים סלאלום","text":"עוברים בטבעת הראשונה ואז ימינה, אחר כך שמאלה, לסירוגין.\nמסובבים את האף אל הטבעת הבאה לפני שמגיעים אליה.\nהתנועות רכות ורציפות, בלי לעצור באמצע.\nשומרים על אותו גובה לאורך כל המסלול.","lim":[[["lineMax",6,1,0],["spdMax",8,1,0],["crashes",3,0,0]],[["lineMax",5,1,0],["spdMax",11,1,0],["rollMax",50,1,0]],[["lineMax",4,0,0],["rollMax",45,0,0],["altDev",1.5,1,0],["crashes",1,0,0]],[["lineMax",3,0,0],["rollMax",40,0,0],["altDev",1,0,0],["crashes",0,0,0]],[["lineMax",2.5,0,0],["time",30,0,0],["altDev",0.8,0,0],["crashes",0,0,0]]]},{"k":"alt2","name":"שינוי גובה","title":"איך משנים גובה","text":"עולים או יורדים בהדרגה בין הטבעות, לא בבת אחת.\nמגבירים גז כדי לעלות, ומקטינים כדי לרדת.\nכשמגיעים לגובה הטבעת, מייצבים את הגז.\nמסתכלים על גובה הטבעת הבאה מראש.","lim":[[["altDev",3,1,0],["spdMax",7,1,0],["crashes",3,0,0]],[["altDev",2,1,0],["pitchMax",35,1,0],["crashes",2,0,0]],[["altDev",1.5,0,0],["altSd",2,1,0],["crashes",1,0,0]],[["altDev",1,0,0],["pitchMax",50,0,0],["spdAvg",6,1,1],["crashes",0,0,0]],[["altDev",0.8,0,0],["time",35,0,0],["crashes",0,0,0]]]},{"k":"turn","name":"פניות ימינה ושמאלה","title":"איך עושים פניות","text":"מאטים לפני הפנייה: מקטינים את הדחיפה קדימה.\nמסובבים את האף לכיוון הבא, ימינה או שמאלה.\nבזמן הפנייה שומרים על הגובה.\nכשהאף מול הטבעת הבאה, מיישרים וממשיכים.","lim":[[["lineMax",6,1,0],["spdMax",7,1,0],["crashes",3,0,0]],[["lineMax",5,1,0],["rollMax",40,1,0],["crashes",2,0,0]],[["lineMax",4,0,0],["rollMax",50,0,0],["altDev",1.5,1,0],["crashes",1,0,0]],[["lineMax",3,0,0],["rollMax",60,0,0],["altDev",1,0,0],["crashes",0,0,0]],[["lineMax",2,0,0],["altDev",0.8,0,0],["spdAvg",10,0,1],["crashes",0,0,0]]]},{"k":"eight","name":"שמיניות","title":"איך עושים שמינייה","text":"שמינייה היא פנייה ימינה ואחריה פנייה שמאלה, ברצף.\nמתחילים בעדינות ובמהירות נמוכה.\nבאמצע המסלול עוברים את נקודת ההצטלבות ישר.\nשומרים על גובה קבוע ועל תנועה רציפה.","lim":[[["lineMax",7,1,0],["spdMax",6,1,0],["crashes",3,0,0]],[["lineMax",5,1,0],["spdMax",8,1,0],["rollMax",45,1,0]],[["lineMax",4,0,0],["altDev",1.5,1,0],["rollMax",50,0,0],["crashes",1,0,0]],[["lineMax",3,0,0],["altDev",1,0,0],["stops",0,0,0],["crashes",0,0,0]],[["lineMax",2,0,0],["altDev",0.7,0,0],["time",40,0,0],["crashes",0,0,0]]]}];
 const NXSK_SZ = [1.2, 1, 0.8, 0.65, 0.5];                          // ring size per level (the radius of a ring is 4.5 x size, 0.5 is the smallest the editor allows)
@@ -16055,7 +15947,7 @@ function nxMakeSkillsCourse() {
       let n = 1; while (STAGES['custom' + n]) n++;
       const id = 'custom' + n;
       registerCustom({ id, num: 3 + CUSTOM_ORDER.length + 1, name: T.name + ' · רמה ' + (L + 1) + ' (' + LVN[L] + ')', base: 'clean', laps: 1, gates: nxSkGates(T.k, L), objects: nxSkProps(T.k, L) });
-      D.guides[id] = { title: T.title, text: T.text, race: true };   // build 601: the card and auto race, no in-flight notes
+      D.guides[id] = { vidText: T.text, race: true };   // build 603: the lesson text sits beside the stage video; auto race, no written card
       D.stick[id] = nxSkRule(T.lim[L]);
       ids.push(id); all.push(id);
     }
@@ -17617,7 +17509,6 @@ function vidRecStart(id) {
   VID.rec = { id, d: [], acc: 0, t: 0, armed: false, from: typeof editorMode !== 'undefined' && editorMode ? 'editor' : 'menu' };
   vidCloseWins();
   nxOpen(false);
-  if (typeof nxGuideSeen === 'function') nxGuideSeen(id, true);    // the old card must not pop up on the instructor while recording
   selectTrack(id); startStage(id);
   vidRecPanel();
 }
@@ -17894,7 +17785,6 @@ function vidMarkSeen(id) {
     const t0 = Date.now(), tick = () => {
       if (Date.now() - t0 > 5000) return;
       if (fadeBusy || inMenu || !currentStage || currentStage.id !== id) { setTimeout(tick, 150); return; }
-      if (typeof nxGuideClose === 'function') nxGuideClose();
       if (!again && !(NX.role === 'admin' && !NX.preview)) vidMarkSeen(id);
       vidPlayStart(id, { onEnd: (start) => { if (typeof nxGuideAutoStart === 'function') nxGuideAutoStart(id); } });
       if (VID.play) VID.play.again = again;
