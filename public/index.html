@@ -2185,7 +2185,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 606</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 607</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -15870,7 +15870,7 @@ async function nxBoot() {
   if (db && uid) {
     NX.db = db; NX.uid = String(uid).replace(/[^A-Za-z0-9_\-.~:@+]/g, '_'); NX.checkCred = (window.NXHOST && window.NXHOST.checkCred) || null;
     NX.isOwner = !!(user.canEdit && user.canEdit());
-    if (nxIsAdminPath() && window.NXHOST && window.NXHOST.adminLogin && !NX.isOwner) { nxShowAdminPane(); await new Promise(() => { /* the manager signs in on this page, which then reloads */ }); }
+    if (nxIsAdminPath() && window.NXHOST && window.NXHOST.adminLogin && !NX.isOwner) { nxShowAdminPane(); await new Promise((res) => { NX.admIn = res; }); NX.isOwner = true; }   // build 607: the manager signs in on this page and it goes on without a reload (a reload ends the full screen)
     NX.role = NX.isOwner && !nxAsPlayer() ? 'admin' : 'player';
     NX.role_chosen = true;
   } else {
@@ -15952,7 +15952,12 @@ function nxWireWho() {
     const un = $('whoAu').value.trim(), pw = $('whoAp').value;
     if (!un || !pw) { $('whoAerr').textContent = 'יש להזין שם משתמש וסיסמה'; return; }
     $('whoAGo').disabled = true; $('whoAerr').textContent = '';
-    try { await window.NXHOST.adminLogin(un, pw, $('whoAr').checked); window.location.reload(); }
+    try {
+      await window.NXHOST.adminLogin(un, pw, $('whoAr').checked);
+      const go = NX.admIn; NX.admIn = null;
+      if (go) { $('whoAGo').disabled = false; $('whoAdminPane').style.display = 'none'; $('who').classList.remove('on'); go(); window.setTimeout(() => { if (!NX.ready) window.location.reload(); }, 8000); }   // build 607: no reload, so the full screen stays
+      else window.location.reload();
+    }
     catch (er) { $('whoAGo').disabled = false; $('whoAerr').textContent = er && er.status === 429 ? 'נסיונות רבים מדי, נסה שוב בעוד כמה דקות' : er && er.status ? 'שם משתמש או סיסמה שגויים' : 'אין חיבור לשרת, נסה שוב'; }
   });
   $('whoAp').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('whoAGo').click(); });
