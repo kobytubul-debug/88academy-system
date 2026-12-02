@@ -1609,6 +1609,12 @@ body[class*=skin-] #scrMain .mtiles .mbtn.hcard,body[class*=skin-] #scrMain .mti
 #dsu .dsucr .sw button{flex:1 1 0;min-width:0;max-width:30px;height:34px;border:0;padding:0;cursor:pointer;background:var(--c);border-radius:2px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25);transition:transform .12s}
 #dsu .dsucr .sw button:hover{transform:translateY(-2px)}
 #dsu .dsucr .sw button.on{outline:3px solid #fff;outline-offset:1px;transform:translateY(-3px)}
+/* build 611: the battery looks row, a picture of each pack's label with its name */
+#dsu .dsucr .sw.bl{gap:6px;direction:rtl;padding-top:5px}
+#dsu .dsucr .sw.bl button{max-width:none;height:auto;display:flex;flex-direction:column;align-items:stretch;background:#2a2e36;box-shadow:none;border-radius:3px;overflow:hidden}
+#dsu .dsucr .sw.bl button i{display:block;aspect-ratio:1.74/1;background:#111 center/cover no-repeat}
+#dsu .dsucr .sw.bl button span{display:block;padding:4px 2px 5px;font:700 12px/1 var(--ui);color:#d6dbe3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dsu .dsucr .sw.bl button.on span{color:#141414;background:linear-gradient(180deg,#ffcf3a,#e8a400)}
 #dsu .dsunote{font-size:13px;color:#9aa3b0;margin:0 0 8px}
 #dsu .dsuadv{border:0;cursor:pointer;padding:10px 18px;font:900 16px var(--ui);color:#fff;background:linear-gradient(180deg,#6b45c9,#45239a);border-radius:4px}
 #dsu .dsuft{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 4px 0}
@@ -2185,7 +2191,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 610</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 611</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -2463,6 +2469,271 @@ const sun = new THREE.DirectionalLight(0xfff2d6, 1.0);
 sun.position.set(80, 140, 60);
 scene.add(ambientLight, hemiLight, sun);
 
+/* ============================================================
+   BATTERY LOOKS (build 611): the drone page's "מראה הסוללה" — five LiPo packs, drawn after the user's photos
+   (silver and yellow, tropical yellow, purple flowers, black and gold, black and yellow), each printed FPV NEXUS.
+   A pack is six flat silver cells in a shrink tube with the stickers on it. A look is a set of canvas textures for its faces: the
+   label on the two long sides (the sticker on the side, not on top), the shrink on the top and the bottom, and the two ends, where
+   the tube is open and the six cells show.
+   The pack's long axis is the drone's z; the freestyle's two velcro straps hide two bands across it (a quarter of the way in from
+   each end), so every look keeps its big number in the middle third, where it shows between the straps. The racer's pack hangs
+   under its frame on one strap round the middle (mid): its label shows whole on each side of that strap, and its print too.
+   ============================================================ */
+const BAT_LOOKS = [
+  { id: 'silver', he: 'כסוף וצהוב' },
+  { id: 'tropic', he: 'צהוב טרופי' },
+  { id: 'flower', he: 'סגול פרחים' },
+  { id: 'gold', he: 'שחור וזהב' },
+  { id: 'pro', he: 'שחור וצהוב' }
+];
+const BAT_DEF = 'silver';
+const batLookOf = (v) => (BAT_LOOKS.some((l) => l.id === v) ? v : BAT_DEF);
+const BAT_FONT = "'Arial Black', 'Arial Bold', Impact, Arial, sans-serif";
+function batFont(px, weight, italic, fam) { return (italic ? 'italic ' : '') + (weight || 900) + ' ' + Math.max(1, Math.round(px)) + 'px ' + (fam || BAT_FONT); }
+/* text centred on (x, y); o: fill, stroke, sw, italic, weight, align, fam, shadow, sx (squash), rot */
+function batText(g, t, x, y, px, o) {
+  o = o || {}; g.save(); g.translate(x, y); if (o.rot) g.rotate(o.rot); if (o.sx) g.scale(o.sx, 1);
+  g.font = batFont(px, o.weight, o.italic, o.fam); g.textAlign = o.align || 'center'; g.textBaseline = 'middle';
+  if (o.shadow) { g.fillStyle = o.shadow; g.fillText(t, px * 0.05, px * 0.07); }
+  if (o.stroke) { g.lineJoin = 'round'; g.strokeStyle = o.stroke; g.lineWidth = o.sw || px * 0.14; g.strokeText(t, 0, 0); }
+  g.fillStyle = o.fill || '#000'; g.fillText(t, 0, 0); g.restore();
+}
+function batFit(g, t, px, maxW, o) { g.save(); g.font = batFont(px, (o || {}).weight, (o || {}).italic, (o || {}).fam); const w = g.measureText(t).width; g.restore(); return w > maxW ? px * maxW / w : px; }
+/* the shrink tube (build 611): smooth, as it lies over six flat cells */
+function batShrink(g, w, h, top, mid, bot) { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, top); gr.addColorStop(0.5, mid); gr.addColorStop(1, bot); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
+/* the ends (build 611): the shrink is a tube, open at both ends, so the six flat silver cells show there, the tube's edge round them */
+function batOpenEnd(g, w, h, lip) {
+  const m = Math.min(w, h) * 0.1, cw = w - 2 * m, ch = (h - 2 * m) / 6;
+  g.fillStyle = lip; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#16181c'; g.fillRect(m, m, cw, h - 2 * m);
+  for (let k = 0; k < 6; k++) {   // each cell's rounded edge: the cells lie flat, one above the other
+    const y = m + k * ch, gr = g.createLinearGradient(0, y, 0, y + ch);
+    gr.addColorStop(0, '#eef1f4'); gr.addColorStop(0.25, '#d3d7dd'); gr.addColorStop(0.6, '#a9aeb5'); gr.addColorStop(1, '#575c63');
+    g.fillStyle = gr; batRR(g, m + cw * 0.015, y + ch * 0.05, cw * 0.97, ch * 0.9, ch * 0.32); g.fill();
+  }
+  const sh = g.createLinearGradient(0, m, 0, m + ch * 0.6); sh.addColorStop(0, 'rgba(0,0,0,.45)'); sh.addColorStop(1, 'rgba(0,0,0,0)');   // the tube's edge shades the cells under it
+  g.fillStyle = sh; g.fillRect(m, m, cw, ch * 0.6);
+}
+function batGloss(g, w, h, a) {
+  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,' + a + ')'); gr.addColorStop(0.4, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(0,0,0,' + (a * 0.9) + ')');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+}
+function batRR(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+/* a seeded random so a look always prints the same */
+function batRnd(seed) { let s = seed >>> 0 || 1; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+
+/* ---------- 1: silver pack with a yellow label (after the first photo) ---------- */
+function batSilverWrap(g, w, h) { batShrink(g, w, h, '#c3c8ce', '#a7adb5', '#8e949c'); }
+function batSilverLabel(g, w, h) {
+  batSilverWrap(g, w, h);
+  const x0 = w * 0.04, y0 = h * 0.12, lw = w * 0.92, lh = h * 0.76, cx = w * 0.5;
+  g.save(); batRR(g, x0, y0, lw, lh, h * 0.05); g.clip();
+  g.fillStyle = '#f4cf1f'; g.fillRect(x0, y0, lw, lh);
+  g.fillStyle = '#111'; for (let k = -6; k < 30; k++) { const sx = x0 + k * lh * 0.16; if (sx > x0 + lw * 0.17) break; g.beginPath(); g.moveTo(sx, y0); g.lineTo(sx + lh * 0.08, y0); g.lineTo(sx - lh * 0.42, y0 + lh); g.lineTo(sx - lh * 0.5, y0 + lh); g.closePath(); g.fill(); }   // black stripes at the back end
+  const cw = lh * 0.07; for (let r = 0; r < 2; r++) for (let c = 0; c < 14; c++) if ((r + c) % 2 === 0) g.fillRect(cx - 7 * cw + c * cw, y0 + lh * 0.04 + r * cw, cw, cw);   // a strip of chequers over the name
+  g.restore();
+  batText(g, 'FPV NEXUS', cx, y0 + lh * 0.3, batFit(g, 'FPV NEXUS', lh * 0.14, w * 0.3, { italic: true }), { fill: '#111', italic: true });
+  batText(g, '1480', cx, y0 + lh * 0.6, batFit(g, '1480', lh * 0.42, w * 0.33, { italic: true }), { fill: '#111', italic: true, sx: 1.06 });
+  batText(g, 'mAh  6S  22.2V', cx, y0 + lh * 0.88, batFit(g, 'mAh  6S  22.2V', lh * 0.1, w * 0.3), { fill: '#111', weight: 800 });
+  const bx = w * 0.845, by = y0 + lh * 0.2, bw = w * 0.13, bh = lh * 0.6; g.fillStyle = '#111'; batRR(g, bx, by, bw, bh, lh * 0.05); g.fill();   // the version badge at the front end
+  batText(g, 'VERSION', bx + bw / 2, by + bh * 0.25, batFit(g, 'VERSION', lh * 0.1, bw * 0.84, { weight: 800 }), { fill: '#f4cf1f', weight: 800 });
+  batText(g, '5.0', bx + bw / 2, by + bh * 0.62, batFit(g, '5.0', lh * 0.3, bw * 0.84, { italic: true }), { fill: '#f4cf1f', italic: true });
+}
+function batSilverWrapPrint(g, w, h) { batSilverWrap(g, w, h); }   // build 611: the top is the plain shrink, nothing printed on it
+function batSilverEnd(g, w, h) { batOpenEnd(g, w, h, '#8e949c'); }
+/* ---------- 2: yellow tropical pack (after the second photo) ---------- */
+function batPalm(g, x, y, s, rot, col) {
+  g.save(); g.translate(x, y); g.rotate(rot); g.strokeStyle = col; g.fillStyle = col; g.lineCap = 'round';
+  for (let k = 0; k < 7; k++) {
+    const a = -Math.PI / 2 + (k - 3) * 0.48; g.save(); g.rotate(a); g.beginPath(); g.moveTo(0, 0);
+    g.quadraticCurveTo(s * 0.5, -s * 0.18, s, s * 0.12); g.quadraticCurveTo(s * 0.5, s * 0.02, 0, 0); g.fill();
+    g.lineWidth = s * 0.02; g.strokeStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(s * 0.5, -s * 0.08, s, s * 0.12); g.stroke(); g.restore();
+  }
+  g.restore();
+}
+function batMelon(g, x, y, r, rot) {
+  g.save(); g.translate(x, y); g.rotate(rot);
+  g.fillStyle = '#2e8b2e'; g.beginPath(); g.arc(0, 0, r, 0, Math.PI); g.fill();
+  g.fillStyle = '#e9f6c8'; g.beginPath(); g.arc(0, 0, r * 0.9, 0, Math.PI); g.fill();
+  g.fillStyle = '#ee3340'; g.beginPath(); g.arc(0, 0, r * 0.82, 0, Math.PI); g.fill();
+  g.fillStyle = '#1a1a1a'; [[-0.4, 0.3], [0, 0.45], [0.4, 0.3], [-0.2, 0.62], [0.2, 0.62]].forEach((q) => { g.beginPath(); g.ellipse(q[0] * r, q[1] * r, r * 0.05, r * 0.09, 0, 0, Math.PI * 2); g.fill(); });
+  g.restore();
+}
+function batNote(g, x, y, s, col) { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, s * 0.32, s * 0.24, -0.4, 0, Math.PI * 2); g.fill(); g.fillRect(x + s * 0.22, y - s * 1.1, s * 0.09, s * 1.1); g.fillRect(x + s * 0.22, y - s * 1.1, s * 0.5, s * 0.16); }
+function batTropicArt(g, w, h, seed, dense) {
+  const R = batRnd(seed);
+  const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, '#bfe36a'); sky.addColorStop(1, '#5fbf4a'); g.fillStyle = sky; g.fillRect(0, 0, w, h);
+  g.save(); g.globalAlpha = 0.35; g.fillStyle = '#fff7b0'; for (let k = 0; k < 14; k++) { g.beginPath(); g.moveTo(w * 0.5, h * 1.2); const a = Math.PI + k * Math.PI / 13; g.lineTo(w * 0.5 + Math.cos(a) * w, h * 1.2 + Math.sin(a) * w); g.lineTo(w * 0.5 + Math.cos(a + 0.09) * w, h * 1.2 + Math.sin(a + 0.09) * w); g.fill(); } g.restore();
+  const n = dense ? 9 : 6;
+  for (let k = 0; k < n; k++) batPalm(g, R() * w, R() * h * 0.6, h * (0.28 + R() * 0.25), R() * 0.8 - 0.4, k % 2 ? '#1f7a2a' : '#2f9a34');
+  for (let k = 0; k < (dense ? 4 : 3); k++) batMelon(g, R() * w, h * (0.55 + R() * 0.3), h * (0.1 + R() * 0.06), R() * 0.8 - 0.4);
+  for (let k = 0; k < 5; k++) batNote(g, R() * w, h * (0.25 + R() * 0.5), h * 0.07, 'rgba(30,40,20,.75)');
+  g.fillStyle = '#b07a3a'; for (let k = 0; k < 3; k++) { g.beginPath(); g.arc(R() * w, h * (0.3 + R() * 0.3), h * 0.035, 0, Math.PI * 2); g.fill(); }   // coconuts
+}
+function batTropicLabel(g, w, h) {
+  g.fillStyle = '#ffd400'; g.fillRect(0, 0, w, h);
+  const x0 = w * 0.03, y0 = h * 0.08, lw = w * 0.94, lh = h * 0.84;
+  g.save(); batRR(g, x0, y0, lw, lh, h * 0.04); g.clip(); g.translate(x0, y0); batTropicArt(g, lw, lh, 7, true); g.restore();
+  const cx = w * 0.5;
+  batText(g, '1350', cx, h * 0.5, batFit(g, '1350', h * 0.5, w * 0.34), { fill: '#111', stroke: '#fff', sw: h * 0.05, shadow: 'rgba(0,0,0,.45)' });
+  batText(g, 'MAH', cx + w * 0.16, h * 0.72, h * 0.07, { fill: '#111', stroke: '#fff', sw: h * 0.02 });
+  g.fillStyle = '#7a1420'; g.fillRect(cx - w * 0.17, h * 0.79, w * 0.34, h * 0.08);
+  batText(g, '140C/280C  6S  22.2V', cx, h * 0.83, batFit(g, '140C/280C  6S  22.2V', h * 0.055, w * 0.32), { fill: '#fff', weight: 800 });
+  g.fillStyle = '#fff'; batRR(g, cx - w * 0.13, h * 0.13, w * 0.26, h * 0.13, h * 0.05); g.fill();
+  batText(g, 'FPV NEXUS', cx, h * 0.195, batFit(g, 'FPV NEXUS', h * 0.09, w * 0.24, { italic: true }), { fill: '#d62a2a', italic: true });
+}
+function batTropicWrap(g, w, h, mid) {
+  batTropicArt(g, w, h, 21, false);
+  if (mid) { batText(g, 'FPV NEXUS', w * 0.24, h * 0.5, batFit(g, 'FPV NEXUS', h * 0.16, w * 0.3, { italic: true }), { fill: '#111', stroke: '#fff', sw: h * 0.025, italic: true });
+    batText(g, '1350', w * 0.76, h * 0.5, batFit(g, '1350', h * 0.26, w * 0.3), { fill: '#111', stroke: '#fff', sw: h * 0.03 }); }
+  else batText(g, 'FPV NEXUS  1350', w * 0.5, h * 0.5, batFit(g, 'FPV NEXUS  1350', h * 0.16, w * 0.34, { italic: true }), { fill: '#111', stroke: '#fff', sw: h * 0.025, italic: true });
+  batGloss(g, w, h, 0.12);
+}
+function batTropicEnd(g, w, h) { batOpenEnd(g, w, h, '#ffd400'); }
+/* ---------- 3: purple pack covered in flowers (after the third photo) ---------- */
+function batFlower(g, x, y, r, petals, c1, c2, rot) {
+  g.save(); g.translate(x, y); g.rotate(rot);
+  for (let k = 0; k < petals; k++) { g.save(); g.rotate(k * Math.PI * 2 / petals); g.fillStyle = c1; g.beginPath(); g.ellipse(r * 0.55, 0, r * 0.5, r * 0.26, 0, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = r * 0.04; g.stroke(); g.fillStyle = c2; g.beginPath(); g.ellipse(r * 0.5, 0, r * 0.26, r * 0.1, 0, 0, Math.PI * 2); g.fill(); g.restore(); }
+  g.fillStyle = '#ffd23a'; g.beginPath(); g.arc(0, 0, r * 0.22, 0, Math.PI * 2); g.fill(); g.strokeStyle = 'rgba(0,0,0,.4)'; g.lineWidth = r * 0.04; g.stroke();
+  g.restore();
+}
+function batLeaf(g, x, y, s, rot, col) { g.save(); g.translate(x, y); g.rotate(rot); g.fillStyle = col; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(s * 0.5, -s * 0.3, s, 0); g.quadraticCurveTo(s * 0.5, s * 0.3, 0, 0); g.fill(); g.restore(); }
+function batFlowerArt(g, w, h, seed, scale) {
+  const R = batRnd(seed); g.fillStyle = '#f6efe6'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = 'rgba(120,60,170,.55)'; g.lineWidth = h * 0.012; for (let k = 0; k < 10; k++) { g.beginPath(); const x = R() * w, y = R() * h; g.arc(x, y, h * (0.08 + R() * 0.12), R() * 6, R() * 6 + 4); g.stroke(); }
+  for (let k = 0; k < 16; k++) batLeaf(g, R() * w, R() * h, h * (0.18 + R() * 0.16) * scale, R() * 6.3, ['#2f9e4a', '#7cc242', '#1f7a3a'][k % 3]);
+  const pal = [['#e8352b', '#ff8f6b'], ['#ff7a1a', '#ffd166'], ['#2f6fe0', '#9ec7ff'], ['#1fb7d6', '#d6f6ff'], ['#c1268a', '#ff9ad5']];
+  for (let k = 0; k < 11; k++) { const p = pal[k % pal.length]; batFlower(g, R() * w, R() * h, h * (0.12 + R() * 0.12) * scale, 5 + (k % 4), p[0], p[1], R() * 3); }
+}
+function batFlowerLabel(g, w, h) {
+  g.fillStyle = '#6c2bb5'; g.fillRect(0, 0, w, h);
+  const x0 = w * 0.03, y0 = h * 0.07, lw = w * 0.94, lh = h * 0.86;
+  g.save(); batRR(g, x0, y0, lw, lh, h * 0.05); g.clip(); g.translate(x0, y0); batFlowerArt(g, lw, lh, 5, 1); g.restore();
+  const cx = w * 0.5;
+  g.fillStyle = 'rgba(108,43,181,.82)'; g.fillRect(cx - w * 0.17, h * 0.07, w * 0.34, h * 0.86);
+  batText(g, '1850', cx, h * 0.5, batFit(g, '1850', h * 0.46, w * 0.31), { fill: '#fff', stroke: '#111', sw: h * 0.04, shadow: 'rgba(0,0,0,.5)' });
+  batText(g, 'FPV NEXUS', cx, h * 0.16, batFit(g, 'FPV NEXUS', h * 0.09, w * 0.3, { italic: true }), { fill: '#ffd23a', italic: true });
+  batText(g, 'HV 4.35V  4S  15.2V', cx, h * 0.84, batFit(g, 'HV 4.35V  4S  15.2V', h * 0.06, w * 0.3), { fill: '#fff', weight: 800 });
+}
+function batFlowerWrap(g, w, h, mid) {
+  batFlowerArt(g, w, h, 17, 1.2);
+  (mid ? [[0.24, 'FPV NEXUS'], [0.76, 'HV 1850']] : [[0.5, 'FPV NEXUS  HV']]).forEach((q) => {
+    g.fillStyle = 'rgba(108,43,181,.82)'; g.fillRect(w * (q[0] - 0.17), h * 0.36, w * 0.34, h * 0.28);
+    batText(g, q[1], w * q[0], h * 0.5, batFit(g, q[1], h * 0.14, w * 0.31, { italic: true }), { fill: '#fff', italic: true }); });
+}
+function batFlowerEnd(g, w, h) { batOpenEnd(g, w, h, '#6c2bb5'); }
+/* ---------- 4: black pack with gold (after the fourth photo) ---------- */
+const BAT_GOLD = '#cbb27a';
+function batGoldWrap(g, w, h) { batShrink(g, w, h, '#1b1c20', '#0f0f11', '#08080a'); }
+function batGoldLabel(g, w, h) {
+  batGoldWrap(g, w, h);
+  g.fillStyle = BAT_GOLD; g.beginPath(); g.moveTo(w * 0.39, 0); g.lineTo(w * 0.68, 0); g.lineTo(w * 0.61, h); g.lineTo(w * 0.32, h); g.closePath(); g.fill();   // the gold block in the middle
+  g.strokeStyle = BAT_GOLD; g.lineWidth = h * 0.012; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(w * (0.36 - k * 0.025), 0); g.lineTo(w * (0.29 - k * 0.025), h); g.stroke(); g.beginPath(); g.moveTo(w * (0.71 + k * 0.025), 0); g.lineTo(w * (0.64 + k * 0.025), h); g.stroke(); }
+  batText(g, '150C', w * 0.5, h * 0.48, batFit(g, '150C', h * 0.4, w * 0.24), { fill: '#111' });
+  batText(g, '22.2V  34.41Wh', w * 0.5, h * 0.8, batFit(g, '22.2V  34.41Wh', h * 0.06, w * 0.2), { fill: '#111', weight: 800 });
+  batText(g, '1550', w * 0.085, h * 0.4, batFit(g, '1550', h * 0.24, w * 0.15, { italic: true }), { fill: BAT_GOLD, italic: true });
+  batText(g, 'mAh 6S', w * 0.085, h * 0.6, batFit(g, 'mAh 6S', h * 0.09, w * 0.14), { fill: BAT_GOLD, weight: 800 });
+  batText(g, 'FPV', w * 0.915, h * 0.36, batFit(g, 'FPV', h * 0.12, w * 0.13, { italic: true }), { fill: BAT_GOLD, italic: true });
+  batText(g, 'NEXUS', w * 0.915, h * 0.5, batFit(g, 'NEXUS', h * 0.12, w * 0.14, { italic: true }), { fill: BAT_GOLD, italic: true });
+  batText(g, 'BLACK EDITION', w * 0.915, h * 0.64, batFit(g, 'BLACK EDITION', h * 0.05, w * 0.14), { fill: BAT_GOLD, weight: 800 });
+  batGloss(g, w, h, 0.1);
+}
+function batGoldWrapPrint(g, w, h) { g.fillStyle = '#0f0f11'; g.fillRect(0, 0, w, h); batGloss(g, w, h, 0.1); }   // build 611: a smooth black top
+function batGoldEnd(g, w, h) { batOpenEnd(g, w, h, '#0f0f11'); }
+/* ---------- 5: black pack with yellow (after the fifth photo) ---------- */
+const BAT_YEL = '#f5c400';
+function batProLabel(g, w, h) {
+  batGoldWrap(g, w, h);
+  g.fillStyle = BAT_YEL; g.fillRect(w * 0.78, 0, w * 0.06, h); g.beginPath(); g.moveTo(w * 0.84, 0); g.lineTo(w, 0); g.lineTo(w, h * 0.22); g.lineTo(w * 0.84, h * 0.22); g.fill();   // the yellow frame at the end
+  g.fillRect(0, h * 0.9, w * 0.78, h * 0.035);
+  g.fillStyle = BAT_YEL; for (let k = 0; k < 3; k++) { g.save(); g.translate(w * (0.06 + k * 0.035), h * 0.5); g.rotate(-0.5); g.beginPath(); g.moveTo(0, -h * 0.28); g.quadraticCurveTo(h * 0.05, 0, 0, h * 0.28); g.quadraticCurveTo(h * 0.02, 0, 0, -h * 0.28); g.fill(); g.restore(); }   // three claw marks
+  batText(g, '180C', w * 0.5, h * 0.48, batFit(g, '180C', h * 0.46, w * 0.34, { italic: true }), { fill: BAT_YEL, italic: true, shadow: 'rgba(0,0,0,.6)' });
+  batText(g, 'RACE SERIES', w * 0.5, h * 0.15, batFit(g, 'RACE SERIES', h * 0.08, w * 0.26), { fill: BAT_YEL, weight: 800 });
+  batText(g, 'FPV NEXUS', w * 0.5, h * 0.78, batFit(g, 'FPV NEXUS', h * 0.08, w * 0.26, { italic: true }), { fill: '#fff', italic: true });
+  g.fillStyle = BAT_YEL; batRR(g, w * 0.86, h * 0.36, w * 0.12, h * 0.36, h * 0.03); g.fill();
+  batText(g, '1600', w * 0.92, h * 0.47, batFit(g, '1600', h * 0.16, w * 0.1), { fill: '#111' }); batText(g, 'mAh', w * 0.92, h * 0.62, h * 0.07, { fill: '#111', weight: 800 });
+  batGloss(g, w, h, 0.12);
+}
+function batProWrap(g, w, h) { g.fillStyle = '#0f0f11'; g.fillRect(0, 0, w, h); batGloss(g, w, h, 0.12); }   // build 611: a smooth black top
+function batProEnd(g, w, h) { batOpenEnd(g, w, h, '#0f0f11'); }
+const BAT_ART = {
+  silver: { label: batSilverLabel, wrap: batSilverWrapPrint, end: batSilverEnd, body: 0xa7adb5 },
+  tropic: { label: batTropicLabel, wrap: batTropicWrap, end: batTropicEnd, body: 0xffd400 },
+  flower: { label: batFlowerLabel, wrap: batFlowerWrap, end: batFlowerEnd, body: 0x6c2bb5 },
+  gold: { label: batGoldLabel, wrap: batGoldWrapPrint, end: batGoldEnd, body: 0x0f0f11 },
+  pro: { label: batProLabel, wrap: batProWrap, end: batProEnd, body: 0x0f0f11 }
+};
+/* a face picture for a look. The art is laid out at the face's own proportions (ar = width / height, 600 high) and drawn onto a
+   power-of-two canvas, so it shows undistorted on the face. Kept, so every drone that shows the look shares it */
+const BAT_CV = {};
+/* the racer's label: one strap round the middle, so each side of it shows the label's middle half (the big number and the name) */
+function batLabelMid(id, g, lw, lh) {
+  const tmp = document.createElement('canvas'); tmp.width = lw; tmp.height = lh;
+  BAT_ART[id].label(tmp.getContext('2d'), lw, lh);
+  g.drawImage(tmp, lw * 0.25, 0, lw / 2, lh, 0, 0, lw / 2, lh); g.drawImage(tmp, lw * 0.25, 0, lw / 2, lh, lw / 2, 0, lw / 2, lh);
+}
+function batFace(id, face, ar, mid) {
+  id = batLookOf(id); mid = !!mid && face !== 'end'; const lh = 600, lw = Math.max(200, Math.round(lh * (ar || 1))), k = id + '|' + face + '|' + lw + (mid ? '|m' : '');
+  if (BAT_CV[k]) return BAT_CV[k];
+  const cv = document.createElement('canvas'); cv.width = lw > lh * 1.4 ? 1024 : 512; cv.height = 512;
+  try {
+    const g = cv.getContext('2d'); g.scale(cv.width / lw, cv.height / lh);
+    try { if (mid && face === 'label') batLabelMid(id, g, lw, lh); else BAT_ART[id][face](g, lw, lh, mid); }
+    catch (e) { g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#' + BAT_ART[id].body.toString(16).padStart(6, '0'); g.fillRect(0, 0, cv.width, cv.height); }   // a plain pack if the drawing fails
+  } catch (e) { /* no 2D canvas here */ }
+  return (BAT_CV[k] = cv);
+}
+/* the pack's box: rounded edges exactly like roundBoxGeo, and every face mapped 0..1 so its picture covers it once, the right way
+   round from outside: both sides (the label) and the top and bottom read along the pack (towards the drone's front, -z), the
+   sides upright, the top's up the drone's left; the ends read across */
+function batPackGeo(w, h, d, r) {
+  const geo = new THREE.BoxGeometry(w, h, d, 5, 5, 5);
+  try {
+    const P = geo.attributes.position, Nn = geo.attributes.normal, U = geo.attributes.uv;
+    if (!P || !P.array || !Nn || !U) return geo;
+    const half = [w / 2, h / 2, d / 2], dim = [w, h, d], rr = Math.min(r, Math.min(w, h, d) * 0.45);
+    const coordAt = (k, hh) => [-hh, -hh + 0.35 * rr, -hh + rr, hh - rr, hh - 0.35 * rr, hh][k];
+    for (let i = 0; i < P.count; i++) {
+      const o = [P.array[i * 3], P.array[i * 3 + 1], P.array[i * 3 + 2]], nrm = [Nn.array[i * 3], Nn.array[i * 3 + 1], Nn.array[i * 3 + 2]], p = [0, 0, 0];
+      for (let a = 0; a < 3; a++) {
+        if (Math.abs(nrm[a]) > 0.5) p[a] = nrm[a] > 0 ? half[a] : -half[a];
+        else p[a] = coordAt(Math.max(0, Math.min(5, Math.round((o[a] / dim[a] + 0.5) * 5))), half[a]);
+      }
+      const ax = Math.abs(nrm[0]) > 0.5 ? 0 : Math.abs(nrm[1]) > 0.5 ? 1 : 2, sg = nrm[ax] > 0 ? 1 : -1;
+      const nx = (p[0] + half[0]) / w, ny = (p[1] + half[1]) / h, nz = (p[2] + half[2]) / d;
+      let u, v;
+      if (ax === 0) { u = sg > 0 ? 1 - nz : nz; v = ny; }                  // the sides
+      else if (ax === 1) { u = 1 - nz; v = sg > 0 ? 1 - nx : nx; }         // the top and the bottom (the racer shows its bottom)
+      else { u = sg > 0 ? nx : 1 - nx; v = ny; }                           // the ends
+      U.array[i * 2] = u; U.array[i * 2 + 1] = v;
+      const inner = [0, 1, 2].map((a) => Math.max(-half[a] + rr, Math.min(half[a] - rr, p[a]))), dv = [0, 1, 2].map((a) => p[a] - inner[a]), len = Math.hypot(dv[0], dv[1], dv[2]);
+      let q = p, n = nrm;
+      if (len > 1e-9) { n = dv.map((x) => x / len); q = inner.map((x, a) => x + n[a] * rr); }
+      P.array[i * 3] = q[0]; P.array[i * 3 + 1] = q[1]; P.array[i * 3 + 2] = q[2]; Nn.array[i * 3] = n[0]; Nn.array[i * 3 + 1] = n[1]; Nn.array[i * 3 + 2] = n[2];
+    }
+    P.needsUpdate = true; Nn.needsUpdate = true; U.needsUpdate = true;
+  } catch (e) { /* keep the plain box */ }
+  return geo;
+}
+/* the pack's six materials, in BoxGeometry's order: +x, -x (the sides: the label), +y, -y (top and bottom: the wrap's print), +z, -z (the ends);
+   mid: one strap round the middle (the racer) */
+function batPackMats(id, w, h, d, mid) {
+  id = batLookOf(id);
+  const mat = (face, ar) => { const t = new THREE.CanvasTexture(batFace(id, face, ar, mid)); if ('anisotropy' in t) t.anisotropy = 4;
+    const rm = face === 'end' ? [0.38, 0.45] : id === 'silver' && face === 'wrap' ? [0.36, 0.5] : [0.5, 0.08];   // the ends are the cells' bare metal
+    return new THREE.MeshStandardMaterial({ map: t, roughness: rm[0], metalness: rm[1] }); };
+  const label = mat('label', d / h), wrap = mat('wrap', d / w), end = mat('end', w / h);
+  return [label, label, wrap, wrap, end, end];
+}
+/* the small picture of a look on the drone setup page: its label */
+const BAT_TILE = {};
+function batTile(id) {
+  id = batLookOf(id); if (BAT_TILE[id]) return BAT_TILE[id];
+  let url = '';
+  try { const src = batFace(id, 'label', 1.74), cv = document.createElement('canvas'); cv.width = 216; cv.height = 124; cv.getContext('2d').drawImage(src, 0, 0, 216, 124); url = cv.toDataURL('image/png'); } catch (e) { /* no picture */ }
+  return (BAT_TILE[id] = url);
+}
 /* ============================================================
    FUN DRONES (build 501): characters that fly exactly like the 5" freestyle
    ------------------------------------------------------------
@@ -11093,11 +11364,9 @@ function buildDroneModel(id) {
     const BK = FR.cut ? 0.85 : 1;                     // the freestyle carries a slightly smaller pack
     const BW = (big && !FR.cut ? 0.48 : 0.41) * BK;                            // the two 5" packs are a touch narrower than the 10" one
     const BH = 0.448 * BK;                                        // every pack is twice the old height; the racer carries the same full-size pack as the freestyler, slung under the frame
-    const packC = dcl(DC.b, race ? 0x14161a : 0x1b2230);
     const bz = race ? 0.05 : FR.cut && !big ? 0.18 : 0, batY = race ? -0.03 - BH / 2 : topY + FR.t / 2 + 0.006 + BH / 2, savedTgt = tgt;   // on top of the top plate (the racer's under the frame)
     if (race) tgt = grp;                                     // the racer's frame group is shrunk, the pack must keep its real size
-    mk(roundBoxGeo(BW, BH, 0.78 * BK, 0.05, 0.3), std(packC, 0.55, 0.1), 0, batY, bz);                  // LiPo pack
-    mk(new THREE.BoxGeometry(BW - 0.16, 0.004, 0.5 * BK), std(accent, 0.6, 0.0), 0, batY + (race ? -BH / 2 - 0.002 : BH / 2 + 0.002), bz);         // sticker on the pack
+    mk(batPackGeo(BW, BH, 0.78 * BK, 0.05), batPackMats(DC.bl, BW, BH, 0.78 * BK), 0, batY, bz);   // build 611: the LiPo pack in the look chosen on the drone page (b39bat.js): the label on its sides, the six cells at its open ends
     {                                            // two wide black velcro straps over the pack, like the photos: stitched edges, a folded tab on top, a metal ring on the side
       const SW = 0.1, web = new THREE.MeshStandardMaterial({ color: 0x121316, roughness: 0.92 });
       const cv = document.createElement('canvas'); cv.width = 512; cv.height = 128; const g = cv.getContext('2d');
@@ -11264,8 +11533,7 @@ function buildDroneModel(id) {
       /* LiPo slung under the frame on a strap */
       {
         const BW = 0.3, BH = 0.3, BD = 0.6, by = -BH / 2 - AT - 0.008, bz = 0.04;   // a big 6S pack: wider than the body, as long as it, about twice the frame's height
-        mk(roundBoxGeo(BW, BH, BD, 0.03, 0.3), std(dcl(DC.b, 0x14161a), 0.55, 0.1), 0, by, bz);
-        mk(new THREE.BoxGeometry(BW - 0.06, 0.004, BD * 0.6), std(accent, 0.6, 0.0), 0, by - BH / 2 - 0.002, bz);              // sticker underneath
+        mk(batPackGeo(BW, BH, BD, 0.03), batPackMats(DC.bl, BW, BH, BD, true), 0, by, bz);   // build 611: in the chosen look, its print either side of the one strap
         [0].forEach((dz) => {                                                                                                   // one velcro strap round the middle of pack and frame
           mk(new THREE.BoxGeometry(BW + 0.012, BH + 0.016, 0.08), std(0x0d0e10, 0.85, 0), 0, by - 0.002, bz + dz);
           mk(new THREE.BoxGeometry(0.08, 0.008, 0.045), std(0xd62a2a, 0.6, 0), 0, by - BH / 2 - 0.012, bz + dz);
@@ -18438,8 +18706,9 @@ if (typeof NXH !== 'undefined' && NXH.dcol) {
   NXH.dcol = (id) => Object.assign({}, base(id), DSU.st.col[id] || {}, DSU.open && DSU.d && DSU.id === id ? DSU.d.col : {});
 }
 const dsuPlayerOnly = () => !(typeof NX !== 'undefined' && NX.role === 'admin');   // build 525: anyone but the manager
-function dsuParts(id) {   /* build 524: the player does not colour the camera body or the frame; the battery accent is called the battery sticker */
-  return ((typeof NX_DCOL !== 'undefined' && NX_DCOL[id]) || []).filter((p) => !/^גוף המצלמה|^מסגרת וזרועות/.test(p[1])).map((p) => (/^מצבר ואקסנט/.test(p[1]) ? [p[0], 'מדבקה על הסוללה', p[2]] : p)); }
+function dsuParts(id) {   /* build 524: the player does not colour the camera body or the frame. Build 611: the battery sticker became the battery's look
+                              (five packs, b39bat.js), and the battery body colour went with it: the look is the whole pack */
+  return ((typeof NX_DCOL !== 'undefined' && NX_DCOL[id]) || []).filter((p) => !/^גוף המצלמה|^מסגרת וזרועות|^גוף הסוללה/.test(p[1])).map((p) => (/^מצבר ואקסנט/.test(p[1]) ? ['bl', 'מראה הסוללה', BAT_DEF, 'look'] : p)); }
 function dsuDraft(id) {
   const A = advCur();
   return { rates: JSON.parse(JSON.stringify(A.rates)), angle: { strength: A.angle.strength, limit: A.angle.limit }, thr: { mid: A.thr.mid, expo: A.thr.expo },
@@ -18510,7 +18779,9 @@ function dsuCols() {
   const parts = dsuParts(DSU.id), box = $('dsuCols'), sec = box.closest('section');
   sec.style.display = parts.length ? '' : 'none';
   const base = (typeof NX !== 'undefined' && NX.eff && NX.eff.drones.col && NX.eff.drones.col[DSU.id]) || {};
-  box.innerHTML = parts.map((p) => { const cur = (DSU.d.col[p[0]] || base[p[0]] || p[2]).toLowerCase();
+  box.innerHTML = parts.map((p) => { const cur = String(DSU.d.col[p[0]] || base[p[0]] || p[2]).toLowerCase();
+    if (p[3] === 'look') return '<div class="dsucr"><div class="k">' + p[1] + '</div><div class="sw bl">' + BAT_LOOKS.map((l) =>   /* build 611: the five battery looks, each a picture of its label */
+      '<button data-p="' + p[0] + '" data-c="' + l.id + '" title="' + l.he + '"' + (l.id === batLookOf(cur) ? ' class="on"' : '') + '><i style="background-image:url(' + batTile(l.id) + ')"></i><span>' + l.he + '</span></button>').join('') + '</div></div>';
     return '<div class="dsucr"><div class="k">' + p[1] + '</div><div class="sw">' + DSU_PAL.map((c) => '<button data-p="' + p[0] + '" data-c="' + c + '" style="--c:' + c + '"' + (c.toLowerCase() === cur ? ' class="on"' : '') + '></button>').join('') + '</div></div>'; }).join('');
   box.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { Sound.ui(); DSU.d.col[b.dataset.p] = b.dataset.c;
     box.querySelectorAll('button[data-p="' + b.dataset.p + '"]').forEach((x) => x.classList.toggle('on', x === b)); dsuView(); dsuDirty(); }));
