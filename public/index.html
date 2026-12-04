@@ -2191,7 +2191,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 612</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 613</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -3379,7 +3379,10 @@ function buildForest(gts) {
     fol1.setMatrixAt(i, m.compose(p, q, s));
     p.set(t.x, t.h * 0.82, t.z); s.set(t.r * 3.8, t.h * 0.26, t.r * 3.8);
     fol2.setMatrixAt(i, m.compose(p, q, s));
-    world.colliders.push({ t: 0, x: t.x, z: t.z, r: t.r * 1.1, h: t.h });
+    const R0 = { x: 0, y: 0, z: 0 };   // build 613: solid as drawn - the trunk and both green cones (was the trunk's base width all the way up, the cones not solid)
+    pcPlace(pcBuild([{ geometry: trunkG, position: { x: 0, y: t.h / 2, z: 0 }, rotation: R0, scale: { x: t.r, y: t.h, z: t.r } },
+      { geometry: coneG, position: { x: 0, y: t.h * 0.62, z: 0 }, rotation: R0, scale: { x: t.r * 5.4, y: t.h * 0.3, z: t.r * 5.4 } },
+      { geometry: coneG, position: { x: 0, y: t.h * 0.82, z: 0 }, rotation: R0, scale: { x: t.r * 3.8, y: t.h * 0.26, z: t.r * 3.8 } }]), t.x, t.z, 0, 1, 0).forEach((c) => world.colliders.push(c));
   });
   [trunk, fol1, fol2].forEach((im) => { im.instanceMatrix.needsUpdate = true; im.frustumCulled = false; g.add(im); });
   // hazy mountains
@@ -3543,7 +3546,9 @@ function loadEnvironment(stage, gts) {
 }
 
 /* ============================================================
-   OPEN MAP TYPES (no collision scenery): clean studio, field, desert, snow, dusk
+   OPEN MAP TYPES: clean studio, field, desert, snow, dusk
+   Build 613: the things standing in them (trees, rocks, cacti, mounds, lamp posts) are solid where they are; the far hills, dunes
+   and peaks stay scenery.
    ============================================================ */
 const MAP_BASES = { clean: 'מפה נקיה', arena: 'אולם', redwood: 'יער', city: 'עיר', field: 'שדה פתוח', desert: 'מדבר', snow: 'שלג', dusk: 'שקיעה', blue: 'שדה כחול' };
 const MAP_BASE_LIST = Object.keys(MAP_BASES);
@@ -3555,12 +3560,13 @@ function buildOpenMap(base, gts) {
   const rnd = mulberry(base.length * 977 + 13);
   const n = gts && gts.length ? gts.length : 0;
   const cx = n ? gts.reduce((s, q) => s + q.x, 0) / n : 0, cz = n ? gts.reduce((s, q) => s + q.z, 0) / n : 0;
-  const ring = (count, d0, d1, make) => {
+  const ring = (count, d0, d1, make, solid) => {
     for (let i = 0; i < count; i++) {
       const a = (i / count) * Math.PI * 2 + rnd() * 0.3, d = d0 + rnd() * (d1 - d0);
       const o = make(i); if (!o) continue;
       o.position.x = cx + Math.cos(a) * d; o.position.z = cz + Math.sin(a) * d;
       g.add(o);
+      if (solid) o.userData.cols = pushSolid(o);
     }
   };
   const mat = (c) => new THREE.MeshLambertMaterial({ color: c });
@@ -3573,19 +3579,19 @@ function buildOpenMap(base, gts) {
       const k = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 1.1, h * 0.4, 7), km); k.position.y = h * 0.2; t.add(k);
       const c = new THREE.Mesh(new THREE.SphereGeometry(h * 0.32, 10, 8), tm); c.position.y = h * 0.6; t.add(c);
       return t;
-    });
+    }, true);
   } else if (base === 'desert') {
     const dm = [mat(0xd9b46c), mat(0xcfa85e), mat(0xe2c07c)];
     ring(30, 420, 1000, () => { const r = 90 + rnd() * 150, m = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 10), dm[Math.floor(rnd() * 3)]); m.scale.set(1.5, 0.22 + rnd() * 0.16, 1); m.rotation.y = rnd() * 3; m.position.y = -r * 0.05; return m; });
     const rm = mat(0x9a6b3c);
-    ring(40, 160, 700, () => { const r = 3 + rnd() * 9, m = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 0), rm); m.scale.y = 0.6; m.position.y = r * 0.3; m.rotation.y = rnd() * 3; return m; });
+    ring(40, 160, 700, () => { const r = 3 + rnd() * 9, m = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 0), rm); m.scale.y = 0.6; m.position.y = r * 0.3; m.rotation.y = rnd() * 3; return m; }, true);
     const cm = mat(0x4f7a3c);
     ring(14, 260, 600, () => {                          // cacti
       const t = new THREE.Group(), h = 8 + rnd() * 7;
       const b = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.8, h, 8), cm); b.position.y = h / 2; t.add(b);
       const a = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.5, h * 0.4, 8), cm); a.position.set(1.4, h * 0.6, 0); t.add(a);
       return t;
-    });
+    }, true);
   } else if (base === 'snow') {
     const sm = mat(0xf4f8fc), rk = mat(0x6e7b8a);
     ring(22, 700, 1150, () => {                         // snow-capped peaks
@@ -3594,7 +3600,7 @@ function buildOpenMap(base, gts) {
       const c = new THREE.Mesh(new THREE.ConeGeometry(w * 0.42, h * 0.42, 7), sm); c.position.y = h * 0.8 - 5; t.add(c);
       return t;
     });
-    ring(30, 160, 600, () => { const r = 12 + rnd() * 22, m = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 8), sm); m.scale.y = 0.35; m.position.y = -r * 0.05; return m; });
+    ring(30, 160, 600, () => { const r = 12 + rnd() * 22, m = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 8), sm); m.scale.y = 0.35; m.position.y = -r * 0.05; return m; }, true);
     const pm = mat(0x2a5a3a);
     ring(46, 240, 700, () => {                          // snowy pines
       const t = new THREE.Group(), h = 16 + rnd() * 12;
@@ -3602,7 +3608,7 @@ function buildOpenMap(base, gts) {
       const c1 = new THREE.Mesh(new THREE.ConeGeometry(h * 0.28, h * 0.7, 8), pm); c1.position.y = h * 0.55; t.add(c1);
       const c2 = new THREE.Mesh(new THREE.ConeGeometry(h * 0.18, h * 0.3, 8), sm); c2.position.y = h * 0.78; t.add(c2);
       return t;
-    });
+    }, true);
   } else {                                              // dusk
     const hm = mat(0x1a1030);
     ring(24, 650, 1100, () => { const r = 130 + rnd() * 170, m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 8), hm); m.scale.y = 0.35 + rnd() * 0.25; m.position.y = -r * 0.08; return m; });
@@ -3610,7 +3616,7 @@ function buildOpenMap(base, gts) {
       const a = (i / 14) * Math.PI * 2, d = 260 + (i % 3) * 40, t = new THREE.Group();
       const p = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.5, 18, 6), mat(0x2a2235)); p.position.y = 9; t.add(p);
       const l = new THREE.Mesh(new THREE.SphereGeometry(1.6, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffb070 })); l.position.y = 18.5; t.add(l);
-      t.position.set(cx + Math.cos(a) * d, 0, cz + Math.sin(a) * d); g.add(t);
+      t.position.set(cx + Math.cos(a) * d, 0, cz + Math.sin(a) * d); g.add(t); pushSolid(t);
     }
   }
   return g;
@@ -3722,14 +3728,14 @@ NB.gym = {
     const fl = new THREE.Mesh(new THREE.PlaneGeometry(30, 56), new THREE.MeshBasicMaterial({ map: court, transparent: true })); fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0.05, 0); g.add(fl);
     // hoops at both ends of the court
     const pm = nbMat(0x2a2d33), bm = new THREE.MeshLambertMaterial({ color: 0xf2f4f7 });
-    [-1, 1].forEach((s) => { const z = s * 13.2; nbPost(g, 0.18, 3.05, pm, 0, z + s * 1.2); nbBox(g, 1.8, 1.05, 0.08, bm, 0, 3.4, z + s * 0.6); const rim = new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.02, 6, 16), nbMat(0xff6a1a)); rim.rotation.x = Math.PI / 2; rim.position.set(0, 3.05, z); g.add(rim); });
+    [-1, 1].forEach((s) => { const z = s * 13.2; nbPost(g, 0.18, 3.05, pm, 0, z + s * 1.2); pushSolid(nbBox(g, 1.8, 1.05, 0.08, bm, 0, 3.4, z + s * 0.6)); const rim = new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.02, 6, 16), nbMat(0xff6a1a)); rim.rotation.x = Math.PI / 2; rim.position.set(0, 3.05, z); g.add(rim); pushSolid(rim); });   // build 613: the backboard and the rim are solid
     // bleachers on one long wall: three steps
     const sm = nbMat(0x7d858d);
     for (let k = 0; k < 3; k++) nbSolid(g, 3 - k * 0.8, 1 + k * 0.9, 56, sm, -(W - 2 - k * 0.9), 0);
     // roof trusses and big light panels
     for (let z = -L + 8; z < L; z += 16) { g.add(neonBox(2 * W - 1, 0.5, 0.5, 0x8a929a, 0, H - 1.2, z)); [-16, 0, 16].forEach((x) => g.add(neonBox(5, 0.3, 3, 0xffffff, x, H - 0.6, z))); }
     // scoreboard
-    nbBox(g, 8, 3, 0.5, nbMat(0x16181c), 0, 9, -(L - 0.8)); nbBox(g, 7, 2.2, 0.1, new THREE.MeshBasicMaterial({ color: 0xff9a1a }), 0, 9, -(L - 1.1));
+    pushSolid(nbBox(g, 8, 3, 0.5, nbMat(0x16181c), 0, 9, -(L - 0.8))); nbBox(g, 7, 2.2, 0.1, new THREE.MeshBasicMaterial({ color: 0xff9a1a }), 0, 9, -(L - 1.1));
     return g;
   }
 };
@@ -3756,20 +3762,20 @@ NB.football = {
     [-1, 1].forEach((s) => {                                            // goals: posts, bar and a net behind
       const z = cz + s * (PL / 2);
       nbPost(g, 0.12, 2.44, wm, -3.66, z); nbPost(g, 0.12, 2.44, wm, 3.66, z);
-      nbBox(g, 7.4, 0.12, 0.12, wm, 0, 2.44, z);
-      const net = new THREE.Mesh(new THREE.BoxGeometry(7.3, 2.4, 2.2), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.16 })); net.position.set(0, 1.2, z + s * 1.2); g.add(net);
+      pushSolid(nbBox(g, 7.4, 0.12, 0.12, wm, 0, 2.44, z));                 // build 613: the crossbar, the net and the boards are solid
+      const net = new THREE.Mesh(new THREE.BoxGeometry(7.3, 2.4, 2.2), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.16 })); net.position.set(0, 1.2, z + s * 1.2); g.add(net); pushSolid(net);
     });
     // stands on both long sides, five steps each, and advertising boards at the pitch edge
     const st = [0x7d858d, 0x6a727b, 0x8a929a, 0x5f6770, 0x79828c], cols = [0xe5484d, 0x2d8cff, 0xffd23f, 0x35c46b];
     [-1, 1].forEach((s) => {
       for (let k = 0; k < 5; k++) nbSolid(g, 4, 1.6 + k * 1.6, 100, nbMat(st[k]), s * (PW / 2 + 8 + k * 4), cz);
-      for (let z = cz - 48; z <= cz + 48; z += 8) nbBox(g, 0.3, 1, 7.6, nbMat(cols[((Math.round((z - cz) / 8) % 4) + 4) % 4]), s * (PW / 2 + 2), 0.5, z);
+      for (let z = cz - 48; z <= cz + 48; z += 8) pushSolid(nbBox(g, 0.3, 1, 7.6, nbMat(cols[((Math.round((z - cz) / 8) % 4) + 4) % 4]), s * (PW / 2 + 2), 0.5, z));
     });
     // floodlight towers at the four corners
     const tm = nbMat(0xb4bcc6);
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach((q) => {
       const x = q[0] * (PW / 2 + 14), z = cz + q[1] * (PL / 2 + 12); nbPost(g, 0.7, 38, tm, x, z);
-      const head = nbBox(g, 7, 3.5, 0.6, new THREE.MeshBasicMaterial({ color: 0xfff6dc }), x, 38.5, z); head.rotation.y = Math.atan2(x, z - cz) + Math.PI;
+      const head = nbBox(g, 7, 3.5, 0.6, new THREE.MeshBasicMaterial({ color: 0xfff6dc }), x, 38.5, z); head.rotation.y = Math.atan2(x, z - cz) + Math.PI; pushSolid(head);   // build 613: the floodlight head is solid
     });
     // dugouts and corner flags
     [-1, 1].forEach((s) => nbSolid(g, 1.6, 2.2, 9, nbMat(0x2d6ab3), s * (PW / 2 + 5), cz - 12));
@@ -3931,14 +3937,12 @@ function bldChurchTex(kind, wm, hm) {
 function bldChurch(g, x, z) {                                       // the church: nave with stained-glass windows, belfry tower, tiled hip roofs
   const walls = (w, h, d, ft, st, cx, cz) => {
     const mk = (t) => new THREE.MeshLambertMaterial({ map: t }), top = nbMat(0x5a5d62);
-    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [mk(st), mk(st), top, top, mk(ft), mk(ft)]); m.position.set(cx, h / 2, cz); g.add(m);
-    world.colliders.push({ t: 1, minx: cx - w / 2, maxx: cx + w / 2, minz: cz - d / 2, maxz: cz + d / 2, h });
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [mk(st), mk(st), top, top, mk(ft), mk(ft)]); m.position.set(cx, h / 2, cz); g.add(m); pushSolid(m);
   };
   walls(14, 9, 22, bldChurchTex('front', 14, 9), bldChurchTex('side', 22, 9), x, z);
   walls(6, 22, 6, bldChurchTex('tower', 6, 22), bldChurchTex('tower', 6, 22), x, z - 15);
-  const r1 = new THREE.Mesh(bldHipGeo(15.2, 23.4, 4.2), bldTileMat(0xa94b30)); r1.position.set(x, 9, z); g.add(r1);
-  const r2 = new THREE.Mesh(bldHipGeo(6.8, 6.8, 9), bldTileMat(0x8a3f2e)); r2.position.set(x, 22, z - 15); g.add(r2);
-  world.colliders[world.colliders.length - 1].h = 30;
+  const r1 = new THREE.Mesh(bldHipGeo(15.2, 23.4, 4.2), bldTileMat(0xa94b30)); r1.position.set(x, 9, z); g.add(r1); pushSolid(r1);
+  const r2 = new THREE.Mesh(bldHipGeo(6.8, 6.8, 9), bldTileMat(0x8a3f2e)); r2.position.set(x, 22, z - 15); g.add(r2); pushSolid(r2);   // build 613: both roofs solid as they slope (the tower was a box up to 30 m)
 }
 function nbHouse(g, x, z, rnd, wallCols, roofCols) {
   const w0 = 8 + rnd() * 6, d0 = 7 + rnd() * 5, h0 = 4.5 + rnd() * 4, rh = 2 + rnd() * 1.6, yaw = rnd() < 0.5 ? 0 : Math.PI / 2;
@@ -3949,13 +3953,12 @@ function nbHouse(g, x, z, rnd, wallCols, roofCols) {
   const roof = new THREE.Mesh(bldHipGeo(w + 1.2, d + 1.2, rh), bldTileMat(rc)); roof.position.y = h; grp.add(roof);
   const ch = nbBox(grp, 0.9, 2.2, 0.9, new THREE.MeshLambertMaterial({ map: houseBrickTex() }), w * 0.22, h + rh * 0.5, -d * 0.12); nbBox(grp, 1.15, 0.16, 1.15, nbMat(0x8d8f93), ch.position.x, ch.position.y + 1.15, ch.position.z);
   grp.position.set(x, 0, z); grp.rotation.y = yaw; g.add(grp);
-  const hx = yaw ? d : w, hz = yaw ? w : d;
-  world.colliders.push({ t: 1, minx: x - hx / 2, maxx: x + hx / 2, minz: z - hz / 2, maxz: z + hz / 2, h: h + rh * 0.55 });
+  pushSolid(grp);                                                      // build 613: solid where it is - the walls, the roof stepping in to its ridge, the chimney (was one box up to half the roof)
 }
 function nbTree(g, x, z, rnd, big) {
   const h = (big ? 9 : 6) + rnd() * 4, t = new THREE.Group();
   makeTree(t, 'oak', h * 0.36, h, rnd() < 0.5 ? 0x3f9a4a : 0x2e7d46, rnd);
-  t.position.set(x, 0, z); g.add(t); world.colliders.push({ t: 0, x, z, r: 0.5, h: h * 0.45 }); world.colliders.push({ t: 0, x, z, r: h * 0.3, h: h * 0.95 });
+  t.position.set(x, 0, z); g.add(t); pushSolid(t);                    // build 613: the trunk and the crown where they are (the crown was a round from the ground up: the drone stopped metres from the trunk)
 }
 NB.town = {
   name: 'עיירה', desc: 'רחוב ראשי רחב, בתים עם גגות רעפים, כנסייה, עצים ורחובות חוצים; הרבה מקום באמצע',
@@ -5495,7 +5498,7 @@ function pcGeo(geo) {                            // -> { kind: 'box'|'cyl'|'sph'
     const rt = ty === 'ConeGeometry' ? 0 : pr.radiusTop, rb = ty === 'ConeGeometry' ? pr.radius : pr.radiusBottom;
     if (fin(rt) && fin(rb)) { const R = Math.max(rt, rb); return { kind: 'cyl', min: [-R, -pr.height / 2, -R], max: [R, pr.height / 2, R], rt, rb, open: !!pr.openEnded }; }
   }
-  if (/^(Sphere|Dodecahedron|Icosahedron|Octahedron|Tetrahedron)Geometry$/.test(ty) && fin(pr.radius)) { const R = pr.radius; return { kind: 'sph', min: [-R, -R, -R], max: [R, R, R] }; }
+  if (ty === 'SphereGeometry' && fin(pr.radius) && !(pr.thetaLength < Math.PI - 1e-3) && !(pr.thetaStart > 1e-3) && !(pr.phiLength < Math.PI * 2 - 1e-3)) { const R = pr.radius; return { kind: 'sph', min: [-R, -R, -R], max: [R, R, R] }; }   // build 613: a whole sphere only; domes and polyhedra (rocks) are measured from their own triangles
   if (ty === 'TorusGeometry' && fin(pr.radius) && fin(pr.tube)) { const R = pr.radius + pr.tube; return { kind: 'tor', min: [-R, -R, -pr.tube], max: [R, R, pr.tube], R: pr.radius, tube: pr.tube }; }   // build 484: a ring, hollow in the middle
   let bb = geo.boundingBox; if (!bb && typeof geo.computeBoundingBox === 'function') { geo.computeBoundingBox(); bb = geo.boundingBox; }
   if (!bb || !bb.min || !bb.max || ![bb.min.x, bb.min.y, bb.min.z, bb.max.x, bb.max.y, bb.max.z].every(fin)) return null;
@@ -5503,7 +5506,9 @@ function pcGeo(geo) {                            // -> { kind: 'box'|'cyl'|'sph'
 }
 function pcParts(m) {                            // one mesh -> solid parts: { k:'c', x, z, r, y0, y1 } (round) or { k:'b', x, z, hx, hz, a, y0, y1 } (box turned by a)
   const G = pcGeo(m.geometry); if (!G) return [];
-  const sc = m.scale || { x: 1, y: 1, z: 1 }, ro = m.rotation || { x: 0, y: 0, z: 0 }, po = m.position || { x: 0, y: 0, z: 0 };
+  const sc = m.scale || { x: 1, y: 1, z: 1 }, po = m.position || { x: 0, y: 0, z: 0 };
+  let ro = m.rotation || { x: 0, y: 0, z: 0 };
+  if (Math.abs(Math.abs(ro.x) - Math.PI) < 1e-3 && Math.abs(Math.abs(ro.z) - Math.PI) < 1e-3) ro = { x: 0, y: Math.PI - ro.y, z: 0 };   // build 613: a matrix turned more than 90 deg about y reads back as (pi, a, pi) - the same upright turn
   const sx = Math.abs(sc.x), sy = Math.abs(sc.y), sz = Math.abs(sc.z), out = [];
   if (![sx, sy, sz, ro.x, ro.y, ro.z, po.x, po.y, po.z].every((v) => typeof v === 'number' && isFinite(v))) return [];
   const upright = Math.abs(ro.x) < 0.2 && Math.abs(ro.z) < 0.2;
@@ -5511,13 +5516,25 @@ function pcParts(m) {                            // one mesh -> solid parts: { k
   if (G.kind === 'tor' && hole < 0.35) G.kind = 'box';                                     // a hole too small for a drone (tyres): solid as before
   const hollow = (G.kind === 'tor' || (G.kind === 'cyl' && G.open)) && hole >= 0.35, flatTurn = Math.abs(ro.x) < 0.02 && Math.abs(ro.z) < 0.02;
   if (hollow || (!flatTurn && !(upright && (G.kind === 'cyl' || G.kind === 'sph')))) return pcSlices(G, sx, sy, sz, ro, po);   // build 484: hollow (pipes, rings) and tilted shapes are cut into small pieces that follow the real shape, so their openings stay open
+  if (G.kind !== 'box') {                                                                  // build 613: an upright round or free shape (a trunk, merged leaves and limbs, a roof, a rock) is measured from its own triangles, band by band up its height, so it is solid exactly where it is
+    const prof = pcProfile(m.geometry, sx, sy, sz, m.material);
+    if (prof && prof.length) {
+      prof.forEach((b) => { const cc = pcEul([b.x, 0, b.z], { x: 0, y: ro.y, z: 0 }), X = po.x + cc[0], Z = po.z + cc[2];
+        out.push(b.round ? { k: 'c', x: X, z: Z, r: b.r, y0: po.y + b.y0, y1: po.y + b.y1 } : { k: 'b', x: X, z: Z, hx: b.hx, hz: b.hz, a: ro.y, y0: po.y + b.y0, y1: po.y + b.y1 }); });
+      return pcKeep(out);
+    }
+  }
   const cx = (G.min[0] + G.max[0]) / 2 * sx, cy = (G.min[1] + G.max[1]) / 2 * sy, cz = (G.min[2] + G.max[2]) / 2 * sz;
   const hx = (G.max[0] - G.min[0]) / 2 * sx, hy = (G.max[1] - G.min[1]) / 2 * sy, hz = (G.max[2] - G.min[2]) / 2 * sz;
   if (upright && (G.kind === 'cyl' || G.kind === 'sph' || (G.kind === 'custom' && Math.max(hx, hz) < 1.6 * Math.min(hx, hz)))) {
     const cc = pcEul([cx, cy, cz], { x: 0, y: ro.y, z: 0 }), X = po.x + cc[0], Z = po.z + cc[2], ylo = po.y + cc[1] - hy, H = 2 * hy;
     const rr = G.kind === 'custom' ? (hx + hz) / 2 : (sx + sz) / 2 * (G.kind === 'cyl' ? Math.max(G.rt, G.rb) : G.max[0]);
-    if (G.kind === 'cyl' && Math.abs(G.rt - G.rb) > 0.05 * Math.max(G.rt, G.rb)) {          // tapered (cone, trunk): a few stacked rounds
-      for (let i = 0; i < 3; i++) { const f0 = i / 3, f1 = (i + 1) / 3, r0 = (G.rb + (G.rt - G.rb) * f0), r1 = (G.rb + (G.rt - G.rb) * f1); out.push({ k: 'c', x: X, z: Z, r: Math.max(r0, r1) * (sx + sz) / 2, y0: ylo + H * f0, y1: ylo + H * f1 }); }
+    if (G.kind === 'cyl' && Math.abs(G.rt - G.rb) > 0.05 * Math.max(G.rt, G.rb)) {          // tapered (cone, trunk): stacked rounds, about one per half metre (build 613: was three)
+      const n = Math.max(3, Math.min(10, Math.ceil(H / 0.5)));
+      for (let i = 0; i < n; i++) { const f0 = i / n, f1 = (i + 1) / n, r0 = (G.rb + (G.rt - G.rb) * f0), r1 = (G.rb + (G.rt - G.rb) * f1); out.push({ k: 'c', x: X, z: Z, r: Math.max(r0, r1) * (sx + sz) / 2, y0: ylo + H * f0, y1: ylo + H * f1 }); }
+    } else if (G.kind === 'sph') {                                                          // build 613: a ball is round all the way up: stacked rounds as wide as the ball is at each height
+      const n = Math.max(3, Math.min(10, Math.ceil(H / 0.6))), ry = H / 2;
+      for (let i = 0; i < n; i++) { const a = -ry + H * i / n, b = a + H / n, yc = a <= 0 && b >= 0 ? 0 : Math.min(Math.abs(a), Math.abs(b)); out.push({ k: 'c', x: X, z: Z, r: rr * Math.sqrt(Math.max(0, 1 - (yc / ry) * (yc / ry))), y0: ylo + ry + a, y1: ylo + ry + b }); }
     } else out.push({ k: 'c', x: X, z: Z, r: rr, y0: ylo, y1: ylo + H });
   } else {
     let X, Z, ax, az, a = 0, ylo, yhi;
@@ -5530,7 +5547,100 @@ function pcParts(m) {                            // one mesh -> solid parts: { k
     }
     out.push({ k: 'b', x: X, z: Z, hx: ax, hz: az, a, y0: ylo, y1: yhi });
   }
-  return out.filter((q) => q.y1 > 0.2 && (q.k === 'c' ? q.r >= 0.07 : Math.min(q.hx, q.hz) >= 0.03 && Math.max(q.hx, q.hz) >= 0.07));
+  return pcKeep(out);
+}
+function pcKeep(out) { return out.filter((q) => q.y1 > 0.2 && (q.k === 'c' ? q.r >= 0.07 : Math.min(q.hx, q.hz) >= 0.03 && Math.max(q.hx, q.hz) >= 0.07)); }
+/* build 613: a shape measured from its own triangles (scaled by sx, sy, sz, in its own frame), in bands about 35 cm high up its height.
+   In each band: the points where it is (its corners there and where its edges cross the band's top and bottom). A round band (a trunk,
+   a crown of leaves, a rock) becomes a round as wide as 92 of every 100 of those points - the last loose leaf tips stay soft; a band
+   with corners (a roof, a wall) becomes the box round it. Bands alike are joined. Returns [{ y0, y1, round, x, z, r | hx, hz }].
+   A card with a cut-out picture (alphaTest: the leaf cards of a crown) is solid only as far as its picture goes (pcCardPull). */
+const _pcAlpha = typeof WeakMap === 'function' ? new WeakMap() : null;
+function pcAlphaOf(mat) {                        // the see-through picture of an alpha-tested material: { w, h, a, cut, tx, p }, or null when there is none or it cannot be read
+  const m = Array.isArray(mat) ? mat[0] : mat;
+  if (!_pcAlpha || !m || typeof m.alphaTest !== 'number' || !(m.alphaTest > 0)) return null;
+  const tx = m.map; if (!tx || typeof tx !== 'object' || !tx.image || typeof tx.transformUv !== 'function') return null;
+  if (_pcAlpha.has(tx)) return _pcAlpha.get(tx);
+  let res = null;
+  try {
+    const img = tx.image, W0 = Number(img.width), H0 = Number(img.height);
+    if (W0 > 0 && H0 > 0 && typeof document !== 'undefined' && document.createElement) {
+      const k = Math.min(1, 512 / Math.max(W0, H0)), w = Math.max(1, Math.round(W0 * k)), h = Math.max(1, Math.round(H0 * k));
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const cx = cv.getContext && cv.getContext('2d');
+      if (cx) {
+        cx.drawImage(img, 0, 0, w, h); const d = cx.getImageData(0, 0, w, h).data, a = new Uint8Array(w * h), cut = Math.max(1, m.alphaTest * 255 * 0.6); let op = 0;
+        for (let i = 0; i < w * h; i++) { a[i] = d[i * 4 + 3]; if (a[i] >= cut) op++; }
+        if (op >= 0.02 * w * h) { if (tx.matrixAutoUpdate && typeof tx.updateMatrix === 'function') tx.updateMatrix(); res = { w, h, a, cut, tx, p: new THREE.Vector2() }; }   // a picture not drawn yet (nothing in it) is not trusted: the card stays whole
+      }
+    }
+  } catch (e) { res = null; }
+  _pcAlpha.set(tx, res); return res;
+}
+function pcReach(K, cu, cv, u, w) {              // from a card's middle (0) to one of its corners (1): how far its picture still shows
+  let last = 0;
+  for (let i = 1; i <= 24; i++) { const t = i / 24; K.p.set(cu + (u - cu) * t, cv + (w - cv) * t); K.tx.transformUv(K.p);
+    const x = Math.min(K.w - 1, Math.max(0, Math.floor(K.p.x * K.w))), y = Math.min(K.h - 1, Math.max(0, Math.floor(K.p.y * K.h))); if (K.a[y * K.w + x] >= K.cut) last = t; }
+  return Math.min(1, last + 1 / 24);
+}
+/* the triangle v (its vertex ids in ids) of a card: its middle is the middle of its longest side (a card is two triangles cut along its
+   diagonal). Each corner is pulled in to the last place its picture shows on the way out from there; extra points where the picture
+   reaches towards the middles of its two short sides go to add(x, y, z). A picture that fills its card (a fence) leaves it as it is. */
+function pcCardPull(K, U, v, ids, add) {
+  let L = -1, e0 = 0;
+  for (let e = 0; e < 3; e++) { const a = v[e], b = v[(e + 1) % 3], l = (a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]) + (a[2] - b[2]) * (a[2] - b[2]); if (l > L) { L = l; e0 = e; } }
+  const e1 = (e0 + 1) % 3, e2 = (e0 + 2) % 3, C = [0, 1, 2].map((d) => (v[e0][d] + v[e1][d]) / 2), cu = (U.getX(ids[e0]) + U.getX(ids[e1])) / 2, cw = (U.getY(ids[e0]) + U.getY(ids[e1])) / 2;
+  [[e1, e2], [e2, e0]].forEach((s) => { const f = pcReach(K, cu, cw, (U.getX(ids[s[0]]) + U.getX(ids[s[1]])) / 2, (U.getY(ids[s[0]]) + U.getY(ids[s[1]])) / 2);
+    add(C[0] + ((v[s[0]][0] + v[s[1]][0]) / 2 - C[0]) * f, C[1] + ((v[s[0]][1] + v[s[1]][1]) / 2 - C[1]) * f, C[2] + ((v[s[0]][2] + v[s[1]][2]) / 2 - C[2]) * f); });
+  const f = [0, 1, 2].map((j) => pcReach(K, cu, cw, U.getX(ids[j]), U.getY(ids[j])));
+  for (let j = 0; j < 3; j++) for (let d = 0; d < 3; d++) v[j][d] = C[d] + (v[j][d] - C[d]) * f[j];
+}
+function pcProfile(geo, sx, sy, sz, mat) {
+  const P = geo && geo.attributes && geo.attributes.position;
+  if (!P || typeof P.getX !== 'function' || !(P.count >= 3)) return null;
+  const I = geo.index && typeof geo.index.getX === 'function' ? geo.index : null, nT = Math.floor((I ? I.count : P.count) / 3);
+  if (!(nT >= 1) || nT > 300000) return null;
+  let ylo = Infinity, yhi = -Infinity;
+  for (let i = 0; i < P.count; i++) { const y = P.getY(i) * sy; if (y < ylo) ylo = y; if (y > yhi) yhi = y; }
+  if (!(yhi - ylo > 0.02) || !isFinite(ylo + yhi)) return null;
+  const n = Math.max(1, Math.min(24, Math.ceil((yhi - ylo) / 0.35))), bh = (yhi - ylo) / n, pts = Array.from({ length: n }, () => []);
+  const band = (y) => Math.min(n - 1, Math.max(0, Math.floor((y - ylo) / bh))), v = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], ids = [0, 0, 0];
+  const U = geo.attributes.uv && typeof geo.attributes.uv.getX === 'function' && geo.attributes.uv.count === P.count ? geo.attributes.uv : null, K = U && mat ? pcAlphaOf(mat) : null;
+  const add = (x, y, z) => pts[band(y)].push(x, z);
+  for (let t = 0; t < nT; t++) {
+    for (let j = 0; j < 3; j++) { const i = I ? I.getX(t * 3 + j) : t * 3 + j; ids[j] = i; v[j][0] = P.getX(i) * sx; v[j][1] = P.getY(i) * sy; v[j][2] = P.getZ(i) * sz; }
+    if (K) pcCardPull(K, U, v, ids, add);
+    for (let j = 0; j < 3; j++) pts[band(v[j][1])].push(v[j][0], v[j][2]);
+    for (let e = 0; e < 3; e++) {
+      const a = v[e], b = v[(e + 1) % 3], lo = Math.min(a[1], b[1]), hi = Math.max(a[1], b[1]);
+      for (let k = Math.max(1, Math.ceil((lo - ylo) / bh)); k <= Math.min(n - 1, Math.floor((hi - ylo) / bh)); k++) {
+        const yb = ylo + k * bh; if (yb <= lo || yb >= hi) continue;
+        const f = (yb - a[1]) / (b[1] - a[1]), x = a[0] + (b[0] - a[0]) * f, z = a[2] + (b[2] - a[2]) * f; pts[k - 1].push(x, z); pts[k].push(x, z);
+      }
+    }
+  }
+  const bands = [];
+  for (let k = 0; k < n; k++) {
+    const q = pts[k]; if (q.length < 6) continue;                                        // nothing at this height: it stays open
+    let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+    for (let i = 0; i < q.length; i += 2) { if (q[i] < x0) x0 = q[i]; if (q[i] > x1) x1 = q[i]; if (q[i + 1] < z0) z0 = q[i + 1]; if (q[i + 1] > z1) z1 = q[i + 1]; }
+    const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, ex = (x1 - x0) / 2, ez = (z1 - z0) / 2, d = new Float64Array(q.length / 2);
+    for (let i = 0; i < d.length; i++) d[i] = Math.hypot(q[2 * i] - cx, q[2 * i + 1] - cz);
+    d.sort(); const r = d[Math.floor(0.92 * (d.length - 1))], big = Math.max(ex, ez), small = Math.min(ex, ez);
+    const round = big <= 1.3 * small && r <= 1.12 * big;
+    bands.push(round ? { y0: ylo + k * bh, y1: ylo + (k + 1) * bh, round: true, x: cx, z: cz, r: Math.max(r, 0.01) } : { y0: ylo + k * bh, y1: ylo + (k + 1) * bh, round: false, x: cx, z: cz, hx: Math.max(ex, 0.02), hz: Math.max(ez, 0.02) });
+  }
+  const out = [], near = (a, b, s) => Math.abs(a - b) <= Math.max(0.12, 0.08 * s);
+  bands.forEach((b) => {
+    const p = out[out.length - 1];
+    if (p && p.round === b.round && Math.abs(p.y1 - b.y0) < 1e-6) {
+      if (b.round && near(p.r, b.r, Math.max(p.r, b.r)) && Math.hypot(p.x - b.x, p.z - b.z) <= 0.12) { if (b.r > p.r) { p.r = b.r; p.x = b.x; p.z = b.z; } p.y1 = b.y1; return; }
+      if (!b.round) { const S = Math.max(p.hx, p.hz, b.hx, b.hz);
+        if (near(p.hx, b.hx, S) && near(p.hz, b.hz, S) && near(p.x, b.x, S) && near(p.z, b.z, S)) { const X0 = Math.min(p.x - p.hx, b.x - b.hx), X1 = Math.max(p.x + p.hx, b.x + b.hx), Z0 = Math.min(p.z - p.hz, b.z - b.hz), Z1 = Math.max(p.z + p.hz, b.z + b.hz);
+          p.x = (X0 + X1) / 2; p.z = (Z0 + Z1) / 2; p.hx = (X1 - X0) / 2; p.hz = (Z1 - Z0) / 2; p.y1 = b.y1; return; } }
+    }
+    out.push(Object.assign({}, b));
+  });
+  return out;
 }
 function pcSdf(G, x, y, z) {                    // build 484: distance from a point (geometry space) to the shape's surface/solid; <= 0 inside
   if (G.kind === 'tor') return Math.hypot(Math.hypot(x, y) - G.R, z) - G.tube;
@@ -5603,20 +5713,48 @@ function pcTemplate(type) {                      // measured once per prop type 
   } catch (e) { res = null; }
   _pcCache[type] = res; return res;
 }
+/* build 613: measured parts (in a model's own frame) set down at x, z, turned yawDeg about y, scaled s, lifted py: the colliders */
+function pcPlace(tpl, x, z, yawDeg, s, py, prop) {
+  const a0 = (yawDeg || 0) * DEG, c0 = Math.cos(a0), s0 = Math.sin(a0), out = []; s = s || 1; py = py || 0;
+  (tpl || []).forEach((q) => {
+    const X = x + (q.x * c0 + q.z * s0) * s, Z = z + (-q.x * s0 + q.z * c0) * s, y0 = q.y0 * s + py, y1 = q.y1 * s + py, lo = y0 > 0.05 ? y0 : undefined;
+    const c = q.k === 'c' ? { t: 0, x: X, z: Z, r: q.r * s, h: y1, y0: lo } : (() => { const a = q.a + a0, hx = q.hx * s, hz = q.hz * s; return { t: 2, x: X, z: Z, hx, hz, c: Math.cos(a), s: Math.sin(a), br2: Math.pow(Math.hypot(hx, hz) + 0.3, 2), h: y1, y0: lo }; })();
+    if (prop) c.prop = true;
+    out.push(c);
+  });
+  return out;
+}
+/* build 613: the solid parts of a model laid out flat (dlFlatten entries: its invisible solid boxes in, its no-collision meshes out), measured once per key */
+const _pcEnt = {};
+function pcEntries(key, entries) {
+  if (key in _pcEnt) return _pcEnt[key];
+  let res = null;
+  try {
+    const f = [];
+    (entries || []).forEach((e) => { if (!e || e.nc || !e.geo || !e.mx) return; const q = { geometry: e.geo, material: e.mat, position: new THREE.Vector3(), quaternion: new THREE.Quaternion(), scale: new THREE.Vector3(1, 1, 1) };
+      e.mx.decompose(q.position, q.quaternion, q.scale); q.rotation = new THREE.Euler().setFromQuaternion(q.quaternion); f.push(q); });
+    const parts = pcBuild(f); if (parts.length) res = parts;
+  } catch (e) { res = null; }
+  return (_pcEnt[key] = res);
+}
+/* build 613: a map object built from meshes, standing where it stands in its map group (the group sits at the origin): its measured parts become colliders */
+function pcObject(obj) {
+  const f = [];
+  try {
+    let root = obj; for (let k = 0; k < 64 && root.parent; k++) root = root.parent; root.updateMatrixWorld(true);
+    obj.traverse((m) => { if (!m.isMesh || !m.geometry || (m.userData && m.userData.nc)) return;
+      const q = { geometry: m.geometry, material: m.material, position: new THREE.Vector3(), quaternion: new THREE.Quaternion(), scale: new THREE.Vector3(1, 1, 1) };
+      m.matrixWorld.decompose(q.position, q.quaternion, q.scale); q.rotation = new THREE.Euler().setFromQuaternion(q.quaternion); f.push(q); });
+    return pcBuild(f);
+  } catch (e) { return []; }
+}
+function pushSolid(obj) { const out = pcPlace(pcObject(obj), 0, 0, 0, 1, 0); out.forEach((c) => world.colliders.push(c)); return out; }
 function propColliders(p) {
   const T = PROP_TYPES[p.t], s = p.s || 1, out = [];
   if (T.nc) return out;                          // flat markers on the ground are never solid
   const tpl = pcTemplate(p.t);                   // real geometry: legs, poles, roofs and the gaps between them
   const py = Number(p.y) > 0 ? Number(p.y) : 0;  // build 581: an element lifted off the ground is solid where it is
-  if (tpl) {
-    const a0 = (p.yaw || 0) * DEG, c0 = Math.cos(a0), s0 = Math.sin(a0);
-    tpl.forEach((q) => {
-      const X = p.x + (q.x * c0 + q.z * s0) * s, Z = p.z + (-q.x * s0 + q.z * c0) * s, y0 = q.y0 * s + py, y1 = q.y1 * s + py, lo = y0 > 0.05 ? y0 : undefined;
-      if (q.k === 'c') out.push({ t: 0, x: X, z: Z, r: q.r * s, h: y1, y0: lo, prop: true });
-      else { const a = q.a + a0, hx = q.hx * s, hz = q.hz * s; out.push({ t: 2, x: X, z: Z, hx, hz, c: Math.cos(a), s: Math.sin(a), br2: Math.pow(Math.hypot(hx, hz) + 0.3, 2), h: y1, y0: lo, prop: true }); }
-    });
-    return out;
-  }
+  if (tpl) return pcPlace(tpl, p.x, p.z, p.yaw, s, py, true);
   if (PROP_OPEN[p.t]) {                         // open underneath: the legs are solid, the space between them is not
     const a0 = (p.yaw || 0) * DEG, c0 = Math.cos(a0), s0 = Math.sin(a0);
     PROP_OPEN[p.t](T).forEach((q) => out.push({ t: 0, x: p.x + (q.x * c0 + q.z * s0) * s, z: p.z + (-q.x * s0 + q.z * c0) * s, r: q.r * s, h: q.h * s, y0: q.y0 !== undefined ? q.y0 * s : undefined, prop: true }));
@@ -7658,6 +7796,8 @@ const _v3 = () => new THREE.Vector3(), _UP = new THREE.Vector3(0, 1, 0);
 function dmMatrix(x, y, z, yawRad, s) { return new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromAxisAngle(_UP, yawRad || 0), new THREE.Vector3(s, s, s)); }
 function dmColl(c) { delete c.prop; world.colliders.push(c); }
 function dmCollide(t, x, z, yawDeg, s, y) { propColliders({ t, x, z, yaw: yawDeg || 0, s: s || 1, y: y || 0 }).forEach(dmColl); }
+/* build 613: a street model that is not a prop (traffic light, hydrant, bin, stop sign, a city building) is solid where its own parts are */
+function dmSolidE(key, entries, x, z, yawRad, s, y) { const tpl = pcEntries(key, entries); if (tpl) pcPlace(tpl, x, z, (yawRad || 0) / DEG, s || 1, y || 0).forEach(dmColl); return !!tpl; }
 /* many copies of one library model: one InstancedMesh per part of the model */
 function dmInstance(g, entries, list) {
   if (!list.length) return;
@@ -7752,8 +7892,8 @@ if (typeof buildForest === 'function') {
         if (polyDist(x, z, gts) < 9) continue; let tc = false; for (const q of gts) if (Math.hypot(q.x - x, q.z - z) < 12) { tc = true; break; } if (tc) continue;
         const r = 1.0 + rnd() * 1.4; if (near(x, z, 4.5 + r)) continue; trees.push({ x, z, r, h: 45 + rnd() * 45 }); }
       const kinds = ['dmSpruce', 'dmPine', 'dmSpruce', 'dmPine', 'dmCypress'], byKind = {};
-      trees.forEach((t, i) => { const k = kinds[i % kinds.length], H = PROP_TYPES[k].h || 20; dlProto(k); (byKind[k] = byKind[k] || []).push({ x: t.x, z: t.z, yaw: rnd() * 6.28, s: t.h / (PROP_TYPES[k].h || H) });
-        world.colliders.push({ t: 0, x: t.x, z: t.z, r: t.r * 1.1, h: t.h }); });
+      trees.forEach((t, i) => { const k = kinds[i % kinds.length], H = PROP_TYPES[k].h || 20; dlProto(k); const q = { x: t.x, z: t.z, yaw: rnd() * 6.28, s: t.h / (PROP_TYPES[k].h || H) }; (byKind[k] = byKind[k] || []).push(q);
+        dmCollide(k, q.x, q.z, q.yaw / DEG, q.s); });   // build 613: solid as the tree itself - the trunk, then the branches as they widen (was a round of the base width all the way up)
       Object.keys(byKind).forEach((k) => dmInstance(g, dlProto(k), byKind[k]));
       const under = { dmBush: [], dmShrub: [], dmRockM: [], dmRockS: [] }, uk = Object.keys(under);   // undergrowth, off the racing line
       for (let i = 0, t2 = 0; i < 140 && t2 < 3000; t2++) { const ang = rnd() * Math.PI * 2, dist = 20 + rnd() * 220, x = cx + Math.cos(ang) * dist, z = cz + Math.sin(ang) * dist;
@@ -7777,12 +7917,12 @@ if (typeof buildCity === 'function') {
       for (let i = -4; i <= 6; i++) for (let j = -5; j <= 6; j++) {
         const x = i * PITCH, z = j * PITCH, h0 = 16 + rnd() * 34, k = kinds[Math.floor(rnd() * kinds.length)], floors = Math.max(4, Math.round(h0 / 3.2 / 2) * 2), yaw = [0, Math.PI / 2, Math.PI, -Math.PI / 2][Math.floor(rnd() * 4)];
         bk.entries(dmCityProto(k, floors, LOT, LOT), dmMatrix(x, 0, z, yaw, 1));
-        world.colliders.push({ t: 1, minx: x - LOT / 2, maxx: x + LOT / 2, minz: z - LOT / 2, maxz: z + LOT / 2, h: floors * 3.2 + 0.6 });
+        if (!dmSolidE('city' + k + floors + 'x' + LOT, dmCityProto(k, floors, LOT, LOT), x, z, yaw, 1, 0)) world.colliders.push({ t: 1, minx: x - LOT / 2, maxx: x + LOT / 2, minz: z - LOT / 2, maxz: z + LOT / 2, h: floors * 3.2 + 0.6 });   // build 613: its walls, cornice, roof works, fire escapes as they are
         const sw = new THREE.Mesh(new THREE.BoxGeometry(LOT + 4, 0.22, LOT + 4), walk); sw.position.set(x, 0.11, z); bk.add(sw.geometry, walk, (sw.updateMatrix(), sw.matrix));   // the sidewalk around the block
-        [[-1, -1], [1, 1]].forEach(([a, b]) => { if (rnd() < 0.6) bk.entries(F.light, dmMatrix(x + a * (LOT / 2 + 1.6), 0.22, z + b * (LOT / 2 + 1.6), a > 0 ? Math.PI : 0, 1)); });
-        if (rnd() < 0.5) bk.entries(F.hyd, dmMatrix(x + LOT / 2 + 1.5, 0.22, z - 3, 0, 1));
-        if (rnd() < 0.5) bk.entries(F.bin, dmMatrix(x - LOT / 2 - 1.5, 0.22, z + 3, 0, 1));
-        if (rnd() < 0.3) bk.entries(F.stop, dmMatrix(x - LOT / 2 - 1.4, 0.22, z - LOT / 2 - 1.4, 0, 1));
+        [[-1, -1], [1, 1]].forEach(([a, b]) => { if (rnd() < 0.6) { bk.entries(F.light, dmMatrix(x + a * (LOT / 2 + 1.6), 0.22, z + b * (LOT / 2 + 1.6), a > 0 ? Math.PI : 0, 1)); dmSolidE('light', F.light, x + a * (LOT / 2 + 1.6), z + b * (LOT / 2 + 1.6), a > 0 ? Math.PI : 0, 1, 0.22); } });   // build 613: the street furniture is solid
+        if (rnd() < 0.5) { bk.entries(F.hyd, dmMatrix(x + LOT / 2 + 1.5, 0.22, z - 3, 0, 1)); dmSolidE('hyd', F.hyd, x + LOT / 2 + 1.5, z - 3, 0, 1, 0.22); }
+        if (rnd() < 0.5) { bk.entries(F.bin, dmMatrix(x - LOT / 2 - 1.5, 0.22, z + 3, 0, 1)); dmSolidE('bin', F.bin, x - LOT / 2 - 1.5, z + 3, 0, 1, 0.22); }
+        if (rnd() < 0.3) { bk.entries(F.stop, dmMatrix(x - LOT / 2 - 1.4, 0.22, z - LOT / 2 - 1.4, 0, 1)); dmSolidE('stop', F.stop, x - LOT / 2 - 1.4, z - LOT / 2 - 1.4, 0, 1, 0.22); }
         if (rnd() < 0.55) lamps.push({ x: x + (LOT / 2 + 1.5) * (rnd() < 0.5 ? -1 : 1), y: 0.22, z: z + LOT * 0.25, yaw: rnd() < 0.5 ? 0 : Math.PI, s: 1 });
         if (rnd() < 0.35) trees.push({ x: x + (rnd() < 0.5 ? -1 : 1) * (LOT / 2 + 1.2), y: 0.22, z: z - LOT * 0.25, yaw: rnd() * 6, s: 0.5 });
       }
@@ -7792,11 +7932,11 @@ if (typeof buildCity === 'function') {
         paintAt(0.25, 4, sx, sz); paintAt(4, 0.25, i * PITCH, sz + PITCH / 2);
         if ((i + j) % 3 === 0) for (let k = -3; k <= 3; k++) paintAt(0.6, 3.2, sx + k * 1.15, sz - LOT / 2 + 1.8);
       }
-      const lampE = dlProto('dmLamp'); lamps.forEach((q) => { bk.entries(lampE, dmMatrix(q.x, q.y, q.z, q.yaw, 1)); world.colliders.push({ t: 0, x: q.x, z: q.z, r: 0.15, h: 7.2 }); });
-      dmInstance(g, dlProto('dmOak'), trees); trees.forEach((q) => world.colliders.push({ t: 0, x: q.x, z: q.z, r: 0.3, h: 4 }));
+      const lampE = dlProto('dmLamp'); lamps.forEach((q) => { bk.entries(lampE, dmMatrix(q.x, q.y, q.z, q.yaw, 1)); dmCollide('dmLamp', q.x, q.z, q.yaw / DEG, 1, q.y); });   // build 613: the pole, its arm and its lamp
+      dmInstance(g, dlProto('dmOak'), trees); trees.forEach((q) => dmCollide('dmOak', q.x, q.z, q.yaw / DEG, q.s, q.y));                  // build 613: the trunk and the crown (was a trunk only)
       bk.finish(g);
       const farMat = new THREE.MeshLambertMaterial({ color: 0x8a8f96, map: windowTexture() });   // the skyline far away stays simple
-      for (let k = 0; k < 34; k++) { const a = (k / 34) * Math.PI * 2, d = 380 + rnd() * 140, h = 70 + rnd() * 160, bd = cityBox(30 + rnd() * 30, h, 30 + rnd() * 30, farMat); bd.position.set(28 + Math.cos(a) * d, h / 2, 28 + Math.sin(a) * d); g.add(bd); }
+      for (let k = 0; k < 34; k++) { const a = (k / 34) * Math.PI * 2, d = 380 + rnd() * 140, h = 70 + rnd() * 160, bd = cityBox(30 + rnd() * 30, h, 30 + rnd() * 30, farMat); bd.position.set(28 + Math.cos(a) * d, h / 2, 28 + Math.sin(a) * d); g.add(bd); pushSolid(bd); }   // build 613: solid too
     } catch (e) { console.warn('[FPV maps] city', e); world.colliders = []; g = _bc(); }
     return g;
   };
@@ -7809,7 +7949,10 @@ if (typeof buildOpenMap === 'function') {
     if (base !== 'field') return g;
     try {
       const kinds = ['dmOak', 'dmLinden', 'dmMaple', 'dmPoplar', 'dmBirch', 'dmDome'], by = {}, rnd = mulberry(55);
-      g.children.slice().forEach((o, i) => { if (!o.isGroup || o.children.length !== 2) return; const k = kinds[i % kinds.length]; (by[k] = by[k] || []).push({ x: o.position.x, z: o.position.z, yaw: rnd() * 6, s: 1.1 + rnd() * 0.6 }); g.remove(o); });
+      const gone = new Set();
+      g.children.slice().forEach((o, i) => { if (!o.isGroup || o.children.length !== 2) return; const k = kinds[i % kinds.length], q = { x: o.position.x, z: o.position.z, yaw: rnd() * 6, s: 1.1 + rnd() * 0.6 }; (by[k] = by[k] || []).push(q); g.remove(o);
+        (o.userData.cols || []).forEach((c) => gone.add(c)); dlProto(k); dmCollide(k, q.x, q.z, q.yaw / DEG, q.s); });   // build 613: solid as the new tree
+      if (gone.size) world.colliders = world.colliders.filter((c) => !gone.has(c));
       Object.keys(by).forEach((k) => dmInstance(g, dlProto(k), by[k]));
     } catch (e) { console.warn('[FPV maps] field', e); }
     return g;
@@ -7820,17 +7963,19 @@ if (typeof NEW_BASES !== 'undefined') {
   const B = NEW_BASES;
   if (B.town) { const _tb = B.town.build; B.town.build = function () {         // town: demo trees and lamps, asphalt roads, traffic lights at the crossings, power poles
     const queue = [], _nt = nbTree, _np = nbPost;
-    nbTree = function (g, x, z, rnd, big) { const h = (big ? 9 : 6) + rnd() * 4; queue.push({ x, z, h, big }); world.colliders.push({ t: 0, x, z, r: 0.5, h: h * 0.45 }); world.colliders.push({ t: 0, x, z, r: h * 0.3, h: h * 0.95 }); };   // eslint-disable-line no-global-assign
-    const posts = []; nbPost = function (g, r, h, m, x, z) { posts.push({ x, z }); world.colliders.push({ t: 0, x, z, r, h }); };   // eslint-disable-line no-global-assign
+    nbTree = function (g, x, z, rnd, big) { const h = (big ? 9 : 6) + rnd() * 4; queue.push({ x, z, h, big }); };   // eslint-disable-line no-global-assign
+    const posts = []; nbPost = function (g, r, h, m, x, z) { posts.push({ x, z, r, h }); };   // eslint-disable-line no-global-assign
+    /* build 613: each tree and lamp is solid as the model drawn there (the trees were a trunk plus a crown-wide round from the ground: the drone stopped metres away) */
     let g; try { g = _tb.call(this); } finally { nbTree = _nt; nbPost = _np; }   // eslint-disable-line no-global-assign
     try {
       const rnd = mulberry(7002), kinds = ['dmOak', 'dmLinden', 'dmMaple', 'dmBirch', 'dmAutumn'], by = {};
-      queue.forEach((q, i) => { const k = q.big ? kinds[i % kinds.length] : (i % 2 ? 'dmMaple' : 'dmColumnar'), H = (dlProto(k), PROP_TYPES[k].h); (by[k] = by[k] || []).push({ x: q.x, z: q.z, yaw: rnd() * 6, s: q.h / H }); });
+      queue.forEach((q, i) => { const k = q.big ? kinds[i % kinds.length] : (i % 2 ? 'dmMaple' : 'dmColumnar'), H = (dlProto(k), PROP_TYPES[k].h), e = { x: q.x, z: q.z, yaw: rnd() * 6, s: q.h / H }; (by[k] = by[k] || []).push(e); dmCollide(k, e.x, e.z, e.yaw / DEG, e.s); });
       Object.keys(by).forEach((k) => dmInstance(g, dlProto(k), by[k]));
       dmInstance(g, dlProto('dmLamp'), posts.map((p) => ({ x: p.x, z: p.z, yaw: p.x > 0 ? Math.PI : 0, s: 0.86 })));
+      posts.forEach((p) => dmCollide('dmLamp', p.x, p.z, (p.x > 0 ? Math.PI : 0) / DEG, 0.86));
       g.traverse((o) => { if (o.isMesh && o.geometry && o.geometry.type === 'PlaneGeometry' && o.material && o.material.color && o.material.color.getHex() === 0x3a3d42) { const p = o.geometry.parameters; o.material = new THREE.MeshLambertMaterial({ map: dmAsphalt(p.width / 8, p.height / 8) }); } });
       const F = dmFurniture(), bk = dmBaker();
-      for (let z = 20; z > -700; z -= 110) [[-1, 1], [1, -1]].forEach(([a, b]) => { const x = a * 9.6, zz = z + b * 5.6; bk.entries(F.light, dmMatrix(x, 0, zz, a > 0 ? Math.PI : 0, 1)); world.colliders.push({ t: 0, x, z: zz, r: 0.15, h: 5.5 }); });
+      for (let z = 20; z > -700; z -= 110) [[-1, 1], [1, -1]].forEach(([a, b]) => { const x = a * 9.6, zz = z + b * 5.6; bk.entries(F.light, dmMatrix(x, 0, zz, a > 0 ? Math.PI : 0, 1)); if (!dmSolidE('light', F.light, x, zz, a > 0 ? Math.PI : 0, 1, 0)) world.colliders.push({ t: 0, x, z: zz, r: 0.15, h: 5.5 }); });   // build 613: the pole, the arm and the lights
       for (let z = -12; z > -700; z -= 55) [-1, 1].forEach((s) => { const x = s * 14.5; dmPut(bk, 'dmPoleW', x, z, 90, 1); });
       bk.finish(g);
     } catch (e) { console.warn('[FPV maps] town', e); }
@@ -9035,11 +9180,29 @@ function propEffects() {
 function batterySag() { return 0.85 + 0.15 * Math.min(1, battery / 0.25); }
 
 /* ---------- collisions with trees / buildings / hangar walls ---------- */
+/* build 613: the map objects are now measured from their own shapes (a tree is a trunk and a crown of stacked rounds, a roof is stacked
+   boxes), so there are many more colliders: they are sorted once into a grid over the ground (16 m cells, the drone's reach around each
+   one included) and each physics step tests only those in the drone's cell. A round that starts above the floor (a crown, a lamp head)
+   is now solid from below and from above too: the drone is pushed out the shortest way, as on the boxes. */
+const CGRID = { arr: null, n: -1, cell: 16, m: new Map(), all: [], none: [] };
+function cgridBuild(cs) {
+  const G = CGRID, S = G.cell, pad = 0.6; G.arr = cs; G.n = cs.length; G.m.clear(); G.all = [];
+  for (let i = 0; i < cs.length; i++) {
+    const c = cs[i], e = c.t === 0 ? c.r : c.t === 2 ? Math.sqrt(c.br2) : 0;
+    const f = c.t === 1 ? [c.minx, c.maxx, c.minz, c.maxz] : [c.x - e, c.x + e, c.z - e, c.z + e];
+    if (!f.every((v) => isFinite(v))) { G.all.push(i); continue; }
+    const i0 = Math.floor((f[0] - pad) / S), i1 = Math.floor((f[1] + pad) / S), j0 = Math.floor((f[2] - pad) / S), j1 = Math.floor((f[3] + pad) / S);
+    if ((i1 - i0 + 1) * (j1 - j0 + 1) > 400) { G.all.push(i); continue; }                // a very big one is always tested
+    for (let a = i0; a <= i1; a++) for (let b = j0; b <= j1; b++) { const k = a * 100003 + b; let L = G.m.get(k); if (!L) G.m.set(k, (L = [])); L.push(i); }
+  }
+}
 function collideWorld() {
   const R = 0.13, pos = drone.pos, vel = drone.vel;
   const cs = world.colliders;
-  for (let i = 0; i < cs.length; i++) {
-    const c = cs[i];
+  if (cs !== CGRID.arr || cs.length !== CGRID.n) cgridBuild(cs);
+  const near = CGRID.m.get(Math.floor(pos.x / CGRID.cell) * 100003 + Math.floor(pos.z / CGRID.cell)) || CGRID.none, big = CGRID.all, nn = near.length;
+  for (let q = 0; q < nn + big.length; q++) {
+    const c = cs[q < nn ? near[q] : big[q - nn]];
     if (pos.y > c.h + R) continue;
     if (c.y0 !== undefined && pos.y < c.y0 - R) continue;                // a slab that starts above the floor: the drone can fly under it
     if (c.t === 0) {
@@ -9047,9 +9210,14 @@ function collideWorld() {
       const d2 = dx * dx + dz * dz;
       if (d2 >= rr * rr) continue;
       const d = Math.sqrt(d2) || 1e-4, nx = dx / d, nz = dz / d;
-      pos.x = c.x + nx * rr; pos.z = c.z + nz * rr;
-      const vn = vel.x * nx + vel.z * nz;
-      if (vn < 0) { vel.x -= 1.3 * vn * nx; vel.z -= 1.3 * vn * nz; impact(-vn, nx, 0, nz); }
+      const pt = (c.h + R) - pos.y, pb = c.y0 !== undefined ? pos.y - (c.y0 - R) : 1e9, m = Math.min(rr - d, pt, pb);
+      if (m === pt) { pos.y = c.h + R; if (vel.y < 0) { impact(-vel.y, 0, 1, 0); vel.y *= -0.2; } vel.x *= 0.92; vel.z *= 0.92; }        // on top of it
+      else if (m === pb) { pos.y = c.y0 - R; if (vel.y > 0) { impact(vel.y, 0, -1, 0); vel.y *= -0.2; } vel.x *= 0.92; vel.z *= 0.92; }   // under it
+      else {
+        pos.x = c.x + nx * rr; pos.z = c.z + nz * rr;
+        const vn = vel.x * nx + vel.z * nz;
+        if (vn < 0) { vel.x -= 1.3 * vn * nx; vel.z -= 1.3 * vn * nz; impact(-vn, nx, 0, nz); }
+      }
       drone.w.multiplyScalar(0.85);
     } else if (c.t === 2) {                                                  // box turned about y (props measured from their real shape)
       const dx = pos.x - c.x, dz = pos.z - c.z;
@@ -18870,12 +19038,13 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
    The blade outlines, hubs and colours are the 3D model's own (PROP_PF / propBladeGeo / bladeGeo in q6bn.js), scaled to the real size.
    Build 600 (the user's calls after flying it): the open frames' props reach half as far into the picture (vk: their size in the picture,
    0.4 of the real prop - half the length on 16:9 and 2:1 screens); the spin is smooth instead of the 60 fps strobe; a black prop stays black.
+   Build 613 (his call): the 5" racer's props reach further into the picture again - 0.7 of the real prop.
    'dig' (digital camera): the blades turn smoothly at a visible pace that rises with the throttle, a smooth fading blur trail behind each one,
    a mild rolling-shutter bend and a faint disc. 'blur' shows it the way the eye sees it: a see-through disc in the prop colour.
    ============================================================ */
 const FPVP_RIG = {
   fpv5:   { kind: 'open', vk: 0.4, c: [0.0795, -0.0215], py: 0.011, R: 0.0648, Rm: 0.62, pf: 'p5c', hub: [0.055, 0.065, 0.04], pk: ['p', 'p1'], pd: 0xff8a1a, rpm: [3500, 27000] },
-  race5:  { kind: 'open', vk: 0.4, c: [0.0742, -0.028], py: 0.005, R: 0.0648, Rm: 0.6, pf: 'p5r', hub: [0.055, 0.065, 0.04], pk: ['p', 'p1'], pd: 0x2f8fd0, rpm: [4000, 31000] },
+  race5:  { kind: 'open', vk: 0.7, c: [0.0742, -0.028], py: 0.005, R: 0.0648, Rm: 0.6, pf: 'p5r', hub: [0.055, 0.065, 0.04], pk: ['p', 'p1'], pd: 0x2f8fd0, rpm: [4000, 31000] },
   fpv10:  { kind: 'open', vk: 0.4, c: [0.1485, -0.0535], py: 0.012, R: 0.127, Rm: 0.84, pf: 'p10', hub: [0.055, 0.065, 0.04], pk: ['p', 'p1'], pd: 0xff8a1a, rpm: [1800, 12500] },
   fpv10w: { kind: 'open', vk: 0.4, c: [0.1485, -0.0535], py: 0.012, R: 0.127, Rm: 0.84, pf: 'p10', hub: [0.055, 0.065, 0.04], pk: ['p', 'p1'], pd: 0xff8a1a, rpm: [2000, 13500] },
   cine25: { kind: 'cine', c: [0.0382, 0.0018], py: -0.022, R: 0.0315, Rm: 0.313, bw: [0.13, 0.32], hub: [0.04, 0.046, 0.04], duct: [0.0335, 0.0347, -0.026, -0.010], pk: ['p2'], pd: 0xf2f5f8, dk: ['p1'], dd: 0x4a4846, rpm: [6000, 36000] },
@@ -18943,6 +19112,7 @@ function fpvpRS(mat, U) {                                        // rolling shut
   };
   mat.customProgramCacheKey = () => 'fpvpRS1';
 }
+const FPVP_NOPROPS = ['cine25', 'whoop'];                       // build 613: these show their ducts (and the whoop its motors) under the lens, without the props
 function fpvpBuild(id, DC) {
   fpvpInit();
   const S = FPVP, d = FPVP_RIG[id] || FPVP_RIG.fpv5;
@@ -18959,6 +19129,7 @@ function fpvpBuild(id, DC) {
     else { geo = bladeGeo(d.Rm, d.bw[0], d.bw[1]); if (flip) geo.scale(1, 1, -1); }
     geo.scale(g, g, g); return G(geo);
   };
+  if (FPVP_NOPROPS.indexOf(id) < 0) {
   const bgCCW = blade(false), bgCW = blade(true);
   const hubGeo = G(new THREE.CylinderGeometry(d.hub[0] * g, d.hub[1] * g, d.hub[2] * g, 20));
   const discGeo = G(new THREE.RingGeometry(d.hub[1] * g * 1.02, Rv, 72, 1)); discGeo.rotateX(-Math.PI / 2);
@@ -18984,6 +19155,7 @@ function fpvpBuild(id, DC) {
     const disc = new THREE.Mesh(discGeo, mD); disc.renderOrder = -1; pg.add(disc);
     S.props.push({ pg, disc, dir, U, mB, mW, mD, sw, nb, pk, ang: sx * 1.3, k: 1 + sx * 0.011 });
   });
+  }
   if (d.duct) {
     const dv = fpvpPick(DC, d.dk, d.dd), dc = new THREE.Color(dv), dk = (k) => new THREE.Color(dv).multiplyScalar(k), cine = d.kind === 'cine';
     const ri = d.duct[0], ro = d.duct[1], y0 = d.duct[2], y1 = d.duct[3], t = ro - ri, rm = (ri + ro) / 2;
@@ -19048,12 +19220,11 @@ function fpvpDraw(renderer, cam, bodyQ, L) {                     // after the wo
 }
 /* in the game: only the player's own FPV picture in flight (not the editor, the menus, the spectator or the ball's chase view, not a fun character -
    they have no props), and only while "פרופלורים בתמונה" is on in the drone setup page. The rig follows the drone and its colours (checked twice a second).
-   Build 612 (the user's call after flying them): the 2.5" and the 65 mm whoop show none of their props or ducts in the FPV picture - with them
-   there it looked as if he sat on the drone. Their rigs above stay, unused. */
-const FPVP_NONE = ['cine25', 'whoop'];
+   Build 612 took the 2.5" and the 65 mm whoop's props and ducts out of the picture; build 613 (his call: it should look as if he sits on the
+   drone and sees it) brings their ducts back and leaves only the props out (FPVP_NOPROPS in fpvpBuild). */
 function fpvpOn() {
   const bl = typeof currentStage !== 'undefined' && currentStage && currentStage.ball;
-  return activeCam === fpvCam && !inMenu && !editorMode && !(typeof NXH !== 'undefined' && NXH.spec) && !(bl && bl.view === 'chase') && !!FPVP_RIG[settings.preset] && FPVP_NONE.indexOf(settings.preset) < 0 && !(typeof DSU !== 'undefined' && DSU.st.props === false);
+  return activeCam === fpvCam && !inMenu && !editorMode && !(typeof NXH !== 'undefined' && NXH.spec) && !(bl && bl.view === 'chase') && !!FPVP_RIG[settings.preset] && !(typeof DSU !== 'undefined' && DSU.st.props === false);
 }
 function fpvpFrame(dt) {
   if (!fpvpOn()) return;
