@@ -2191,7 +2191,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 614</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 615</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -2810,12 +2810,12 @@ function duck() { const g = new THREE.Group();
   g.userData.props = props(g, 1.25, 1.12); g.scale.setScalar(0.85); return g; }
 /* 4. a flying saucer with blinking lights */
 function ufo() { const g = new THREE.Group(), met = M(0xb8c0c8, { metalness: 0.8, roughness: 0.25 });
-  const d = add(g, new THREE.SphereGeometry(0.8, 32, 12), met, 0, 0, 0); d.scale.y = 0.22;
-  add(g, new THREE.SphereGeometry(0.36, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2), M(0x7fffd4, { transparent: true, opacity: 0.6, metalness: 0.1, roughness: 0.05 }), 0, 0.12, 0);
-  const alien = add(g, new THREE.SphereGeometry(0.13, 14, 10), M(0x7be05a), 0, 0.22, 0);
-  [-1, 1].forEach((s) => { const e = add(g, new THREE.SphereGeometry(0.04, 12, 8), M(0x111111), s * 0.05, 0.25, -0.12); e.scale.set(0.8, 1.3, 0.6); });   // the alien's eyes, on its face (they were sunk inside its head)
-  const rim = add(g, new THREE.TorusGeometry(0.8, 0.045, 10, 48), M(0x8a929c, { metalness: 0.85, roughness: 0.3 }), 0, 0, 0); rim.rotation.x = Math.PI / 2;   // the saucer's rim
-  const lights = []; for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; lights.push(add(g, new THREE.SphereGeometry(0.05, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffe14a }), Math.cos(a) * 0.84, 0, Math.sin(a) * 0.84)); }   // on the rim (they were hidden inside the saucer)
+  const d = add(g, new THREE.SphereGeometry(0.8, 32, 12), met, 0, 0, 0); d.scale.y = 0.22; d.userData.part = 'hull';
+  add(g, new THREE.SphereGeometry(0.36, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2), M(0x7fffd4, { transparent: true, opacity: 0.6, metalness: 0.1, roughness: 0.05 }), 0, 0.12, 0).userData.part = 'dome';   // build 615: parts named for the ride view (g36fpv.js)
+  const alien = add(g, new THREE.SphereGeometry(0.13, 14, 10), M(0x7be05a), 0, 0.22, 0); alien.userData.part = 'alien';
+  [-1, 1].forEach((s) => { const e = add(g, new THREE.SphereGeometry(0.04, 12, 8), M(0x111111), s * 0.05, 0.25, -0.12); e.scale.set(0.8, 1.3, 0.6); e.userData.part = 'alien'; });   // the alien's eyes, on its face (they were sunk inside its head)
+  const rim = add(g, new THREE.TorusGeometry(0.8, 0.045, 10, 48), M(0x8a929c, { metalness: 0.85, roughness: 0.3 }), 0, 0, 0); rim.rotation.x = Math.PI / 2; rim.userData.part = 'rim';   // the saucer's rim
+  const lights = []; for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; lights.push(add(g, new THREE.SphereGeometry(0.05, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffe14a }), Math.cos(a) * 0.84, 0, Math.sin(a) * 0.84)); lights[i].userData.part = 'light'; }   // on the rim (they were hidden inside the saucer)
   g.userData.anim = (t) => lights.forEach((l, i) => l.material.color.setHex(((Math.floor(t * 6) + i) % 3) ? 0x555533 : 0xffe14a));
   g.userData.props = props(g, 1.15, 0.36, 0xb8ffb0); return g; }
 /* 5. a flying sofa: soft rounded parts like a real couch - a base, two seat cushions and two back cushions, rolled arms, short wooden legs */
@@ -2951,7 +2951,7 @@ function jet() { const g = new THREE.Group();
     hole: new THREE.MeshBasicMaterial({ color: 0x07080a, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
     dark: new THREE.MeshStandardMaterial({ color: 0x33373d, roughness: 0.6, metalness: 0.5, side: THREE.DoubleSide }) };
   JETP.build().forEach((pa) => { let geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute([].concat.apply([], pa.P), 3)); geo.setIndex([].concat.apply([], pa.I));
-    if (!pa.smooth) geo = geo.toNonIndexed(); geo.computeVertexNormals(); g.add(new THREE.Mesh(geo, mats[pa.m])); });
+    if (!pa.smooth) geo = geo.toNonIndexed(); geo.computeVertexNormals(); const me = new THREE.Mesh(geo, mats[pa.m]); me.userData.part = pa.m; g.add(me); });   // build 615: named (the canopy is 'glass') for the ride view
   /* the exhaust glow */
   const fl = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.45, 18, 1, true), new THREE.MeshBasicMaterial({ color: 0xff8a2a, transparent: true, opacity: 0.75, side: THREE.DoubleSide })); fl.position.set(0, 0, 1.42); fl.rotation.x = Math.PI / 2; g.add(fl);
   const core = new THREE.Mesh(new THREE.CircleGeometry(0.09, 22), new THREE.MeshBasicMaterial({ color: 0xffd27a })); core.position.set(0, 0, 1.12); g.add(core);
@@ -11170,9 +11170,16 @@ const DRONE_INFO = {
   }
 };
 const DRONE_IDS = ['fpv5', 'race5', 'fpv10', 'fpv10w', 'cine25', 'whoop'];   // build 486: the 2.5" sits between the 10" and the 65 mm whoop
+const FUN_DESC = {                                            // build 615: each character says what its FPV ride view shows
+  fun_duck: 'טס בדיוק כמו רחפן פריסטייל 5 אינץ\'. במבט FPV אתה יושב על הראש של הברווז, והמקור הכתום מוביל אותך קדימה.',
+  fun_ufo: 'טס בדיוק כמו רחפן פריסטייל 5 אינץ\'. במבט FPV אתה בתוך החללית, מול לוח שעונים שמקיף אותך, עם מכ"ם חי והולוגרמה.',
+  fun_sofa: 'טס בדיוק כמו רחפן פריסטייל 5 אינץ\'. במבט FPV אתה יושב על הספה, בין הכריות והמשענות, וטס ככה בין השערים.',
+  fun_pizza: 'טס בדיוק כמו רחפן פריסטייל 5 אינץ\'. במבט FPV אתה יושב על הקראסט ורואה את כל הפרוסה, עם הפפרוני, עד הקצה.',
+  fun_jet: 'טס בדיוק כמו רחפן פריסטייל 5 אינץ\'. במבט FPV אתה בתא הטייס של מטוס קרב, עם HUD חי, מסכים ושעונים שמגיבים לטיסה.'
+};
 FUN_DRONES.forEach((d) => {                                   // build 501: the fun drones fly like the 5" freestyle, so they show its numbers
   const b = DRONE_INFO.fpv5;
-  DRONE_INFO[d.id] = { title: d.n, en: d.en, mass: b.mass, fun: true, desc: 'נראה כמו ' + d.n + ', אבל טס בדיוק כמו רחפן פריסטייל 5 אינץ\': אותה פיזיקה, אותו דחף ואותו צליל מנועים. בלי פרופלורים.', bars: b.bars, icon: '' };
+  DRONE_INFO[d.id] = { title: d.n, en: d.en, mass: b.mass, fun: true, desc: FUN_DESC[d.id] || ('נראה כמו ' + d.n + ', אבל טס בדיוק כמו רחפן פריסטייל 5 אינץ\': אותה פיזיקה, אותו דחף ואותו צליל מנועים. בלי פרופלורים.'), bars: b.bars, icon: '' };
 });
 const droneUsable = (id) => !!DRONE_INFO[id] && NXH.droneOk(id) && (DRONE_IDS.indexOf(id) >= 0 || isFunDrone(id));   // build 501: a fun drone is a valid choice too
 /* 3D rotating drone viewers (one shared WebGL renderer, copied into each card canvas) */
@@ -13044,7 +13051,7 @@ function frame(now) {
     } else gs.textContent = 'לא זוהה שלט. חבר שלט USB והזז סטיק.';
     if (inMenu) updateInput(0); // keep gamepad polling live while configuring
   }
-  if (!whoActive()) { gfxFrame(dt); if (!(typeof VID !== 'undefined' && VID.play)) { renderer.render(scene, activeCam); fpvpFrame(dt); } }      // during the stage video the scene is drawn into the player's window instead       // the sign-in page covers the whole screen: no need to draw the simulator behind it
+  if (!whoActive()) { gfxFrame(dt); fpvrLens(); if (!(typeof VID !== 'undefined' && VID.play)) { renderer.render(scene, activeCam); fpvpFrame(dt); } }      // during the stage video the scene is drawn into the player's window instead       // the sign-in page covers the whole screen: no need to draw the simulator behind it
 }
 
 /* ============================================================
@@ -19199,11 +19206,15 @@ function fpvpTick(dt, thr, armed) {                              // the props' s
     P.U.value = dig && on ? P.dir * (0.25 + 0.55 * f) : 0;      // a mild rolling-shutter bend that grows with the speed
   });
 }
-function fpvpDraw(renderer, cam, bodyQ, L) {                     // after the world: the rig at the lens, turned with the drone's body (the camera's tilt is in cam)
-  const S = FPVP; if (!S.root) return;
-  S.root.position.copy(cam.position); S.root.quaternion.copy(bodyQ); S.root.updateMatrixWorld(true);
+function fpvpDraw(renderer, cam, bodyQ, L, ride) {               // after the world: the rig at the lens, turned with the drone's body (the camera's tilt is in cam)
+  const S = FPVP, RG = FPVR.grp; if (!(ride ? RG : S.root)) return;   // build 615: ride - a fun character's ride view instead, fixed to the camera like a cockpit
+  if (S.root) { S.root.visible = !ride; if (!ride) { S.root.position.copy(cam.position); S.root.quaternion.copy(bodyQ); S.root.updateMatrixWorld(true); } }
+  if (RG) { RG.visible = !!ride; if (ride) { RG.position.copy(cam.position); RG.quaternion.copy(cam.quaternion); RG.updateMatrixWorld(true); } }
   const oc = S.cam;
-  if (oc.fov !== cam.fov || oc.aspect !== cam.aspect) { oc.fov = cam.fov; oc.aspect = cam.aspect; oc.updateProjectionMatrix(); }
+  const vw = cam.view && cam.view.enabled ? cam.view : null, vk = vw ? [vw.offsetX, vw.offsetY, vw.width, vw.height].join() : '';   // build 615: the same close-up as the lens (the UFO's and the jet's cockpits)
+  if (oc.fov !== cam.fov || oc.aspect !== cam.aspect || oc.userData.vk !== vk) { oc.fov = cam.fov; oc.aspect = cam.aspect; oc.userData.vk = vk;
+    if (vw && typeof oc.setViewOffset === 'function') oc.setViewOffset(vw.fullWidth, vw.fullHeight, vw.offsetX, vw.offsetY, vw.width, vw.height); else if (typeof oc.clearViewOffset === 'function') oc.clearViewOffset();
+    oc.updateProjectionMatrix(); }
   oc.position.copy(cam.position); oc.quaternion.copy(cam.quaternion); oc.updateMatrixWorld(true);
   if (L) {                                                       // the same light as the world
     if (L.hemi) { S.hemi.color.copy(L.hemi.color); S.hemi.groundColor.copy(L.hemi.groundColor); S.hemi.intensity = L.hemi.intensity; }
@@ -19215,6 +19226,466 @@ function fpvpDraw(renderer, cam, bodyQ, L) {                     // after the wo
   renderer.render(S.scene, oc);
   renderer.autoClear = ac;
 }
+/* ============================================================
+   THE FUN CHARACTERS' RIDE VIEW (build 615, the user's call): in the FPV picture you sit on the character you picked - on the rubber
+   duck's head with its beak in front of you, inside the UFO's glass dome at the alien's console, on the sofa between its arms, on the
+   pizza slice's crust looking down to its point, in the fighter jet's cockpit behind its HUD.
+   ------------------------------------------------------------
+   The character's own model (a copy of the one on its card: its shapes and colours are shared and never thrown away here), drawn in the
+   same second pass as the props. It is fixed to the camera like a cockpit: the rider's eye (eye, in the model's own units) sits at the
+   lens, looking down at it by pitch degrees, whatever the camera's tilt. A few parts are seen from inside (the UFO's dome, the jet's
+   canopy: faint glass) and some are added inside (the alien's console, the jet's panel and HUD) - those are this view's own.
+   ============================================================ */
+const FPVR_POSE = {
+  fun_duck:  { eye: [0, 1.42, -0.46], pitch: -22 },             // on top of its head: the head under you, the beak ahead, its eyes at the sides
+  fun_ufo:   { eye: [0, 0.38, 0.03], pitch: -3, zoom: 1.74, shift: 0.21 },   // in the alien's seat, inside the dome: the console all round below, the saucer's rim beyond it; seen in close-up
+  fun_sofa:  { eye: [0, 0.8, 0.12], pitch: -16 },               // sitting on it: the seat cushions in front, the rolled arms at both sides
+  fun_pizza: { eye: [0, 0.4, 0.62], pitch: -14 },               // on the crust: the cheese and the pepperoni run down to the point
+  fun_jet:   { eye: [0, 0.182, -0.62], pitch: 0, zoom: 1.72, shift: 0.13 }    // in the cockpit (its own cockpit, built round the lens), seen in close-up
+};
+const FPVR = { id: '', grp: null, own: [], anim: null, t: 0, fail: '' };
+function fpvrTex(w, h, draw) {                                   // a small picture drawn once (screens, the HUD); blank where there is no 2D canvas
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  try { const g = cv.getContext('2d'); if (g) draw(g, w, h); } catch (e) { /* stays blank */ }
+  return new THREE.CanvasTexture(cv);
+}
+/* FPVR ART START - the pictures of the ride views' cockpits, drawn on 2D canvases (no 3D here) */
+function fpvrGlyph(g, x, y, s, k) {                              // one of the aliens' letters: a few strokes picked by the bits of k
+  g.beginPath();
+  if (k & 1) { g.moveTo(x, y - s); g.lineTo(x, y + s); }
+  if (k & 2) { g.moveTo(x + s * 0.6, y - s * 0.45); g.arc(x, y - s * 0.45, s * 0.6, 0, Math.PI); }
+  if (k & 4) { g.moveTo(x - s * 0.7, y + s * 0.15); g.lineTo(x + s * 0.7, y + s * 0.15); }
+  if (k & 8) { g.moveTo(x + s * 0.42, y + s * 0.55); g.arc(x, y + s * 0.55, s * 0.42, 0, Math.PI * 2); }
+  if (k & 16) { g.moveTo(x - s * 0.6, y - s); g.lineTo(x + s * 0.6, y + s * 0.2); }
+  if (!(k & 31)) { g.moveTo(x - s * 0.5, y); g.lineTo(x + s * 0.5, y); }
+  g.stroke();
+  if (k & 32) { g.beginPath(); g.arc(x + s * 0.75, y - s * 0.85, s * 0.17, 0, Math.PI * 2); g.fill(); }
+}
+function fpvrGlyphs(g, x, y, s, n, seed) { for (let i = 0; i < n; i++) fpvrGlyph(g, x + i * s * 2.1, y, s, ((seed + i) * 37 + 11) % 63 + 1); }
+function fpvrRR(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function fpvrScrew(g, x, y, r) { g.fillStyle = '#5c646c'; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); g.strokeStyle = '#2a2f34'; g.lineWidth = Math.max(1, r * 0.35); g.beginPath(); g.moveTo(x - r * 0.6, y - r * 0.6); g.lineTo(x + r * 0.6, y + r * 0.6); g.stroke(); }
+
+/* ---------- the UFO ---------- */
+function fpvrHullArt(g, w, h) {                                  // the saucer's skin, on its sphere's map: seams running out from the dome, rings round it, rivets
+  g.fillStyle = '#bcc4cc'; g.fillRect(0, 0, w, h);
+  const N = 24;
+  for (let i = 0; i < N; i++) { g.fillStyle = i % 2 ? 'rgba(20,30,40,0.07)' : 'rgba(255,255,255,0.07)'; g.fillRect(i * w / N, h * 0.15, w / N, h * 0.35); }
+  g.fillStyle = 'rgba(30,40,50,0.10)'; g.fillRect(0, h * 0.28, w, h * 0.12);
+  g.strokeStyle = '#6a747e'; g.lineWidth = 2;
+  for (let i = 0; i < N; i++) { const x = i * w / N; g.beginPath(); g.moveTo(x, h * 0.15); g.lineTo(x, h * 0.5); g.stroke(); }
+  [0.15, 0.28, 0.40, 0.47].forEach((f) => { g.beginPath(); g.moveTo(0, h * f); g.lineTo(w, h * f); g.stroke(); });
+  g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 1;
+  [0.15, 0.28, 0.40, 0.47].forEach((f) => { g.beginPath(); g.moveTo(0, h * f + 2); g.lineTo(w, h * f + 2); g.stroke(); });
+  g.fillStyle = '#7f8993';
+  [0.15, 0.28, 0.40].forEach((f) => { for (let i = 0; i < 128; i++) { g.beginPath(); g.arc((i + 0.5) * w / 128, h * f + 6, 1.7, 0, Math.PI * 2); g.fill(); } });
+  for (let i = 0; i < N; i += 3) { g.fillStyle = '#9aa3ac'; fpvrRR(g, i * w / N + 10, h * 0.31, 26, 14, 3); g.fill(); }   // small hatches
+  g.fillStyle = '#5d666f'; g.fillRect(0, h * 0.5, w, h * 0.5);
+}
+function fpvrFloorArt(g, w, h) {                                 // a grating floor under the console
+  g.fillStyle = '#1c2227'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#3a434b'; g.lineWidth = 3;
+  for (let i = 0; i <= w; i += 16) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, h); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(w, i); g.stroke(); }
+  g.strokeStyle = 'rgba(92,255,214,0.5)'; g.lineWidth = 2; g.beginPath(); g.arc(w / 2, h / 2, w * 0.46, 0, Math.PI * 2); g.stroke();
+}
+/* the console round you, its front half laid flat: x 0 is its far left, x w its far right, the middle is straight ahead; y 0 its upper (outer)
+   edge, y h its lower edge near you. Dials, button blocks, sliders and glyph readouts all round; the two live screens are set in at +-24 deg. */
+function fpvrRingArt(g, w, h) {
+  const deg = w / 180, X = (d) => w / 2 + d * deg;
+  const grd = g.createLinearGradient(0, 0, 0, h); grd.addColorStop(0, '#39424a'); grd.addColorStop(0.5, '#2c343b'); grd.addColorStop(1, '#232a30'); g.fillStyle = grd; g.fillRect(0, 0, w, h);
+  // the plates: a seam every 15 degrees, a lit bevel along each
+  for (let d = -90; d <= 90; d += 15) { const x = X(d); g.fillStyle = '#1a1f24'; g.fillRect(x - 2, 0, 3, h); g.fillStyle = 'rgba(255,255,255,0.10)'; g.fillRect(x + 1, 0, 1, h); }
+  g.fillStyle = '#5cffd6'; g.fillRect(0, 0, w, 4); g.fillStyle = 'rgba(92,255,214,0.25)'; g.fillRect(0, 4, w, 6);   // the glowing outer edge
+  g.fillStyle = '#151a1e'; g.fillRect(0, h - 10, w, 10);
+  for (let d = -90; d < 90; d += 15) { [[3, 18], [12, 18], [3, h - 20], [12, h - 20]].forEach((q) => fpvrScrew(g, X(d) + q[0] * deg * 0.95, q[1], 3.5)); }
+  const dial = (cx, cy, r, val, col, seed) => {                  // an alien gauge: a dark face, a coloured arc track, ticks, glyph numerals, an amber needle
+    g.fillStyle = '#0c1214'; g.beginPath(); g.arc(cx, cy, r + 6, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#5a646d'; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, r + 6, 0, Math.PI * 2); g.stroke();
+    const a0 = Math.PI * 0.75, a1 = Math.PI * 2.25;
+    g.strokeStyle = 'rgba(92,255,214,0.18)'; g.lineWidth = 7; g.beginPath(); g.arc(cx, cy, r - 6, a0, a1); g.stroke();
+    g.strokeStyle = col; g.lineWidth = 7; g.beginPath(); g.arc(cx, cy, r - 6, a0, a0 + (a1 - a0) * val); g.stroke();
+    g.strokeStyle = '#cfe9e2'; g.lineWidth = 2;
+    for (let k = 0; k <= 10; k++) { const a = a0 + (a1 - a0) * k / 10, r0 = k % 5 ? r - 16 : r - 20; g.beginPath(); g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); g.lineTo(cx + Math.cos(a) * (r - 11), cy + Math.sin(a) * (r - 11)); g.stroke(); }
+    g.strokeStyle = '#9ff7e2'; g.fillStyle = '#9ff7e2'; g.lineWidth = 1.6; fpvrGlyphs(g, cx - 9, cy + r * 0.42, 4, 2, seed);
+    const a = a0 + (a1 - a0) * val; g.strokeStyle = '#ffc23d'; g.lineWidth = 4; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * (r - 14), cy + Math.sin(a) * (r - 14)); g.stroke();
+    g.fillStyle = '#ffc23d'; g.beginPath(); g.arc(cx, cy, 6, 0, Math.PI * 2); g.fill();
+  };
+  const buttons = (x0, y0, cols, rows, seed) => {                // a block of glowing keys, some lit
+    const pal = ['#5cffd6', '#8cff6a', '#ffc23d', '#ff5fd2', '#6ad0ff'];
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const k = (seed + i * 7 + j * 13) % 11, c = pal[(seed + i + j * 2) % pal.length], on = k % 3 !== 0, x = x0 + i * 34, y = y0 + j * 30;
+      g.fillStyle = '#0e1316'; fpvrRR(g, x - 2, y - 2, 30, 22, 6); g.fill();
+      g.fillStyle = on ? c : '#2a3338'; fpvrRR(g, x, y, 26, 18, 5); g.fill();
+      if (on) { g.fillStyle = 'rgba(255,255,255,0.35)'; fpvrRR(g, x + 3, y + 2, 20, 5, 2); g.fill(); } }
+  };
+  const sliders = (x0, y0, n, seed) => {                         // tall slots with a glowing level in each
+    for (let i = 0; i < n; i++) { const x = x0 + i * 22, v = 0.25 + ((seed * 31 + i * 17) % 60) / 100;
+      g.fillStyle = '#0b1012'; fpvrRR(g, x, y0, 12, 120, 5); g.fill();
+      g.fillStyle = i % 2 ? '#8cff6a' : '#5cffd6'; fpvrRR(g, x + 2, y0 + 118 - 116 * v, 8, 116 * v, 4); g.fill();
+      g.fillStyle = '#d8e0e6'; g.fillRect(x - 3, y0 + 118 - 116 * v - 3, 18, 5); }
+  };
+  const readout = (x0, y0, lines, seed) => {                     // a little screen of glyph text
+    g.fillStyle = '#04110e'; fpvrRR(g, x0, y0, 150, lines * 22 + 16, 8); g.fill(); g.strokeStyle = 'rgba(92,255,214,0.6)'; g.lineWidth = 2; fpvrRR(g, x0, y0, 150, lines * 22 + 16, 8); g.stroke();
+    g.strokeStyle = '#5cffd6'; g.fillStyle = '#5cffd6'; g.lineWidth = 1.6;
+    for (let k = 0; k < lines; k++) fpvrGlyphs(g, x0 + 18, y0 + 20 + k * 22, 5, 5 + (seed + k) % 6, seed * 3 + k * 5);
+  };
+  const well = (cx, ww, hh) => {                                 // the recess a live screen sits in
+    g.fillStyle = '#0a0f11'; fpvrRR(g, cx - ww / 2 - 10, h / 2 - hh / 2 - 10, ww + 20, hh + 20, 14); g.fill();
+    g.strokeStyle = 'rgba(92,255,214,0.75)'; g.lineWidth = 3; fpvrRR(g, cx - ww / 2 - 10, h / 2 - hh / 2 - 10, ww + 20, hh + 20, 14); g.stroke();
+  };
+  // straight ahead: the hologram projector's base
+  g.fillStyle = '#12181b'; g.beginPath(); g.ellipse(X(0), h / 2, 70, 60, 0, 0, Math.PI * 2); g.fill();
+  [56, 44, 32].forEach((r, i) => { g.strokeStyle = i === 1 ? '#5cffd6' : '#3f4a52'; g.lineWidth = i === 1 ? 3 : 2; g.beginPath(); g.ellipse(X(0), h / 2, r, r * 0.86, 0, 0, Math.PI * 2); g.stroke(); });
+  g.strokeStyle = '#5cffd6'; g.fillStyle = '#5cffd6'; g.lineWidth = 1.6; fpvrGlyphs(g, X(0) - 26, h - 30, 5, 6, 4);
+  [-1, 1].forEach((s) => {                                       // the two sides mirror each other's layout, not their contents
+    well(X(s * 24), 196, 150);
+    dial(X(s * 42), h * 0.52, 52, s > 0 ? 0.62 : 0.38, s > 0 ? '#8cff6a' : '#5cffd6', s > 0 ? 3 : 9);
+    dial(X(s * 55), h * 0.5, 40, s > 0 ? 0.81 : 0.27, s > 0 ? '#ffc23d' : '#ff5fd2', s > 0 ? 12 : 21);
+    buttons(X(s * 66) - 52, h * 0.26, 3, 4, s > 0 ? 2 : 5);
+    sliders(X(s * 76) - 44, h * 0.24, 4, s > 0 ? 3 : 8);
+    readout(X(s * 86) - 75, h * 0.24, 4, s > 0 ? 1 : 6);
+  });
+}
+function fpvrUfoRadar(g, w, h, st, t) {                          // a round scope: rings, a sweep, the track's gates as blips
+  g.fillStyle = '#031a16'; g.fillRect(0, 0, w, h);
+  const cx = w / 2, cy = h / 2 + 4, R = h / 2 - 10;
+  g.strokeStyle = 'rgba(92,255,214,0.35)'; g.lineWidth = 1.5;
+  [1, 2, 3].forEach((k) => { g.beginPath(); g.arc(cx, cy, R * k / 3, 0, Math.PI * 2); g.stroke(); });
+  g.beginPath(); g.moveTo(cx - R, cy); g.lineTo(cx + R, cy); g.moveTo(cx, cy - R); g.lineTo(cx, cy + R); g.stroke();
+  const a = t * 2.2 % (Math.PI * 2);
+  for (let k = 0; k < 18; k++) { const b = a - k * 0.05; g.strokeStyle = 'rgba(92,255,214,' + (0.7 * (1 - k / 18)).toFixed(3) + ')'; g.lineWidth = 3; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(b - Math.PI / 2) * R, cy + Math.sin(b - Math.PI / 2) * R); g.stroke(); }
+  const s = Math.sin(st.yaw || 0), c = Math.cos(st.yaw || 0), RR = 250;
+  (st.cts || []).forEach((q, i) => { const dx = q[0] - (st.px || 0), dz = q[1] - (st.pz || 0), fw = -dx * s - dz * c, rt = dx * c - dz * s, r = Math.hypot(fw, rt);
+    if (r > RR) return; const x = cx + rt / RR * R, y = cy - fw / RR * R; g.fillStyle = i % 3 ? '#8cff6a' : '#ffc23d'; g.beginPath(); g.arc(x, y, 4, 0, Math.PI * 2); g.fill(); });
+  g.fillStyle = '#5cffd6'; g.beginPath(); g.moveTo(cx, cy - 7); g.lineTo(cx + 5, cy + 5); g.lineTo(cx - 5, cy + 5); g.closePath(); g.fill();
+  g.strokeStyle = '#5cffd6'; g.fillStyle = '#5cffd6'; g.lineWidth = 1.4; fpvrGlyphs(g, 10, 12, 4, 3, 17);
+  g.lineWidth = 2; g.strokeRect(1, 1, w - 2, h - 2);
+}
+function fpvrUfoWave(g, w, h, st, t) {                           // a trace that runs with the throttle and lines of glyphs that change
+  g.fillStyle = '#031a16'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = 'rgba(92,255,214,0.18)'; g.lineWidth = 1;
+  for (let x = 0; x < w; x += 16) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h * 0.55); g.stroke(); }
+  const amp = 10 + 18 * (st.thr || 0);
+  g.strokeStyle = '#8cff6a'; g.lineWidth = 2.5; g.beginPath();
+  for (let x = 0; x <= w; x += 3) { const u = x / w * 10 + t * 4, y = h * 0.3 + Math.sin(u) * amp * 0.6 + Math.sin(u * 2.7 + 1) * amp * 0.3; if (x) g.lineTo(x, y); else g.moveTo(x, y); }
+  g.stroke();
+  g.strokeStyle = '#5cffd6'; g.fillStyle = '#5cffd6'; g.lineWidth = 1.5; const k0 = Math.floor(t * 2);
+  for (let k = 0; k < 3; k++) fpvrGlyphs(g, 12, h * 0.66 + k * 18, 4.5, 6 + (k0 + k) % 5, k0 * 7 + k * 11);
+  g.fillStyle = '#ffc23d'; g.fillRect(w - 46, h - 22, 34 * Math.max(0.05, st.bat === undefined ? 1 : st.bat), 10);
+  g.strokeStyle = '#5cffd6'; g.lineWidth = 2; g.strokeRect(1, 1, w - 2, h - 2); g.strokeRect(w - 48, h - 24, 38, 14);
+}
+
+/* ---------- the fighter jet ---------- */
+function fpvrPanelArt(g, w, h) {                                 // the main panel's paint, seams, screws, caution lights and switches (the screens and gauges sit on top)
+  const PW = 1.24, PH = 0.42, P = (x, y) => [(x + PW / 2) / PW * w, (PH / 2 - y) / PH * h];
+  const grd = g.createLinearGradient(0, 0, 0, h); grd.addColorStop(0, '#3b4148'); grd.addColorStop(1, '#2a2f35'); g.fillStyle = grd; g.fillRect(0, 0, w, h);
+  const plate = (x, y, ww, hh) => { const a = P(x - ww / 2, y + hh / 2), b = P(x + ww / 2, y - hh / 2); g.fillStyle = '#262b30'; g.fillRect(a[0], a[1], b[0] - a[0], b[1] - a[1]);
+    g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = 2; g.strokeRect(a[0] + 1, a[1] + 1, b[0] - a[0] - 2, b[1] - a[1] - 2);
+    [[a[0] + 9, a[1] + 9], [b[0] - 9, a[1] + 9], [a[0] + 9, b[1] - 9], [b[0] - 9, b[1] - 9]].forEach((q) => fpvrScrew(g, q[0], q[1], 4.5)); };
+  plate(-0.235, 0.045, 0.27, 0.27); plate(0.235, 0.045, 0.27, 0.27); plate(0, 0.1, 0.18, 0.14); plate(0, -0.075, 0.14, 0.14);
+  plate(-0.44, 0.02, 0.13, 0.36); plate(0.44, 0.02, 0.13, 0.36); plate(-0.565, 0.0, 0.09, 0.4); plate(0.565, 0.0, 0.09, 0.4);
+  const cl = [['FUEL', 0], ['NAV', 2], ['HYD', 0], ['AUTO', 2], ['OIL', 0], ['ECM', 0], ['GEN', 0], ['IFF', 1], ['BRK', 0], ['HOOK', 0]];   // the caution lights, under the airspeed dial
+  cl.forEach((q, i) => { const c = P(-0.485 + (i % 2) * 0.047, -0.03 - Math.floor(i / 2) * 0.03), lw = 0.042 / PW * w, lh = 0.024 / PH * h;
+    g.fillStyle = q[1] === 2 ? '#3bdc6a' : q[1] === 1 ? '#ffb020' : '#3a3122'; g.fillRect(c[0], c[1], lw, lh);
+    g.fillStyle = q[1] ? '#10140f' : '#6b5c3e'; g.font = 'bold 13px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(q[0], c[0] + lw / 2, c[1] + lh / 2); });
+  g.fillStyle = '#e3e8ee'; g.font = 'bold 14px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  [['KM/H', -0.44, 0.185], ['ALT', 0.44, 0.185], ['STBY', 0, -0.158], ['RPM', 0.44, -0.165], ['CAUTION', -0.44, -0.012]].forEach((q) => { const p = P(q[1], q[2]); g.fillText(q[0], p[0], p[1]); });
+  const sw = (x, y, label, up) => { const p = P(x, y); g.fillStyle = '#1b1f23'; g.beginPath(); g.arc(p[0], p[1], 10, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#c9cfd5'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(p[0], p[1] + (up ? -18 : 18)); g.stroke(); g.lineCap = 'butt';
+    g.fillStyle = '#e3e8ee'; g.font = 'bold 12px Arial'; g.fillText(label, p[0], p[1] + 30); };
+  const ma = P(-0.565, 0.12); g.save(); g.beginPath(); g.rect(ma[0] - 26, ma[1] - 26, 52, 52); g.clip();   // the master arm under its striped guard
+  for (let k = -6; k < 10; k++) { g.fillStyle = k % 2 ? '#ffd21e' : '#111'; g.beginPath(); g.moveTo(ma[0] - 26 + k * 12, ma[1] - 26); g.lineTo(ma[0] - 14 + k * 12, ma[1] - 26); g.lineTo(ma[0] - 40 + k * 12, ma[1] + 26); g.lineTo(ma[0] - 52 + k * 12, ma[1] + 26); g.closePath(); g.fill(); }
+  g.restore(); sw(-0.565, 0.12, 'MASTER ARM', true);
+  [[-0.565, 0.0, 'LASER', false], [-0.565, -0.11, 'RDR', true], [0.565, 0.12, 'LIGHTS', true], [0.565, 0.0, 'HUD', true], [0.565, -0.11, 'A/P', false]].forEach((q) => sw(q[0], q[1], q[2], q[3]));
+  [[-0.235, 'MFD L', true], [-0.12, 'TAXI', false], [0.12, 'ANTI ICE', true], [0.235, 'MFD R', true]].forEach((q) => sw(q[0], -0.17, q[1], q[2]));
+}
+function fpvrBezelArt(g, w, h) {                                 // an MFD's frame with its 20 push buttons
+  g.fillStyle = '#1b1e22'; fpvrRR(g, 0, 0, w, h, 18); g.fill();
+  g.strokeStyle = '#30353b'; g.lineWidth = 4; fpvrRR(g, 3, 3, w - 6, h - 6, 16); g.stroke();
+  g.fillStyle = '#050607'; g.fillRect(36, 36, w - 72, h - 72);
+  const osb = (x, y, ww, hh) => { g.fillStyle = '#0d0f11'; g.fillRect(x - 2, y - 2, ww + 4, hh + 4); g.fillStyle = '#8b929a'; g.fillRect(x, y, ww, hh); g.fillStyle = '#b8bec5'; g.fillRect(x, y, ww, 4); };
+  for (let i = 0; i < 5; i++) { const p = 52 + i * 34; osb(p - 10, 9, 20, 18); osb(p - 10, h - 27, 20, 18); osb(9, p - 9, 18, 20); osb(w - 27, p - 9, 18, 20); }
+  g.fillStyle = '#e3e8ee'; g.font = 'bold 10px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  [['BRT', 16, 16], ['CON', w - 16, 16], ['SYM', 16, h - 16], ['GAIN', w - 16, h - 16]].forEach((q) => g.fillText(q[0], q[1], q[2]));
+}
+function fpvrUfcpArt(g, w, h) {                                  // the up-front control panel: a scratchpad and a keypad
+  g.fillStyle = '#23272c'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#071108'; g.fillRect(16, 10, w - 32, 40); g.fillStyle = '#7dff8f'; g.font = 'bold 17px "Courier New", monospace'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('NAV  01  FPV NEXUS', 24, 30);
+  const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'CLR', '0', 'ENT'];
+  keys.forEach((k, i) => { const x = 60 + (i % 3) * 46, y = 60 + Math.floor(i / 3) * 31; g.fillStyle = '#0f1114'; g.fillRect(x - 2, y - 2, 42, 27); g.fillStyle = '#8b929a'; g.fillRect(x, y, 38, 23); g.fillStyle = '#16191c'; g.font = 'bold 13px Arial'; g.textAlign = 'center'; g.fillText(k, x + 19, y + 12); });
+  [['COM1', 10, 64], ['COM2', 10, 96], ['IFF', 10, 128], ['A/A', w - 48, 64], ['A/G', w - 48, 96], ['LIST', w - 48, 128]].forEach((q) => { g.fillStyle = '#0f1114'; g.fillRect(q[1] - 2, q[2] - 2, 42, 25); g.fillStyle = '#5d646c'; g.fillRect(q[1], q[2], 38, 21); g.fillStyle = '#e3e8ee'; g.font = 'bold 10px Arial'; g.fillText(q[0], q[1] + 19, q[2] + 11); });
+}
+function fpvrHudArt(g, W, H, st) {                               // the HUD, live: a pitch ladder that leans with the bank and sits on the real horizon, heading, speed, height
+  g.clearRect(0, 0, W, H);
+  const cx = W / 2, cy = H / 2, col = '#8dffa8', Y = (d) => Math.tan(Math.max(-75, Math.min(75, d)) * Math.PI / 180) * 0.56 * (H / 0.2375);
+  g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 2.6; g.lineJoin = 'round'; g.shadowColor = 'rgba(120,255,160,0.6)'; g.shadowBlur = 5;
+  g.font = 'bold 17px "Arial Narrow", Arial, sans-serif'; g.textBaseline = 'middle';
+  g.save(); g.beginPath(); g.rect(0, 64, W, H - 118); g.clip(); g.translate(cx, cy); g.rotate(st.rol || 0);
+  for (let p = -60; p <= 60; p += 5) {
+    const y = -Y(p - (st.pit || 0)); if (Math.abs(y) > H) continue;
+    if (p === 0) { g.beginPath(); g.moveTo(-235, y); g.lineTo(-50, y); g.moveTo(50, y); g.lineTo(235, y); g.stroke(); continue; }
+    const tk = p > 0 ? 10 : -10; g.setLineDash(p < 0 ? [11, 7] : []);
+    g.beginPath(); g.moveTo(-118, y); g.lineTo(-46, y); g.lineTo(-46, y + tk); g.moveTo(118, y); g.lineTo(46, y); g.lineTo(46, y + tk); g.stroke(); g.setLineDash([]);
+    g.textAlign = 'right'; g.fillText(String(Math.abs(p)), -124, y); g.textAlign = 'left'; g.fillText(String(Math.abs(p)), 124, y);
+  }
+  g.restore();
+  g.beginPath(); g.arc(cx, cy, 9, 0, Math.PI * 2); g.moveTo(cx - 9, cy); g.lineTo(cx - 27, cy); g.moveTo(cx + 9, cy); g.lineTo(cx + 27, cy); g.moveTo(cx, cy - 9); g.lineTo(cx, cy - 20); g.stroke();   // the flight path marker
+  g.beginPath(); g.moveTo(cx - 32, cy - 62); g.lineTo(cx - 17, cy - 62); g.lineTo(cx - 8, cy - 51); g.lineTo(cx, cy - 62); g.lineTo(cx + 8, cy - 51); g.lineTo(cx + 17, cy - 62); g.lineTo(cx + 32, cy - 62); g.stroke();   // the waterline
+  const hd = st.hdg || 0; g.save(); g.beginPath(); g.rect(cx - 160, 4, 320, 48); g.clip();   // the heading tape
+  for (let a = Math.floor((hd - 30) / 5) * 5; a <= hd + 30; a += 5) { const x = cx + (a - hd) * 9.5, big = ((a % 10) + 10) % 10 === 0;
+    g.beginPath(); g.moveTo(x, 44); g.lineTo(x, big ? 28 : 35); g.stroke();
+    if (big) { g.textAlign = 'center'; g.fillText(String(Math.round((((a % 360) + 360) % 360) / 10)).padStart(2, '0'), x, 15); } }
+  g.restore(); g.beginPath(); g.moveTo(cx, 47); g.lineTo(cx - 6, 56); g.lineTo(cx + 6, 56); g.closePath(); g.stroke();
+  const tape = (x0, dir, v, step, ppu) => { g.save(); g.beginPath(); g.rect(dir > 0 ? x0 : x0 - 30, 70, 30, H - 140); g.clip();
+    for (let u = Math.floor((v - 60 / ppu) / step) * step; u <= v + 60 / ppu; u += step) { const y = cy - (u - v) * ppu; g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + dir * (u % (step * 2) === 0 ? 14 : 8), y); g.stroke(); }
+    g.restore(); };
+  g.textAlign = 'center';
+  g.strokeRect(20, cy - 16, 74, 32); g.fillText(String(Math.round(st.spd || 0)), 57, cy + 1); tape(98, 1, st.spd || 0, 5, 2.6);
+  g.strokeRect(W - 94, cy - 16, 74, 32); g.fillText(String(Math.round(st.alt || 0)), W - 57, cy + 1); tape(W - 98, -1, st.alt || 0, 5, 2.6);
+  g.textAlign = 'left'; g.fillText('M ' + ((st.spd || 0) / 1225).toFixed(2), 22, H - 66); g.fillText('G ' + (st.g || 1).toFixed(1), 22, H - 42);
+  g.textAlign = 'right'; g.fillText('THR ' + Math.round((st.thr || 0) * 100), W - 22, H - 42);
+  g.textAlign = 'center'; g.font = 'bold 15px "Arial Narrow", Arial, sans-serif'; g.fillText('FPV NEXUS', cx, H - 18);
+}
+function fpvrMfdRadar(g, W, H, st, t) {                          // the left MFD: a radar B-scope with the track's gates ahead as contacts
+  g.fillStyle = '#020604'; g.fillRect(0, 0, W, H);
+  const gr = '#4cff7a', cy = '#43e0ff', wh = '#e8edf2', x0 = 26, x1 = W - 26, y0 = 34, y1 = H - 32;
+  g.font = 'bold 12px Arial'; g.textBaseline = 'middle'; g.textAlign = 'center'; g.fillStyle = wh;
+  ['CRM', 'RWS', 'NORM', 'OVRD', 'CNTL'].forEach((s, i) => g.fillText(s, 28 + i * 50, 12)); ['SWAP', 'FCR', 'TGP', 'SMS', 'DCLT'].forEach((s, i) => g.fillText(s, 28 + i * 50, H - 11));
+  g.strokeStyle = cy; g.lineWidth = 1.4; g.setLineDash([4, 6]);
+  [0.25, 0.5, 0.75].forEach((f) => { g.beginPath(); g.moveTo(x0 + (x1 - x0) * f, y0); g.lineTo(x0 + (x1 - x0) * f, y1); g.stroke(); });
+  g.setLineDash([]); g.strokeRect(x0, y0, x1 - x0, y1 - y0);
+  for (let k = 1; k < 4; k++) { const y = y1 - (y1 - y0) * k / 4; g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + 9, y); g.stroke(); }
+  const R = 300, A = Math.PI / 3, s = Math.sin(st.yaw || 0), c = Math.cos(st.yaw || 0);
+  (st.cts || []).forEach((q) => { const dx = q[0] - (st.px || 0), dz = q[1] - (st.pz || 0), fw = -dx * s - dz * c, rt = dx * c - dz * s, r = Math.hypot(fw, rt), az = Math.atan2(rt, fw);
+    if (r > R || Math.abs(az) > A) return; const x = (x0 + x1) / 2 + az / A * (x1 - x0) / 2, y = y1 - r / R * (y1 - y0); g.fillStyle = gr; g.fillRect(x - 5, y - 4, 10, 8); });
+  g.save(); g.translate(W / 2, (y0 + y1) / 2); g.rotate(st.rol || 0); g.strokeStyle = wh; g.lineWidth = 2; g.beginPath(); g.moveTo(-70, 0); g.lineTo(-22, 0); g.moveTo(22, 0); g.lineTo(70, 0); g.stroke(); g.restore();
+  g.strokeStyle = wh; g.lineWidth = 2; g.beginPath(); g.moveTo(W / 2 - 7, H / 2 - 12); g.lineTo(W / 2 - 7, H / 2 + 12); g.moveTo(W / 2 + 7, H / 2 - 12); g.lineTo(W / 2 + 7, H / 2 + 12); g.stroke();
+  const ax = (x0 + x1) / 2 + Math.sin(t * 1.7) * (x1 - x0) / 2 * 0.95; g.strokeStyle = gr; g.beginPath(); g.moveTo(ax, y1 + 3); g.lineTo(ax - 5, y1 + 11); g.lineTo(ax + 5, y1 + 11); g.closePath(); g.stroke();
+  g.fillStyle = wh; g.textAlign = 'left'; g.fillText('30', 4, y0 + 2); g.fillText('A4', 4, H / 2); g.textAlign = 'right'; g.fillText('8B', W - 4, H / 2);
+}
+function fpvrMfdEng(g, W, H, st) {                               // the right MFD: engine (the throttle) and the battery
+  g.fillStyle = '#020604'; g.fillRect(0, 0, W, H);
+  const wh = '#e8edf2', gr = '#4cff7a', am = '#ffb020';
+  g.font = 'bold 12px Arial'; g.textBaseline = 'middle'; g.textAlign = 'center'; g.fillStyle = wh;
+  ['ENG', 'FUEL', 'HSI', 'WPN', 'MENU'].forEach((s, i) => g.fillText(s, 28 + i * 50, 12)); ['SWAP', 'CHK', 'BIT', 'DTE', 'DCLT'].forEach((s, i) => g.fillText(s, 28 + i * 50, H - 11));
+  const gauge = (cx, cy, r, v, label, txt) => { const a0 = Math.PI * 0.8, a1 = Math.PI * 2.2;
+    g.strokeStyle = '#2a3a30'; g.lineWidth = 8; g.beginPath(); g.arc(cx, cy, r, a0, a1); g.stroke();
+    g.strokeStyle = v > 0.92 ? am : gr; g.beginPath(); g.arc(cx, cy, r, a0, a0 + (a1 - a0) * Math.max(0, Math.min(1, v))); g.stroke();
+    const a = a0 + (a1 - a0) * Math.max(0, Math.min(1, v)); g.strokeStyle = wh; g.lineWidth = 3; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * (r - 6), cy + Math.sin(a) * (r - 6)); g.stroke();
+    g.fillStyle = wh; g.font = 'bold 12px Arial'; g.fillText(label, cx, cy + r * 0.3); g.font = 'bold 16px Arial'; g.fillStyle = gr; g.fillText(txt, cx, cy + r * 0.75); };
+  const thr = Math.max(0, Math.min(1, st.thr || 0));
+  gauge(70, 92, 40, 0.62 + 0.38 * thr, 'RPM', String(Math.round(62 + 38 * thr)) + '%');
+  gauge(186, 92, 40, 0.45 + 0.5 * thr, 'EGT', String(Math.round(430 + 330 * thr)));
+  const b = Math.max(0, Math.min(1, st.bat === undefined ? 1 : st.bat));
+  g.strokeStyle = wh; g.lineWidth = 2; g.strokeRect(34, 160, 36, 64); g.fillStyle = b < 0.3 ? am : gr; g.fillRect(37, 221 - 58 * b, 30, 58 * b);
+  g.fillStyle = wh; g.font = 'bold 12px Arial'; g.fillText('BATT', 52, 150); g.font = 'bold 15px Arial'; g.fillText(Math.round(b * 100) + '%', 104, 192);
+  g.textAlign = 'left'; g.font = 'bold 12px Arial'; [['NOZ', Math.round(70 - 60 * thr) + '%'], ['OIL', '52'], ['HYD', '3000']].forEach((q, i) => { g.fillStyle = wh; g.fillText(q[0], 150, 162 + i * 22); g.fillStyle = gr; g.fillText(q[1], 192, 162 + i * 22); });
+}
+function fpvrAdiArt(g, W, H, st) {                               // the standby attitude ball: sky and ground turn and slide with you
+  const c = W / 2, r = W / 2 - 7;
+  g.clearRect(0, 0, W, H); g.save(); g.beginPath(); g.arc(c, c, r, 0, Math.PI * 2); g.clip();
+  g.translate(c, c); g.rotate(st.rol || 0); const off = (st.pit || 0) * 1.6;
+  g.fillStyle = '#2f86d9'; g.fillRect(-W, off - W * 2, W * 2, W * 2); g.fillStyle = '#7a4a22'; g.fillRect(-W, off, W * 2, W * 2);
+  g.strokeStyle = '#ffffff'; g.lineWidth = 2; g.beginPath(); g.moveTo(-W, off); g.lineTo(W, off); g.stroke();
+  for (let p = -30; p <= 30; p += 10) if (p) { const y = off - p * 1.6; g.beginPath(); g.moveTo(-12, y); g.lineTo(12, y); g.stroke(); }
+  g.restore();
+  g.strokeStyle = '#ffd21e'; g.lineWidth = 4; g.beginPath(); g.moveTo(c - 34, c); g.lineTo(c - 13, c); g.lineTo(c - 7, c + 7); g.moveTo(c + 34, c); g.lineTo(c + 13, c); g.lineTo(c + 7, c + 7); g.stroke(); g.fillStyle = '#ffd21e'; g.fillRect(c - 2.5, c - 2.5, 5, 5);
+  g.strokeStyle = '#16191c'; g.lineWidth = 12; g.beginPath(); g.arc(c, c, r + 2, 0, Math.PI * 2); g.stroke();
+  g.strokeStyle = '#ffffff'; g.lineWidth = 2; [-60, -45, -30, -20, -10, 10, 20, 30, 45, 60].forEach((d) => { const a = (d - 90) * Math.PI / 180; g.beginPath(); g.moveTo(c + Math.cos(a) * (r - 1), c + Math.sin(a) * (r - 1)); g.lineTo(c + Math.cos(a) * (r + 6), c + Math.sin(a) * (r + 6)); g.stroke(); });
+  g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(c, c - r + 2); g.lineTo(c - 6, c - r - 6); g.lineTo(c + 6, c - r - 6); g.closePath(); g.fill();
+}
+function fpvrDialArt(g, W, H, v, max, label, digits) {          // a round dial with a needle: white ticks on black
+  const c = W / 2, r = W / 2 - 6;
+  g.fillStyle = '#0b0c0e'; g.beginPath(); g.arc(c, c, r, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#ffffff'; g.fillStyle = '#ffffff'; g.font = 'bold 13px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (let k = 0; k < 50; k++) { const a = k / 50 * Math.PI * 2 - Math.PI / 2, big = k % 5 === 0; g.lineWidth = big ? 2.5 : 1.2; g.beginPath(); g.moveTo(c + Math.cos(a) * (r - (big ? 12 : 7)), c + Math.sin(a) * (r - (big ? 12 : 7))); g.lineTo(c + Math.cos(a) * (r - 2), c + Math.sin(a) * (r - 2)); g.stroke();
+    if (big) g.fillText(String(k / 5 * (max / 10)), c + Math.cos(a) * (r - 23), c + Math.sin(a) * (r - 23)); }
+  g.font = 'bold 10px Arial'; g.fillText(label, c, digits !== undefined ? c - 17 : c + 18);
+  if (digits !== undefined) { g.fillStyle = '#1d2024'; g.fillRect(c - 22, c + 14, 44, 16); g.fillStyle = '#ffffff'; g.font = 'bold 12px "Courier New", monospace'; g.fillText(digits, c, c + 22); }
+  const a = (v % max) / max * Math.PI * 2 - Math.PI / 2; g.strokeStyle = '#ffffff'; g.lineWidth = 4; g.beginPath(); g.moveTo(c, c); g.lineTo(c + Math.cos(a) * (r - 14), c + Math.sin(a) * (r - 14)); g.stroke();
+  g.fillStyle = '#ffffff'; g.beginPath(); g.arc(c, c, 5, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#16191c'; g.lineWidth = 8; g.beginPath(); g.arc(c, c, r + 1, 0, Math.PI * 2); g.stroke();
+}
+function fpvrSpdArt(g, W, H, st) { fpvrDialArt(g, W, H, Math.min(st.spd || 0, 499), 500, 'KM/H'); }
+function fpvrAltArt(g, W, H, st) { const a = Math.max(0, st.alt || 0); fpvrDialArt(g, W, H, a, 100, 'ALT M', String(Math.round(a)).padStart(4, '0')); }
+function fpvrConsoleArt(g, w, h) {                               // the side consoles' tops: switch rows, knobs and labels
+  g.fillStyle = '#30353b'; g.fillRect(0, 0, w, h);
+  const lbl = ['COMM', 'IFF', 'LIGHTS', 'FUEL', 'ECS', 'TEST'];
+  for (let j = 0; j < 6; j++) { const y = 14 + j * 82; g.fillStyle = '#262b30'; g.fillRect(14, y, w - 28, 72); g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = 2; g.strokeRect(15, y + 1, w - 30, 70);
+    g.fillStyle = '#e3e8ee'; g.font = 'bold 14px Arial'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(lbl[j], 26, y + 14);
+    for (let i = 0; i < 5; i++) { const x = 60 + i * 86, yy = y + 46;
+      if ((i + j) % 3 === 0) { g.fillStyle = '#16191c'; g.beginPath(); g.arc(x, yy, 15, 0, Math.PI * 2); g.fill(); g.strokeStyle = '#d0d5da'; g.lineWidth = 3; g.beginPath(); g.moveTo(x, yy); g.lineTo(x + 10, yy - 9); g.stroke(); }
+      else { g.fillStyle = '#16191c'; g.beginPath(); g.arc(x, yy, 9, 0, Math.PI * 2); g.fill(); g.strokeStyle = '#c9cfd5'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, yy); g.lineTo(x, yy + ((i + j) % 2 ? -15 : 15)); g.stroke(); g.lineCap = 'butt'; } }
+    [[22, y + 62], [w - 22, y + 62]].forEach((q) => fpvrScrew(g, q[0], q[1], 4)); }
+}
+function fpvrMirrorArt(g, w, h) {                                // a canopy mirror: a strip of sky and a bright glint
+  const grd = g.createLinearGradient(0, 0, 0, h); grd.addColorStop(0, '#9cc6ec'); grd.addColorStop(0.55, '#d9e7f3'); grd.addColorStop(0.62, '#7d8a76'); grd.addColorStop(1, '#4b5548'); g.fillStyle = grd; g.fillRect(0, 0, w, h);
+  g.fillStyle = 'rgba(255,255,255,0.55)'; g.beginPath(); g.moveTo(w * 0.15, 0); g.lineTo(w * 0.3, 0); g.lineTo(w * 0.18, h); g.lineTo(w * 0.03, h); g.closePath(); g.fill();
+  g.strokeStyle = '#15181b'; g.lineWidth = 6; g.strokeRect(0, 0, w, h);
+}
+/* FPVR ART END */
+const FPVR_CK = 0.1;                                             // a cockpit built round the lens is laid out in metres; this pass sees it at a tenth of that
+const FPVR_ST = { spd: 0, alt: 0, hdg: 0, pit: 0, rol: 0, yaw: 0, g: 1, thr: 0, bat: 1, px: 0, pz: 0, vx: 0, vy: 0, vz: 0, cts: [] };
+function fpvrState(dt) {                                         // what the instruments read: the camera's heading, pitch and bank, speed (km/h), height (m), g, throttle, battery, the gates
+  const S = FPVR_ST, e = FPVR.eu || (FPVR.eu = new THREE.Euler());
+  e.setFromQuaternion(fpvCam.quaternion, 'YXZ');
+  S.yaw = e.y; S.hdg = ((-e.y / DEG) % 360 + 360) % 360; S.pit = e.x / DEG; S.rol = e.z;
+  const v = drone.vel;
+  if (dt > 1e-4) { const a = Math.hypot((v.x - S.vx) / dt, (v.y - S.vy) / dt + 9.81, (v.z - S.vz) / dt) / 9.81; if (isFinite(a)) S.g += (Math.min(9, a) - S.g) * Math.min(1, dt * 3); }
+  S.vx = v.x; S.vy = v.y; S.vz = v.z; S.spd = Math.hypot(v.x, v.y, v.z) * 3.6; S.alt = drone.pos.y; S.px = drone.pos.x; S.pz = drone.pos.z;
+  S.thr = drone.thrAct || 0; S.bat = typeof battery === 'number' ? battery : 1;
+  S.cts = typeof gates !== 'undefined' && Array.isArray(gates) ? gates.slice(0, 40).map((q) => [q.x, q.z]) : [];
+  return S;
+}
+function fpvrLive(own, w, h, draw, hz) {                          // a picture redrawn hz times a second from the flight state
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const tx = own(new THREE.CanvasTexture(cv)); let g = null, next = -1;
+  try { g = cv.getContext('2d'); } catch (e) { g = null; }
+  return { tx, tick(t, st) { if (!g || t < next) return; next = t + 1 / hz; try { draw(g, w, h, st, t); tx.needsUpdate = true; } catch (e) { /* this frame keeps the last picture */ } } };
+}
+/* the UFO, from the alien's seat (in the model's own units): the dome's glass and frame over you, a console all the way round with dials,
+   button blocks, sliders, glyph readouts and two live screens (a radar with the track's gates, a trace), a hologram planet turning over the
+   front, a grating floor, and outside the dome the saucer's plated skin with a ring of lights chasing round it */
+function fpvrUfo(m, own, add) {
+  const tex = (w, h, draw) => own(fpvrTex(w, h, draw));
+  const hullT = tex(1024, 512, fpvrHullArt);
+  m.children.forEach((o) => { const p = o.userData && o.userData.part;
+    if (p === 'alien' || p === 'light') o.visible = false;
+    else if (p === 'dome') o.material = own(new THREE.MeshPhongMaterial({ color: 0x9ffff0, transparent: true, opacity: 0.12, shininess: 160, specular: 0xffffff, side: THREE.DoubleSide, depthWrite: false }));
+    else if (p === 'hull') o.material = own(new THREE.MeshStandardMaterial({ map: hullT, metalness: 0.45, roughness: 0.42 }));
+    else if (p === 'rim') o.material = own(new THREE.MeshStandardMaterial({ color: 0x9aa4ae, metalness: 0.55, roughness: 0.3 })); });
+  const ti = own(new THREE.MeshStandardMaterial({ color: 0xc4ccd4, metalness: 0.25, roughness: 0.4, emissive: 0x2a3036 })), gun = own(new THREE.MeshStandardMaterial({ color: 0x2a3137, metalness: 0.5, roughness: 0.5, side: THREE.DoubleSide }));
+  const glow = own(new THREE.MeshBasicMaterial({ color: 0x5cffd6 }));
+  add(new THREE.TorusGeometry(0.36, 0.007, 8, 72), ti, 0, 0.125, 0).rotation.x = Math.PI / 2;                       // the dome's foot...
+  [1, 5].forEach((k) => { add(new THREE.TorusGeometry(0.356, 0.0028, 6, 48, Math.PI), ti, 0, 0.12, 0).rotation.y = k * Math.PI / 6; });   // ...and two ribs over the top
+  const V = (a) => a.map((q) => new THREE.Vector2(q[0], q[1])), IN = [0.15, 0.19], OUT = [0.28, 0.215], al = Math.atan2(OUT[1] - IN[1], OUT[0] - IN[0]);
+  add(new THREE.LatheGeometry(V([[0.146, 0.163], IN]), 96), gun, 0, 0, 0);                                         // the console: its inner wall,
+  add(new THREE.LatheGeometry(V([OUT, [0.29, 0.16]]), 96), gun, 0, 0, 0);                                          // its outer wall,
+  add(new THREE.LatheGeometry(V([IN, OUT]), 48, -Math.PI / 2, Math.PI), gun, 0, 0, 0);                              // the half behind you,
+  const ringT = tex(2048, 256, fpvrRingArt); ringT.wrapS = THREE.RepeatWrapping; ringT.repeat.x = -1;              // and the half in front, its picture turned to read from inside
+  add(new THREE.LatheGeometry(V([IN, OUT]), 96, Math.PI / 2, Math.PI), own(new THREE.MeshStandardMaterial({ map: ringT, emissive: 0xffffff, emissiveMap: ringT, emissiveIntensity: 0.55, metalness: 0.35, roughness: 0.55, side: THREE.DoubleSide })), 0, 0, 0);
+  add(new THREE.TorusGeometry(OUT[0], 0.0024, 6, 128), glow, 0, OUT[1] + 0.001, 0).rotation.x = Math.PI / 2;      // its glowing edge
+  add(new THREE.CircleGeometry(0.147, 48), own(new THREE.MeshStandardMaterial({ map: tex(256, 256, fpvrFloorArt), metalness: 0.5, roughness: 0.6 })), 0, 0.164, 0).rotation.x = -Math.PI / 2;   // the floor
+  const onSlope = (phi, s, geo, mat, lift) => {                  // a flat part laid on the console's slope at angle phi (pi: straight ahead), s of the way up it
+    const r = IN[0] + (OUT[0] - IN[0]) * s, y = IN[1] + (OUT[1] - IN[1]) * s, q = add(geo, mat, Math.sin(phi) * r, y, Math.cos(phi) * r);
+    q.rotation.order = 'YXZ'; q.rotation.set(al - Math.PI / 2, phi - Math.PI, 0);
+    q.position.x += Math.sin(al) * Math.sin(phi - Math.PI) * (lift || 0.0015); q.position.y += Math.cos(al) * (lift || 0.0015); q.position.z += Math.sin(al) * Math.cos(phi - Math.PI) * (lift || 0.0015);
+    return q; };
+  const radar = fpvrLive(own, 192, 160, fpvrUfoRadar, 12), wave = fpvrLive(own, 192, 160, fpvrUfoWave, 12);
+  onSlope(Math.PI + 0.42, 0.5, new THREE.PlaneGeometry(0.074, 0.062), own(new THREE.MeshBasicMaterial({ map: radar.tx })));
+  onSlope(Math.PI - 0.42, 0.5, new THREE.PlaneGeometry(0.074, 0.062), own(new THREE.MeshBasicMaterial({ map: wave.tx })));
+  onSlope(Math.PI, 0.5, new THREE.CircleGeometry(0.016, 32), glow);                                               // the hologram's projector, straight ahead
+  const add2 = own(new THREE.MeshBasicMaterial({ color: 0x5cffd6, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false }));
+  const beam = add(new THREE.ConeGeometry(0.028, 0.06, 28, 1, true), add2, 0, 0.2405, -0.215); beam.rotation.x = Math.PI;   // its light rising to the planet
+  const holo = new THREE.Group(); holo.position.set(0, 0.278, -0.215); m.add(holo);
+  const hl = own(new THREE.LineBasicMaterial({ color: 0x5cffd6, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false }));
+  const globe = new THREE.LineSegments(own(new THREE.WireframeGeometry(own(new THREE.SphereGeometry(0.026, 14, 9)))), hl); holo.add(globe);
+  const hb = own(new THREE.MeshBasicMaterial({ color: 0x8cfff0, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false }));
+  const orbit = new THREE.Group(); orbit.rotation.set(0.45, 0, 0.25); holo.add(orbit);
+  const ring = new THREE.Mesh(own(new THREE.TorusGeometry(0.042, 0.0009, 6, 64)), hb); ring.rotation.x = Math.PI / 2; orbit.add(ring);
+  const moon = new THREE.Mesh(own(new THREE.SphereGeometry(0.0045, 12, 8)), hb); orbit.add(moon);
+  const chase = [];                                                                                              // outside: a ring of lights chasing round the saucer
+  for (let i = 0; i < 20; i++) { const a = i / 20 * Math.PI * 2, r = 0.66; chase.push(add(new THREE.SphereGeometry(0.022, 12, 8), own(new THREE.MeshBasicMaterial({ color: 0xffc23d })), Math.cos(a) * r, 0.176 * Math.sqrt(1 - (r / 0.8) * (r / 0.8)) + 0.012, Math.sin(a) * r)); }
+  return (t, st) => {
+    radar.tick(t, st); wave.tick(t, st);
+    globe.rotation.y = t * 0.6; moon.position.set(Math.cos(t * 1.3) * 0.042, 0, Math.sin(t * 1.3) * 0.042);
+    const k = Math.floor(t * 9); chase.forEach((l, i) => { const d = ((k + i) % 5 + 5) % 5; l.material.color.setHex(d === 0 ? 0xfff0b8 : d === 1 ? 0xffc23d : 0x5a4a22); });
+  };
+}
+/* the fighter jet, from its seat (in metres round the lens; its own model stays hidden - from here the panel hides the nose): a canopy bow
+   with two mirrors and the sills, a live HUD on its combiner glass (no glare shield over the panel), the panel with two live MFDs in their button bezels,
+   the up-front control panel, a live standby attitude ball, airspeed and altitude dials, caution lights and switches, side consoles,
+   the throttle on the left and the stick between your knees */
+function fpvrJet(m, own, add, cam) {
+  m.children.forEach((o) => { o.visible = false; });
+  const put = (geo, mat, x, y, z, par) => { const q = new THREE.Mesh(own(geo), mat); q.position.set(x, y, z); (par || cam).add(q); return q; };
+  const tex = (w, h, draw) => own(fpvrTex(w, h, draw));
+  const std = (o) => own(new THREE.MeshStandardMaterial(Object.assign({ color: 0x30353b, roughness: 0.85, metalness: 0.15 }, o)));
+  const lit = (tx, k) => std({ color: 0xffffff, map: tx, emissive: 0xffffff, emissiveMap: tx, emissiveIntensity: k });
+  const flat = (tx, o) => own(new THREE.MeshBasicMaterial(Object.assign({ map: tx }, o || {})));
+  const face = (q) => { const p = q.position, d = Math.hypot(p.x, p.y, p.z) || 1; q.rotation.order = 'YXZ'; q.rotation.set(Math.asin(Math.max(-1, Math.min(1, p.y / d))), Math.atan2(-p.x, -p.z), 0); return q; };   // turned square to your eye
+  const paint = std({ color: 0x30353b }), rubber = std({ color: 0x111214, roughness: 0.75 }), metal = std({ color: 0x2b3036, roughness: 0.5, metalness: 0.45 }), frame = std({ color: 0x3a4047, roughness: 0.55, metalness: 0.35 });
+  put(new THREE.BoxGeometry(0.34, 0.05, 0.12), metal, 0, -0.17, -0.63);                                           // the HUD (build 615: no black shelf over the panel - his call): its base on the panel's top edge,
+  [-1, 1].forEach((s) => put(new THREE.BoxGeometry(0.01, 0.275, 0.014), metal, s * 0.158, -0.0085, -0.566));      // its frame: two rails
+  put(new THREE.BoxGeometry(0.326, 0.01, 0.014), metal, 0, 0.128, -0.566);                                          // and the bar across their tops,
+  put(new THREE.PlaneGeometry(0.3, 0.24), own(new THREE.MeshPhongMaterial({ color: 0xa6ffd0, transparent: true, opacity: 0.07, shininess: 200, specular: 0xffffff, side: THREE.DoubleSide, depthWrite: false })), 0, 0.005, -0.566);   // its glass
+  const hud = fpvrLive(own, 512, 405, fpvrHudArt, 20);
+  put(new THREE.PlaneGeometry(0.3, 0.2375), flat(hud.tx, { transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), 0, 0.005, -0.56);   // and its symbols, square to the view
+  const panel = new THREE.Group(); panel.position.set(0, -0.4, -0.64); panel.rotation.x = -0.2; cam.add(panel);    // the main panel, its top leaning away
+  put(new THREE.BoxGeometry(1.24, 0.42, 0.03), [paint, paint, paint, paint, lit(tex(1536, 520, fpvrPanelArt), 0.25), paint], 0, 0, 0, panel);
+  const on = (geo, mat, x, y, dz) => put(geo, mat, x, y, 0.0155 + (dz || 0), panel);
+  const bez = lit(tex(256, 256, fpvrBezelArt), 0.3), mfdL = fpvrLive(own, 256, 256, fpvrMfdRadar, 10), mfdR = fpvrLive(own, 256, 256, fpvrMfdEng, 5);
+  [[-0.235, mfdL], [0.235, mfdR]].forEach(([x, L]) => { on(new THREE.PlaneGeometry(0.25, 0.25), bez, x, 0.045); on(new THREE.PlaneGeometry(0.178, 0.178), flat(L.tx), x, 0.045, 0.001); });
+  on(new THREE.PlaneGeometry(0.16, 0.12), lit(tex(256, 192, fpvrUfcpArt), 0.3), 0, 0.1);
+  const adi = fpvrLive(own, 128, 128, fpvrAdiArt, 20), spd = fpvrLive(own, 128, 128, fpvrSpdArt, 10), alt = fpvrLive(own, 128, 128, fpvrAltArt, 10), rpm = fpvrLive(own, 128, 128, (g, w, h, st) => fpvrDialArt(g, w, h, 60 + 40 * Math.max(0, Math.min(1, st.thr || 0)), 100, '%'), 10);
+  [[0, -0.075, 0.058, adi], [-0.44, 0.1, 0.05, spd], [0.44, 0.1, 0.05, alt], [0.44, -0.075, 0.042, rpm]].forEach(([x, y, r, L]) => {
+    on(new THREE.CylinderGeometry(r * 1.14, r * 1.14, 0.012, 40), metal, x, y, 0.004).rotation.x = Math.PI / 2;
+    on(new THREE.CircleGeometry(r, 48), flat(L.tx), x, y, 0.0105); });
+  const ct = lit(tex(512, 512, fpvrConsoleArt), 0.22);
+  [-1, 1].forEach((s) => { put(new THREE.BoxGeometry(0.26, 0.06, 0.62), [paint, paint, ct, paint, paint, paint], s * 0.68, -0.62, -0.28).rotation.z = s * 0.12; });   // the side consoles
+  const thr = new THREE.Group(); thr.position.set(-0.6, -0.55, -0.44); thr.scale.setScalar(1.35); cam.add(thr);     // the throttle
+  put(new THREE.BoxGeometry(0.05, 0.02, 0.12), metal, 0, -0.02, 0, thr);
+  put(new THREE.BoxGeometry(0.022, 0.07, 0.022), metal, 0, 0.02, -0.01, thr).rotation.x = 0.25;
+  put(new THREE.BoxGeometry(0.055, 0.04, 0.07), rubber, 0, 0.06, -0.02, thr);
+  [[0xd23b2a, -0.012], [0x4a5058, 0.012]].forEach(([c, x]) => put(new THREE.CylinderGeometry(0.006, 0.006, 0.006, 12), std({ color: c, roughness: 0.4 }), x, 0.082, -0.03, thr));
+  const stk = new THREE.Group(); stk.position.set(0, -0.8, -0.52); stk.scale.setScalar(1.35); cam.add(stk);       // the stick
+  put(new THREE.ConeGeometry(0.06, 0.06, 20), rubber, 0, 0, 0, stk);
+  put(new THREE.CylinderGeometry(0.012, 0.012, 0.11, 12), metal, 0, 0.08, 0, stk);
+  put(new THREE.CylinderGeometry(0.019, 0.022, 0.085, 16), rubber, 0, 0.17, 0, stk).rotation.x = 0.18;
+  put(new THREE.SphereGeometry(0.02, 16, 10), rubber, 0, 0.215, -0.008, stk);
+  put(new THREE.BoxGeometry(0.012, 0.022, 0.01), std({ color: 0xc8242a, roughness: 0.4 }), 0, 0.17, -0.025, stk);
+  put(new THREE.CylinderGeometry(0.006, 0.006, 0.008, 10), std({ color: 0x4a5058 }), 0.006, 0.236, -0.004, stk);
+  const bow = new THREE.CatmullRomCurve3([[-0.97, -0.6, -0.56], [-0.9, -0.06, -0.5], [-0.62, 0.33, -0.45], [0, 0.47, -0.42], [0.62, 0.33, -0.45], [0.9, -0.06, -0.5], [0.97, -0.6, -0.56]].map((p) => new THREE.Vector3(p[0], p[1], p[2])));
+  put(new THREE.TubeGeometry(bow, 96, 0.028, 10, false), frame, 0, 0, 0);                                        // the canopy bow,
+  const mir = lit(tex(128, 48, fpvrMirrorArt), 0.9);
+  [-1, 1].forEach((s) => face(put(new THREE.BoxGeometry(0.17, 0.055, 0.012), [frame, frame, frame, frame, mir, frame], s * 0.4, 0.37, -0.42)));   // its mirrors,
+  [-1, 1].forEach((s) => put(new THREE.BoxGeometry(0.06, 0.05, 0.75), frame, s * 1.0, -0.62, -0.25));             // and the sills
+  return (t, st) => { hud.tick(t, st); adi.tick(t, st); spd.tick(t, st); alt.tick(t, st); rpm.tick(t, st); mfdL.tick(t, st); mfdR.tick(t, st); };
+}
+const FPVR_EXTRA = { fun_ufo: fpvrUfo, fun_jet: fpvrJet };
+function fpvrBuild(id) {
+  fpvpInit();
+  const S = FPVP, R = FPVR, P = FPVR_POSE[id];
+  if (R.grp) S.scene.remove(R.grp);
+  R.own.forEach((q) => { try { q.dispose(); } catch (e) { /* not ours to keep */ } });
+  R.own = []; R.anim = null; R.grp = null; R.id = id;
+  if (!P || typeof buildFunModel !== 'function') return;
+  const mdl = buildFunModel(id), m = mdl.children[0]; if (!m) return;
+  const own = (o) => { R.own.push(o); return o; };
+  const add = (geo, mat, x, y, z) => { const q = new THREE.Mesh(own(geo), mat); q.position.set(x, y, z); m.add(q); return q; };   // added inside, in the model's own units
+  const cam = new THREE.Group(); cam.scale.setScalar(FPVR_CK);                  // a cockpit laid out round the lens, in metres
+  if (FPVR_EXTRA[id]) R.anim = FPVR_EXTRA[id](m, own, add, cam) || null;
+  const k = 0.5 / Math.max(1e-6, (FUN_REF && FUN_REF.size) || 1);               // the model about half a metre across in this pass: the near plane (2 mm) never cuts it
+  const sc = m.scale, po = m.position, eye = new THREE.Vector3(P.eye[0] * sc.x + po.x, P.eye[1] * sc.y + po.y, P.eye[2] * sc.z + po.z);
+  const hold = new THREE.Group(); hold.add(mdl); hold.scale.setScalar(k);
+  hold.quaternion.setFromAxisAngle(new THREE.Vector3(1, 0, 0), -P.pitch * DEG);
+  hold.position.copy(eye).multiplyScalar(k).applyQuaternion(hold.quaternion).multiplyScalar(-1);   // the eye at the lens
+  const g = new THREE.Group(); g.add(hold); g.add(cam); S.scene.add(g); R.grp = g;
+}
+function fpvrOn() {                                              // a fun character in the player's own FPV picture in flight
+  const bl = typeof currentStage !== 'undefined' && currentStage && currentStage.ball;
+  return activeCam === fpvCam && !inMenu && !editorMode && !(typeof NXH !== 'undefined' && NXH.spec) && !(bl && bl.view === 'chase') && typeof isFunDrone === 'function' && isFunDrone(settings.preset) && !!FPVR_POSE[settings.preset];
+}
+/* build 615 (his call: "both in close-up"): flying the UFO or the jet, the FPV lens shows the middle-lower part of its own picture, zoom times
+   larger and shift of the picture lower - the cockpit fills the frame as in a flight game's cockpit view; the world and the cockpit share
+   the lens, so the HUD still sits on the real horizon. Any other drone or view gets the player's whole picture back. Called before the world is drawn. */
+let _fpvrLensK = '';
+function fpvrLens() {
+  const P = fpvrOn() && !(typeof VID !== 'undefined' && VID.play) ? FPVR_POSE[settings.preset] : null, z = P && P.zoom > 1 ? P.zoom : 0;
+  const sh = z ? Math.max(0, Math.min(P.shift || 0, (1 - 1 / z) / 2)) : 0, key = z ? z + ',' + sh : '';
+  if (key === _fpvrLensK || typeof fpvCam.setViewOffset !== 'function') return;
+  _fpvrLensK = key;
+  if (z) fpvCam.setViewOffset(1, 1, (1 - 1 / z) / 2, (1 - 1 / z) / 2 + sh, 1 / z, 1 / z); else fpvCam.clearViewOffset();
+}
+function fpvrFrame(dt) {
+  const id = settings.preset;
+  if (FPVR.fail === id) return;
+  try {
+    if (FPVR.id !== id || !FPVR.grp) fpvrBuild(id);
+    if (!FPVR.grp) { FPVR.fail = id; return; }
+    if (!paused) FPVR.t += dt;
+    if (FPVR.anim) FPVR.anim(FPVR.t, fpvrState(paused ? 0 : dt));               // the cockpits' instruments read the flight
+    fpvpDraw(renderer, fpvCam, drone.quat, { hemi: hemiLight, amb: ambientLight, sun }, true);
+  } catch (e) { FPVR.fail = id; try { renderer.autoClear = true; } catch (e2) { /* ignore */ } }   // a ride view that cannot be built or drawn: fly without it, never stop the game
+}
 /* in the game: only the player's own FPV picture in flight (not the editor, the menus, the spectator or the ball's chase view, not a fun character -
    they have no props), and only while "פרופלורים בתמונה" is on in the drone setup page. The rig follows the drone and its colours (checked twice a second).
    Build 612 (the user's call after flying them): the 2.5" and the 65 mm whoop show none of their props or ducts in the FPV picture.
@@ -19225,6 +19696,7 @@ function fpvpOn() {
   return activeCam === fpvCam && !inMenu && !editorMode && !(typeof NXH !== 'undefined' && NXH.spec) && !(bl && bl.view === 'chase') && !!FPVP_RIG[settings.preset] && FPVP_NONE.indexOf(settings.preset) < 0 && !(typeof DSU !== 'undefined' && DSU.st.props === false);
 }
 function fpvpFrame(dt) {
+  if (fpvrOn()) { fpvrFrame(dt); return; }                       // build 615: a fun character - its ride view
   if (!fpvpOn()) return;
   const id = settings.preset;
   FPVP.kt -= dt;
