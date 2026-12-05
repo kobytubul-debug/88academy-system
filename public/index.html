@@ -2241,7 +2241,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 621</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 622</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -11478,6 +11478,7 @@ function racerArmGeo(len, w, t) {                                // the racer's 
    each slot, the broad tip, the widening arm), traced ray by ray from the motor's centre; the TPU guard follows the same edge a little outside it. */
 function fsTipSdf(w) {                                           // signed distance (negative inside) to the pad and the end of the arm, in the arm's frame with the motor at the origin
   const P = { RC: 0.084, RS: 0.088, RL: 0.034, K: 0.026, XE: 0.112, RE: 0.054, XT: 0.124, YT: 0.022, RT: 0.04, KE: 0.045, KA: 0.03, F: 0.026, X0: -0.34, XS: -0.06 };
+  for (const k in P) P[k] *= w / 0.105;                          // build 622: a wider arm (the 10") carries the whole pad grown with it
   const caps = (x, y, ax, ay, bx, by, r) => { const vx = bx - ax, vy = by - ay, wx = x - ax, wy = y - ay, t = Math.max(0, Math.min(1, (wx * vx + wy * vy) / (vx * vx + vy * vy))); return Math.hypot(wx - t * vx, wy - t * vy) - r; };
   const smin = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k / 4; };
   const hw = (x) => { const u = Math.max(0, Math.min(1, (x - P.X0) / (P.XS - P.X0))); return w / 2 + P.F * u * u * (3 - 2 * u); };   // the arm widens toward the pad
@@ -11488,42 +11489,43 @@ function fsTipSdf(w) {                                           // signed dista
     return smin(d, Math.max(Math.abs(y) - hw(Math.min(x, P.XS)), x - P.XS), P.KA);   // the arm itself
   };
 }
-function fsTipRay(sdf, th, lvl) {                                // how far from the motor's centre the edge (or the line lvl outside it) lies at the angle th; -1 if the ray never leaves
-  const c = Math.cos(th), s = Math.sin(th);
-  if (sdf(0.7 * c, 0.7 * s) < lvl) return -1;
-  let lo = 0, hi = 0.7;
+function fsTipRay(sdf, th, lvl, far) {                           // how far from the motor's centre the edge (or the line lvl outside it) lies at the angle th; -1 if the ray never leaves
+  const c = Math.cos(th), s = Math.sin(th), F = far || 0.7;
+  if (sdf(F * c, F * s) < lvl) return -1;
+  let lo = 0, hi = F;
   for (let j = 0; j < 40; j++) { const m = (lo + hi) / 2; if (sdf(m * c, m * s) < lvl) lo = m; else hi = m; }
   return lo;
 }
-function fsTipHoles(len) {                                       // the motor's centre hole, four slots (16 and 19 mm screw patterns), the oval hole near the tip
-  const holes = [], c = new THREE.Path(); c.absarc(len, 0, 0.033, 0, Math.PI * 2, true); holes.push(c);
+function fsTipHoles(len, s) {                                    // the motor's centre hole, four slots (16 and 19 mm screw patterns), the oval hole near the tip (s: the pad's scale)
+  s = s || 1;
+  const holes = [], c = new THREE.Path(); c.absarc(len, 0, 0.033 * s, 0, Math.PI * 2, true); holes.push(c);
   const slot = (ax, ay, bx, by, r) => { const a = Math.atan2(by - ay, bx - ax), p = new THREE.Path(); p.absarc(bx, by, r, a + Math.PI / 2, a - Math.PI / 2, true); p.absarc(ax, ay, r, a - Math.PI / 2, a - 3 * Math.PI / 2, true); p.closePath(); return p; };
-  for (let k = 0; k < 4; k++) { const a = Math.PI / 4 + k * Math.PI / 2, cs = Math.cos(a), sn = Math.sin(a); holes.push(slot(len + cs * 0.075, sn * 0.075, len + cs * 0.087, sn * 0.087, 0.011)); }
-  holes.push(slot(len + 0.112, 0, len + 0.128, 0, 0.017));
+  for (let k = 0; k < 4; k++) { const a = Math.PI / 4 + k * Math.PI / 2, cs = Math.cos(a) * s, sn = Math.sin(a) * s; holes.push(slot(len + cs * 0.075, sn * 0.075, len + cs * 0.087, sn * 0.087, 0.011 * s)); }
+  holes.push(slot(len + 0.112 * s, 0, len + 0.128 * s, 0, 0.017 * s));
   return holes;
 }
 function fsArmGeo(len, w, t) {                                   // the 5" freestyle's arm along +X from under the body to its motor pad (centre at len)
-  const sdf = fsTipSdf(w), r0 = 0.12, XB = -0.4, sh = new THREE.Shape();
+  const s = w / 0.105, sdf = fsTipSdf(w), r0 = 0.12, XB = -0.4 * s, sh = new THREE.Shape();
   sh.moveTo(r0, -w / 2);
   for (let i = 0; i <= 360; i++) {
-    const th = -Math.PI + 1e-3 + (2 * Math.PI - 2e-3) * i / 360, r = fsTipRay(sdf, th, 0);
+    const th = -Math.PI + 1e-3 + (2 * Math.PI - 2e-3) * i / 360, r = fsTipRay(sdf, th, 0, 0.7 * s);
     if (r < 0 || r * Math.cos(th) < XB) continue;               // further back the edge is the plain arm
     sh.lineTo(len + r * Math.cos(th), r * Math.sin(th));
   }
   sh.lineTo(r0, w / 2);
   sh.closePath();
-  fsTipHoles(len).forEach((h) => sh.holes.push(h));
+  fsTipHoles(len, s).forEach((h) => sh.holes.push(h));
   const geo = carbonPlate(sh, t); geo.rotateX(-Math.PI / 2);
   return geo;
 }
 function fsGuardGeo(len, w, t) {                                 // the printed TPU guard round that pad: a rim just outside its edge, open where the arm comes in, and a thin floor under it
-  const sdf = fsTipSdf(w), TH = 2.48, N = 150;
-  const edge = (lvl, a0, a1) => { const out = []; for (let i = 0; i <= N; i++) { const th = a0 + (a1 - a0) * i / N, r = fsTipRay(sdf, th, lvl); if (r >= 0) out.push(new THREE.Vector2(len + r * Math.cos(th), r * Math.sin(th))); } return out; };
-  const outer = edge(0.028, -TH, TH), inner = edge(-0.004, TH, -TH);
+  const s = w / 0.105, sdf = fsTipSdf(w), TH = 2.48, N = 150;
+  const edge = (lvl, a0, a1) => { const out = []; for (let i = 0; i <= N; i++) { const th = a0 + (a1 - a0) * i / N, r = fsTipRay(sdf, th, lvl, 0.7 * s); if (r >= 0) out.push(new THREE.Vector2(len + r * Math.cos(th), r * Math.sin(th))); } return out; };
+  const outer = edge(0.028 * s, -TH, TH), inner = edge(-0.004 * s, TH, -TH);
   const rim = new THREE.ExtrudeGeometry(new THREE.Shape(outer.concat(inner)), { depth: t + 0.026, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 2, curveSegments: 8 });
   rim.rotateX(-Math.PI / 2); rim.translate(0, -t / 2 - 0.013, 0);
-  const o0 = outer[0], o1 = outer[outer.length - 1], fl = new THREE.Shape(outer.concat([new THREE.Vector2(o1.x - 0.04, o1.y), new THREE.Vector2(o0.x - 0.04, o0.y)]));
-  fsTipHoles(len).forEach((h) => fl.holes.push(h));
+  const o0 = outer[0], o1 = outer[outer.length - 1], fl = new THREE.Shape(outer.concat([new THREE.Vector2(o1.x - 0.04 * s, o1.y), new THREE.Vector2(o0.x - 0.04 * s, o0.y)]));
+  fsTipHoles(len, s).forEach((h) => fl.holes.push(h));
   const floor = new THREE.ExtrudeGeometry(fl, { depth: 0.012, bevelEnabled: false, curveSegments: 12 }); floor.rotateX(-Math.PI / 2); floor.translate(0, -t / 2 - 0.013, 0);
   return [rim, floor];
 }
@@ -11833,10 +11835,10 @@ function buildDroneModel(id) {
     const motC = dcl(DC.m, race ? 0x1b1d21 : 0xc0392b);
     const wireM = new THREE.MeshStandardMaterial({ color: 0x0b0c0e, roughness: 0.45 });
     const nutM = new THREE.MeshPhongMaterial({ color: 0x1a1c20, shininess: 100, specular: 0x8a9099 }), nutHexM = new THREE.MeshPhongMaterial({ color: 0x1a1c20, shininess: 100, specular: 0x8a9099, flatShading: true });
-    const AT = race ? 0.035 : 0.045, armGeo = race ? racerArmGeo(M * Math.SQRT2, 0.06, AT) : id === 'fpv5' ? fsArmGeo(M * Math.SQRT2, ARMW, AT) : armPlateGeo(M * Math.SQRT2, ARMW, AT, 0.13);   // build 621: the 5" freestyle's pad from his photo   // the freestyle's arms are wide, as on the real frame   // one flat arm shape for all four
+    const AT = race ? 0.035 : 0.045, armGeo = race ? racerArmGeo(M * Math.SQRT2, 0.06, AT) : id === 'fpv5' || big ? fsArmGeo(M * Math.SQRT2, ARMW, AT) : armPlateGeo(M * Math.SQRT2, ARMW, AT, 0.13);   // build 621: the 5" freestyle's pad from his photo (build 622: the 10" ones too)   // the freestyle's arms are wide, as on the real frame   // one flat arm shape for all four
     const RR = race ? R * 1.12 : R, PF = PROP_PF[big ? 'p10' : race ? 'p5r' : FR.cut ? 'p5c' : 'p5'], bgCCW = propBladeGeo(PF, RR, false), bgCW = propBladeGeo(PF, RR, true);   // 5" blades on the freestyle and racer, 10" blades on both 10-inch drones
     let guardG = null, guardB = null, guardM = null;
-    if (FR.cut && id === 'fpv5') { const gg = fsGuardGeo(M * Math.SQRT2, ARMW, AT); guardG = gg[0]; guardB = gg[1]; guardM = new THREE.MeshStandardMaterial({ color: tpuC, roughness: 0.75, metalness: 0 }); }   // build 621: the guard follows the new pad
+    if (FR.cut && (id === 'fpv5' || big)) { const gg = fsGuardGeo(M * Math.SQRT2, ARMW, AT); guardG = gg[0]; guardB = gg[1]; guardM = new THREE.MeshStandardMaterial({ color: tpuC, roughness: 0.75, metalness: 0 }); }   // build 621: the guard follows the new pad
     else if (FR.cut) {                                              // printed TPU guards hugging each motor pad (rim around the pad's edge + a thin floor under it), in the TPU colour
       const len = M * Math.SQRT2, padR = 0.13, wA = ARMW, b = Math.asin(Math.min(0.95, wA / 2 / padR)), th = Math.PI - b - 0.05, ri = padR - 0.004, ro = padR + 0.028;
       const gs = new THREE.Shape(); gs.absarc(len, 0, ro, -th, th, false); gs.absarc(len, 0, ri, th, -th, true); gs.closePath();
@@ -11853,7 +11855,7 @@ function buildDroneModel(id) {
       if (guardG) { arm.add(new THREE.Mesh(guardG, guardM)); arm.add(new THREE.Mesh(guardB, guardM)); }   // flat carbon arm from under the body to the motor pad
       const armTop = race ? 0.035 : 0.045, MO = motorModel({ r: 0.115, h: 0.115, label: big ? '2810' : '2207', sleeve: motorCss(motC), sh: 0.12 });   // the bell takes the drone's motor colour
       MO.base.position.set(px, armTop, pz); grp.add(MO.base);
-      if (id === 'fpv5') MO.base.rotation.y = Math.PI / 4;      // build 621: the motor's four ears over the pad's screw bumps
+      if (id === 'fpv5' || big) MO.base.rotation.y = Math.PI / 4;      // build 621: the motor's four ears over the pad's screw bumps
       const wireG = new THREE.Group(); wireG.position.set(px, armTop + 0.012, pz); wireG.rotation.y = -Math.atan2(-pz, -px); grp.add(wireG);   // three black motor wires along the arm into the frame
       [-1, 0, 1].forEach((w) => { const L = FR.cut ? M * Math.SQRT2 - 0.27 : race ? M * Math.SQRT2 - 0.2 : 0.34, c = new THREE.Mesh(new THREE.CylinderGeometry(0.0095, 0.0095, L, 8), wireM); c.rotation.z = Math.PI / 2; c.position.set(0.1 + L / 2, 0, w * 0.021); wireG.add(c); });
       if (!FR.cut && !race) mk(new THREE.BoxGeometry(0.03, 0.012, 0.03), new THREE.MeshBasicMaterial({ color: i < 2 ? 0xff3b30 : 0x3dff7a }), px * 1.0, -0.02, pz * 1.0 + (pz > 0 ? 0.13 : -0.13));      // nav LED (red front / green back) under the arm tip
