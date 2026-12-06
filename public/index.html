@@ -2241,7 +2241,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 622</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 623</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -11434,10 +11434,21 @@ function motorModel(o) {                                           // o: { r, h,
   for (let i = 0; i < 6; i++) add(rotor, new THREE.TorusGeometry(sr, sr * 0.2, 6, 18), ti, top + sh * (0.3 + i * 0.11), Math.PI / 2);   // its thread
   return { base, rotor, top };
 }
-function rrPts(x0, y0, x1, y1, r, n) {                           // a rounded rectangle, counter-clockwise
-  const p = [], c = [[x1 - r, y0 + r, -Math.PI / 2], [x1 - r, y1 - r, 0], [x0 + r, y1 - r, Math.PI / 2], [x0 + r, y0 + r, Math.PI]];
-  c.forEach((q) => { for (let i = 0; i <= n; i++) { const a = q[2] + (i / n) * Math.PI / 2; p.push(new THREE.Vector2(q[0] + Math.cos(a) * r, q[1] + Math.sin(a) * r)); } });
+function rrPts(x0, y0, x1, y1, r, n, r1) {                       // a rounded rectangle, counter-clockwise (r1: another radius for the two corners at y1)
+  const r2 = r1 === undefined ? r : r1, p = [], c = [[x1 - r, y0 + r, -Math.PI / 2, r], [x1 - r2, y1 - r2, 0, r2], [x0 + r2, y1 - r2, Math.PI / 2, r2], [x0 + r, y0 + r, Math.PI, r]];
+  c.forEach((q) => { for (let i = 0; i <= n; i++) { const a = q[2] + (i / n) * Math.PI / 2; p.push(new THREE.Vector2(q[0] + Math.cos(a) * q[3], q[1] + Math.sin(a) * q[3])); } });
   return p;
+}
+function rrPoly(pts, r) {                                        // build 623: a polygon ([x, y] corners in order) with every corner rounded (r, or less where a side is short)
+  const sh = new THREE.Shape(), n = pts.length, V = (q) => new THREE.Vector2(q[0], q[1]);
+  for (let i = 0; i < n; i++) {
+    const P = V(pts[i]), A = V(pts[(i + n - 1) % n]).sub(P), B = V(pts[(i + 1) % n]).sub(P);
+    const k = Math.min(r, A.length() * 0.45, B.length() * 0.45), a = P.clone().add(A.normalize().multiplyScalar(k)), b = P.clone().add(B.normalize().multiplyScalar(k));
+    if (i === 0) sh.moveTo(a.x, a.y); else sh.lineTo(a.x, a.y);
+    sh.quadraticCurveTo(P.x, P.y, b.x, b.y);
+  }
+  sh.closePath();
+  return sh;
 }
 function carbonPlate(shape, t) {                                 // a plate t thick cut from the outline (thickness along the shape's Z); the weave has the same scale as on the rounded boxes
   const geo = new THREE.ExtrudeGeometry(shape, { depth: t, bevelEnabled: true, bevelThickness: t * 0.12, bevelSize: Math.min(0.004, t * 0.12), bevelSegments: 1, curveSegments: 10 });
@@ -11532,7 +11543,7 @@ function fsGuardGeo(len, w, t) {                                 // the printed 
 function frameBody(tgt, FR, carbon, soM) {                       // the body: a bottom plate and a top plate held apart by standoffs, open at the sides (FR: W wide, from z0 at the front to z1; the top plate runs from zf to the tail at y0 + H; so = where the standoffs stand along the body)
   const add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); tgt.add(m); return m; };
   const W = FR.W, z0 = FR.z0, z1 = FR.z1, t = FR.t, top = FR.y0 + FR.H, flat = (sh) => { const g = carbonPlate(sh, t); g.rotateX(-Math.PI / 2); return g; };
-  add(flat(new THREE.Shape(rrPts(-W / 2 - 0.02, -z1 - 0.03, W / 2 + 0.02, -z0 + 0.03, 0.05, 4))), carbon, 0, -t / 2, 0);        // bottom plate
+  add(flat(new THREE.Shape(FR.nose ? rrPts(-W / 2 - 0.02, -z1 - 0.03, W / 2 + 0.02, -z0 + 0.09, 0.05, 8, 0.1) : rrPts(-W / 2 - 0.02, -z1 - 0.03, W / 2 + 0.02, -z0 + 0.03, 0.05, 4))), carbon, 0, -t / 2, 0);        // bottom plate (build 623: the 5" freestyle's reaches further forward under the camera, with a rounder nose)
   const ts = new THREE.Shape(rrPts(-W / 2, -FR.tail, W / 2, -FR.zf, 0.04, 4));                                                 // top plate; a tail at the back carries the antenna mount
   if (FR.straps) {
     FR.straps.forEach((z) => ts.holes.push(new THREE.Path(rrPts(-W / 2 + 0.05, -z - 0.014, W / 2 - 0.05, -z + 0.014, 0.012, 3))));   // battery strap slots
@@ -11589,7 +11600,7 @@ function buildDroneModel(id) {
     const std = (c, r, mt) => new THREE.MeshStandardMaterial({ color: c, roughness: r === undefined ? 0.55 : r, metalness: mt === undefined ? 0.2 : mt });
     const accent = dcl(DC.a, cA);
     const FR = race ? { W: 0.25, L: 0.33, H: 0.12, t: 0.03, zf: -0.165, zt: 0.31, so: [-0.13, 0.25], fin: 0.36, ant: 0.12, rc: true, cut: false }      // racer: slim body, the camera in front of the top plate, four standoffs
-      : { W: 0.24, z0: -0.51, z1: 0.49, y0: 0.045, H: 0.135, tail: 0.59, zf: -0.51, t: 0.035, straps: [-0.23, 0.29], so: [-0.46, -0.147, 0.167, 0.48], cut: true, ends: false };   // freestyle (build 430, from the mockup): narrow open body on standoffs; the 10" ones carry the same body (drawn at the same size) on longer arms
+      : { W: 0.24, z0: -0.51, z1: 0.49, y0: 0.045, H: 0.135, tail: 0.59, zf: -0.51, t: 0.035, straps: [-0.23, 0.29], so: [-0.46, -0.147, 0.167, 0.48], cut: true, ends: false, nose: id === 'fpv5' };   // freestyle (build 430, from the mockup): narrow open body on standoffs; the 10" ones carry the same body (drawn at the same size) on longer arms
     const tpuC = dcl(DC.so, race ? 0x5cc8d8 : 0xf2e21a);           // one colour for the printed TPU parts (and the freestyle's standoffs)
     const gold = new THREE.MeshPhongMaterial({ color: 0xd9a432, shininess: 110, specular: 0xffe9a8 });
     const led = (c, x, y, z) => mk(new THREE.BoxGeometry(0.02, 0.012, 0.02), new THREE.MeshBasicMaterial({ color: c }), x, y, z);
@@ -11704,7 +11715,19 @@ function buildDroneModel(id) {
     }
     if (!FR.cut) mk(new THREE.BoxGeometry(0.09, 0.05, 0.08), std(0xe8b81a, 0.5, 0.1), 0, race ? -0.03 : FR.y0 + 0.07, race ? 0.54 : FR.z1 + 0.1);   // XT60 plug
     const sideMat = carbon;
-    if (!FR.ends) [-1, 1].forEach((sx) => { const ch = FR.cut ? FR.y0 + FR.H : 0.2; mk(roundBoxGeo(0.035, ch, 0.22, 0.014, 0.3), sideMat, sx * 0.1, ch / 2, FR.cut ? FR.z0 + 0.06 : -0.4); });  // camera side plates (the freestyle's come with its end plates)
+    if (FR.nose) {                                             // build 623 (his photo): the 5" freestyle's camera sits between thin carbon side plates with a slanted front edge, each with a printed TPU pad held by two screws
+      const T = 0.022, top = FR.y0 + FR.H, prof = [[0.33, 0], [0.53, 0], [0.568, 0.04], [0.505, top], [0.33, top]];   // the side outline: u forward (-z), v up
+      const spG = carbonPlate(rrPoly(prof, 0.016), T); spG.rotateY(Math.PI / 2);
+      const fa = Math.atan2(0.505 - 0.568, top - 0.04), ux = Math.sin(fa), uy = Math.cos(fa), vx = -uy, vy = ux, cu = 0.475, cv = 0.095, L = 0.058, Wd = 0.046;   // the pad lies along the slanted edge
+      const padG = new THREE.ExtrudeGeometry(rrPoly([[-1, -1], [1, -1], [1, 1], [-1, 1]].map((p) => [cu + p[0] * L * ux + p[1] * Wd * vx, cv + p[0] * L * uy + p[1] * Wd * vy]), 0.03), { depth: 0.012, bevelEnabled: true, bevelThickness: 0.003, bevelSize: 0.003, bevelSegments: 2, curveSegments: 6 });
+      padG.rotateY(Math.PI / 2);
+      const padM = new THREE.MeshStandardMaterial({ color: tpuC, roughness: 0.75, metalness: 0 }), scG = new THREE.CylinderGeometry(0.011, 0.012, 0.008, 16), scM = new THREE.MeshPhongMaterial({ color: 0xc9ced4, shininess: 120, specular: 0xffffff });
+      [-1, 1].forEach((sx) => {
+        mk(spG, sideMat, sx * (0.0875 + T / 2), 0, 0);
+        mk(padG, padM, sx > 0 ? 0.0875 + T + 0.002 : -0.0875 - T - 0.014, 0, 0);
+        [-1, 1].forEach((e) => { mk(scG, scM, sx * (0.0875 + T + 0.018), cv + e * 0.032 * uy, -(cu + e * 0.032 * ux)).rotation.z = -sx * Math.PI / 2; });
+      });
+    } else if (!FR.ends) [-1, 1].forEach((sx) => { const ch = FR.cut ? FR.y0 + FR.H : 0.2; mk(roundBoxGeo(0.035, ch, 0.22, 0.014, 0.3), sideMat, sx * 0.1, ch / 2, FR.cut ? FR.z0 + 0.06 : -0.4); });  // camera side plates (the freestyle's come with its end plates)
     const CS = FR.cut ? 0.85 : 1, CY = FR.cut ? (FR.y0 + FR.H) / 2 : 0.14, CZ = FR.cut ? FR.z0 + 0.05 : -0.45;   // set into the frame: only the lens reaches the front edge   // freestyle: a smaller camera at the very front between the end plates, its lens out past the frame   // camera height and position
     const TILT = 0.35;                                          // camera angled 30 degrees up, like a real FPV cam
     const camMat = DC.c ? new THREE.MeshStandardMaterial({ color: DC.c, roughness: 0.5, metalness: 0.3 }) : black;
@@ -11724,7 +11747,19 @@ function buildDroneModel(id) {
       mk(new THREE.BoxGeometry(0.03, 0.012, 0.016), std(0xf4f4f4, 0.6, 0.0), 0.03, 0.12, -0.115);   // plug on the flight controller
     }
     const mountZ = FR.tail - (FR.cut ? -0.03 : 0.065), mountY = FR.cut ? topY - 0.03 : topY + FR.t / 2 + 0.03;
-    if (FR.cut) {                                              // freestyle: a black TPU mount clamped over the back edge of the top plate
+    if (FR.cut && !big) {                                      // build 623 (his photos): the 5" freestyle's printed TPU antenna mount - a plate clamped under the top plate's tail by its two back screws, its round end out behind the plate, and a ribbed tube rising from it along the antenna, which sits in it (the antenna itself is unchanged)
+      const tm = new THREE.MeshStandardMaterial({ color: tpuC, roughness: 0.75, metalness: 0 }), top = FR.y0 + FR.H;
+      const ol = [[0.105, 0.445], [0.105, 0.515], [0.05, 0.62]];                     // the plate's outline (x, z): wide round the back standoffs, narrowing to a round end round the tube
+      for (let k = 1; k < 6; k++) ol.push([0.05 * Math.cos(k * Math.PI / 6), 0.62 + 0.05 * Math.sin(k * Math.PI / 6)]);
+      ol.push([-0.05, 0.62], [-0.105, 0.515], [-0.105, 0.445]);
+      const pg = new THREE.ExtrudeGeometry(rrPoly(ol.map((p) => [p[0], -p[1]]), 0.014), { depth: 0.026, bevelEnabled: true, bevelThickness: 0.003, bevelSize: 0.003, bevelSegments: 2, curveSegments: 6 });
+      pg.rotateX(-Math.PI / 2);
+      mk(pg, tm, 0, top - 0.0335, 0);                                               // its top just under the top plate
+      const R = 0.037, s0 = -0.025, s1 = 0.118, pp = [new THREE.Vector2(0, s0)];     // the tube, along the antenna (s from the antenna's base): a printed fillet at its root, layer ribs, a hole at the top for the antenna's neck
+      for (let i = 0; i <= 120; i++) { const s = s0 + (s1 - 0.003 - s0) * i / 120, f = Math.max(0, Math.min(1, (0.015 - s) / 0.035)); pp.push(new THREE.Vector2(R + 0.012 * f * f - (s > 0.015 ? 0.0009 * Math.pow(Math.sin(Math.PI * (s - 0.015) / 0.0072), 2) : 0), s)); }
+      pp.push(new THREE.Vector2(R - 0.003, s1), new THREE.Vector2(0.022, s1), new THREE.Vector2(0.022, s1 - 0.006), new THREE.Vector2(0, s1 - 0.006));
+      mk(new THREE.LatheGeometry(pp, 24), tm, 0, mountY + 0.03, mountZ).rotation.x = 0.6;   // in the antenna's own place and tilt
+    } else if (FR.cut) {                                       // the 10": a black TPU mount clamped over the back edge of the top plate
       const tb = std(0x141518, 0.8, 0.0);
       const ez = FR.tail, py = topY;                            // the plate's back edge
       mk(roundBoxGeo(0.14, 0.035, 0.09, 0.015, 0.1), tb, 0, py + FR.t / 2 + 0.017, ez - 0.035);   // over the plate, between its two back screws
