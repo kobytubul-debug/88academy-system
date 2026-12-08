@@ -1890,6 +1890,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
         <div class="edcol"><div class="edsh">סיבוב וגודל</div>
           <div class="edprow"><label>סיבוב</label><input type="range" id="edpYaw" min="0" max="360" step="1"><output id="edpYawV"></output></div>
           <div class="edprow"><label>גודל</label><input type="range" id="edpSz" min="0.4" max="4" step="0.05"><output id="edpSzV"></output></div>
+          <div class="edprow" id="edpTubeRow" style="display:none"><label>מצב</label><div class="gmseg" role="group" aria-label="מצב הצינור" style="display:flex;flex:1;min-width:0"><button class="b" type="button" id="edpTubeLie" aria-pressed="true" title="הצינור שוכב על הקרקע: טסים דרכו לרוחב">שוכב</button><button class="b" type="button" id="edpTubeUp" aria-pressed="false" title="הצינור עומד על ארבע רגליים: צוללים דרכו מלמעלה למטה">עומד</button></div></div>
           <div class="btns"><button class="b" id="edpReset">איפוס גודל וסיבוב</button></div>
         </div>
       </div>
@@ -2240,7 +2241,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 625</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 627</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -8752,6 +8753,220 @@ PX.dmSign = (add, T, col) => {                                   // a standing s
     const m = add(new THREE.CylinderGeometry(0.013, 0.013, L, 8), leg, 0, 0, 0); m.position.copy(a).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); });
 };
 /* ============================================================
+   BUILD 627: OBSTACLES - a new library subject, "מכשולים". The first is a big concrete pipe to fly through, cast like the
+   one in his photo: a thick wall, about as long as it is wide, a socket at one end and a spigot at the other, two lifting
+   holes. It lies on four concrete blocks (dmTube, along its own x) or stands upright on four steel legs (dmTubeUp), and
+   the editor's "מצב" switch turns one into the other. Size, place and turn are the editor's usual controls; its colour
+   tints the concrete. For the crash test the wall is a ring of hidden boxes as thick as the wall, so the inside stays free
+   to fly through right up to it.
+   ============================================================ */
+const TUBE = { Ro: 2, w: 0.34, L: 4.4, s: 0.16, gap: 0.26, leg: 4 };    // outer radius, wall, length, socket depth, the blocks' height, the legs' height
+const TUBE_KEYS = ['dmTube', 'dmTubeUp'];
+function tubeTex() {                                              // cast concrete: fine grain, soft stains and small air holes, seamless
+  return mgTex('tube_conc', () => {
+    const t = prCanvas(512, 512, (g, w, h) => {
+      g.fillStyle = '#e6e7e7'; g.fillRect(0, 0, w, h);
+      const r = mulberry(6271), all = (fn) => { for (const ox of [-w, 0, w]) for (const oy of [-h, 0, h]) fn(ox, oy); };
+      for (let i = 0; i < 28; i++) { const x = r() * w, y = r() * h, rad = 30 + r() * 100, a = (0.04 + r() * 0.08).toFixed(3), cc = r() < 0.7 ? 'rgba(62,66,70,' : 'rgba(255,255,255,';
+        all((ox, oy) => { const gr = g.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, rad); gr.addColorStop(0, cc + a + ')'); gr.addColorStop(1, cc + '0)'); g.fillStyle = gr; g.fillRect(x + ox - rad, y + oy - rad, 2 * rad, 2 * rad); }); }
+      for (let i = 0; i < 9000; i++) { const v = (r() < 0.5 ? 80 + r() * 60 : 200 + r() * 55) | 0, sz = r() < 0.9 ? 1 : 2; g.fillStyle = 'rgba(' + v + ',' + v + ',' + v + ',' + (0.05 + r() * 0.1).toFixed(3) + ')'; g.fillRect(r() * w, r() * h, sz, sz); }
+      for (let i = 0; i < 90; i++) { g.fillStyle = 'rgba(70,72,76,0.22)'; g.beginPath(); g.arc(r() * w, r() * h, 0.6 + r() * 1.4, 0, Math.PI * 2); g.fill(); }
+    });
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 1); t.anisotropy = 4;   // round the pipe 4 tiles of about 3 m; along it the outline's metres / 3
+    return t;
+  });
+}
+function tubeGeo() {                                              // the wall turned round the pipe's axis (y): outside, the socket at +y, inside, the spigot at -y; every corner twice, so its edges stay sharp
+  const { Ro, w, L, s } = TUBE, Ri = Ro - w, Rm = Ri + w / 2, h = L / 2;
+  const P = [[Rm, -h], [Rm, -h + s], [Ro, -h + s], [Ro, h], [Rm, h], [Rm, h - s], [Ri, h - s], [Ri, -h], [Rm, -h]], pts = [];
+  P.forEach((p, k) => { pts.push(new THREE.Vector2(p[0], p[1])); if (k > 0 && k < P.length - 1) pts.push(new THREE.Vector2(p[0], p[1])); });
+  const geo = new THREE.LatheGeometry(pts, 72), uv = geo.attributes.uv, n = pts.length, len = [0];
+  for (let j = 1; j < n; j++) len.push(len[j - 1] + pts[j].distanceTo(pts[j - 1]));
+  for (let i = 0; i < uv.count; i++) uv.setY(i, len[i % n] / 3);  // the texture follows the outline's real length
+  return geo;
+}
+function tubeShell(add, up, yc) {                                // the crash test's pipe: hidden boxes round the ring, as thick as the wall, so the inside stays free right up to it
+  const { Ro, w, L } = TUBE, Rc = Ro - w / 2;
+  if (up) { const N = 48, c = 2 * Ro * Math.sin(Math.PI / N) + 0.02;   // standing: upright boxes turned along the ring
+    for (let k = 0; k < N; k++) { const a = (k + 0.5) / N * Math.PI * 2; gearHide(add, c, L, w, Math.cos(a) * Rc, yc, Math.sin(a) * Rc).rotation.y = Math.PI / 2 - a; } }
+  else { const N = 64, c = 2 * Rc * Math.sin(Math.PI / N) + 0.01;   // lying: each piece of the ring as the upright box around it, the length of the pipe
+    for (let k = 0; k < N; k++) { const a = (k + 0.5) / N * Math.PI * 2, sn = Math.abs(Math.sin(a)), cs = Math.abs(Math.cos(a));
+      gearHide(add, L, c * cs + w * sn, c * sn + w * cs, 0, yc + Math.sin(a) * Rc, Math.cos(a) * Rc); } }
+}
+function tubeBody(add, col, up) {                                 // the pipe along y (standing) or along x (lying); returns the height of its axis
+  const { Ro, L, leg, gap } = TUBE, yc = up ? leg + L / 2 : Ro + gap;
+  const m = add(tubeGeo(), new THREE.MeshLambertMaterial({ color: new THREE.Color(gearCol(col, '#969b9e')), map: tubeTex() }), 0, yc, 0); m.userData.nc = true;   // seen only: the crash test uses the shell
+  if (!up) m.rotation.z = Math.PI / 2;
+  tubeShell(add, up, yc);
+  const hole = new THREE.MeshBasicMaterial({ color: 0x24272a });  // two lifting holes near the spigot end, as in the photo
+  [0.55, 1.15].forEach((d) => { const q = add(new THREE.CircleGeometry(0.075, 16), hole, 0, 0, 0); q.userData.nc = true;
+    if (up) { q.position.set(Ro + 0.004, yc - L / 2 + d, 0); q.rotation.y = Math.PI / 2; }
+    else { const th = 52 * DEG; q.position.set(L / 2 - d, yc + Math.cos(th) * (Ro + 0.004), Math.sin(th) * (Ro + 0.004)); q.rotation.x = th - Math.PI / 2; } });
+  return yc;
+}
+PROP_TYPES.dmTube = { name: 'צינור בטון גדול (עוברים בתוכו)', r: TUBE.Ro + 0.3, h: 2 * TUBE.Ro + TUBE.gap, cr: TUBE.Ro, defc: '#969b9e', cat: 'dmobst' };
+PROP_TYPES.dmTubeUp = { name: 'צינור בטון עומד (צוללים דרכו)', r: TUBE.Ro + 0.2, h: TUBE.leg + TUBE.L, cr: TUBE.Ro, defc: '#969b9e', cat: 'dmobst' };
+PX.dmTube = (add, T, col) => {                                    // lying on four concrete blocks, as in the photo
+  const yc = tubeBody(add, col, false), { Ro, L } = TUBE, zi = 0.3, zo = 1.2, hb = yc - Math.sqrt(Ro * Ro - zi * zi) - 0.005;   // a block touches the pipe at its inner top edge
+  const blk = new THREE.MeshLambertMaterial({ color: new THREE.Color('#aea899'), map: tubeTex() });
+  [-1, 1].forEach((sx) => [-1, 1].forEach((sz) => add(new THREE.BoxGeometry(0.55, hb, zo - zi), blk, sx * (L / 2 - 0.65), hb / 2, sz * (zi + zo) / 2)));
+};
+PX.dmTubeUp = (add, T, col) => {                                  // standing upright on four steel legs: dive in at the top, out at the bottom, 4 m above the ground
+  tubeBody(add, col, true);
+  const { Ro, leg } = TUBE, stl = gearLam('#3a3f46'), hl = leg + 1.1;
+  add(new THREE.CylinderGeometry(Ro + 0.07, Ro + 0.07, 0.3, 72, 1, true), stl, 0, leg + 0.9, 0).userData.nc = true;   // the steel band the legs hold
+  for (let k = 0; k < 4; k++) { const a = Math.PI / 4 + k * Math.PI / 2, x = Math.cos(a) * (Ro + 0.16), z = Math.sin(a) * (Ro + 0.16);
+    add(new THREE.BoxGeometry(0.24, hl, 0.24), stl, x, hl / 2, z).rotation.y = -a;
+    add(new THREE.BoxGeometry(0.7, 0.06, 0.7), stl, x, 0.03, z).rotation.y = -a; }
+};
+/* ---------- build 627: a chimney like the power station's in his photo - tall, tapered, cream-coloured, darker at the top,
+   a gallery near the top. Open at the top to dive in; at the bottom a big door in its side (local +z) to fly out of. Its turn sets
+   where the door faces. For the crash test the wall is hidden boxes in bands up the taper, the door's band left open. ---------- */
+const CHIM = { H: 45, Rb: 3.1, Rt: 2.2, w: 0.35, dw: 4.4, dh: 7, gal: 40 };   // height, outer radius at the base and the top, wall, the door's width and height, the gallery's height
+function chimR(y) { return CHIM.Rb - (CHIM.Rb - CHIM.Rt) * y / CHIM.H; }   // the outer radius at height y
+function chimTex() {                                              // weathered concrete for the chimney: fine grain and faint rain streaks down it - no stains, so no pattern repeats up its height
+  return mgTex('chim_conc', () => {
+    const t = prCanvas(256, 512, (g, w, h) => {
+      g.fillStyle = '#ebe9e4'; g.fillRect(0, 0, w, h);
+      const r = mulberry(6272);
+      for (let i = 0; i < 70; i++) { const x = r() * w, y0 = r() * h, len = 40 + r() * 260, a = (0.03 + r() * 0.06).toFixed(3), wd = 1 + r() * 3, gr = g.createLinearGradient(0, y0, 0, y0 + len);
+        gr.addColorStop(0, 'rgba(90,88,84,' + a + ')'); gr.addColorStop(1, 'rgba(90,88,84,0)'); g.fillStyle = gr;
+        for (const ox of [-w, 0, w]) for (const oy of [-h, 0, h]) g.fillRect(x + ox, y0 + oy, wd, len); }
+      for (let i = 0; i < 5000; i++) { const v = (r() < 0.5 ? 110 + r() * 50 : 210 + r() * 45) | 0; g.fillStyle = 'rgba(' + v + ',' + v + ',' + v + ',' + (0.04 + r() * 0.08).toFixed(3) + ')'; g.fillRect(r() * w, r() * h, 1, 1); }
+    });
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6, 1); t.anisotropy = 4;   // 6 tiles round it; up it the parts set their own scale (one tile every 12 m)
+    return t;
+  });
+}
+PROP_TYPES.dmChimney = { name: 'ארובה (צוללים מלמעלה ויוצאים מהדלת)', r: CHIM.Rb + 0.3, h: CHIM.H, cr: CHIM.Rb, defc: '#e3dccd', cat: 'dmobst' };
+PX.dmChimney = (add, T, col) => {
+  const { H, Rb, Rt, w, dw, dh, gal } = CHIM, d = Math.asin(dw / 2 / Rb), Rod = chimR(dh), tx = chimTex(), c = new THREE.Color(gearCol(col, '#e3dccd'));
+  const out = new THREE.MeshLambertMaterial({ color: c, map: tx }), inn = new THREE.MeshLambertMaterial({ color: new THREE.Color('#57524c'), map: tx, side: THREE.BackSide });
+  const edge = new THREE.MeshLambertMaterial({ color: c.clone().multiplyScalar(0.86), map: tx, side: THREE.DoubleSide }), top = new THREE.MeshLambertMaterial({ color: new THREE.Color('#8f897f'), map: tx });
+  const nc = (m) => { m.userData.nc = true; return m; };
+  const sv = (geo, y0, hg) => { const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setY(i, (y0 + uv.getY(i) * hg) / 12); return geo; };   // one tile every 12 m, continuous from part to part
+  nc(add(sv(new THREE.CylinderGeometry(chimR(H - 4), Rod, H - 4 - dh, 56, 1, true), dh, H - 4 - dh), out, 0, dh + (H - 4 - dh) / 2, 0));        // the shaft above the door
+  nc(add(sv(new THREE.CylinderGeometry(Rt, chimR(H - 4), 4, 56, 1, true), H - 4, 4), top, 0, H - 2, 0));                                  // its top, darker
+  nc(add(sv(new THREE.CylinderGeometry(Rt - w, Rod - w, H - dh, 56, 1, true), dh, H - dh), inn, 0, dh + (H - dh) / 2, 0));                 // inside
+  nc(add(sv(new THREE.CylinderGeometry(Rod, Rb, dh, 56, 1, true, d, Math.PI * 2 - 2 * d), 0, dh), out, 0, dh / 2, 0));                // the door's band, the door left out
+  nc(add(sv(new THREE.CylinderGeometry(Rod - w, Rb - w, dh, 56, 1, true, d, Math.PI * 2 - 2 * d), 0, dh), inn, 0, dh / 2, 0));
+  [-1, 1].forEach((sg) => { const a = sg * d, rm = (Rb + Rod) / 2 - w / 2; nc(add(new THREE.PlaneGeometry(w, dh), edge, Math.sin(a) * rm, dh / 2, Math.cos(a) * rm)).rotation.y = a - Math.PI / 2; });   // the door's sides
+  nc(add(new THREE.RingGeometry(Rod - w, Rod, 24, 1, Math.PI / 2 - d, 2 * d), edge, 0, dh, 0)).rotation.x = Math.PI / 2;     // and its head
+  { const fr = gearLam('#6b6760'), a1 = d + 0.04;                                                                          // a frame round the door
+    nc(add(new THREE.CylinderGeometry(chimR(dh + 0.7) + 0.1, Rod + 0.1, 0.7, 24, 1, true, -a1, 2 * a1), fr, 0, dh + 0.35, 0));
+    [-1, 1].forEach((sg) => { const a = sg * (d + 0.02), r = Rb + 0.05; nc(add(new THREE.BoxGeometry(0.5, dh, 0.18), fr, Math.sin(a) * r, dh / 2, Math.cos(a) * r)).rotation.y = a; }); }
+  nc(add(sv(new THREE.CylinderGeometry(Rt + 0.18, Rt + 0.18, 0.9, 56, 1, true), H - 0.9, 0.9), top, 0, H - 0.45, 0));                         // the lip round the top
+  nc(add(new THREE.RingGeometry(Rt - w, Rt + 0.18, 56), top, 0, H, 0)).rotation.x = -Math.PI / 2;                          // its rim
+  nc(add(new THREE.RingGeometry(Rt, Rt + 0.18, 56), top, 0, H - 0.9, 0)).rotation.x = Math.PI / 2;
+  { const rg = chimR(gal), stl = gearLam('#5d6168');                                                                      // the gallery near the top: a platform and a railing
+    nc(add(new THREE.RingGeometry(rg, rg + 0.9, 56), stl, 0, gal, 0)).rotation.x = -Math.PI / 2;
+    nc(add(new THREE.RingGeometry(rg, rg + 0.9, 56), stl, 0, gal - 0.12, 0)).rotation.x = Math.PI / 2;
+    nc(add(new THREE.CylinderGeometry(rg + 0.9, rg + 0.9, 0.12, 56, 1, true), stl, 0, gal - 0.06, 0));
+    nc(add(new THREE.TorusGeometry(rg + 0.86, 0.03, 6, 56), stl, 0, gal + 1.05, 0)).rotation.x = Math.PI / 2;
+    for (let k = 0; k < 24; k++) { const a = k / 24 * Math.PI * 2; nc(add(new THREE.CylinderGeometry(0.025, 0.025, 1.05, 6), stl, Math.sin(a) * (rg + 0.86), gal + 0.525, Math.cos(a) * (rg + 0.86))); } }
+  nc(add(new THREE.CircleGeometry(Rb - w, 40), new THREE.MeshLambertMaterial({ color: 0x3b3835 }), 0, 0.03, 0)).rotation.x = -Math.PI / 2;   // a sooty floor inside
+  const N = 24, box = (a, ch, y0, y1, rc, dp) => { gearHide(add, ch, y1 - y0, dp, Math.sin(a) * rc, (y0 + y1) / 2, Math.cos(a) * rc).rotation.y = a; };   // the crash test's wall
+  { const M = Math.round(N * (1 - d / Math.PI)), st = (Math.PI * 2 - 2 * d) / M, ra = Rb, rb = Rod;                      // the door's band: only the wall beside the door
+    for (let k = 0; k < M; k++) box(d + (k + 0.5) * st, 2 * ra * Math.sin(st / 2) + 0.05, 0, dh, (ra + rb) / 2 - w / 2, w + ra - rb); }
+  for (let b = 0; b < 4; b++) { const y0 = dh + (H - dh) * b / 4, y1 = dh + (H - dh) * (b + 1) / 4, ra = chimR(y0), rb = chimR(y1);   // four bands up the taper
+    for (let k = 0; k < N; k++) box((k + 0.5) / N * Math.PI * 2, 2 * ra * Math.sin(Math.PI / N) + 0.05, y0, y1, (ra + rb) / 2 - w / 2, w + ra - rb); }
+  { const rg = chimR(gal); for (let k = 0; k < N; k++) box((k + 0.5) / N * Math.PI * 2, 2 * (rg + 0.9) * Math.sin(Math.PI / N) + 0.05, gal - 0.12, gal + 1.05, rg + 0.45, 0.9); }   // the gallery
+};
+/* ---------- build 627: a tower crane and a wind turbine ---------- */
+function latGeo(segs, t) {                                         // many straight bars (square, t thick) in one geometry, so a lattice is one draw: segs = [[ax, ay, az, bx, by, bz], ...]
+  const P = [], N = [], I = [], a = new THREE.Vector3(), b = new THREE.Vector3(), d = new THREE.Vector3(), u = new THREE.Vector3(), v = new THREE.Vector3(), h = t / 2, C = [[1, 1], [-1, 1], [-1, -1], [1, -1]];
+  segs.forEach((sg) => {
+    a.set(sg[0], sg[1], sg[2]); b.set(sg[3], sg[4], sg[5]); d.subVectors(b, a); const L = d.length(); if (L < 1e-6) return; d.multiplyScalar(1 / L);
+    u.set(0, 1, 0); if (Math.abs(d.y) > 0.9) u.set(1, 0, 0); u.cross(d).normalize(); v.crossVectors(d, u).normalize();
+    for (let k = 0; k < 4; k++) {                                   // four sides, each two triangles with a flat normal
+      const p = C[k], q = C[(k + 1) % 4], n = new THREE.Vector3().addScaledVector(u, p[0] + q[0]).addScaledVector(v, p[1] + q[1]).normalize(), base = P.length / 3;
+      [[p, a], [q, a], [q, b], [p, b]].forEach(([e, o]) => { P.push(o.x + (u.x * e[0] + v.x * e[1]) * h, o.y + (u.y * e[0] + v.y * e[1]) * h, o.z + (u.z * e[0] + v.z * e[1]) * h); N.push(n.x, n.y, n.z); });
+      I.push(base, base + 1, base + 2, base, base + 2, base + 3);
+    }
+  });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setIndex(I); return g;
+}
+/* the tower crane: a lattice mast (its corner posts are solid, the bracing between them is open - a drone fits through), a lattice
+   jib along its own +x (solid as one box: fly under or over it), a counter-jib with concrete weights, the cab, the apex with its tie bars,
+   and the trolley with the hook hanging 13 m under the jib. Its turn sets where the jib points; its colour paints the steel. */
+const CRANE = { H: 36, w: 2, jib: 36, cj: 12, ap: 6, sec: 2.4 };   // the jib's height, the mast's width, jib and counter-jib lengths, the apex over the jib, a mast section
+PROP_TYPES.dmCrane = { name: 'מנוף צריח (עוברים בין הקורות)', len: 30, dep: 4, h: CRANE.H + CRANE.ap + 1, cr: 1.2, defc: '#f2c200', cat: 'dmobst' };
+PX.dmCrane = (add, T, col) => {
+  const { H, w, jib, cj, ap, sec } = CRANE, h = w / 2, Y = gearLam(gearCol(col, '#f2c200')), Dk = gearLam('#2b2e33'), Wt = gearLam('#eceef0'), Cg = gearLam('#9a9ea3');
+  const nc = (m) => { m.userData.nc = true; return m; }, yb = 0.8, yj = H + 0.6, jt = yj + 1.7;   // the footing's top, the jib's underside and top
+  add(new THREE.BoxGeometry(w + 2.4, yb, w + 2.4), Cg, 0, yb / 2, 0);                                                    // concrete footing
+  [[-h, -h], [h, -h], [h, h], [-h, h]].forEach(([x, z]) => add(new THREE.BoxGeometry(0.16, H - yb, 0.16), Y, x, yb + (H - yb) / 2, z));   // the mast's corner posts
+  const S = [], n = Math.round((H - yb) / sec), F = [[-h, -h, h, -h], [h, -h, h, h], [h, h, -h, h], [-h, h, -h, -h]];
+  for (let i = 0; i <= n; i++) { const y0 = yb + i * (H - yb) / n; F.forEach((f) => S.push([f[0], y0, f[1], f[2], y0, f[3]])); }
+  for (let i = 0; i < n; i++) { const y0 = yb + i * (H - yb) / n, y1 = yb + (i + 1) * (H - yb) / n; F.forEach((f, k) => S.push((i + k) % 2 ? [f[0], y0, f[1], f[2], y1, f[3]] : [f[2], y0, f[3], f[0], y1, f[1]])); }
+  nc(add(latGeo(S, 0.08), Y, 0, 0, 0));                                                                                 // its rings and zigzag bracing
+  add(new THREE.CylinderGeometry(1.5, 1.5, 0.6, 24), Dk, 0, H + 0.3, 0);                                                // the slewing ring
+  const J = [], jn = Math.round((jib - h) / 2.25), jx = (i) => h + i * (jib - h) / jn;                                  // the jib, a triangle in section
+  [-0.85, 0.85].forEach((z) => J.push([h, yj, z, jib, yj, z])); J.push([h, jt, 0, jib - 1, jt, 0]);
+  for (let i = 0; i < jn; i++) { const x0 = jx(i), x1 = jx(i + 1), xm = (x0 + x1) / 2; J.push([x0, yj, -0.85, x0, yj, 0.85]); [-0.85, 0.85].forEach((z) => { J.push([x0, yj, z, xm, jt, 0]); J.push([xm, jt, 0, x1, yj, z]); }); }
+  J.push([jib, yj, -0.85, jib, yj, 0.85], [jib, yj, -0.85, jib - 1, jt, 0], [jib, yj, 0.85, jib - 1, jt, 0]);
+  nc(add(latGeo(J, 0.1), Y, 0, 0, 0)); gearHide(add, jib - h, jt - yj + 0.1, 1.8, (h + jib) / 2, (yj + jt) / 2, 0);
+  const C2 = []; [-1, 1].forEach((z) => C2.push([-h, yj, z, -cj, yj, z])); for (let x = -h; x >= -cj - 0.01; x -= 2) C2.push([x, yj, -1, x, yj, 1]);   // the counter-jib
+  nc(add(latGeo(C2, 0.14), Y, 0, 0, 0)); gearHide(add, cj - h, 0.3, 2.2, -(h + cj) / 2, yj, 0);
+  [0, 1, 2].forEach((k) => add(new THREE.BoxGeometry(1.1, 2.6, 2.2), Cg, -cj + 0.7 + k * 1.15, yj - 0.9, 0));            // concrete counterweights
+  add(new THREE.BoxGeometry(2.6, 1.4, 1.8), Dk, -cj + 4.5, yj + 0.7, 0);                                                // the winch house
+  add(new THREE.BoxGeometry(2.2, 2.3, 2.0), Wt, h + 0.6, yj - 1.25, h + 1.0);                                           // the operator's cab, beside the jib's root
+  nc(add(new THREE.BoxGeometry(2.24, 1.0, 2.04), new THREE.MeshLambertMaterial({ color: 0x1e2a33 }), h + 0.6, yj - 0.95, h + 1.0));   // its windows
+  const A = [], ya = yj + ap; [[-h, -h], [h, -h], [h, h], [-h, h]].forEach(([x, z]) => A.push([x, yj, z, 0, ya, 0]));     // the apex and its tie bars
+  A.push([0, ya, 0, jib * 0.62, jt, 0], [0, ya, 0, -cj + 0.6, yj, -1], [0, ya, 0, -cj + 0.6, yj, 1]);
+  nc(add(latGeo(A, 0.12), Y, 0, 0, 0)); gearHide(add, 0.9, ap, 0.9, 0, yj + ap / 2, 0);
+  const tx = jib * 0.55, hy = yj - 13;                                                                                   // the trolley, the hoist ropes and the hook
+  add(new THREE.BoxGeometry(1.4, 0.5, 1.6), Dk, tx, yj - 0.25, 0);
+  nc(add(latGeo([[tx - 0.15, yj - 0.5, 0, tx - 0.15, hy + 0.6, 0], [tx + 0.15, yj - 0.5, 0, tx + 0.15, hy + 0.6, 0]], 0.035), Dk, 0, 0, 0));
+  add(new THREE.BoxGeometry(0.7, 1.0, 0.45), Y, tx, hy + 0.1, 0);
+  nc(add(new THREE.TorusGeometry(0.22, 0.06, 8, 16, Math.PI * 1.4), Dk, tx, hy - 0.62, 0)).rotation.z = Math.PI * 0.8;
+};
+/* the wind turbine: a white tapered tower, the nacelle, and a three-blade rotor in front of it (local +z) that turns all the time.
+   The tower and the nacelle are solid as measured; the turning blades are tested on their own every physics step (turbCollide):
+   fly through the rotor between the blades - a blade that meets the drone is a hit. Its turn sets where the rotor faces. */
+const TURB = { H: 42, Rb: 1.6, Rt: 1.0, L: 20, zr: 4.9, spin: 1.3 };   // the hub's height, the tower's radius at its foot and top, a blade's length, the rotor's plane in front of the tower, its turn (rad/s, about 12 a minute)
+PROP_TYPES.dmTurbine = { name: 'טורבינת רוח (הלהבים מסתובבים)', r: TURB.Rb + 0.6, h: TURB.H + 2, cr: TURB.Rb, defc: '#f1f2ef', cat: 'dmobst' };
+function turbBladeGeo() { const g = new THREE.CylinderGeometry(0.18, 0.75, TURB.L, 12, 4); g.scale(1, 1, 0.24); g.translate(0, TURB.L / 2 + 0.9, 0); return g; }   // tapered and flat, along +y from the hub
+function turbSpinnerGeo() { const g = new THREE.LatheGeometry([[1.25, 0], [1.18, 0.6], [0.95, 1.3], [0.55, 1.85], [0, 2.1]].map((q) => new THREE.Vector2(q[0], q[1])), 28); g.rotateX(Math.PI / 2); return g; }
+PX.dmTurbine = (add, T, col) => {
+  const { H, Rb, Rt, zr } = TURB, wm = new THREE.MeshLambertMaterial({ color: new THREE.Color(gearCol(col, '#f1f2ef')) }), nc = (m) => { m.userData.nc = true; return m; };
+  add(new THREE.CylinderGeometry(Rb + 0.9, Rb + 1.1, 0.5, 28), gearLam('#9a9ea3'), 0, 0.25, 0);                        // foundation
+  add(new THREE.CylinderGeometry(Rt, Rb, H - 1.3, 40), wm, 0, (H - 1.3) / 2, 0);                                          // the tower
+  nc(add(new THREE.CylinderGeometry(Rb - 0.03 + 0.02, Rb + 0.02, 2.6, 40, 1, true), gearLam('#c3c7cb'), 0, 1.3, 0));     // a grey band at its foot
+  nc(add(new THREE.BoxGeometry(0.9, 2.1, 0.12), gearLam('#6c7178'), 0, 1.55, Rb - 0.02));                                // the door
+  add(roundBoxGeo(2.6, 2.6, 7.2, 0.5), wm, 0, H, 0.4);                                                                   // the nacelle
+  nc(add(new THREE.CylinderGeometry(0.9, 0.9, 0.9, 20), wm, 0, H, zr - 0.6)).rotation.x = Math.PI / 2;                   // the shaft to the hub
+  nc(add(turbSpinnerGeo(), wm, 0, H, zr - 0.4));                                                                         // the hub's nose
+  for (let k = 0; k < 3; k++) { const b = nc(add(turbBladeGeo(), wm, 0, H, zr)); b.userData.blade = k; b.rotation.z = k * Math.PI * 2 / 3; }   // the blades - turned by turbFrame
+};
+function turbAng(p) { return nowSec * TURB.spin + ((p.x || 0) * 0.37 + (p.z || 0) * 0.23); }   // each turbine at its own phase
+function turbFrame() {                                             // every frame (the editor too): the blades turn
+  for (let i = 0; i < propData.length; i++) { const p = propData[i], g = propObjs[i]; if (!p || p.t !== 'dmTurbine' || !g) continue;
+    if (!g.userData.blades) g.userData.blades = g.children.filter((m) => m.userData && m.userData.blade !== undefined);
+    const a = turbAng(p); g.userData.blades.forEach((m) => { m.rotation.z = a + m.userData.blade * Math.PI * 2 / 3; }); }
+}
+function turbCollide(R) {                                          // every physics step: the drone against the turning blades and the hub, in each rotor's own frame
+  const pos = drone.pos, vel = drone.vel, { H, L, zr, spin } = TURB;
+  for (let i = 0; i < propData.length; i++) { const p = propData[i]; if (!p || p.t !== 'dmTurbine') continue;
+    const s = p.s || 1, dx = pos.x - p.x, dz = pos.z - p.z, dy = pos.y - (Number(p.y) > 0 ? Number(p.y) : 0);
+    if (dx * dx + dz * dz > (L + 8) * (L + 8) * s * s) continue;
+    const a0 = (p.yaw || 0) * DEG, c0 = Math.cos(a0), s0 = Math.sin(a0), lx = (dx * c0 - dz * s0) / s, lz = (dx * s0 + dz * c0) / s, u = lx, v = dy / s - H, r = R / s, off = lz - zr;
+    if (Math.abs(off) > 1.4 + r || u * u + v * v > (L + 2) * (L + 2)) continue;
+    let hit = u * u + v * v < (1.25 + r) * (1.25 + r) && off > -1.4 && off < 1.7;   // the hub
+    let bs = 0;
+    if (!hit && Math.abs(off) <= 0.5 + r) for (let k = 0; k < 3 && !hit; k++) { const th = turbAng(p) + k * Math.PI * 2 / 3, bx = -Math.sin(th), by = Math.cos(th);   // a blade runs along local y turned by th about z
+      const t = Math.max(0, Math.min(1, (u * bx + v * by - 0.9) / L)), q = 0.9 + t * L, ex = u - bx * q, ey = v - by * q, half = 0.75 - 0.57 * t;
+      if (ex * ex + ey * ey <= (half + r) * (half + r)) { hit = true; bs = spin * q * s; } }
+    if (!hit) continue;
+    const sg = off >= 0 ? 1 : -1, nz2 = zr + sg * (Math.abs(off) <= 0.5 + r && bs > 0 ? 0.5 + r : 1.7 + r);   // out of the rotor's plane, on the drone's own side
+    pos.x = p.x + (lx * c0 + nz2 * s0) * s; pos.z = p.z + (-lx * s0 + nz2 * c0) * s;
+    const nx = sg * s0, nz = sg * c0, vn = vel.x * nx + vel.z * nz;
+    if (vn < 0) { vel.x -= 1.3 * vn * nx; vel.z -= 1.3 * vn * nz; }
+    impact(Math.max(-vn, bs * 0.6, 3.3), nx, 0, nz); drone.w.multiplyScalar(0.85);
+    return;
+  }
+}
+/* ============================================================
    ADVANCED QUAD SETUP (Betaflight-style PID / rates / angle / TPA / anti-gravity / throttle curve)
    Three profiles, saved in localStorage, applied live to the flight model.
    ============================================================ */
@@ -9251,6 +9466,7 @@ function cgridBuild(cs) {
 }
 function collideWorld() {
   const R = 0.13, pos = drone.pos, vel = drone.vel;
+  turbCollide(R);                                                 // build 627: the wind turbines' turning blades
   const cs = world.colliders;
   if (cs !== CGRID.arr || cs.length !== CGRID.n) cgridBuild(cs);
   const near = CGRID.m.get(Math.floor(pos.x / CGRID.cell) * 100003 + Math.floor(pos.z / CGRID.cell)) || CGRID.none, big = CGRID.all, nn = near.length;
@@ -13210,6 +13426,7 @@ function frame(now) {
   if (typeof nxFallTick === 'function') nxFallTick();
   if (typeof vidTick === 'function') vidTick(dt);
   edSyncBody(dt);
+  turbFrame();                                                    // build 627: wind turbines turn
   if (inMenu && currentScreen === 'main') drawMainDrone(dt); else if (MD.ph !== 'idle' || MD.t > 0) mdReset(mainDv);
   if (inMenu) {
     if (currentScreen === 'drone') renderDroneViews(nowSec);
@@ -16942,7 +17159,8 @@ const ED_CATS = [                                                  // build 581:
   { name: 'ציוד מסלול', items: edPropItems(GEAR_KEYS) },          // build 598: tents, inflatables, a barrier and a sign - scenery, not gates
   { name: 'מבנים ומבנים נטושים', items: edPropItems(['dmBrick', 'dmLime', 'dmGlass', 'dmTan', 'dmDeco', 'dmPlaster', 'dmSkel', 'dmRuins', 'dmHouse', 'dmHead', 'dmShed', 'dmFacade', 'dmBlock', 'dmGas', 'dmStone', 'dmGraf', 'dmHall']) },
   { name: 'סלעים', items: edPropItems(['dmRockS', 'dmRockM', 'dmRockL', 'dmRocks', 'dmRubble']) },
-  { name: 'עמודי חשמל', items: edPropItems(['dmPoleW', 'dmPoleU', 'dmPoleC', 'dmLamp']) }
+  { name: 'עמודי חשמל', items: edPropItems(['dmPoleW', 'dmPoleU', 'dmPoleC', 'dmLamp']) },
+  { name: 'מכשולים', items: edPropItems(['dmTube', 'dmChimney', 'dmCrane', 'dmTurbine']) }   // build 627: obstacles to fly through - a concrete pipe, a chimney, a tower crane, a wind turbine
 ];
 const ED_OLD = [                                                   // build 581: the former library, no longer listed; its elements still load and can be placed by id
   { name: 'שערים', items: ['banner'].concat(Object.keys(GATE_KINDS).filter((k) => k !== 'banner')).map((k) => ({ id: 'g:' + k, kind: 'gate', k, name: GATE_KINDS[k] })) },   // build 499: the banner gate first, easy to find
@@ -17541,7 +17759,7 @@ function edPropsSync() {
   box.style.display = e ? '' : 'none'; { const hn = $('edMoveHint'); if (hn) hn.style.display = e ? 'none' : ''; }
   if (!e) { edpKey = ''; return; }
   const d = e.d, sz = d.s || d.sz || 1;
-  const key = e.kind + '|' + (e.kind === 'prop' ? selProp : selected) + '|' + round2(sz) + '|' + round2(d.yaw || 0) + '|' + round2(d.x) + '|' + round2(d.y || 0) + '|' + round2(d.z);
+  const key = e.kind + '|' + (e.kind === 'prop' ? selProp + ':' + d.t : selected) + '|' + round2(sz) + '|' + round2(d.yaw || 0) + '|' + round2(d.x) + '|' + round2(d.y || 0) + '|' + round2(d.z);
   if (key === edpKey) return;
   edpKey = key;
   const sl = $('edpSz');
@@ -17550,6 +17768,12 @@ function edPropsSync() {
   set('edpSz', sz); set('edpYaw', edpYaw(d.yaw || 0)); set('edpX', round2(d.x)); set('edpZ', round2(d.z)); set('edpY', round2(d.y || 0));
   $('edpSzV').textContent = '×' + round2(sz); $('edpYawV').textContent = edpYaw(d.yaw || 0) + '°';
   ['edpYl', 'edpY', 'edpYsRow'].forEach((id) => { $(id).style.display = e.kind === 'gate' ? '' : 'none'; });
+  { const tb = e.kind === 'prop' && TUBE_KEYS.includes(d.t), r = $('edpTubeRow');   // build 627: the pipe lies or stands
+    if (r) { r.style.display = tb ? '' : 'none'; if (tb) [['edpTubeLie', 'dmTube'], ['edpTubeUp', 'dmTubeUp']].forEach(([id, t]) => { const b = $(id); b.classList.toggle('hot', d.t === t); b.setAttribute('aria-pressed', d.t === t ? 'true' : 'false'); }); } }
+}
+function edpTube(t) {                                            // build 627: the same element, its type switched - it keeps its place, size, turn and colour
+  const e = edpEntity(); if (!e || e.kind !== 'prop' || !TUBE_KEYS.includes(e.d.t) || e.d.t === t) return;
+  e.d.t = t; edpKey = ''; propsChanged(true); updateEditorLabel();
 }
 function edpApply(what, v) {
   const e = edpEntity(); if (!e || !isFinite(v)) return;
@@ -17576,6 +17800,7 @@ function edpApply(what, v) {
   ['x', 'y', 'z'].forEach((k) => $('edp' + k.toUpperCase()).addEventListener('change', (ev) => edpApply(k, parseFloat(ev.target.value))));
   ['X', 'Y', 'Z'].forEach((k) => $('edp' + k).addEventListener('keydown', (ev) => { if (ev.code === 'Enter') ev.target.blur(); }));
   $('edpReset').addEventListener('click', (ev) => { edpApply('sz', 1); edpApply('yaw', 0); ev.target.blur(); });
+  [['edpTubeLie', 'dmTube'], ['edpTubeUp', 'dmTubeUp']].forEach(([id, t]) => { const b = $(id); if (b) b.addEventListener('click', () => { edpTube(t); b.blur(); }); });
   [['x', 'edpXs', 30], ['z', 'edpZs', 30], ['y', 'edpYs', 10]].forEach((c) => {        // axis sliders: drag to move the element from where it was, they spring back to the middle on release
     const s = $(c[1]); if (!s) return; let base = null;
     s.min = -c[2]; s.max = c[2]; s.step = 0.1; s.value = 0;
