@@ -1928,7 +1928,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
     <div class="row"><label style="flex:0 0 70px">צבע דשא</label><input type="color" id="inpGrass" value="#5b8e30" title="צבע הדשא" style="flex:0 0 52px;height:34px;padding:0;border:0;background:none"><button class="b" id="btnGrassReset" style="margin-inline-start:8px">איפוס</button></div>
     <div class="row"><label style="flex:1">צללים מהשמש <b id="stShadow">כן</b></label><input type="checkbox" id="chkShadow"></div>
     <div class="row"><label style="flex:0 0 70px" for="selTod">שעה ביום</label><select id="selTod" style="flex:1"><option value="day">צהריים</option><option value="sunset">שקיעה</option></select></div>
-    <div class="keys" style="font-size:11px">ההגדרות האלה נשמרות בדפדפן הזה. הצללים כבויים אוטומטית בנייד.</div>
+    <div class="keys" style="font-size:11px">שעה ביום נשמרת רק למפה הזו, והשחקנים מקבלים אותה כשמפרסמים. צבע הדשא והצללים נשמרים בדפדפן הזה. הצללים כבויים אוטומטית בנייד.</div>
     </details>
     <details class="eds"><summary>מראה</summary>
     <div class="row"><label style="flex:0 0 70px">צבע</label><select id="propType" style="display:none"></select><select id="propColor"></select><input type="color" id="propColorFree" value="#ff6a1a" title="צבע חופשי: בחר כל צבע" style="flex:0 0 44px;height:34px;padding:0;border:0;background:none;cursor:pointer"><button class="b" id="propColorAll" title="צבע את כל האלמנטים או השערים מאותו סוג במסלול בצבע שנבחר" style="flex:0 0 auto">כל הסוג</button></div>
@@ -2241,7 +2241,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 628</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 629</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -7785,9 +7785,9 @@ function pvcGate(key, col) {
   g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   return g;
 }
-/* ---------- sunset: the time of day, picked in the editor (kept in this browser, like the grass colour) ---------- */
+/* ---------- sunset: the time of day, picked in the editor. Build 629: it belongs to the map being edited - kept in that map's
+   environment (envSettings[id].tod, beside its wind) and published with it - so every other map stays at midday ---------- */
 const TOD = { v: 'day', base: null };
-try { if (localStorage.getItem('fpvNexusTod') === 'sunset') TOD.v = 'sunset'; } catch (e) { /* ignore */ }
 function sunsetSky() {
   return cachedTex('sky_sunset', () => {
     const cv = document.createElement('canvas'), SW = 2048, SH = 1024; cv.width = SW; cv.height = SH;
@@ -7816,15 +7816,19 @@ if (typeof applyAtmosphere === 'function') {
 }
 function todSet(v) {
   TOD.v = v === 'sunset' ? 'sunset' : 'day';
-  try { localStorage.setItem('fpvNexusTod', TOD.v); } catch (e) { /* ignore */ }
+  try { const e = currentStage ? envSettings[currentStage.id] : null; if (e) { if (TOD.v === 'sunset') e.tod = 'sunset'; else delete e.tod; saveEnv(); } } catch (e) { /* no map open */ }   // build 629: only the map that is open
   if (TOD.base) applyAtmosphere(TOD.base);
   todSync();
+}
+function todFromStage() {                                          // build 629: the open map's own time of day; true when it changed
+  let v = 'day'; try { if (activeEnv && activeEnv.tod === 'sunset') v = 'sunset'; } catch (e) { /* no map yet */ }
+  const ch = v !== TOD.v; TOD.v = v; todSync(); return ch;
 }
 function todSync() { if (typeof document === 'undefined') return; const s = document.getElementById('selTod'); if (s) s.value = TOD.v; }
 (function todWire() {
   if (typeof document === 'undefined') return;
   const s = document.getElementById('selTod'); if (!s) return;
-  s.value = TOD.v; s.addEventListener('change', () => { todSet(s.value); s.blur(); });
+  s.value = TOD.v; s.addEventListener('change', () => { todSet(s.value); s.blur(); try { if (NX.role === 'admin' && !NX.preview) { NX.dirty = true; nxPubBtn(); } } catch (e) { /* not the manager */ } });   // build 629: the map changed - publishing sends it to the players
 })();
 /* ============================================================
    build 582: THE MAPS GET THE NEW ELEMENTS - the forest, the city, the open field, the town, the abandoned city and the bando
@@ -9249,6 +9253,7 @@ let activeEnv = envSettings.arena;
     const o = JSON.parse(localStorage.getItem(ENV_KEY) || 'null');
     if (o) for (const id in envSettings) if (o[id]) {
       ['wind', 'dir', 'turb'].forEach((k) => { if (typeof o[id][k] === 'number' && isFinite(o[id][k])) envSettings[id][k] = o[id][k]; });
+      if (o[id].tod === 'sunset') envSettings[id].tod = 'sunset';   // build 629: the map's time of day
     }
   } catch (e) { /* ignore */ }
 })();
@@ -10242,6 +10247,7 @@ function loadStage(id) {
   currentStage = st;
   customized = false;
   activeEnv = envSettings[id]; windT = 0;
+  todFromStage();                                                 // build 629: this map's own time of day, before its sky is drawn
   GATE_TYPE = st.gate.type; GATE_OUTER = st.gate.outer; GATE_INNER = st.gate.inner;
   trackName = st.name;
   gates = st.gen();
@@ -12673,6 +12679,7 @@ function saveCustomList() {
       if (!d || typeof d.id !== 'string' || !/^custom\d+$/.test(d.id)) return;
       registerCustom({ id: d.id, num: d.num || 4, name: String(d.name || 'מסלול מותאם אישית').slice(0, 40), gates: Array.isArray(d.gates) ? d.gates : null, objects: d.objects, base: d.base, laps: d.laps, ball: d.ball, lock: d.lock, gm: d.gm, desc: d.desc });
       if (env && env[d.id]) ['wind', 'dir', 'turb'].forEach((k) => { if (typeof env[d.id][k] === 'number' && isFinite(env[d.id][k])) envSettings[d.id][k] = env[d.id][k]; });
+      if (env && env[d.id] && env[d.id].tod === 'sunset') envSettings[d.id].tod = 'sunset';   // build 629: the map's time of day
     });
   } catch (e) { /* ignore */ }
 })();
@@ -14670,9 +14677,11 @@ function nxSyncEnv(env) {
     [id, 'pub_' + id].forEach((k) => {
       const t = envSettings[k];
       if (t && v) ['wind', 'dir', 'turb'].forEach((f) => { if (typeof v[f] === 'number' && isFinite(v[f])) t[f] = v[f]; });
+      if (t && v) { if (v.tod === 'sunset') t.tod = 'sunset'; else delete t.tod; }   // build 629: the map's time of day, as the manager published it
     });
   });
   if (typeof syncEnvUI === 'function') syncEnvUI();
+  try { if (todFromStage() && TOD.base) applyAtmosphere(TOD.base); } catch (e) { /* keep the sky */ }   // the open map changed: its sky follows at once
 }
 function nxSyncTracks(list, env) {
   if (NX.role === 'admin') {            // a browser with no tracks of its own (new computer, hosted site) takes the published ones
@@ -14683,6 +14692,7 @@ function nxSyncTracks(list, env) {
       if (!d || typeof d.id !== 'string' || !/^custom\d+$/.test(d.id)) return;
       registerCustom({ id: d.id, num: d.num || (4 + i), name: String(d.name || 'מסלול').slice(0, 40), gates: Array.isArray(d.gates) ? d.gates : null, objects: d.objects, base: d.base, laps: d.laps, ball: d.ball, lock: d.lock, gm: d.gm, desc: d.desc });
       if (env && env[d.id]) ['wind', 'dir', 'turb'].forEach((k) => { if (typeof env[d.id][k] === 'number' && isFinite(env[d.id][k])) envSettings[d.id][k] = env[d.id][k]; });
+      if (env && env[d.id] && env[d.id].tod === 'sunset') envSettings[d.id].tod = 'sunset';   // build 629: the map's time of day
     });
     try { saveCustomList(); } catch (e) { /* ignore */ }
     try { nxApplyView(); nxAdmSoftRender(); } catch (e) { /* ignore */ }
@@ -15000,7 +15010,7 @@ async function nxPublish() {
     }
     await NX.db.doc('cfg/main').set({ cfg, rev: Date.now() });
     const env = {};
-    STAGE_ORDER.concat(CUSTOM_ORDER).forEach((id) => { const e = envSettings[id]; if (e && !(STAGES[id] && STAGES[id].pub)) env[id] = { wind: +e.wind || 0, dir: +e.dir || 0, turb: +e.turb || 0 }; });
+    STAGE_ORDER.concat(CUSTOM_ORDER).forEach((id) => { const e = envSettings[id]; if (e && !(STAGES[id] && STAGES[id].pub)) env[id] = Object.assign({ wind: +e.wind || 0, dir: +e.dir || 0, turb: +e.turb || 0 }, e.tod === 'sunset' ? { tod: 'sunset' } : {}); });   // build 629: + the map's time of day
     await NX.db.doc('tracks/main').set({ list: tracks, env, rev: Date.now() });
     NX.pub = cfg; NX.dirty = false;
     try { localStorage.removeItem('fpvNexusDraft'); } catch (e) { /* ignore */ }
