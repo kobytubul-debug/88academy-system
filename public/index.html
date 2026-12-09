@@ -1890,6 +1890,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
           <div class="edprow"><label>סיבוב</label><input type="range" id="edpYaw" min="0" max="360" step="1"><output id="edpYawV"></output></div>
           <div class="edprow"><label>גודל</label><input type="range" id="edpSz" min="0.4" max="4" step="0.05"><output id="edpSzV"></output></div>
           <div class="edprow" id="edpTubeRow" style="display:none"><label>מצב</label><div class="gmseg" role="group" aria-label="מצב הצינור" style="display:flex;flex:1;min-width:0"><button class="b" type="button" id="edpTubeLie" aria-pressed="true" title="הצינור שוכב על הקרקע: טסים דרכו לרוחב">שוכב</button><button class="b" type="button" id="edpTubeUp" aria-pressed="false" title="הצינור עומד על ארבע רגליים: צוללים דרכו מלמעלה למטה">עומד</button></div></div>
+          <div class="edprow" id="edpPartsRow" style="display:none;align-items:flex-start"><label>צבעים</label><div id="edpParts" style="display:flex;flex-wrap:wrap;gap:6px 10px;flex:1;min-width:0;align-items:center"></div></div>
           <div class="btns"><button class="b" id="edpReset">איפוס גודל וסיבוב</button></div>
         </div>
       </div>
@@ -2240,7 +2241,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 630</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 631</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -5422,6 +5423,7 @@ function cleanProps(arr) {
       t: p.t, x: clamp(x, -3000, 3000), z: clamp(z, -3000, 3000), yaw: Number(p.yaw) || 0,
       s: clamp(Number(p.s) || 1, 0.4, 4), c: /^#[0-9a-f]{6}$/i.test(p.c) ? p.c : PROP_COLORS.orange
     };
+    ['c2', 'c3'].forEach((k) => { if (/^#[0-9a-f]{6}$/i.test(p[k] || '')) o[k] = p[k]; });   // build 631: the colours of an element's other parts
     if (Number(p.y) > 0.05) o.y = clamp(Math.round(Number(p.y) * 100) / 100, 0, 300);       // an element lifted off the ground (a cone path at the gates' height)
     out.push(o);
     if (out.length >= 600) break;
@@ -5448,7 +5450,7 @@ function buildPropMesh(p) {
   const T = PROP_TYPES[p.t], g = new THREE.Group(), col = p.c || PROP_COLORS.orange;
   const white = propMat('#f2f4f7'), dark = propMat('#23262b'), grey = propMat('#8b929c');
   const add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); g.add(m); return m; };
-  if (PX[p.t]) { PX[p.t](add, T, col, { white, dark, grey }); return g; }
+  if (PX[p.t]) { PX[p.t](add, T, col, { white, dark, grey }, p); return g; }   // build 631: the builder sees the element too (the colours of its other parts)
   if (p.t === 'cone' || p.t === 'bigcone') {
     add(new THREE.ConeGeometry(T.r, T.h, 20), propMat(col), 0, T.h / 2, 0);
     add(new THREE.CylinderGeometry(T.r * 0.62, T.r * 0.74, T.h * 0.17, 20), white, 0, T.h * 0.46, 0);
@@ -5955,7 +5957,8 @@ function propFromRay(ray) {
     const hex = free.value, p = propData[selProp], g = selProp < 0 ? gates[selected] : null;       // build 586: gates too - every gate of the same kind
     if (!/^#[0-9a-f]{6}$/i.test(hex) || (!p && !g)) { nxToast('בחר קודם אלמנט או שער'); return; }
     let n = 0;
-    if (p) { propData.forEach((q2) => { if (q2.t === p.t) { q2.c = hex; n++; } }); buildProps(); trackEdited(); nxToast('נצבעו ' + n + ' אלמנטים מסוג ' + ((PROP_TYPES[p.t] || {}).name || p.t)); return; }
+    if (p) { propData.forEach((q2) => { if (q2.t === p.t) { q2.c = hex; ['c2', 'c3'].forEach((pp) => { if (mgHex(p[pp])) q2[pp] = p[pp]; else delete q2[pp]; }); n++; } }); buildProps();   // build 631: and the colours of its other parts
+      trackEdited(); nxToast('נצבעו ' + n + ' אלמנטים מסוג ' + ((PROP_TYPES[p.t] || {}).name || p.t)); return; }
     const k = g.k || '';
     gates.forEach((q2) => { if ((q2.k || '') === k) { q2.c = hex; ['c2', 'c3'].forEach((pp) => { if (mgHex(g[pp])) q2[pp] = g[pp]; }); n++; } });   // build 592: and the colours of its other parts
     rebuildTrack(); updateGateColors(); trackEdited(); nxToast('נצבעו ' + n + ' שערים מסוג ' + (GATE_KINDS[k] || GATE_KINDS[GATE_TYPE] || 'שער'));
@@ -8640,7 +8643,7 @@ function prChords(cx, cy, r, ht, a0, a1, n, s) {                 // a curved ban
    Each has its colour (p.c: the canopy's and the tent's cloth, the inflatables' tubes, the barrier's steel, the sign's board),
    its size, height and turn, and is copied and deleted as every element. FPV NEXUS is printed on them.
    ============================================================ */
-const GEAR_KEYS = ['dmCanopy', 'dmInflArch', 'dmTentGate', 'dmBarrier', 'dmSign', 'dmInflBox'];
+const GEAR_KEYS = ['dmCanopy', 'dmInflArch', 'dmTentGate', 'dmBarrier', 'dmSign', 'dmInflBox', 'dmTriBanner', 'dmPylon', 'dmInflTunnel'];   // build 631: + a ground banner, a slalom pylon, a covered inflatable tunnel arch
 const GEAR = { blk: '#141414', navy: '#1b2466', or: '#e7a01e', wht: '#eceef0' };
 function gearCol(col, dflt) { return /^#[0-9a-f]{6}$/i.test(col || '') ? col.toLowerCase() : dflt; }
 function gearLam(c) { return new THREE.MeshLambertMaterial({ color: new THREE.Color(c) }); }
@@ -8754,6 +8757,85 @@ PX.dmSign = (add, T, col) => {                                   // a standing s
   const leg = gearLam('#2a2c30'), V = (x, y, z) => new THREE.Vector3(x, y, z);
   [-0.95, 0.95].forEach((x) => { const a = V(x, 0.72 * Hd * Math.cos(t) - 0.015 * Math.sin(t), -0.72 * Hd * Math.sin(t) - 0.02), b = V(x, 0, a.z - 0.5), d = b.clone().sub(a), L = a.distanceTo(b);
     const m = add(new THREE.CylinderGeometry(0.013, 0.013, L, 8), leg, 0, 0, 0); m.position.copy(a).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); });
+};
+/* ---------- build 631: three more pieces of track gear, from his picture - a banner lying on the ground (an A-frame, three printed
+   panels on each face), a tall slalom pylon (yellow at the foot and the tip, black between, a drone on it) and an inflatable
+   tunnel arch: a grey frame cut at its top corners, lying feet, a black cover printed with drones over its top and sides. FPV NEXUS is printed where his picture had another name. ---------- */
+PROP_TYPES.dmTriBanner = { name: 'באנר משולש על הקרקע', h: 0.8, len: 6.1, dep: 0.75, cr: 0.35, defc: '#9aa0a6', cat: 'dmgear', parts: [['מסגרת', '#9aa0a6'], ['לוחות', '#0d0e10'], ['הדפס', '#ffffff']] };
+PROP_TYPES.dmPylon = { name: 'קונוס סלאלום גבוה', h: 2.65, r: 0.26, cr: 0.24, defc: '#f5b31d', cat: 'dmgear', parts: [['קצוות', '#f5b31d'], ['פס אמצעי', '#121212']] };
+PROP_TYPES.dmInflTunnel = { name: 'קשת מנהרה מתנפחת', h: 1.95, len: 2.6, dep: 2.3, cr: 0.6, defc: '#c8cbcf', cat: 'dmgear', parts: [['מסגרת', '#c8cbcf'], ['כיסוי', '#0e0f11'], ['הדפס', '#f1f2f4']] };
+PX.dmTriBanner = (add, T, col, mm, p) => {                       // two printed faces leaning together into an A, aluminium ends, ridge and feet; colours: the aluminium, the panels, the print
+  const L = 6, Ht = 0.78, D = 0.72, ph = Math.atan2(D / 2, Ht), sl = Math.hypot(D / 2, Ht), c = gearCol(col, '#9aa0a6'), c2 = gearCol(p && p.c2, '#0d0e10'), c3 = gearCol(p && p.c3, '#ffffff'), fr = gearLam(c);
+  const tex = mgTex('gearTri' + c + c2 + c3, () => { const t = prCanvas(2048, 288, (g, w, hh) => {
+    g.fillStyle = c; g.fillRect(0, 0, w, hh);
+    const m = 10, gap = 14, pw = (w - 2 * m - 2 * gap) / 3;
+    for (let k = 0; k < 3; k++) { const x0 = m + k * (pw + gap), cx = x0 + pw / 2;
+      g.fillStyle = c2; g.fillRect(x0, m, pw, hh - 2 * m);
+      prDrone(g, cx, hh * 0.33, 44, c3);
+      g.fillStyle = c3; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'italic 900 62px "Arial Black", Arial'; g.fillText('FPV NEXUS', cx, hh * 0.66);
+      g.font = '700 25px Arial'; g.globalAlpha = 0.8; g.fillText('DRONE RACING', cx, hh * 0.86); g.globalAlpha = 1; }
+  }); t.anisotropy = 4; return t; });
+  const face = new THREE.MeshLambertMaterial({ map: tex });
+  [[1, -ph, 0], [-1, ph, Math.PI]].forEach(([sz, rx, ry]) => { const f = add(new THREE.PlaneGeometry(L, sl), face, 0, Ht / 2, sz * D / 4); f.rotation.set(rx, ry, 0); f.userData.nc = true; });
+  const P = []; [-L / 2, L / 2].forEach((x) => P.push(x, 0, -D / 2, x, Ht, 0, x, 0, D / 2));
+  const eg = new THREE.BufferGeometry(); eg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); eg.computeVertexNormals();
+  add(eg, new THREE.MeshLambertMaterial({ color: new THREE.Color(c), side: THREE.DoubleSide }), 0, 0, 0).userData.nc = true;   // the two ends
+  add(new THREE.BoxGeometry(L + 0.02, 0.035, 0.05), fr, 0, Ht, 0).userData.nc = true;                                       // the ridge
+  [-1, 1].forEach((sz) => { add(new THREE.BoxGeometry(L + 0.02, 0.03, 0.04), fr, 0, 0.015, sz * D / 2).userData.nc = true; });   // the feet
+  for (let k = 0; k < 3; k++) gearHide(add, L, Ht / 3, D * (1 - k / 3), 0, (k + 0.5) * Ht / 3, 0);                      // the crash test: three steps narrowing up the A
+};
+PX.dmPylon = (add, T, col, mm, p) => {                           // colours: the foot and the tip (yellow), the band between (black)
+  const c = gearCol(col, '#f5b31d'), H = 2.6, rb = 0.24, rt = 0.03, bk = gearCol(p && p.c2, '#121212');
+  const tex = mgTex('gearPy' + c + bk, () => prCanvas(256, 1024, (g, w, hh) => {   // the top of the picture is the tip; the front is its left and right edge
+    g.fillStyle = c; g.fillRect(0, 0, w, hh);
+    g.fillStyle = bk; g.fillRect(0, hh * 0.25, w, hh * 0.415);
+    [0, w / 2, w].forEach((x) => { prDrone(g, x, hh * 0.46, 26, c); prDrone(g, x, hh * 0.82, 15, bk); });
+  }));
+  add(new THREE.CylinderGeometry(rt, rb, H, 40, 1, false), new THREE.MeshLambertMaterial({ map: tex }), 0, H / 2, 0).userData.nc = true;
+  add(new THREE.SphereGeometry(rt * 1.15, 12, 8), gearLam(c), 0, H, 0).userData.nc = true;
+  const rr = (y) => rb - (rb - rt) * y / H;
+  for (let k = 0; k < 4; k++) { const y0 = k * H / 4; gearHide(add, 2 * rr(y0), H / 4, 2 * rr(y0), 0, y0 + H / 8, 0); }   // the crash test: four steps narrowing up the cone
+};
+function gearDroneFront(g, s, col, wave) {                     // a quad seen from the front, its antenna sending (the tunnel arch's sides)
+  g.save(); g.fillStyle = col; g.strokeStyle = col; g.lineCap = 'round';
+  g.lineWidth = s * 0.08; g.beginPath(); g.moveTo(-s * 1.1, 0); g.lineTo(s * 1.1, 0); g.stroke();                        // the arms
+  [-1, 1].forEach((k) => { g.fillRect(k * s * 1.1 - s * 0.1, -s * 0.2, s * 0.2, s * 0.24);                              // the motors
+    g.lineWidth = s * 0.06; g.beginPath(); g.moveTo(k * s * 1.1 - s * 0.45, -s * 0.24); g.lineTo(k * s * 1.1 + s * 0.45, -s * 0.24); g.stroke(); });   // the props
+  g.fillRect(-s * 0.3, -s * 0.24, s * 0.6, s * 0.42);                                                                    // the body
+  g.lineWidth = s * 0.07; [-1, 1].forEach((k) => { g.beginPath(); g.moveTo(k * s * 0.22, s * 0.18); g.lineTo(k * s * 0.3, s * 0.42); g.stroke(); });   // the legs
+  g.fillStyle = '#0e0f11'; g.beginPath(); g.arc(0, -s * 0.03, s * 0.11, 0, Math.PI * 2); g.fill();                       // the camera's lens
+  g.strokeStyle = col; g.lineWidth = s * 0.06; g.beginPath(); g.moveTo(0, -s * 0.24); g.lineTo(0, -s * 0.58); g.stroke();   // the antenna
+  g.strokeStyle = wave; [0.17, 0.3].forEach((rr) => { g.beginPath(); g.arc(0, -s * 0.58, s * rr, -Math.PI * 0.78, -Math.PI * 0.22); g.stroke(); });   // its signal
+  g.restore();
+}
+function gearTunnelPath(W, H, c, z, y0) {                        // the frame: up a leg, a 45-degree cut at each top corner, across the top; a small round at each bend
+  const p = new THREE.CurvePath(), V = (x, y) => new THREE.Vector3(x, y, z), k = 0.07, P = [V(-W, y0), V(-W, H - c), V(-W + c, H), V(W - c, H), V(W, H - c), V(W, y0)];
+  let prev = P[0];
+  for (let i = 1; i < P.length - 1; i++) { const a = P[i - 1], b = P[i], n = P[i + 1], p1 = b.clone().addScaledVector(b.clone().sub(a).normalize(), -k), p2 = b.clone().addScaledVector(n.clone().sub(b).normalize(), k);
+    p.add(new THREE.LineCurve3(prev, p1)); p.add(new THREE.QuadraticBezierCurve3(p1, b, p2)); prev = p2; }
+  p.add(new THREE.LineCurve3(prev, P[P.length - 1]));
+  return p;
+}
+PX.dmInflTunnel = (add, T, col, mm, p) => {                      // a grey inflatable frame front and back on two lying feet, a black cover over its top and down both sides; colours: the tubes, the cover, its print
+  const W = 1.15, H = 1.75, c = 0.38, r = 0.11, D = 1.7, o = r + 0.02, t = 0.4142 * o, yb = 0.32, Dc = D - 0.1, zc = -0.05, tm = gearLam(gearCol(col, '#c8cbcf'));
+  [D / 2, -D / 2].forEach((z) => { add(new THREE.TubeGeometry(gearTunnelPath(W, H, c, z, 0.16), 140, r, 16, false), tm, 0, 0, 0).userData.nc = true; });
+  [-W, W].forEach((x) => gearFoot(add, x, r, -D / 2 - 0.2, D / 2 + 0.2, r, tm));
+  const bk = gearCol(p && p.c2, '#0e0f11'), ink = gearCol(p && p.c3, '#f1f2f4'), pxm = 512 / (H - c + t - yb);            // the sides' print: the drone upright on the outside of each side (the left side is drawn going up, the right going down)
+  const side = (rot) => mgTex('gearTunS' + rot + bk + ink, () => prCanvas(512, Math.round(Dc * pxm), (g, w, h) => {
+    g.fillStyle = bk; g.fillRect(0, 0, w, h); g.save(); g.translate(w * 0.44, h / 2); g.rotate(rot * Math.PI / 2); gearDroneFront(g, 0.36 * pxm, ink, '#3fd25a'); g.restore(); }));
+  const cham = mgTex('gearTunC' + bk + ink, () => prCanvas(256, 640, (g, w, h) => {   // a chequered band along each cut corner
+    g.fillStyle = bk; g.fillRect(0, 0, w, h); const q = 44, n = 7, y0 = (h - n * q) / 2, x0 = w / 2 - q;
+    for (let i = 0; i < 2; i++) for (let j = 0; j < n; j++) { g.fillStyle = (i + j) % 2 ? bk : ink; g.fillRect(x0 + i * q, y0 + j * q, q, q); } }));
+  const roof = mgTex('gearTunR' + bk, () => prCanvas(512, 500, (g, w, h) => {   // a drone seen from above on the roof
+    g.fillStyle = bk; g.fillRect(0, 0, w, h); prDrone(g, w / 2, h / 2, 104, '#7f9b3d'); g.fillStyle = '#e8742a'; g.beginPath(); g.arc(w / 2, h / 2, 14, 0, Math.PI * 2); g.fill(); }));
+  const M = (tx) => new THREE.MeshLambertMaterial({ map: tx, side: THREE.DoubleSide });
+  const Q = [[-W - o, yb], [-W - o, H - c + t], [-W + c - t, H + o], [W - c + t, H + o], [W + o, H - c + t], [W + o, yb]], mats = [M(side(1)), M(cham), M(roof), M(cham), M(side(-1))];
+  for (let i = 0; i < 5; i++) { const a = Q[i], b = Q[i + 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]), g = new THREE.PlaneGeometry(len, Dc);   // the cover, piece by piece round the frame, facing out
+    g.rotateX(-Math.PI / 2); g.rotateZ(Math.atan2(b[1] - a[1], b[0] - a[0])); add(g, mats[i], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, zc).userData.nc = true; }
+  const cw = 0.6 * c + r + 0.03;                                  // the crash test: the sides, the cut corners, the top and the feet are solid, the tunnel free to fly through
+  [-1, 1].forEach((sx) => { gearHide(add, 2 * r + 0.05, H - 0.6 * c, D + 2 * r, sx * (W + 0.025), (H - 0.6 * c) / 2, 0);
+    gearHide(add, cw, cw, D + 2 * r, sx * (W - 0.6 * c + cw / 2), H - 0.6 * c + cw / 2, 0); gearHide(add, 2 * r, 2 * r, D + 0.4 + 2 * r, sx * W, r, 0); });
+  gearHide(add, 2 * (W + r) + 0.06, 2 * r + 0.05, D + 2 * r, 0, H + 0.025, 0);
 };
 /* ============================================================
    BUILD 627: OBSTACLES - a new library subject, "מכשולים". The first is a big concrete pipe to fly through, cast like the
@@ -17779,6 +17861,11 @@ function edPropsSync() {
   ['edpYl', 'edpY', 'edpYsRow'].forEach((id) => { $(id).style.display = e.kind === 'gate' ? '' : 'none'; });
   { const tb = e.kind === 'prop' && TUBE_KEYS.includes(d.t), r = $('edpTubeRow');   // build 627: the pipe lies or stands
     if (r) { r.style.display = tb ? '' : 'none'; if (tb) [['edpTubeLie', 'dmTube'], ['edpTubeUp', 'dmTubeUp']].forEach(([id, t]) => { const b = $(id); b.classList.toggle('hot', d.t === t); b.setAttribute('aria-pressed', d.t === t ? 'true' : 'false'); }); } }
+  { const T = e.kind === 'prop' ? PROP_TYPES[d.t] : null, P = T && T.parts, r = $('edpPartsRow'), box = $('edpParts');   // build 631: an element whose parts each take a colour
+    if (r && box) { r.style.display = P ? '' : 'none';
+      if (P) box.innerHTML = P.map((q, i) => { const k = i ? 'c' + (i + 1) : 'c', v = /^#[0-9a-f]{6}$/i.test(d[k] || '') ? d[k] : q[1];
+        return '<label style="flex:0 0 auto;width:auto;display:flex;align-items:center;gap:5px;font-size:12px"><input type="color" data-k="' + k + '" value="' + v + '" title="צבע: ' + q[0] + '" style="width:34px;height:26px;padding:0;border:0;background:none;cursor:pointer">' + q[0] + '</label>'; }).join('') +
+        '<button class="b" type="button" id="edpPartsDef" style="flex:0 0 auto;padding:2px 8px">ברירת מחדל</button>'; } }
 }
 function edpTube(t) {                                            // build 627: the same element, its type switched - it keeps its place, size, turn and colour
   const e = edpEntity(); if (!e || e.kind !== 'prop' || !TUBE_KEYS.includes(e.d.t) || e.d.t === t) return;
@@ -17810,6 +17897,13 @@ function edpApply(what, v) {
   ['X', 'Y', 'Z'].forEach((k) => $('edp' + k).addEventListener('keydown', (ev) => { if (ev.code === 'Enter') ev.target.blur(); }));
   $('edpReset').addEventListener('click', (ev) => { edpApply('sz', 1); edpApply('yaw', 0); ev.target.blur(); });
   [['edpTubeLie', 'dmTube'], ['edpTubeUp', 'dmTubeUp']].forEach(([id, t]) => { const b = $(id); if (b) b.addEventListener('click', () => { edpTube(t); b.blur(); }); });
+  { const box = $('edpParts');                                   // build 631: the colours of an element's parts
+    const put = (el, commit) => { const p = propData[selProp], k = el.dataset ? el.dataset.k : ''; if (!p || !/^c[23]?$/.test(k || '') || !/^#[0-9a-f]{6}$/i.test(el.value)) return;
+      p[k] = el.value.toLowerCase(); if (k === 'c') { const fr = $('propColorFree'); if (fr) fr.value = p.c; } buildProps(); if (commit) trackEdited(); };
+    if (box) { box.addEventListener('input', (ev) => { if (ev.target.type === 'color') put(ev.target, false); });
+      box.addEventListener('change', (ev) => { if (ev.target.type === 'color') { put(ev.target, true); ev.target.blur(); } });
+      box.addEventListener('click', (ev) => { if (ev.target.id !== 'edpPartsDef') return; const p = propData[selProp], T = p && PROP_TYPES[p.t]; if (!T || !T.parts) return;
+        p.c = T.parts[0][1]; delete p.c2; delete p.c3; const fr = $('propColorFree'); if (fr) fr.value = p.c; edpKey = ''; buildProps(); trackEdited(); ev.target.blur(); }); } }
   [['x', 'edpXs', 30], ['z', 'edpZs', 30], ['y', 'edpYs', 10]].forEach((c) => {        // axis sliders: drag to move the element from where it was, they spring back to the middle on release
     const s = $(c[1]); if (!s) return; let base = null;
     s.min = -c[2]; s.max = c[2]; s.step = 0.1; s.value = 0;
