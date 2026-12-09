@@ -1891,6 +1891,8 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
           <div class="edprow"><label>גודל</label><input type="range" id="edpSz" min="0.4" max="4" step="0.05"><output id="edpSzV"></output></div>
           <div class="edprow" id="edpTubeRow" style="display:none"><label>מצב</label><div class="gmseg" role="group" aria-label="מצב הצינור" style="display:flex;flex:1;min-width:0"><button class="b" type="button" id="edpTubeLie" aria-pressed="true" title="הצינור שוכב על הקרקע: טסים דרכו לרוחב">שוכב</button><button class="b" type="button" id="edpTubeUp" aria-pressed="false" title="הצינור עומד על ארבע רגליים: צוללים דרכו מלמעלה למטה">עומד</button></div></div>
           <div class="edprow" id="edpPartsRow" style="display:none;align-items:flex-start"><label>צבעים</label><div id="edpParts" style="display:flex;flex-wrap:wrap;gap:6px 10px;flex:1;min-width:0;align-items:center"></div></div>
+          <div class="edprow" id="edpLenRow" style="display:none"><label>אורך</label><input type="range" id="edpLen" step="0.5" aria-label="אורך במטרים"><output id="edpLenV"></output></div>
+          <div class="edprow" id="edpWidRow" style="display:none"><label>רוחב</label><input type="range" id="edpWid" step="0.1" aria-label="רוחב במטרים"><output id="edpWidV"></output></div>
           <div class="btns"><button class="b" id="edpReset">איפוס גודל וסיבוב</button></div>
         </div>
       </div>
@@ -2241,7 +2243,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 631</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 632</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -5421,9 +5423,10 @@ function cleanProps(arr) {
     if (!isFinite(x) || !isFinite(z)) continue;
     const o = {
       t: p.t, x: clamp(x, -3000, 3000), z: clamp(z, -3000, 3000), yaw: Number(p.yaw) || 0,
-      s: clamp(Number(p.s) || 1, 0.4, 4), c: /^#[0-9a-f]{6}$/i.test(p.c) ? p.c : PROP_COLORS.orange
+      s: clamp(Number(p.s) || 1, 0.4, propSzMax(p.t)), c: /^#[0-9a-f]{6}$/i.test(p.c) ? p.c : PROP_COLORS.orange   // build 632: some grow up to x10
     };
     ['c2', 'c3'].forEach((k) => { if (/^#[0-9a-f]{6}$/i.test(p[k] || '')) o[k] = p[k]; });   // build 631: the colours of an element's other parts
+    { const D = PROP_TYPES[p.t].dims; if (D) ['len', 'wid'].forEach((k) => { const q = D[k], v = Number(p[k]); if (q && isFinite(v) && v > 0) o[k] = clamp(Math.round(v * 100) / 100, q[0], q[1]); }); }   // build 632: a road's own length and width
     if (Number(p.y) > 0.05) o.y = clamp(Math.round(Number(p.y) * 100) / 100, 0, 300);       // an element lifted off the ground (a cone path at the gates' height)
     out.push(o);
     if (out.length >= 600) break;
@@ -5833,7 +5836,7 @@ function updatePropSel() {
   const show = editorMode && !!p;
   propSelRing.visible = show;
   if (show) {
-    const r = (PROP_TYPES[p.t].len ? PROP_TYPES[p.t].len / 2 : PROP_TYPES[p.t].r * 1.4 + 0.6) * (p.s || 1);
+    const T0 = PROP_TYPES[p.t], L0 = (T0.dims && propDim(p, 'len')) || T0.len, r = (L0 ? L0 / 2 : T0.r * 1.4 + 0.6) * (p.s || 1);   // build 632: a road's own length
     propSelRing.position.x = p.x; propSelRing.position.z = p.z; propSelRing.position.y = (p.y || 0) + 0.1;
     propSelRing.scale.set(r, r, r);
   }
@@ -5901,8 +5904,8 @@ function propNudge(act, big) {
     case 'x-': p.x -= step; break; case 'x+': p.x += step; break;
     case 'z-': p.z -= step; break; case 'z+': p.z += step; break;
     case 'yaw-': p.yaw = (p.yaw || 0) - ys; break; case 'yaw+': p.yaw = (p.yaw || 0) + ys; break;
-    case 'y+': p.s = clamp(round2((p.s || 1) + 0.1 * (big ? 5 : 1)), 0.4, 4); break;
-    case 'y-': p.s = clamp(round2((p.s || 1) - 0.1 * (big ? 5 : 1)), 0.4, 4); break;
+    case 'y+': p.s = clamp(round2((p.s || 1) + 0.1 * (big ? 5 : 1)), 0.4, propSzMax(p.t)); break;
+    case 'y-': p.s = clamp(round2((p.s || 1) - 0.1 * (big ? 5 : 1)), 0.4, propSzMax(p.t)); break;
   }
   p.x = round2(clamp(p.x, -3000, 3000)); p.z = round2(clamp(p.z, -3000, 3000));
   placePropMesh(selProp);
@@ -8758,12 +8761,59 @@ PX.dmSign = (add, T, col) => {                                   // a standing s
   [-0.95, 0.95].forEach((x) => { const a = V(x, 0.72 * Hd * Math.cos(t) - 0.015 * Math.sin(t), -0.72 * Hd * Math.sin(t) - 0.02), b = V(x, 0, a.z - 0.5), d = b.clone().sub(a), L = a.distanceTo(b);
     const m = add(new THREE.CylinderGeometry(0.013, 0.013, L, 8), leg, 0, 0, 0); m.position.copy(a).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); });
 };
+/* ---------- build 632: roads, sidewalks and paths - flat pieces laid on the ground (never solid, like the grass), each with its own
+   length (along its own x) and width (the props panel's length and width sliders), a colour for each part, and grown up to ×10 ---------- */
+function propSzMax(t) { const T = PROP_TYPES[t]; return (T && T.szMax) || 4; }   // most elements grow up to ×4; these up to ×10
+function propDim(p, k) { const T = p && PROP_TYPES[p.t], q = T && T.dims && T.dims[k]; if (!q) return 0; const v = Number(p[k]); return isFinite(v) && v > 0 ? clamp(v, q[0], q[1]) : q[2]; }
+function roadTex(kind) {                                         // grey tiles, tinted by each piece's colour; one picture is one metre (asphalt, paving) or two (gravel)
+  return mgTex('road_' + kind, () => { const t = prCanvas(256, 256, (g, w, h) => {
+    const r = mulberry(kind === 'asph' ? 6321 : kind === 'pave' ? 6322 : 6323);
+    if (kind === 'dash') { g.clearRect(0, 0, w, h); g.fillStyle = '#ffffff'; g.fillRect(0, 0, w / 2, h); return; }   // 3 m painted, 3 m gap
+    g.fillStyle = kind === 'pave' ? '#f0f0f0' : '#e6e6e6'; g.fillRect(0, 0, w, h);
+    const dots = (n, lo, hi, a0, a1, sz) => { for (let i = 0; i < n; i++) { const v = (lo + r() * (hi - lo)) | 0; g.fillStyle = 'rgba(' + v + ',' + v + ',' + v + ',' + (a0 + r() * (a1 - a0)).toFixed(3) + ')'; const q = sz * (0.5 + r()); g.fillRect(r() * w, r() * h, q, q); } };
+    if (kind === 'asph') { dots(5200, 40, 120, 0.12, 0.3, 1.6); dots(1400, 200, 255, 0.15, 0.35, 1.4); }
+    if (kind === 'pave') { dots(2600, 90, 160, 0.06, 0.16, 1.4);
+      g.fillStyle = 'rgba(60,60,60,0.55)'; [0, w / 2].forEach((x) => g.fillRect(x, 0, 3, h)); [0, h / 2].forEach((y) => g.fillRect(0, y, w, 3)); }   // four 50 cm tiles to the metre, their joints
+    if (kind === 'grav') { dots(4200, 70, 140, 0.15, 0.35, 2); dots(900, 210, 255, 0.2, 0.45, 2.4);
+      for (let i = 0; i < 70; i++) { const v = (110 + r() * 90) | 0; g.fillStyle = 'rgba(' + v + ',' + v + ',' + v + ',0.5)'; g.beginPath(); g.ellipse(r() * w, r() * h, 2 + r() * 4, 1.5 + r() * 3, r() * 3, 0, Math.PI * 2); g.fill(); } }
+  }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; });
+}
+function roadMat(c, map, layer, cut) {                           // drawn over the ground (and a road over a path): no flicker where they meet
+  return new THREE.MeshLambertMaterial({ color: new THREE.Color(c), map: map || null, alphaTest: cut ? 0.5 : 0, polygonOffset: true, polygonOffsetFactor: -layer, polygonOffsetUnits: -layer * 2 });
+}
+function roadFlat(add, L, Wd, mat, x, y, z, tu, tv) {            // a flat strip, L along x and Wd along z; its picture repeats every tu by tv metres
+  const g = new THREE.PlaneGeometry(L, Wd), uv = g.attributes.uv; g.rotateX(-Math.PI / 2);
+  if (tu) for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * L / tu, uv.getY(i) * Wd / tv);
+  const m = add(g, mat, x, y, z); m.receiveShadow = true; m.userData.nc = true; return m;
+}
+PROP_TYPES.dmRoad = { name: 'כביש', h: 0.05, len: 20, dep: 7, cr: 0.5, nc: true, szMax: 10, defc: '#3b3d40', cat: 'dmroad', dims: { len: [2, 200, 20], wid: [3, 40, 7] }, parts: [['אספלט', '#3b3d40'], ['קווי שוליים', '#e9eaec'], ['קו אמצע', '#e9eaec']] };
+PROP_TYPES.dmSidewalk = { name: 'מדרכה', h: 0.17, len: 20, dep: 2.5, cr: 0.5, nc: true, szMax: 10, defc: '#c9c4b8', cat: 'dmroad', dims: { len: [1, 200, 20], wid: [1, 12, 2.5] }, parts: [['ריצוף', '#c9c4b8'], ['אבן שפה', '#9a9ea3']] };
+PROP_TYPES.dmPath = { name: 'שביל', h: 0.03, len: 20, dep: 1.8, cr: 0.5, nc: true, szMax: 10, defc: '#b49a72', cat: 'dmroad', dims: { len: [1, 200, 20], wid: [0.5, 12, 1.8] }, parts: [['שביל', '#b49a72'], ['שוליים', '#8a7458']] };
+PX.dmRoad = (add, T, col, mm, p) => {                            // asphalt with white edge lines and a dashed line down the middle
+  const L = propDim(p, 'len'), Wd = propDim(p, 'wid'), c = gearCol(col, '#3b3d40'), ce = gearCol(p && p.c2, '#e9eaec'), cm = gearCol(p && p.c3, '#e9eaec');
+  roadFlat(add, L, Wd, roadMat(c, roadTex('asph'), 1), 0, 0.02, 0, 1, 1);
+  [-1, 1].forEach((sz) => roadFlat(add, L, 0.15, roadMat(ce, null, 2), 0, 0.022, sz * (Wd / 2 - 0.35)));
+  if (Wd >= 4) roadFlat(add, L, 0.15, roadMat(cm, roadTex('dash'), 2, true), 0, 0.022, 0, 6, 0.15);
+};
+PX.dmSidewalk = (add, T, col, mm, p) => {                        // a raised paved strip, a kerb along both long sides
+  const L = propDim(p, 'len'), Wd = propDim(p, 'wid'), c = gearCol(col, '#c9c4b8'), ck = gearCol(p && p.c2, '#9a9ea3'), H = 0.15, k = Math.min(0.15, Wd * 0.2), wi = Wd - 2 * k;
+  const g = new THREE.BoxGeometry(L, H, wi), uv = g.attributes.uv; for (let i = 8; i < 12; i++) uv.setXY(i, uv.getX(i) * L, uv.getY(i) * wi);   // the top's tiles one metre each
+  const sideM = new THREE.MeshLambertMaterial({ color: new THREE.Color(c).multiplyScalar(0.8) }), topM = roadMat(c, roadTex('pave'), 1);
+  const m = add(g, [sideM, sideM, topM, sideM, sideM, sideM], 0, H / 2, 0); m.receiveShadow = true; m.userData.nc = true;
+  const km = new THREE.MeshLambertMaterial({ color: new THREE.Color(ck) });
+  [-1, 1].forEach((sz) => { const q = add(new THREE.BoxGeometry(L, H + 0.02, k), km, 0, (H + 0.02) / 2, sz * (Wd / 2 - k / 2)); q.receiveShadow = true; q.userData.nc = true; });
+};
+PX.dmPath = (add, T, col, mm, p) => {                            // packed gravel with a darker edging along both sides
+  const L = propDim(p, 'len'), Wd = propDim(p, 'wid'), c = gearCol(col, '#b49a72'), ce = gearCol(p && p.c2, '#8a7458'), e = Math.min(0.12, Wd * 0.1);
+  roadFlat(add, L, Wd - 2 * e, roadMat(c, roadTex('grav'), 1), 0, 0.015, 0, 2, 2);
+  [-1, 1].forEach((sz) => roadFlat(add, L, e, roadMat(ce, roadTex('grav'), 1), 0, 0.017, sz * (Wd / 2 - e / 2), 2, 2));
+};
 /* ---------- build 631: three more pieces of track gear, from his picture - a banner lying on the ground (an A-frame, three printed
    panels on each face), a tall slalom pylon (yellow at the foot and the tip, black between, a drone on it) and an inflatable
    tunnel arch: a grey frame cut at its top corners, lying feet, a black cover printed with drones over its top and sides. FPV NEXUS is printed where his picture had another name. ---------- */
-PROP_TYPES.dmTriBanner = { name: 'באנר משולש על הקרקע', h: 0.8, len: 6.1, dep: 0.75, cr: 0.35, defc: '#9aa0a6', cat: 'dmgear', parts: [['מסגרת', '#9aa0a6'], ['לוחות', '#0d0e10'], ['הדפס', '#ffffff']] };
-PROP_TYPES.dmPylon = { name: 'קונוס סלאלום גבוה', h: 2.65, r: 0.26, cr: 0.24, defc: '#f5b31d', cat: 'dmgear', parts: [['קצוות', '#f5b31d'], ['פס אמצעי', '#121212']] };
-PROP_TYPES.dmInflTunnel = { name: 'קשת מנהרה מתנפחת', h: 1.95, len: 2.6, dep: 2.3, cr: 0.6, defc: '#c8cbcf', cat: 'dmgear', parts: [['מסגרת', '#c8cbcf'], ['כיסוי', '#0e0f11'], ['הדפס', '#f1f2f4']] };
+PROP_TYPES.dmTriBanner = { name: 'באנר משולש על הקרקע', h: 0.8, len: 6.1, dep: 0.75, cr: 0.35, defc: '#9aa0a6', cat: 'dmgear', szMax: 10, parts: [['מסגרת', '#9aa0a6'], ['לוחות', '#0d0e10'], ['הדפס', '#ffffff']] };
+PROP_TYPES.dmPylon = { name: 'קונוס סלאלום גבוה', h: 2.65, r: 0.26, cr: 0.24, defc: '#f5b31d', cat: 'dmgear', szMax: 10, parts: [['קצוות', '#f5b31d'], ['פס אמצעי', '#121212']] };
+PROP_TYPES.dmInflTunnel = { name: 'קשת מנהרה מתנפחת', h: 1.95, len: 2.6, dep: 2.3, cr: 0.6, defc: '#c8cbcf', cat: 'dmgear', szMax: 10, parts: [['מסגרת', '#c8cbcf'], ['כיסוי', '#0e0f11'], ['הדפס', '#f1f2f4']] };
 PX.dmTriBanner = (add, T, col, mm, p) => {                       // two printed faces leaning together into an A, aluminium ends, ridge and feet; colours: the aluminium, the panels, the print
   const L = 6, Ht = 0.78, D = 0.72, ph = Math.atan2(D / 2, Ht), sl = Math.hypot(D / 2, Ht), c = gearCol(col, '#9aa0a6'), c2 = gearCol(p && p.c2, '#0d0e10'), c3 = gearCol(p && p.c3, '#ffffff'), fr = gearLam(c);
   const tex = mgTex('gearTri' + c + c2 + c3, () => { const t = prCanvas(2048, 288, (g, w, hh) => {
@@ -17215,7 +17265,7 @@ function edGroupNudge(act, big) {
     it.forEach((m) => { const x = m.el.x - cx, z = m.el.z - cz; put(m, cx + x * c + z * s, cz - x * s + z * c); m.el.yaw = round2((m.el.yaw || 0) + (act === 'yaw+' ? ys : -ys)); });
   } else if (act === 'sz+' || act === 'sz-') {
     const d = (act === 'sz+' ? 0.1 : -0.1) * (big ? 3 : 1);
-    it.forEach((m) => { if (m.kind === 'gate') { const v = round2(clamp((m.el.sz || 1) + d, 0.5, gateSzMax(m.el.k))); if (v !== 1) m.el.sz = v; else delete m.el.sz; } else m.el.s = round2(clamp((m.el.s || 1) + d, 0.4, 4)); });
+    it.forEach((m) => { if (m.kind === 'gate') { const v = round2(clamp((m.el.sz || 1) + d, 0.5, gateSzMax(m.el.k))); if (v !== 1) m.el.sz = v; else delete m.el.sz; } else m.el.s = round2(clamp((m.el.s || 1) + d, 0.4, propSzMax(m.el.t))); });
   } else return;
   edGroupCommit();
 }
@@ -17247,7 +17297,8 @@ const ED_CATS = [                                                  // build 581:
   { name: 'עצים ושיחים', items: edPropItems(['dmOak', 'dmBirch', 'dmAutumn', 'dmPoplar', 'dmWillow', 'dmPine', 'dmSpruce', 'dmLinden', 'dmColumnar', 'dmMaple', 'dmDome', 'dmAcacia', 'dmCypress', 'dmBare', 'dmBush', 'dmShrub']) },
   { name: 'שערים', items: ['dmBanner', 'dmArch', 'dmFlag', 'dmInfl', 'dmInflCube', 'dmFrame', 'dmBanCube', 'dmPvcSq', 'dmPvcCube', 'dmPvcPole'].concat(MG_KEYS, PR_KEYS).map((k) => ({ id: 'g:' + k, kind: 'gate', k, name: GATE_KINDS[k] })) },   // build 592: + the 5-inch race gates and the swoosh flag
   { name: 'לדים', items: LED_KEYS.map((k) => ({ id: 'g:' + k, kind: 'gate', k, name: GATE_KINDS[k] })) },   // build 596: the LED gates
-  { name: 'ציוד מסלול', items: edPropItems(GEAR_KEYS) },          // build 598: tents, inflatables, a barrier and a sign - scenery, not gates
+  { name: 'ציוד מסלול', items: edPropItems(GEAR_KEYS) },
+  { name: 'כבישים ושבילים', items: edPropItems(['dmRoad', 'dmSidewalk', 'dmPath']) },   // build 632: flat pieces to lay on the ground          // build 598: tents, inflatables, a barrier and a sign - scenery, not gates
   { name: 'מבנים ומבנים נטושים', items: edPropItems(['dmBrick', 'dmLime', 'dmGlass', 'dmTan', 'dmDeco', 'dmPlaster', 'dmSkel', 'dmRuins', 'dmHouse', 'dmHead', 'dmShed', 'dmFacade', 'dmBlock', 'dmGas', 'dmStone', 'dmGraf', 'dmHall']) },
   { name: 'סלעים', items: edPropItems(['dmRockS', 'dmRockM', 'dmRockL', 'dmRocks', 'dmRubble']) },
   { name: 'עמודי חשמל', items: edPropItems(['dmPoleW', 'dmPoleU', 'dmPoleC', 'dmLamp']) },
@@ -17850,11 +17901,11 @@ function edPropsSync() {
   box.style.display = e ? '' : 'none'; { const hn = $('edMoveHint'); if (hn) hn.style.display = e ? 'none' : ''; }
   if (!e) { edpKey = ''; return; }
   const d = e.d, sz = d.s || d.sz || 1;
-  const key = e.kind + '|' + (e.kind === 'prop' ? selProp + ':' + d.t : selected) + '|' + round2(sz) + '|' + round2(d.yaw || 0) + '|' + round2(d.x) + '|' + round2(d.y || 0) + '|' + round2(d.z);
+  const key = e.kind + '|' + (e.kind === 'prop' ? selProp + ':' + d.t : selected) + '|' + round2(sz) + '|' + round2(d.yaw || 0) + '|' + round2(d.x) + '|' + round2(d.y || 0) + '|' + round2(d.z) + '|' + (d.len || '') + '|' + (d.wid || '');
   if (key === edpKey) return;
   edpKey = key;
   const sl = $('edpSz');
-  sl.min = e.kind === 'prop' ? 0.4 : 0.5; sl.max = e.kind === 'prop' ? 4 : gateSzMax(e.d.k);
+  sl.min = e.kind === 'prop' ? 0.4 : 0.5; sl.max = e.kind === 'prop' ? propSzMax(d.t) : gateSzMax(e.d.k);
   const set = (id, v) => { const el = $(id); if (el !== document.activeElement) el.value = v; };
   set('edpSz', sz); set('edpYaw', edpYaw(d.yaw || 0)); set('edpX', round2(d.x)); set('edpZ', round2(d.z)); set('edpY', round2(d.y || 0));
   $('edpSzV').textContent = '×' + round2(sz); $('edpYawV').textContent = edpYaw(d.yaw || 0) + '°';
@@ -17866,6 +17917,9 @@ function edPropsSync() {
       if (P) box.innerHTML = P.map((q, i) => { const k = i ? 'c' + (i + 1) : 'c', v = /^#[0-9a-f]{6}$/i.test(d[k] || '') ? d[k] : q[1];
         return '<label style="flex:0 0 auto;width:auto;display:flex;align-items:center;gap:5px;font-size:12px"><input type="color" data-k="' + k + '" value="' + v + '" title="צבע: ' + q[0] + '" style="width:34px;height:26px;padding:0;border:0;background:none;cursor:pointer">' + q[0] + '</label>'; }).join('') +
         '<button class="b" type="button" id="edpPartsDef" style="flex:0 0 auto;padding:2px 8px">ברירת מחדל</button>'; } }
+  { const T = e.kind === 'prop' ? PROP_TYPES[d.t] : null, D = T && T.dims;   // build 632: the length and width of a road, a sidewalk or a path
+    [['len', 'edpLen'], ['wid', 'edpWid']].forEach(([k, id]) => { const r = $(id + 'Row'), sl2 = $(id); if (!r || !sl2) return; const q = D && D[k]; r.style.display = q ? '' : 'none';
+      if (q) { sl2.min = q[0]; sl2.max = q[1]; const v = propDim(d, k); if (sl2 !== document.activeElement) sl2.value = v; $(id + 'V').textContent = round2(v) + " מ'"; } }); }
 }
 function edpTube(t) {                                            // build 627: the same element, its type switched - it keeps its place, size, turn and colour
   const e = edpEntity(); if (!e || e.kind !== 'prop' || !TUBE_KEYS.includes(e.d.t) || e.d.t === t) return;
@@ -17875,7 +17929,7 @@ function edpApply(what, v) {
   const e = edpEntity(); if (!e || !isFinite(v)) return;
   const d = e.d;
   if (e.kind === 'prop') {
-    if (what === 'sz') d.s = clamp(round2(v), 0.4, 4);
+    if (what === 'sz') d.s = clamp(round2(v), 0.4, propSzMax(d.t));
     else if (what === 'yaw') d.yaw = v;
     else if (what === 'y') { const y = clamp(round2(v), 0, 300); if (y > 0.05) d.y = y; else delete d.y; refreshPropColliders(); }   // build 581: elements can be lifted too
     else if (what === 'x' || what === 'z') { const l = edLimit(what === 'x' ? v : d.x, what === 'z' ? v : d.z); d.x = l[0]; d.z = l[1]; }
@@ -17897,6 +17951,10 @@ function edpApply(what, v) {
   ['X', 'Y', 'Z'].forEach((k) => $('edp' + k).addEventListener('keydown', (ev) => { if (ev.code === 'Enter') ev.target.blur(); }));
   $('edpReset').addEventListener('click', (ev) => { edpApply('sz', 1); edpApply('yaw', 0); ev.target.blur(); });
   [['edpTubeLie', 'dmTube'], ['edpTubeUp', 'dmTubeUp']].forEach(([id, t]) => { const b = $(id); if (b) b.addEventListener('click', () => { edpTube(t); b.blur(); }); });
+  [['len', 'edpLen'], ['wid', 'edpWid']].forEach(([k, id]) => { const sl2 = $(id); if (!sl2) return;   // build 632: a road's length and width
+    const put = (commit) => { const p = propData[selProp], T = p && PROP_TYPES[p.t], q = T && T.dims && T.dims[k], v = parseFloat(sl2.value); if (!q || !isFinite(v)) return;
+      p[k] = clamp(round2(v), q[0], q[1]); $(id + 'V').textContent = p[k] + " מ'"; buildProps(); if (commit) trackEdited(); };
+    sl2.addEventListener('input', () => put(false)); sl2.addEventListener('change', () => { put(true); sl2.blur(); }); });
   { const box = $('edpParts');                                   // build 631: the colours of an element's parts
     const put = (el, commit) => { const p = propData[selProp], k = el.dataset ? el.dataset.k : ''; if (!p || !/^c[23]?$/.test(k || '') || !/^#[0-9a-f]{6}$/i.test(el.value)) return;
       p[k] = el.value.toLowerCase(); if (k === 'c') { const fr = $('propColorFree'); if (fr) fr.value = p.c; } buildProps(); if (commit) trackEdited(); };
