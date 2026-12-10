@@ -2243,7 +2243,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 632</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 633</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -12971,7 +12971,11 @@ function trkPeekCam(G) {                                          // a camera ab
   cam.updateMatrixWorld(true);
   return cam;
 }
-function trkPeekKey(st, G) { return st.id + '|' + G.map((g) => [g.x, g.y, g.z, g.yaw, g.pitch, g.k, g.sz].join(',')).join(';') + '|' + ((st.objects || []).length); }
+function trkPeekKey(st, G) { return st.id + '|' + G.map((g) => [g.x, g.y, g.z, g.yaw, g.pitch, g.k, g.sz].join(',')).join(';') + '|' + ((st.objects || []).length) + trkNumSig(G); }
+function trkNumSig(G) {                                           // build 633: the gates' numbers (hidden or shown, their style) are part of the picture's key, so hiding them makes a new picture;
+  const s = G.map((g) => (g.n ? JSON.stringify(g.n) : '')).join(';'); if (!s.replace(/;/g, '')) return '';   // a track whose numbers were never changed keeps the key, and the picture, it had
+  let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return '|n' + h.toString(36);
+}
 let trkPeekBusy = false;
 function trkPeekReal(st) {                                        // the REAL map: the game's own environment, gates and elements of this track, rendered from the preview camera
   if (trkPeekBusy || typeof loadStage !== 'function' || editorMode || !inMenu) return '';
@@ -12998,7 +13002,7 @@ function trkPeek3D(st) {                                          // a real 3D p
   try {
     const G = st.gen().map(gateCopy); if (G.length < 1) return '';
     const O = (st.objects || []).filter((o) => o && isFinite(o.x) && isFinite(o.z)).slice(0, 400);
-    const key = st.id + '|' + G.map((g) => [g.x, g.y, g.z, g.yaw, g.pitch, g.k, g.sz].join(',')).join(';') + '|' + O.length;
+    const key = st.id + '|' + G.map((g) => [g.x, g.y, g.z, g.yaw, g.pitch, g.k, g.sz].join(',')).join(';') + '|' + O.length + trkNumSig(G);   // build 633: and its gates' numbers
     if (trkPeekCache[key]) return trkPeekCache[key];
     if (!trkPeekR) { trkPeekR = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true }); trkPeekR.setSize(640, 480, false); trkPeekR.setPixelRatio(1); }
     const sc = new THREE.Scene(); sc.background = new THREE.Color(0x0d1218);
