@@ -2244,7 +2244,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 634</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 635</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -11520,7 +11520,7 @@ function showScreen(name) {
   });
   if (name === 'drone') buildDroneCards();
   if (name === 'main') { buildMainDrone(); if (typeof nxLogoSync === 'function') window.requestAnimationFrame(() => nxLogoSync()); }
-  if (name === 'missions') buildCards();
+  if (name === 'missions') { const rt = typeof nxReachedTrack === 'function' ? nxReachedTrack() : null; if (rt) trkSel = rt; buildCards(); if (rt && typeof trkCatAt === 'function') trkCatAt(rt); }   // build 635: a player lands on the track he has reached (and on its course, when the list has several)
   setTrkBg(name === 'missions' ? trkSel : null);
   NXH.logo();
 }
@@ -14570,6 +14570,13 @@ NXH.locked = (id) => {                                      // student mode: a t
   for (let k = 0; k < i; k++) if (!nxIsDone(chain[k])) return true;
   return false;
 };
+function nxReachedTrack() {                                  // build 635: the track a player has reached, for the track list to open on: the first open track (in the order he sees) that he has not finished yet, or the last open one when he finished them all. none for the manager
+  if (nxAdminEditing() || !NX.eff) return null;
+  const ids = NXH.orderedIds(STAGE_ORDER.concat(CUSTOM_ORDER).filter((id) => STAGES[id] && NXH.stageOk(id))).filter((x) => typeof x === 'string');
+  const open = ids.filter((id) => !NXH.locked(id)); if (!open.length) return null;
+  const done = (id) => (NX.cseq ? nxIsDoneAny(String(id).replace(/^pub_/, '')) : nxIsDone(id));   // the same "finished" the lock goes by
+  return open.find((id) => !done(id)) || open[open.length - 1];
+}
 NXH.cats = () => {                                         // track categories: shown to players in the same order the admin set
   if (NX.cseq) {                                              // several courses: each is a headed block in the track list
     const order = [], of = {}, cats = {};
@@ -20480,6 +20487,12 @@ function trkCatOpen(ci) {                                         // into a cour
   if (c.ks.indexOf(TC.i) < 0) trkCarGo(c.ks[0]); else trkV2();
 }
 function trkCatsShow() { TCV.mode = 'cats'; TCV.cat = null; trkV2(); }
+function trkCatAt(id) {                                           // build 635: the course strip goes with the track the list opened on: its course is the one marked (or the one shown, when a course is open)
+  const cats = trkCats(); if (cats.length < 2) return;
+  const k = TC.ids.indexOf(id), ci = cats.findIndex((c) => c.ks.indexOf(k) >= 0); if (ci < 0) return;
+  TCV.ci = ci; if (TCV.mode === 'tracks') TCV.cat = cats[ci].n;
+  trkV2();
+}
 function trkCatStep(d) { const n = trkCats().length; TCV.ci = Math.max(0, Math.min(n - 1, TCV.ci + d)); trkV2(); }
 function trkV2() {
   const scr = $('scrMissions'); if (!scr) return;
@@ -20510,7 +20523,7 @@ function trkV2() {
   } else {
     const c = multi ? cats.find((x) => x.n === TCV.cat) : null, ks = c ? c.ks : TC.ids.map((x, k) => k);
     if (c) TCV.ci = cats.indexOf(c);
-    const sig = (c ? 'T|' + c.n + '|' : '') + ks.map((k) => TC.ids[k]).join(',');
+    const sig = (c ? 'T|' + c.n + '|' : '') + ks.map((k) => TC.ids[k]).join(',') + '|' + ks.map((k) => (NXH.locked(TC.ids[k]) ? 'L' : stageProgress(TC.ids[k]).stars || 0)).join('');   // build 635: + each card's lock and stars, so the strip is drawn again when a track opens or gains a star (it kept the old lock until a reload)
     if (strip.dataset.ids !== sig) {
       strip.dataset.ids = sig;
       strip.innerHTML = (c ? '<button class="tsc tback" data-back="1"><span class="th">כל הקטגוריות</span><i class="bk">&#8594;</i><span class="ts">חזרה</span></button>' : '') + ks.map((k) => trkStripCard(TC.ids[k], k)).join('');
