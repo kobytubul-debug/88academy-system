@@ -2244,7 +2244,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 636</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 637</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -9150,6 +9150,7 @@ function loadAdv() {
   } catch (e) { /* ignore */ }
 }
 function saveAdv() {
+  if (typeof dsuOwner === 'function' && dsuOwner()) return dsuUserSaveAll();   // build 637: a signed-in student's flight settings are his own; this browser's stay the manager's
   try { localStorage.setItem(ADV_KEY, JSON.stringify({ cur: adv.cur, profiles: adv.profiles })); return true; } catch (e) { return false; }
 }
 
@@ -9253,7 +9254,7 @@ function buildAdvUI() {
   sel.addEventListener('change', () => { adv.cur = parseInt(sel.value, 10); advSync(); advChanged(true); sel.blur(); });
   $('advSave').addEventListener('click', () => {
     adv.dirty = false;
-    const okSave = saveAdv();
+    const okSave = saveAdv(); if (okSave && typeof dsuPubDefaults === 'function') dsuPubDefaults(false);   // build 637: the manager's, as the students' default
     const msg = okSave ? 'ההגדרות נשמרו' : 'השמירה נכשלה (אחסון דפדפן חסום). ההגדרות פעילות עד לרענון.';
     advMsg(msg); advDirtyMark();
     if (okSave) { closeAdv(); if (typeof nxToast === 'function') nxToast(msg); }   // saved: leave the settings page
@@ -12681,7 +12682,7 @@ function buildDroneCards(keep) {
     it.className = 'ditem hcard blue'; it.dataset.id = id;          // build 442: the look of the home screen's "התחל משחק" card, its own drone popping out of the top
     it.innerHTML = '<span class="hbg" aria-hidden="true"><span class="hsh"></span><span class="hburst"></span></span><span class="dclip" aria-hidden="true"><canvas width="320" height="200"></canvas></span><div class="dtag">' + d.en + '</div><div class="dname">' + d.title + '</div>' + droneSizeTag(id);
     it.addEventListener('click', () => { Sound.ui(); selectDrone(id); });
-    it.addEventListener('dblclick', () => { setPreset(id); showScreen('missions'); });
+    it.addEventListener('dblclick', () => { setPreset(id); dsuUserPick(); showScreen('missions'); });
     list.appendChild(it);
     const tv = makeDroneView(id, it.querySelector('canvas'), true); tv.cam.position.multiplyScalar(0.58); tv.card = true; tv.spin = 0; droneViews.push(tv);   // build 444: same size, standing at the home screen's angle; it turns only while the pointer is on its card
     it.addEventListener('mouseenter', () => { tv.hov = true; }); it.addEventListener('mouseleave', () => { tv.hov = false; });
@@ -12703,7 +12704,7 @@ function buildDroneCards(keep) {
   };
   wrap.querySelectorAll('#dRates button').forEach((x) => x.addEventListener('click', () => { Sound.ui(); applyQuickRates(x.dataset.q); drSync(); }));
   drSync();
-  $('dGo').addEventListener('click', () => { setPreset(droneSel); Sound.ui(); showScreen('missions'); });
+  $('dGo').addEventListener('click', () => { setPreset(droneSel); dsuUserPick(); Sound.ui(); showScreen('missions'); });   // build 637: dsuUserPick - a student's pick is his
   if (typeof nxTextsReapply === 'function') nxTextsReapply();   // build 591: the manager's texts for this screen
   selectDrone(keep && (ids.indexOf(droneSel) >= 0 || droneUsable(droneSel)) ? droneSel : (ids.indexOf(settings.preset) >= 0 || droneUsable(settings.preset)) ? settings.preset : ids[0]);   // keep: a rebuild after an admin edit stays on the drone being looked at
 }
@@ -12740,7 +12741,7 @@ function buildFunCard(list) {
   FUN_IDS.forEach((id) => {
     const it = document.createElement('div'); it.className = 'ditem hcard blue'; it.dataset.id = id; it.innerHTML = card(id, false);
     it.addEventListener('click', () => { Sound.ui(); selectDrone(id); });
-    it.addEventListener('dblclick', () => { setPreset(id); showScreen('missions'); });
+    it.addEventListener('dblclick', () => { setPreset(id); dsuUserPick(); showScreen('missions'); });
     fl.appendChild(it);
     const tv = makeDroneView(id, it.querySelector('canvas'), true); tv.cam.position.multiplyScalar(0.58); tv.card = true; tv.spin = 0; droneViews.push(tv);
     it.addEventListener('mouseenter', () => { tv.hov = true; }); it.addEventListener('mouseleave', () => { tv.hov = false; });
@@ -14838,6 +14839,7 @@ function nxApplyView() {
     const okd = DRONE_IDS.filter(NXH.droneOk), pick = okd.indexOf('fpv5') >= 0 ? 'fpv5' : okd[0];
     if (pick) { setPreset(pick); if (currentScreen === 'drone') buildDroneCards(); else if (currentScreen === 'main') buildMainDrone(); }
   }
+  if (typeof dsuUserSync === 'function') dsuUserSync();   // build 637: the drone settings of whoever is signed in
   nxBar();
 }
 
@@ -14932,7 +14934,7 @@ async function nxLogin(un, pw, knownHash) {
   NX.curH = h; NX.curSalt = c.salt;                          // kept so the first-sign-in password change can prove who is asking and refuse the temporary password again
   if (NX.checkCred) { let good = false; try { good = await NX.checkCred(un, h); } catch (e) { return e && e.status === 429 ? 'נסיונות רבים מדי, נסה שוב בעוד כמה דקות' : 'אין חיבור לשרת, נסה שוב'; } if (!good) return 'שם משתמש או סיסמה שגויים'; }   // hosted: the server compares, the hash is never sent out
   else if (h !== c.h) return 'שם משתמש או סיסמה שגויים';
-  NX.un = un; NX.kickSeen = -1; NX.vseen = {}; nxDoneLoad(); await nxHistLoad(); progLoad();   // build 636: + his own stars and times
+  NX.un = un; NX.kickSeen = -1; NX.vseen = {}; nxDoneLoad(); await nxHistLoad(); progLoad(); dsuUserSync();   // build 636: + his own stars and times; build 637: + his own drone settings
   try { const ps = await NX.db.doc('players/' + NX.uid).get(); const pd = ps && ps.exists ? ps.data() : null; if (pd && pd.un === un && Array.isArray(pd.vseen)) { NX.vseen = NX.vseen || {}; pd.vseen.forEach((k) => { NX.vseen[k] = 1; }); } if (pd && pd.un === un && Array.isArray(pd.done)) { pd.done.forEach((k) => { NX.done[k] = 1; }); try { localStorage.setItem(nxDoneKey(), JSON.stringify(NX.done)); } catch (e) { /* ignore */ } } } catch (e) { /* ignore */ }
   try { window.sessionStorage.setItem('fpvNexusLogin', JSON.stringify({ un, h })); localStorage.removeItem('fpvNexusLogin'); } catch (e) { /* ignore */ }      // the sign-in lives only as long as this tab: closing the page signs the student out (a reload keeps it)
   nxWatchAcct();
@@ -14985,7 +14987,7 @@ function nxLogout(msg) {
   nxTrackDroneRestore();
   try { localStorage.removeItem('fpvNexusLogin'); window.sessionStorage.removeItem('fpvNexusLogin'); } catch (e) { /* ignore */ }
   if (NX.acctUnsub) { try { NX.acctUnsub(); } catch (e) { /* ignore */ } NX.acctUnsub = null; }
-  NX.un = ''; NX.acct = null; NX.name = ''; NX.accReady = false; NX.done = {}; NX.hist = []; NX.vseen = {}; progLoad(); if (NX.staff) nxStaffOff();   // build 636: progLoad - his stars and times leave with him
+  NX.un = ''; NX.acct = null; NX.name = ''; NX.accReady = false; NX.done = {}; NX.hist = []; NX.vseen = {}; progLoad(); dsuUserSync(); if (NX.staff) nxStaffOff();   // build 636: progLoad - his stars and times leave with him
   if (NX.db && NX.uid && NX.role === 'player') NX.db.doc('live/' + NX.uid).set({ sid: '', ts: Date.now() }).catch(() => { /* ignore */ });
   try { if (!inMenu) goMenu('main'); else if (typeof showScreen === 'function' && currentScreen !== 'main') showScreen('main'); } catch (e) { /* ignore */ }   // the next sign-in always starts at the home screen
   nxApplyView(); nxHoldCheck();
@@ -19509,8 +19511,73 @@ function dsuLoad() {
   try { const o = JSON.parse(localStorage.getItem(DSU_KEY) || 'null');
     if (o && typeof o === 'object') { if (typeof o.fov === 'number' && isFinite(o.fov)) DSU.st.fov = clamp(o.fov, 80, 130); if (o.col && typeof o.col === 'object') DSU.st.col = o.col; if (typeof o.props === 'boolean') DSU.st.props = o.props; if (o.plook === 'dig' || o.plook === 'blur') DSU.st.plook = o.plook; } } catch (e) { /* ignore */ }
 }
-function dsuSave() { try { localStorage.setItem(DSU_KEY, JSON.stringify(DSU.st)); } catch (e) { /* ignore */ } }
+function dsuSave() { if (dsuOwner()) { dsuUserSaveAll(); return; } try { localStorage.setItem(DSU_KEY, JSON.stringify(DSU.st)); } catch (e) { /* ignore */ } }   // build 637: a signed-in student's go to his own record
 function dsuApplyFov() { try { fpvCam.fov = DSU.st.fov; fpvCam.updateProjectionMatrix(); } catch (e) { /* ignore */ } }
+/* ---------- build 637: drone settings by user. What the manager sets (the drone page, the advanced settings) is the students' default;
+   what a student changes (the drone's look, its camera and rates, the drone he picks) is his alone, kept by his username on this computer.
+   This browser's own settings (DSU_KEY, ADV_KEY) stay the manager's - or no one's, when no one signs in. ---------- */
+function dsuOwner() { try { return NX.role === 'player' && NX.un ? NX.un : ''; } catch (e) { return ''; } }   // '' : this browser's own settings
+function dsuUserKey(un) { return 'fpvNexusSetupU.' + un; }
+function dsuUserRec() { const un = dsuOwner(); if (!un) return null; try { const o = JSON.parse(localStorage.getItem(dsuUserKey(un)) || 'null'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+function dsuUserWrite(r) { const un = dsuOwner(); if (!un) return; try { localStorage.setItem(dsuUserKey(un), JSON.stringify(r)); } catch (e) { /* ignore */ } }
+function dsuBase() {                                              // the students' default: what the manager published, else the game's own
+  const s = (NX.eff && NX.eff.drones && NX.eff.drones.set) || {}, fc = advDefaults();
+  if (s.fc && typeof s.fc === 'object') mergeNums(fc, s.fc);
+  const num = (v, a, b, d) => (typeof v === 'number' && isFinite(v) ? clamp(v, a, b) : d);
+  return { fc, tilt: Math.round(num(s.tilt, 25, 45, 30)), fov: num(s.fov, 80, 130, 105), props: s.props !== false, plook: s.plook === 'blur' ? 'blur' : 'dig' };
+}
+function dsuUserSaveAll() {                                       // only what differs from the manager's default is kept, so a new default still reaches what he did not change
+  if (!dsuOwner()) return false;
+  const r = dsuUserRec() || {}, b = dsuBase(), A = advCur();
+  const rr = (o) => JSON.stringify(AXES.map((a) => [o[a].rc, o[a].rate, o[a].expo].map((v) => Math.round(v * 100))));
+  if (rr(A.rates) === rr(b.fc.rates)) delete r.rates; else r.rates = JSON.parse(JSON.stringify(A.rates));
+  const put = (k, v, d) => { if (v === d) delete r[k]; else r[k] = v; };
+  put('tilt', settings.tilt, b.tilt); put('fov', DSU.st.fov, b.fov); put('props', DSU.st.props !== false, b.props); put('plook', DSU.st.plook === 'blur' ? 'blur' : 'dig', b.plook);
+  const col = {}; Object.keys(DSU.st.col || {}).forEach((id) => { if (DSU.st.col[id] && Object.keys(DSU.st.col[id]).length) col[id] = DSU.st.col[id]; });
+  if (Object.keys(col).length) r.col = col; else delete r.col;
+  dsuUserWrite(r); return true;
+}
+function dsuUserPick() { if (!dsuOwner()) return; const r = dsuUserRec() || {}; r.preset = settings.preset; dsuUserWrite(r); }   // the drone he picked
+function dsuUserSync() {                                          // on sign-in, sign-out and a newly published default: the settings of whoever is signed in
+  try {
+    const un = dsuOwner(), b = un ? dsuBase() : null, sig = un ? un + '|' + JSON.stringify(b) : '';
+    if (sig === NX.dsuSig) return;
+    if (!un && NX.dsuSig === undefined) { NX.dsuSig = ''; return; }   // the first look, no one signed in: this browser's settings are already on
+    if (!un) {                                                    // signed out: back to this browser's own settings, as at start
+      for (let i = 0; i < 3; i++) mergeNums(adv.profiles[i], advDefaults()); adv.cur = 0; loadAdv();
+      DSU.st = { fov: 105, col: {}, props: true, plook: 'dig' }; dsuLoad();
+      settings.tilt = 30; settings.preset = 'fpv5';
+    } else {
+      const r = dsuUserRec() || {};
+      for (let i = 0; i < 3; i++) { mergeNums(adv.profiles[i], b.fc); if (r.rates) mergeNums(adv.profiles[i].rates, r.rates); }
+      adv.cur = 0;
+      settings.tilt = typeof r.tilt === 'number' && isFinite(r.tilt) ? clamp(Math.round(r.tilt), 25, 45) : b.tilt;
+      DSU.st = { fov: typeof r.fov === 'number' && isFinite(r.fov) ? clamp(r.fov, 80, 130) : b.fov, col: r.col && typeof r.col === 'object' ? r.col : {},
+        props: typeof r.props === 'boolean' ? r.props : b.props, plook: r.plook === 'blur' || r.plook === 'dig' ? r.plook : b.plook };
+      let want = r.preset && DRONE_INFO[r.preset] ? r.preset : 'fpv5';
+      if (NXH.droneOk && !NXH.droneOk(want)) { const okd = DRONE_IDS.filter(NXH.droneOk); want = okd.indexOf('fpv5') >= 0 ? 'fpv5' : (okd[0] || 'fpv5'); }
+      settings.preset = want;
+    }
+    advRecalc(); dsuApplyFov(); syncSliders(); if (typeof advSync === 'function') try { advSync(); } catch (e) { /* the window is not built yet */ }
+    NX.dsuSig = sig;
+    if (currentScreen === 'drone') buildDroneCards(true); else if (currentScreen === 'main' && typeof buildMainDrone === 'function') buildMainDrone();
+  } catch (e) { /* not ready yet: the next call does it */ }
+}
+function dsuPubDefaults(withCol) {                                // the manager saved: his drone settings go into the draft as the students' default (they get it when he saves to the server)
+  try {
+    if (!(NX.role === 'admin' && !NX.preview) || !NX.draft) return;
+    const d = NX.draft.drones = NX.draft.drones || {};
+    const set = { fc: JSON.parse(JSON.stringify(advCur())), tilt: settings.tilt, fov: DSU.st.fov, props: DSU.st.props !== false, plook: DSU.st.plook === 'blur' ? 'blur' : 'dig' };
+    let ch = JSON.stringify(d.set || null) !== JSON.stringify(set);
+    if (ch) d.set = set;
+    if (withCol && DSU.id && DSU.st.col[DSU.id] && Object.keys(DSU.st.col[DSU.id]).length) {   // his colours on the drone page become the drone's colours for everyone (the same ones as in the drones tab)
+      d.col = d.col || {}; const nc = Object.assign({}, d.col[DSU.id] || {}, DSU.st.col[DSU.id]);
+      if (JSON.stringify(nc) !== JSON.stringify(d.col[DSU.id] || {})) { d.col[DSU.id] = nc; ch = true; }
+      delete DSU.st.col[DSU.id]; dsuSave();
+    }
+    if (ch) { nxTouch(); nxToast('נשמר. כדי שזה יהיה ברירת המחדל של התלמידים, לחץ "שמירה" בממשק המנהל'); }
+  } catch (e) { /* ignore */ }
+}
 dsuLoad(); dsuApplyFov();
 /* the player's colours over the manager's; while the page is open, the colours being tried */
 if (typeof NXH !== 'undefined' && NXH.dcol) {
@@ -19642,14 +19709,14 @@ function dsuCommit(stay) {
   setTilt(D.tilt); DSU.st.fov = D.fov; dsuApplyFov();
   DSU.st.props = D.props !== false; DSU.st.plook = D.plook === 'blur' ? 'blur' : 'dig';   // build 599: the props in the FPV picture
   DSU.st.col[DSU.id] = Object.assign({}, D.col); if (!Object.keys(DSU.st.col[DSU.id]).length) delete DSU.st.col[DSU.id];
-  dsuSave();
+  dsuSave(); dsuPubDefaults(true);   // build 637: the manager's, as the students' default
   if (stay) { dsuClose(true); return; }
   $('dsuMsg').textContent = 'נשמר'; dsuClose(true);
 }
 function dsuDefaults() {
-  const Z = advDefaults();
+  const B = dsuOwner() ? dsuBase() : null, Z = B ? B.fc : advDefaults();   // build 637: a student's "default" is the manager's (the game's, when he set none)
   DSU.d.rates = JSON.parse(JSON.stringify(Z.rates)); DSU.d.angle = { strength: Z.angle.strength, limit: Z.angle.limit }; DSU.d.thr = { mid: Z.thr.mid, expo: Z.thr.expo }; DSU.d.tpa = { rate: Z.tpa.rate }; DSU.d.ag = { gain: Z.ag.gain };
-  DSU.d.tilt = 30; DSU.d.fov = 105; DSU.d.props = true; DSU.d.plook = 'dig'; DSU.d.col = {};
+  DSU.d.tilt = B ? B.tilt : 30; DSU.d.fov = B ? B.fov : 105; DSU.d.props = B ? B.props : true; DSU.d.plook = B ? B.plook : 'dig'; DSU.d.col = {};
   dsuSyncAll(); dsuView(); dsuDirty();
 }
 if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('keydown', (e) => { if (DSU.open && e.code === 'Escape') { e.stopPropagation(); dsuClose(false); } }, true);
