@@ -93,12 +93,12 @@ function failed(ip) { const l = fails.get(ip) || []; l.push(Date.now()); fails.s
 setInterval(() => { const now = Date.now(); fails.forEach((l, ip) => { if (!l.some((t) => now - t < 15 * 60000)) fails.delete(ip); }); }, 600000).unref();
 
 // ---------- rules ----------
-// Everyone may read, except: creds (only a salt is shown, never the hash) and live (admin only).
+// Everyone may read, except: creds (only a salt is shown, never the hash), live and me (admin only; a student reads his own me/<username> through /api/db/me).
 // Only the admin writes, except a player's own players/<uid>, hist/<uid> and live/<uid>.
 const SELF = new Set(['players', 'hist', 'live']);
 const segs = (p) => String(p || '').split('/');
 function validPath(p, wantDoc) { const s = segs(p); return s.length === (wantDoc ? 2 : 1) && s.every((x) => SEG.test(x) && !/^\.+$/.test(x)); }
-function canRead(col, admin) { return admin || col !== 'live'; }
+function canRead(col, admin) { return admin || (col !== 'live' && col !== 'me'); }
 function canWrite(col, id, admin, uid) { return admin || (SELF.has(col) && uid && id === uid); }
 function view(col, data, admin) {
   if (data == null) return null;
@@ -209,6 +209,21 @@ async function api(req, res, url) {
     const ac = docs.get('accounts/' + un); if (ac && ac.mustPw) { const na = Object.assign({}, ac); delete na.mustPw; docs.set('accounts/' + un, na); broadcast('accounts/' + un, na); }
     touch(); return json(res, 200, { ok: true });
   }
+  if (p === '/api/db/me' && req.method === 'POST') {                 // a student's own record (his drone settings), kept by his username: the same on every computer he signs in on. Only his password reads or writes it
+    const ip = ipOf(req), b = await body(req), un = String(b.un || ''), ku = 's:' + ip + ':' + un.slice(0, 40);
+    if (!SEG.test(un) || /^\.+$/.test(un)) return json(res, 400, { ok: false });
+    if (limited(ku, 10) || limited('s:' + ip, 80)) return json(res, 429, { ok: false });
+    const c = docs.get('creds/' + un);
+    if (!(c && typeof b.h === 'string' && eq(c.h, b.h))) { failed(ku); failed('s:' + ip); return json(res, 403, { ok: false }); }
+    const key = 'me/' + un, cur = docs.get(key) || {};
+    if (b.op === 'set') {
+      const d = b.data; if (!d || typeof d !== 'object' || Array.isArray(d)) return json(res, 400, { ok: false });
+      const next = Object.assign({}, cur, d);
+      if (JSON.stringify(next).length > 256 * 1024) return json(res, 413, { ok: false });
+      docs.set(key, next); touch(); return json(res, 200, { ok: true });
+    }
+    return json(res, 200, { ok: true, data: cur });
+  }
   if (p === '/api/db/doc') {
     if (!validPath(q.get('p'), true)) return json(res, 400, { error: 'bad path' });
     const [col, id] = segs(q.get('p'));
@@ -223,7 +238,7 @@ async function api(req, res, url) {
       const next = b.merge ? Object.assign({}, docs.get(q.get('p')) || {}, b.data) : b.data;
       docs.set(q.get('p'), next); touch(); broadcast(q.get('p'), next); return json(res, 200, { ok: true });
     }
-    if (req.method === 'DELETE') { if (/^(accounts|groups|creds|themes)$/.test(col) && Date.now() - lastDel > 20000) { lastDel = Date.now(); snapshot('del'); } docs.delete(q.get('p')); touch(); broadcast(q.get('p'), null); return json(res, 200, { ok: true }); }
+    if (req.method === 'DELETE') { if (/^(accounts|groups|creds|themes)$/.test(col) && Date.now() - lastDel > 20000) { lastDel = Date.now(); snapshot('del'); } docs.delete(q.get('p')); if (col === 'creds') docs.delete('me/' + id); touch(); broadcast(q.get('p'), null); return json(res, 200, { ok: true }); }
   }
   if (p === '/api/db/col' && req.method === 'GET') {
     const col = q.get('p'); if (!validPath(col, false)) return json(res, 400, { error: 'bad path' });

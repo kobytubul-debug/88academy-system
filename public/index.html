@@ -2244,7 +2244,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 637</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 638</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -2384,6 +2384,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
   /* ----- sign-in helpers used by the game ----- */
   window.NXHOST = {
     async checkCred(un, h) { const r = await api('POST', '/api/db/check', { un, h }); return !!r.ok; },
+    async me(un, h, op, data) { try { return await api('POST', '/api/db/me', { un, h, op, data }); } catch (e) { return null; } },   // build 638: a student's own record on the server (by username, opened by his password)
     async changePw(un, h, salt, nh) { const r = await api('POST', '/api/db/changepw', { un, h, salt, nh }); if (!r || !r.ok) { const e = new Error('changepw'); e.status = 400; throw e; } },
     async listBackups() { const r = await api('GET', '/api/admin/backups'); return r.list || []; },
     async restoreBackup(name) { return api('POST', '/api/admin/restore', { name }); },
@@ -14934,7 +14935,7 @@ async function nxLogin(un, pw, knownHash) {
   NX.curH = h; NX.curSalt = c.salt;                          // kept so the first-sign-in password change can prove who is asking and refuse the temporary password again
   if (NX.checkCred) { let good = false; try { good = await NX.checkCred(un, h); } catch (e) { return e && e.status === 429 ? 'נסיונות רבים מדי, נסה שוב בעוד כמה דקות' : 'אין חיבור לשרת, נסה שוב'; } if (!good) return 'שם משתמש או סיסמה שגויים'; }   // hosted: the server compares, the hash is never sent out
   else if (h !== c.h) return 'שם משתמש או סיסמה שגויים';
-  NX.un = un; NX.kickSeen = -1; NX.vseen = {}; nxDoneLoad(); await nxHistLoad(); progLoad(); dsuUserSync();   // build 636: + his own stars and times; build 637: + his own drone settings
+  NX.un = un; NX.kickSeen = -1; NX.vseen = {}; nxDoneLoad(); await nxHistLoad(); progLoad(); await nxMeLoad(); dsuUserSync();   // build 636: + his own stars and times; build 637: + his own drone settings
   try { const ps = await NX.db.doc('players/' + NX.uid).get(); const pd = ps && ps.exists ? ps.data() : null; if (pd && pd.un === un && Array.isArray(pd.vseen)) { NX.vseen = NX.vseen || {}; pd.vseen.forEach((k) => { NX.vseen[k] = 1; }); } if (pd && pd.un === un && Array.isArray(pd.done)) { pd.done.forEach((k) => { NX.done[k] = 1; }); try { localStorage.setItem(nxDoneKey(), JSON.stringify(NX.done)); } catch (e) { /* ignore */ } } } catch (e) { /* ignore */ }
   try { window.sessionStorage.setItem('fpvNexusLogin', JSON.stringify({ un, h })); localStorage.removeItem('fpvNexusLogin'); } catch (e) { /* ignore */ }      // the sign-in lives only as long as this tab: closing the page signs the student out (a reload keeps it)
   nxWatchAcct();
@@ -19519,7 +19520,33 @@ function dsuApplyFov() { try { fpvCam.fov = DSU.st.fov; fpvCam.updateProjectionM
 function dsuOwner() { try { return NX.role === 'player' && NX.un ? NX.un : ''; } catch (e) { return ''; } }   // '' : this browser's own settings
 function dsuUserKey(un) { return 'fpvNexusSetupU.' + un; }
 function dsuUserRec() { const un = dsuOwner(); if (!un) return null; try { const o = JSON.parse(localStorage.getItem(dsuUserKey(un)) || 'null'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
-function dsuUserWrite(r) { const un = dsuOwner(); if (!un) return; try { localStorage.setItem(dsuUserKey(un), JSON.stringify(r)); } catch (e) { /* ignore */ } }
+function dsuUserWrite(r) {                                       // build 638: + up to his record on the server (marked up=1 once it got there)
+  const un = dsuOwner(); if (!un) return;
+  r.up = 0; try { localStorage.setItem(dsuUserKey(un), JSON.stringify(r)); } catch (e) { /* ignore */ }
+  nxMePush(un, r);
+}
+/* build 638: a student's drone settings live on the server under his username, so every computer he signs in on has them.
+   This computer keeps a copy: used when the server cannot be reached, and sent up at the next sign-in if it was changed while out of reach. */
+const nxMeOk = () => !!(window.NXHOST && window.NXHOST.me && NX.curH);
+function nxMeStrip(r) { const o = Object.assign({}, r); delete o.up; return o; }
+function nxMePush(un, r) {
+  if (!nxMeOk()) return;
+  const send = nxMeStrip(r), sig = JSON.stringify(send);
+  window.NXHOST.me(un, NX.curH, 'set', { set: send }).then((x) => {
+    if (!x || !x.ok) return;
+    try { const cur = JSON.parse(localStorage.getItem(dsuUserKey(un)) || 'null'); if (cur && JSON.stringify(nxMeStrip(cur)) === sig) { cur.up = 1; localStorage.setItem(dsuUserKey(un), JSON.stringify(cur)); } } catch (e) { /* ignore */ }
+  });
+}
+async function nxMeLoad() {                                      // at sign-in: his record from the server becomes this computer's copy
+  const un = NX.un; if (!(NX.role === 'player' && un && nxMeOk())) return;
+  const x = await nxWithTimeout(window.NXHOST.me(un, NX.curH, 'get'), 5000);
+  if (!x || !x.ok || NX.un !== un) return;                       // no answer: this computer's copy stays
+  const srv = x.data && x.data.set && typeof x.data.set === 'object' ? x.data.set : null;
+  let loc = null; try { loc = JSON.parse(localStorage.getItem(dsuUserKey(un)) || 'null'); } catch (e) { loc = null; }
+  const has = (o) => !!o && Object.keys(nxMeStrip(o)).length > 0;
+  if (has(loc) && (loc.up !== 1 || !srv)) nxMePush(un, loc);    // changed here while the server was out of reach (or the server lost it): it goes up
+  else if (srv) { try { localStorage.setItem(dsuUserKey(un), JSON.stringify(Object.assign({}, srv, { up: 1 }))); } catch (e) { /* ignore */ } }
+}
 function dsuBase() {                                              // the students' default: what the manager published, else the game's own
   const s = (NX.eff && NX.eff.drones && NX.eff.drones.set) || {}, fc = advDefaults();
   if (s.fc && typeof s.fc === 'object') mergeNums(fc, s.fc);
