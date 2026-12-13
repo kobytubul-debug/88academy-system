@@ -2244,7 +2244,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 638</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 639</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -2925,92 +2925,351 @@ function pizza() { const g = new THREE.Group();   /* build 512: rebuilt as one s
     if (!pa.smooth) geo = geo.toNonIndexed(); geo.computeVertexNormals(); g.add(new THREE.Mesh(geo, mats[pa.m])); });
   g.userData.props = []; return g; }
 /* 7. a fighter jet in the style of a modern stealth fighter (build 504, our own model, no markings) */
-/* the jet as plain triangle parts (shared by the game and the checks): a smooth lofted fuselage, a glass canopy seated into it,
-   intakes cut into the side cheeks, thin delta wings with leading-edge extensions, tail planes, two canted fins, a nozzle */
-var JETP = (function () {
+/* FPV NEXUS's own fighter jet, drawn for photographic realism (our own design, no markings, no insignia).
+   A chined body with a dorsal spine, a two-piece canopy with a pilot inside, caret intakes standing off the body,
+   cranked delta wings and tail planes with real airfoil sections, two canted fins, two round nozzles with petals.
+   Satin grey paint that reflects the sky, panel lines with depth (a normal map), and shading where the parts meet. Nose at -Z. */
+function jet() {                       // build 639: the new model (his calls through builds 639-646 of the mockups); the old triangle-parts builder is gone
   const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-  const Z0 = -1.25, Z1 = 1.1;
-  /* stealth-style body: a short faceted nose, sharp chines along the sides, wide flat shoulders where the intakes sit, a flat belly */
-  const sec = (z) => { const u = (z - Z0) / (Z1 - Z0), q = 1 - Math.min(1, u / 0.3), nose = Math.pow(Math.max(0, 1 - q * q), 0.65);   // a rounded nose, not a spike
-    const w = 0.02 + 0.12 * nose + 0.16 * sm(0.17, 0.34, u) - 0.12 * sm(0.76, 1, u);
-    const ht = 0.02 + 0.09 * nose + 0.03 * sm(0.3, 0.5, u) - 0.03 * sm(0.8, 1, u), hb = 0.015 + 0.07 * nose - 0.02 * sm(0.8, 1, u);
-    const fl = 0.14 * sm(0.36, 0.5, u) * (1 - sm(0.72, 0.84, u)) + 0.05 * sm(0.8, 0.86, u) * (1 - sm(0.95, 1, u));   // the flat flange along the chine that the wings and tail planes grow out of
-    return { w, ht, hb, fl, yc: -0.03 * (1 - nose) }; };
-  const pt = (z, a) => { const s = sec(z), c = Math.cos(a), si = Math.sin(a);
-    const x = s.w * Math.sign(c) * Math.pow(Math.abs(c), 0.75) + Math.sign(c) * s.fl * Math.pow(Math.abs(c), 10), y = (si > 0 ? s.ht : s.hb) * Math.sign(si) * Math.pow(Math.abs(si), 1.35);   // pointed at the sides: the chine
-    return [x, y + s.yc, z]; };
-  function loft() { const N = 100, M = 56, P = [], I = [];
-    for (let i = 0; i <= N; i++) { const z = Z0 + (Z1 - Z0) * i / N; for (let j = 0; j < M; j++) P.push(pt(z, j / M * Math.PI * 2)); }
-    for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const a = i * M + j, b = i * M + (j + 1) % M, c = a + M, d = b + M; I.push([a, b, c], [b, d, c]); }
-    P.push([0, sec(Z0).yc, Z0 - 0.008]); const tip = P.length - 1; for (let j = 0; j < M; j++) I.push([tip, (j + 1) % M, j]);
-    return { P, I, smooth: true, m: 'body' }; }
-  function ell(c, r, m, W, H) { W = W || 32; H = H || 20; const P = [], I = [];
-    for (let i = 0; i <= H; i++) { const th = i / H * Math.PI; for (let j = 0; j <= W; j++) { const ph = j / W * Math.PI * 2; P.push([c[0] + r[0] * Math.sin(th) * Math.cos(ph), c[1] + r[1] * Math.cos(th), c[2] + r[2] * Math.sin(th) * Math.sin(ph)]); } }
-    for (let i = 0; i < H; i++) for (let j = 0; j < W; j++) { const a = i * (W + 1) + j, b = a + 1, cc = a + W + 1, d = cc + 1; I.push([a, cc, b], [b, cc, d]); }
-    return { P, I, smooth: true, m }; }
-  /* a flat plate: polygon pts [[u,v]], thickness t, map(u,v,s) -> [x,y,z] with s = -1 bottom / +1 top */
-  function plate(pts, t, map, m) { const P = [], I = [], n = pts.length;
-    pts.forEach((q) => P.push(map(q[0], q[1], 1, t))); pts.forEach((q) => P.push(map(q[0], q[1], -1, t)));
-    for (let k = 1; k < n - 1; k++) { I.push([0, k, k + 1]); I.push([n, n + k + 1, n + k]); }
-    for (let k = 0; k < n; k++) { const k2 = (k + 1) % n; I.push([k, n + k, k2], [k2, n + k, n + k2]); }
-    return { P, I, smooth: false, m }; }
-  function ring(z, r0, r1, len, m) { const P = [], I = [], M = 32;
-    for (let j = 0; j < M; j++) { const a = j / M * Math.PI * 2; P.push([Math.cos(a) * r0, Math.sin(a) * r0, z], [Math.cos(a) * r1, Math.sin(a) * r1, z + len]); }
-    for (let j = 0; j < M; j++) { const a = 2 * j, b = 2 * ((j + 1) % M); I.push([a, b, a + 1], [b, b + 1, a + 1], [a, a + 1, b], [b, a + 1, b + 1]); }
-    return { P, I, smooth: true, m }; }
-  function disc(c, rx, ry, m) { const P = [c.slice()], I = [], M = 24; for (let j = 0; j < M; j++) { const a = j / M * Math.PI * 2; P.push([c[0] + Math.cos(a) * rx, c[1] + Math.sin(a) * ry, c[2]]); }
-    for (let j = 0; j < M; j++) I.push([0, 1 + j, 1 + (j + 1) % M], [0, 1 + (j + 1) % M, 1 + j]); return { P, I, smooth: false, m }; }
-  /* the canopy as a glass cap lying on the body: it starts as a point on the nose and rises in one smooth slope (no round front),
-     is fullest over the pilot, and closes in a rounded end into the spine */
-  function canopy() { const N = 44, M = 26, P = [], I = [], zf = -1.0, zr = -0.4, H = 0.095, W = 0.088;
-    for (let i = 0; i <= N; i++) { const t = i / N, z = zf + (zr - zf) * t, s = sec(z);
-      const hc = H * Math.pow(sm(0, 0.6, t), 0.85) * Math.sqrt(Math.max(0, 1 - Math.pow(sm(0.7, 1, t), 2)));
-      const wc = W * Math.pow(sm(0, 0.55, t), 0.6) * Math.sqrt(Math.max(0, 1 - Math.pow(sm(0.72, 1, t), 2.2)) * 0.85 + 0.15);
-      for (let j = 0; j <= M; j++) { const a = j / M * Math.PI, x = Math.min(wc, s.w * 0.98) * Math.cos(a);
-        const c = Math.pow(Math.min(1, Math.abs(x) / s.w), 1 / 0.75), base = s.ht * Math.pow(Math.sqrt(Math.max(0, 1 - c * c)), 1.35);
-        P.push([x, s.yc + base - 0.006 + hc * Math.pow(Math.sin(a), 0.7), z]); } }
+  const lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const Z0 = -1.13, Z1 = 1.17, PI = Math.PI, UO = (z) => (z + 1.3) / (Z1 + 1.3);   // build 641: the nose ends 0.17 sooner; the rest keeps its old stations (UO)
+  /* ---------- the body: a cross-section at every station z ---------- */
+  const sec = (z) => {
+    const u = UO(z), nose = Math.pow(Math.min(1, Math.max(0, z - Z0) / 0.38), 0.58), nv = Math.pow(nose, 1.15);   // a short, full nose: it reaches its width 0.38 behind a pointed tip
+    const yc = -0.018 * (1 - nose), hb0 = 0.003 + 0.062 * nv + 0.016 * sm(0.3, 0.5, u) - 0.024 * sm(0.88, 1, u);
+    /* build 645: a fuller forward body - its underside drops soon behind the tip, runs straight back under the cockpit,
+       rises a little at the intakes, runs on under them and meets the old belly behind them */
+    const tN = clamp((z - Z0) / 0.2, 0, 1), dT = 0.021 + 0.085 * (1 - (1 - tN) * (1 - tN)) - 0.022 * sm(-0.6, -0.42, z), k = 1 - sm(-0.3, -0.12, z);   // build 646: the underside comes down sooner behind the tip (a fuller nose from below)
+    const a = hb0, b = dT + yc, hb = lerp(a, 0.5 * (a + b + Math.sqrt((a - b) * (a - b) + 3.6e-5)), k);
+    return {
+      w: 0.004 + 0.158 * nose + 0.012 * sm(0.28, 0.45, u) + 0.13 * sm(0.42, 0.6, u) - 0.03 * sm(0.75, 0.9, u) - 0.066 * sm(0.9, 1, u),
+      ht: 0.003 + 0.07 * nv + 0.026 * sm(-1.0, -0.86, z) * (1 - sm(0.4, 0.55, u)) + 0.016 * sm(0.4, 0.6, u) - 0.03 * sm(0.88, 1, u),
+      hb,
+      bf: 0.8 * clamp((hb - hb0) / 0.035, 0, 1),                  // where it is deeper, the underside is fuller and flatter
+      sp: 0,                                                      // build 642: no separate spine - the canopy's hump runs back instead
+      yc
+    };
+  };
+  const topY = (s, c) => s.yc + s.ht * Math.pow(Math.max(0, 1 - Math.pow(Math.min(1, Math.abs(c)), 2.3)), 0.55) + s.sp * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(c) / 0.34, 2)), 1.5);
+  const botY = (s, c) => s.yc - s.hb * Math.pow(Math.max(0, 1 - Math.pow(Math.min(1, Math.abs(c)), 1.8 + 0.9 * s.bf)), 0.75 - 0.18 * s.bf);
+  const parts = [];                      // { P, I, m, uv: [[u,v]], ao: [k] }
+  /* two halves, so the chines stay sharp edges */
+  [0, 1].forEach((half) => {
+    const N = 110, C = 37, P = [], I = [], UV = [];
+    for (let i = 0; i <= N; i++) {
+      const z = Z0 + (Z1 - Z0) * Math.pow(i / N, 1.08), s = sec(z);
+      for (let j = 0; j < C; j++) {
+        const th = half * PI + j / (C - 1) * PI, c = Math.cos(th);
+        P.push([s.w * c, half ? botY(s, c) : topY(s, c), z]); UV.push([(z - Z0) / (Z1 - Z0), th / (2 * PI)]);
+      }
+    }
+    for (let i = 0; i < N; i++) for (let j = 0; j < C - 1; j++) { const a = i * C + j, b = a + 1, c = a + C, d = c + 1; I.push([a, b, c], [b, d, c]); }
+    const tip = P.length; P.push([0, sec(Z0).yc, Z0 - 0.006]); UV.push([0, 0.25 + half * 0.5]);
+    for (let j = 0; j < C - 1; j++) I.push([tip, j + 1, j]);
+    const back = P.length; P.push([0, sec(Z1).yc, Z1]); UV.push([1, 0.25 + half * 0.5]);
+    for (let j = 0; j < C - 1; j++) I.push([back, N * C + j, N * C + j + 1]);
+    parts.push({ P, I, UV, m: 'body' });
+  });
+  /* ---------- lifting surfaces: root to tip, a NACA section (rounded leading edge, sharp trailing edge) ---------- */
+  const naca = (u) => 5 * (0.2969 * Math.sqrt(u) - 0.126 * u - 0.3516 * u * u + 0.2843 * u * u * u - 0.1036 * u * u * u * u);
+  function surface(o) {                  // o: { x0, x1, zl(x), zt(x), t(x) thickness, y(x), sd, N, M }
+    const P = [], I = [], N = o.N || 16, M = o.M || 24;
+    for (let i = 0; i <= N; i++) {
+      const x = lerp(o.x0, o.x1, i / N), zl = o.zl(x), zt = o.zt(x), tm = o.t(x), y0 = o.y(x);
+      for (let j = 0; j <= M; j++) { const u = 0.5 - 0.5 * Math.cos(PI * j / M); P.push([o.sd * x, y0 + tm * naca(u), lerp(zl, zt, u)]); }
+      for (let j = 1; j < M; j++) { const u = 0.5 - 0.5 * Math.cos(PI * j / M); P.push([o.sd * x, y0 - tm * naca(u), lerp(zl, zt, u)]); }
+    }
+    const R = 2 * M, idx = (i, k) => (k <= M ? i * R + k : i * R + M + 1 + (2 * M - k - 1));
+    for (let i = 0; i < N; i++) for (let k = 0; k < 2 * M; k++) { const a = idx(i, k), b = idx(i, (k + 1) % (2 * M)), c = idx(i + 1, k), d = idx(i + 1, (k + 1) % (2 * M)); if (o.sd > 0) I.push([a, b, c], [b, d, c]); else I.push([a, c, b], [b, c, d]); }
+    for (let k = 1; k < M; k++) { const a = idx(N, k), b = idx(N, k + 1), c = idx(N, 2 * M - k), d = idx(N, 2 * M - k - 1); if (o.sd > 0) I.push([a, c, b], [b, c, d]); else I.push([a, b, c], [b, d, c]); }
+    return { P, I };
+  }
+  const WX0 = 0.24, WX1 = 0.95, CR = 0.48;
+  const wingLE = (x) => { const a = -0.3 + (x - WX0) * 1.428, b = -0.3 + (CR - WX0) * 1.428 + (x - CR) * 0.7265, k = sm(CR - 0.035, CR + 0.035, x); return lerp(a, b, k); };
+  const wingTE = (x) => 0.86 - (x - WX0) * 0.249;
+  const wingY = (x) => -0.012 - (x - WX0) * 0.035;
+  const ST = { x0: 0.17, x1: 0.6, zl: (x) => 0.86 + (x - 0.17) * 0.7, zt: (x) => 1.27 + (x - 0.17) * 0.05, y: (x) => -0.028 - (x - 0.17) * 0.08 };
+  const FIN = { zl: (h) => 0.52 + h * 0.839, zt: (h) => 1.05 + h * 0.268, H: 0.4, cant: 22 * PI / 180, x0: 0.205 };
+  const finY0 = (() => { const s = sec(0.8); return topY(s, FIN.x0 / s.w); })();
+  [-1, 1].forEach((sd) => {
+    const w = surface({ sd, x0: WX0, x1: WX1, zl: wingLE, zt: wingTE, t: (x) => lerp(0.058, 0.013, (x - WX0) / (WX1 - WX0)), y: wingY, N: 22, M: 28 });
+    parts.push(Object.assign(w, { m: 'wing', top: true }));
+    const h = surface({ sd, x0: ST.x0, x1: ST.x1, zl: ST.zl, zt: ST.zt, t: (x) => lerp(0.032, 0.009, (x - ST.x0) / (ST.x1 - ST.x0)), y: ST.y, N: 12, M: 20 });
+    parts.push(Object.assign(h, { m: 'wing', top: true }));
+    const f = surface({ sd: 1, x0: 0, x1: FIN.H, zl: FIN.zl, zt: FIN.zt, t: (x) => lerp(0.028, 0.009, x / FIN.H), y: () => 0, N: 14, M: 20 });
+    f.UV = f.P.map(([hh, , z]) => [(z - 0.45) / 0.9, hh / 0.45]);
+    f.P = f.P.map(([hh, tt, z]) => [sd * (FIN.x0 + Math.sin(FIN.cant) * hh + Math.cos(FIN.cant) * tt), finY0 - 0.004 + Math.cos(FIN.cant) * hh - Math.sin(FIN.cant) * tt, z]);
+    if (sd < 0) f.I = f.I.map((t) => [t[0], t[2], t[1]]);
+    parts.push(Object.assign(f, { m: 'fin' }));
+  });
+  /* ---------- the intakes: caret mouths standing off the body, their ducts running back into the wide aft body ---------- */
+  [-1, 1].forEach((sd) => {
+    const N = 30, K = 36, z0 = -0.46, z1 = 0.3, P = [], I = [];
+    const corner = (t) => {
+      const z = lerp(z0, z1, t), s = sec(z), gap = 0.01 * (1 - sm(0.45, 0.85, t));
+      const xi = s.w * 0.9 + gap, xo = Math.max(xi + 0.015, lerp(0.262, s.w + 0.002, sm(0.5, 1, t)));
+      const yt = s.yc + 0.018 - 0.016 * sm(0.6, 1, t), yb = s.yc - 0.062 * (1 - 0.4 * sm(0.55, 1, t));
+      return { z, q: [[xi, yt], [xo, yt - 0.018], [xo - 0.03, yb], [xi, yb + 0.006]] };
+    };
+    const lean = (e, f) => [0.0, 0.032, 0.08, 0.048][e] * (1 - f) + [0.032, 0.08, 0.048, 0.0][e] * f;
+    const ringAt = (t, shrink, mouth) => {
+      const c = corner(t), q = c.q, cx = (q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4, cy = (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4, out = [];
+      for (let k = 0; k < K; k++) {
+        const e = Math.floor(k / (K / 4)), f = (k % (K / 4)) / (K / 4), A = q[e], B = q[(e + 1) % 4];
+        let x = lerp(A[0], B[0], f), y = lerp(A[1], B[1], f); const r = Math.pow(Math.abs(2 * f - 1), 6) * 0.03;
+        x = lerp(x, cx, r + (shrink || 0)); y = lerp(y, cy, r + (shrink || 0));
+        out.push([sd * x, y, c.z + (mouth ? lean(e, f) : 0)]);
+      }
+      return out;
+    };
+    for (let i = 0; i <= N; i++) ringAt(Math.pow(i / N, 1.4), 0, i === 0).forEach((p) => P.push(p));
+    for (let i = 0; i < N; i++) for (let k = 0; k < K; k++) { const a = i * K + k, b = i * K + (k + 1) % K, cc = a + K, d = b + K; I.push(sd > 0 ? [a, cc, b] : [a, b, cc], sd > 0 ? [b, cc, d] : [b, d, cc]); }
+    parts.push({ P, I, m: 'wing', top: true });
+    const lip = ringAt(0, 0.1, true).map((p) => [p[0], p[1], p[2] + 0.012]), deep = ringAt(0, 0.22, true).map((p) => [p[0], p[1], p[2] + 0.085]);
+    const L = P.slice(0, K).concat(lip), LI = [];
+    for (let k = 0; k < K; k++) { const a = k, b = (k + 1) % K, c = K + k, d = K + (k + 1) % K; LI.push([a, b, c], [b, d, c]); }
+    parts.push({ P: L, I: LI, m: 'wing', top: true, both: true });
+    const D = lip.concat(deep), cen = deep.reduce((a, p) => [a[0] + p[0] / K, a[1] + p[1] / K, a[2] + p[2] / K], [0, 0, 0]); D.push(cen);
+    const DI = []; for (let k = 0; k < K; k++) { const a = k, b = (k + 1) % K, c = K + k, d = K + (k + 1) % K; DI.push([a, b, c], [b, d, c], [c, d, 2 * K]); }
+    parts.push({ P: D, I: DI, m: 'duct', both: true });
+  });
+  /* ---------- the leading-edge extensions: from the chines ahead of the intakes out to the wing roots, so body and wing are one ---------- */
+  [-1, 1].forEach((sd) => {
+    const N = 26, P = [], I = [], za = -0.8, zb = -0.26;
+    for (let i = 0; i <= N; i++) {
+      const t = i / N, z = lerp(za, zb, t), s = sec(z), xin = s.w * 0.97, xout = lerp(xin, Math.max(xin, wingLE ? 0.252 : 0.25), Math.pow(t, 1.35)), y = s.yc + 0.006, th = 0.012 * (1 - t * 0.3);
+      P.push([sd * xin, y + th, z], [sd * xout, y + 0.0015, z + (xout - xin) * 0.25], [sd * xin, y - th, z]);
+    }
+    for (let i = 0; i < N; i++) { const a = i * 3; if (sd > 0) I.push([a, a + 1, a + 3], [a + 1, a + 4, a + 3], [a + 1, a + 2, a + 4], [a + 2, a + 5, a + 4]); else I.push([a, a + 3, a + 1], [a + 1, a + 3, a + 4], [a + 1, a + 4, a + 2], [a + 2, a + 4, a + 5]); }
+    parts.push({ P, I, m: 'wing', top: true, both: true });
+  });
+  /* ---------- the canopy: a windscreen and a canopy, a bow between them, a cockpit and a pilot under them ---------- */
+  const deckY = (x, z) => { const s = sec(z); return topY(s, x / s.w); };
+  const CZF = -0.97, CZB = -0.84, CZR = -0.56, CH = 0.09;   // build 643: a shorter canopy (its back end came forward)
+  const HE = 0.45;                       // the bubble's fullness, the same in the hump's first section so the two meet
+  const canopyHW = (t) => { const s = sec(lerp(CZF, CZR, t)); return Math.min(s.w * 0.8, 0.112) * (0.18 + 0.82 * Math.pow(sm(0, 0.45, t), 0.5)) * (1 - 0.25 * sm(0.65, 1, t)); };
+  const canopyH = (t) => CH * Math.pow(sm(0, 0.5, t), 0.75) * (1 - 0.1 * sm(0.6, 1, t));
+  const canopyPt = (t, a) => {           // t 0..1 nose to tail, a 0..PI across
+    const z = lerp(CZF, CZR, t), wc = canopyHW(t), x = wc * Math.cos(a), r = Math.abs(Math.cos(a));
+    return [x, deckY(x, z) - 0.003 + canopyH(t) * Math.pow(Math.max(0, 1 - r * r), HE), z];
+  };
+  /* the hump: it starts under the canopy's back (a bulkhead behind the seat), carries the canopy's section on past the glass,
+     then grows wider and flatter and fades into the aft body */
+  const HW0 = canopyHW(1), HH0 = canopyH(1);
+  const humpH = (z) => (z < CZR ? HH0 * sm(CZR - 0.1, CZR - 0.01, z) : HH0 * (1 - 0.62 * sm(CZR, 0.35, z)) * (1 - sm(0.55, 1.0, z)));
+  const humpK = (z) => sm(CZR, CZR + 0.16, z);                    // 0: the canopy's own section, 1: a fairing whose sides flow smoothly into the deck
+  const humpCore = (z) => lerp(HW0, 0.1, sm(CZR, 0.5, z)), humpFil = (z) => lerp(0.03, 0.065, sm(CZR, 0.5, z));
+  const humpW = (z) => (z < CZR ? HW0 : lerp(HW0, humpCore(z) + humpFil(z), humpK(z)));
+  const humpY = (x, z) => {
+    const ax = Math.abs(x), k = z < CZR ? 0 : humpK(z), r = Math.min(1, ax / HW0), wc = humpCore(z), wf = wc + humpFil(z);
+    const bubble = Math.pow(Math.max(0, 1 - r * r), HE), fair = 1 - sm(wc * 0.3, wf, ax);
+    return deckY(x, z) + humpH(z) * lerp(bubble, fair, k);
+  };
+  (function canopy() {
+    const N = 52, M = 30, P = [], I = [];
+    for (let i = 0; i <= N; i++) for (let j = 0; j <= M; j++) P.push(canopyPt(i / N, j / M * PI));
     for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const a = i * (M + 1) + j, b = a + 1, c = a + M + 1, d = c + 1; I.push([a, c, b], [b, c, d]); }
-    return { P, I, smooth: true, m: 'glass' }; }
-  /* an intake: a short duct on the side of the body behind the canopy, its mouth facing forward with a slanted lip,
-     a dark recess inside, and the duct sinking back into the shoulder */
-  function intake(sd) { const N = 24, M = 28, P = [], I = [], z0 = -0.42, z1 = 0.08;   // the mouth sits on the rear line of the canopy
-    const at = (t) => { const z = z0 + (z1 - z0) * t, k = 1 - sm(0.45, 1, t);
-      return { z, cx: sd * (sec(z).w - 0.015 - 0.06 * sm(0.3, 1, t)), cy: sec(z).yc - 0.005, rx: 0.068 * (0.35 + 0.65 * k), ry: 0.085 * (0.45 + 0.55 * k) }; };
-    const ring = (t, a) => { const r = at(t), c = Math.cos(a), si = Math.sin(a), p = 0.55;
-      const x = r.rx * Math.sign(c) * Math.pow(Math.abs(c), p), y = r.ry * Math.sign(si) * Math.pow(Math.abs(si), p);
-      return [r.cx + x, r.cy + y, r.z + (t === 0 ? -0.045 * (y / r.ry) + 0.02 * sd * (x / r.rx) * sd : 0)]; };   // the lip leans back at the bottom and out
-    for (let i = 0; i <= N; i++) for (let j = 0; j < M; j++) P.push(ring(i / N, j / M * Math.PI * 2));
-    for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const a = i * M + j, b = i * M + (j + 1) % M, c = a + M, d = b + M; I.push([a, b, c], [b, d, c]); }
-    const r0 = at(0.06), hole = { P: [[r0.cx, r0.cy, r0.z + 0.03]], I: [], smooth: false, m: 'hole' };   // the dark inside, set back from the lip
-    for (let j = 0; j < M; j++) { const a = j / M * Math.PI * 2, c = Math.cos(a), si = Math.sin(a); hole.P.push([r0.cx + r0.rx * 0.92 * Math.sign(c) * Math.pow(Math.abs(c), 0.55), r0.cy + r0.ry * 0.92 * Math.sign(si) * Math.pow(Math.abs(si), 0.55), r0.z + 0.03]); }
-    for (let j = 0; j < M; j++) hole.I.push([0, 1 + j, 1 + (j + 1) % M]);
-    return [{ P, I, smooth: true, m: 'body' }, hole]; }
-  function build() { const parts = [loft()];
-    parts.push(canopy());
-    [-1, 1].forEach((sd) => {
-      intake(sd).forEach((p) => parts.push(p));
-      const yw = -0.01;
-      parts.push(plate([[0.2, -0.2], [0.96, 0.4], [0.96, 0.55], [0.2, 0.7]], 0.028, (u, v, k, t) => [sd * u, yw + k * t * Math.max(0.25, 1 - 1.1 * (u - 0.2)), v], 'body'));   // trapezoid wing, thick where it meets the body, trailing edge swept a little forward
-      parts.push(plate([[0.14, 0.7], [0.52, 0.92], [0.52, 1.04], [0.14, 1.12]], 0.008, (u, v, k, t) => [sd * u, -0.02 + k * t, v], 'body'));            // trapezoid tail plane
-      const cant = 0.4, x0 = 0.15, y0 = 0.08;
-      parts.push(plate([[0.42, 0], [0.9, 0], [0.92, 0.42], [0.74, 0.44]], 0.008, (u, v, k, t) => [sd * (x0 + Math.sin(cant) * v) + k * t, y0 + Math.cos(cant) * v, u], 'body'));   // two big fins leaning out
+    parts.push({ P, I, m: 'glass' });
+    const band = (pts, h, out) => { const Q = [], QI = []; pts.forEach((p, n) => { Q.push([p[0] * out, p[1] - 0.002, p[2]], [p[0] * out, p[1] + h, p[2]]); if (n) { const a = 2 * (n - 1), b = 2 * n; QI.push([a, b, a + 1], [b, b + 1, a + 1]); } }); return { P: Q, I: QI }; };
+    const edge = []; for (let i = 0; i <= N; i++) edge.push(canopyPt(i / N, 0)); for (let i = N; i >= 0; i--) edge.push(canopyPt(i / N, PI));
+    parts.push(Object.assign(band(edge, 0.01, 1.04), { m: 'frame', both: true }));
+    const tb = (CZB - CZF) / (CZR - CZF), bow = []; for (let j = 0; j <= M; j++) { const p = canopyPt(tb, j / M * PI); bow.push([p[0] * 1.03, p[1] + 0.002, p[2]]); }
+    const bowM = band(bow, 0.0, 1); bowM.P = []; bowM.I = [];
+    bow.forEach((p, n) => { bowM.P.push([p[0], p[1], p[2] - 0.006], [p[0], p[1], p[2] + 0.006]); if (n) { const a = 2 * (n - 1), b = 2 * n; bowM.I.push([a, b, a + 1], [b, b + 1, a + 1]); } });
+    parts.push(Object.assign(bowM, { m: 'frame', both: true }));
+    const rear = []; for (let j = 0; j <= M; j++) { const p = canopyPt(1, j / M * PI); rear.push([p[0] * 1.03, p[1] + 0.002, p[2]]); }   // the frame where the glass meets the hump
+    const rearM = { P: [], I: [] }; rear.forEach((p, n) => { rearM.P.push([p[0], p[1], p[2] - 0.007], [p[0], p[1], p[2] + 0.004]); if (n) { const a2 = 2 * (n - 1), b2 = 2 * n; rearM.I.push([a2, b2, a2 + 1], [b2, b2 + 1, a2 + 1]); } });
+    parts.push(Object.assign(rearM, { m: 'frame', both: true }));
+    /* the hump itself: under the glass it is the dark bulkhead behind the seat, past the glass it is the airframe */
+    [[CZR - 0.1, CZR, 'cockpit', 10], [CZR, 0.98, 'hump', 60]].forEach(([za, zb, mm, N]) => {
+      const K = 41, P = [], I = [], UV = [];
+      for (let i = 0; i <= N; i++) {
+        const z = lerp(za, zb, i / N), s = sec(z), w = humpW(z);
+        for (let j = 0; j < K; j++) { const a2 = j / (K - 1) * PI, x = w * Math.cos(a2) * (mm === 'cockpit' ? 0.97 : 1); P.push([x, humpY(x, z) + (mm === 'cockpit' ? -0.004 : 0), z]); UV.push([(z - Z0) / (Z1 - Z0), Math.acos(clamp(x / s.w, -1, 1)) / (2 * PI)]); }
+      }
+      for (let i = 0; i < N; i++) for (let j = 0; j < K - 1; j++) { const a2 = i * K + j, b2 = a2 + 1, c2 = a2 + K, d2 = c2 + 1; I.push([a2, c2, b2], [b2, c2, d2]); }
+      if (mm === 'cockpit') { const f = P.length; P.push([0, deckY(0, za), za]); UV.push([0, 0.25]); for (let j = 0; j < K - 1; j++) I.push([f, j, j + 1]); }
+      parts.push({ P, I, UV, m: mm === 'hump' ? 'body' : mm, hump: mm === 'hump' });
     });
-    parts.push(ring(1.06, 0.1, 0.09, 0.14, 'dark'));                                                             // one round nozzle
-    return parts; }
-  return { build, sec };
-})();
-function jet() { const g = new THREE.Group();
-  const mats = { body: new THREE.MeshPhysicalMaterial({ color: 0x5c5e61, roughness: 0.32, metalness: 0.35, clearcoat: 0.7, clearcoatRoughness: 0.15, side: THREE.DoubleSide })   /* build 505: the satin mid-grey of the photo */,
-    glass: new THREE.MeshPhysicalMaterial({ color: 0x15202c, metalness: 0.5, roughness: 0.06, clearcoat: 1, side: THREE.DoubleSide }),
-    hole: new THREE.MeshBasicMaterial({ color: 0x07080a, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
-    dark: new THREE.MeshStandardMaterial({ color: 0x33373d, roughness: 0.6, metalness: 0.5, side: THREE.DoubleSide }) };
-  JETP.build().forEach((pa) => { let geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute([].concat.apply([], pa.P), 3)); geo.setIndex([].concat.apply([], pa.I));
-    if (!pa.smooth) geo = geo.toNonIndexed(); geo.computeVertexNormals(); const me = new THREE.Mesh(geo, mats[pa.m]); me.userData.part = pa.m; g.add(me); });   // build 615: named (the canopy is 'glass') for the ride view
-  /* the exhaust glow */
-  const fl = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.45, 18, 1, true), new THREE.MeshBasicMaterial({ color: 0xff8a2a, transparent: true, opacity: 0.75, side: THREE.DoubleSide })); fl.position.set(0, 0, 1.42); fl.rotation.x = Math.PI / 2; g.add(fl);
-  const core = new THREE.Mesh(new THREE.CircleGeometry(0.09, 22), new THREE.MeshBasicMaterial({ color: 0xffd27a })); core.position.set(0, 0, 1.12); g.add(core);
-  g.userData.anim = (t) => { const k = 0.85 + Math.sin(t * 30) * 0.12 + Math.sin(t * 17) * 0.06; fl.scale.set(1, k, 1); fl.material.opacity = 0.55 + 0.25 * k; };
-  g.userData.props = []; return g; }
+    /* the cockpit's dark tub, a glare shield, a seat and a pilot */
+    const tub = [], tI = [], TN = 24, TM = 12;
+    for (let i = 0; i <= TN; i++) for (let j = 0; j <= TM; j++) { const p = canopyPt(0.05 + 0.9 * i / TN, j / TM * PI); tub.push([p[0] * 0.96, deckY(p[0] * 0.96, p[2]) + 0.003, p[2]]); }
+    for (let i = 0; i < TN; i++) for (let j = 0; j < TM; j++) { const a = i * (TM + 1) + j, b = a + 1, c = a + TM + 1, d = c + 1; tI.push([a, c, b], [b, c, d]); }
+    parts.push({ P: tub, I: tI, m: 'cockpit', both: true });
+  })();
+  /* ---------- the nozzles: a shroud, then petals closing in; a dark inside with a ring and a glow ---------- */
+  const glowAt = [];
+  [-1, 1].forEach((sd) => {
+    const cx = sd * 0.116, cy = sec(1.1).yc - 0.002, P = [], I = [], N = 16, M = 48, zA = 1.02, zB = 1.29;
+    const rad = (t, a) => { const r = t < 0.45 ? 0.078 - 0.003 * (t / 0.45) : lerp(0.075, 0.064, (t - 0.45) / 0.55); return r + (t > 0.45 ? 0.0024 * Math.cos(12 * a) * sm(0.45, 0.6, t) : 0); };
+    for (let i = 0; i <= N; i++) { const t = i / N, z = lerp(zA, zB, t); for (let j = 0; j < M; j++) { const a = j / M * PI * 2, r = rad(t, a); P.push([cx + r * Math.cos(a), cy + r * Math.sin(a), z]); } }
+    const o = P.length; for (let j = 0; j < M; j++) { const a = j / M * PI * 2; P.push([cx + 0.057 * Math.cos(a), cy + 0.057 * Math.sin(a), zB + 0.002]); }
+    const n2 = P.length; for (let j = 0; j < M; j++) { const a = j / M * PI * 2; P.push([cx + 0.053 * Math.cos(a), cy + 0.053 * Math.sin(a), zB - 0.12]); }
+    for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const a = i * M + j, b = i * M + (j + 1) % M, c = a + M, d = b + M; I.push([a, b, c], [b, d, c]); }
+    for (let j = 0; j < M; j++) { const a = N * M + j, b = N * M + (j + 1) % M, c = o + j, d = o + (j + 1) % M; I.push([a, b, c], [b, d, c]); }
+    for (let j = 0; j < M; j++) { const a = o + j, b = o + (j + 1) % M, c = n2 + j, d = n2 + (j + 1) % M; I.push([a, c, b], [b, c, d]); }
+    parts.push({ P, I, m: 'nozzle', heat: [cx, cy] });
+    glowAt.push([cx, cy, zB - 0.11]);
+  });
+  (function beaverTail() {              // the flat tail between the engines
+    const P = [], I = [], y = sec(1.1).yc, pts = [[-0.04, 1.08], [0.04, 1.08], [0.032, 1.3], [0.012, 1.33], [-0.012, 1.33], [-0.032, 1.3]];
+    pts.forEach(([x, z]) => P.push([x, y + 0.006, z])); pts.forEach(([x, z]) => P.push([x, y - 0.006, z]));
+    for (let k = 1; k < 5; k++) { I.push([0, k + 1, k], [6, 6 + k, 6 + k + 1]); }
+    for (let k = 0; k < 6; k++) { const a = k, b = (k + 1) % 6; I.push([a, b, 6 + a], [b, 6 + b, 6 + a]); }
+    parts.push({ P, I, m: 'wing', top: true, both: true });
+  })();
+  /* ---------- small things: blade antennas, a sensor dome ahead of the canopy ---------- */
+  [[0, 1, -0.25], [0, 1, 0.55], [0, -1, 0.15]].forEach(([x, up, z]) => {
+    const s = sec(z), y = up > 0 ? humpY(0, z) : botY(s, 0);
+    parts.push({ P: [[x, y, z - 0.028], [x, y, z + 0.022], [x, y + up * 0.032, z + 0.03], [x, y + up * 0.03, z + 0.012]], I: [[0, 1, 2], [0, 2, 3]], m: 'frame', both: true });
+  });
+
+  /* ---------- the sky the paint and the glass reflect: a cube of gradients and soft clouds (plain images, any renderer can use them) ---------- */
+  let seed = 11; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const skyFace = (kind) => {
+    const S = 128, c = document.createElement('canvas'); c.width = S; c.height = S; const q = c.getContext('2d');
+    if (kind === 'up') { const gr = q.createRadialGradient(64, 64, 4, 64, 64, 96); gr.addColorStop(0, '#5f8fcf'); gr.addColorStop(1, '#8fb4e0'); q.fillStyle = gr; q.fillRect(0, 0, S, S); return c; }
+    if (kind === 'down') { q.fillStyle = '#4a5560'; q.fillRect(0, 0, S, S); for (let k = 0; k < 60; k++) { q.fillStyle = 'rgba(' + (60 + rnd() * 40 | 0) + ',' + (70 + rnd() * 40 | 0) + ',' + (75 + rnd() * 30 | 0) + ',0.5)'; q.fillRect(rnd() * S, rnd() * S, 6 + rnd() * 20, 6 + rnd() * 20); } return c; }
+    const gr = q.createLinearGradient(0, 0, 0, S); gr.addColorStop(0, '#6d9ad6'); gr.addColorStop(0.47, '#c9daec'); gr.addColorStop(0.52, '#eef3f8'); gr.addColorStop(0.58, '#a9b6c3'); gr.addColorStop(1, '#4d5862'); q.fillStyle = gr; q.fillRect(0, 0, S, S);
+    q.filter = 'blur(3px)'; for (let k = 0; k < 26; k++) { q.fillStyle = 'rgba(255,255,255,' + (0.35 + rnd() * 0.4).toFixed(2) + ')'; q.beginPath(); q.ellipse(rnd() * S, S * (0.42 + rnd() * 0.12), 8 + rnd() * 18, 3 + rnd() * 5, 0, 0, PI * 2); q.fill(); } q.filter = 'none';
+    return c;
+  };
+  const side = skyFace('side'), env = new THREE.CubeTexture([side, skyFace('side'), skyFace('up'), skyFace('down'), skyFace('side'), skyFace('side')]); env.needsUpdate = true;
+
+  /* ---------- paint: drawn once into canvases; a normal map from the same lines, so the seams catch the light ---------- */
+  const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  const normalFrom = (hc, k) => {        // a height canvas (grey) into a normal map
+    const w = hc.width, h = hc.height, src = hc.getContext('2d').getImageData(0, 0, w, h).data, out = canvas(w, h), oc = out.getContext('2d'), img = oc.createImageData(w, h), d = img.data;
+    const H = (x, y) => src[(((y + h) % h) * w + ((x + w) % w)) * 4] / 255;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const dx = (H(x + 1, y) - H(x - 1, y)) * k, dy = (H(x, y + 1) - H(x, y - 1)) * k, l = Math.sqrt(dx * dx + dy * dy + 1), i = (y * w + x) * 4;
+      d[i] = (-dx / l * 0.5 + 0.5) * 255; d[i + 1] = (dy / l * 0.5 + 0.5) * 255; d[i + 2] = (1 / l * 0.5 + 0.5) * 255; d[i + 3] = 255;
+    }
+    oc.putImageData(img, 0, 0); return out;
+  };
+  const BASE = '#4f5359', LINE = 'rgba(26,28,32,0.62)', EDGE = 'rgba(104,108,114,0.55)';
+  const paintKit = (W, H) => {
+    const cv = canvas(W, H), g = cv.getContext('2d'), hv = canvas(W, H), hg = hv.getContext('2d');
+    g.fillStyle = BASE; g.fillRect(0, 0, W, H); hg.fillStyle = '#808080'; hg.fillRect(0, 0, W, H);
+    for (let k = 0; k < W * H / 700; k++) { g.fillStyle = rnd() < 0.5 ? 'rgba(30,33,37,0.045)' : 'rgba(170,175,182,0.035)'; g.beginPath(); g.arc(rnd() * W, rnd() * H, 1 + rnd() * 7, 0, PI * 2); g.fill(); }
+    for (let k = 0; k < W * H / 1500; k++) { hg.fillStyle = 'rgba(' + (rnd() < 0.5 ? '120,120,120' : '136,136,136') + ',0.35)'; hg.fillRect(rnd() * W, rnd() * H, 2, 2); }   // the paint's fine grain
+    const stroke = (pts, wd, col) => { [[g, col || LINE, wd || 1.6], [hg, '#2e2e2e', (wd || 1.6) + 0.6]].forEach(([c, s, lw]) => { c.strokeStyle = s; c.lineWidth = lw; c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.stroke(); }); };
+    const saw = (x0, y0, x1, y1, n, amp) => { const pts = []; for (let i = 0; i <= n; i++) { const t = i / n, x = lerp(x0, x1, t), y = lerp(y0, y1, t), nx = -(y1 - y0), ny = x1 - x0, L = Math.hypot(nx, ny) || 1; const o = (i % 2 ? amp : 0); pts.push([x + nx / L * o, y + ny / L * o]); } return pts; };
+    const door = (x0, y0, x1, y1) => {   // an access door: fine saw teeth fore and aft (the way stealth doors are cut), straight sides, fasteners round it
+      g.fillStyle = rnd() < 0.5 ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.05)'; g.fillRect(Math.min(x0, x1), Math.min(y0, y1), Math.abs(x1 - x0), Math.abs(y1 - y0));   // each panel a shade apart, as on a real airframe
+      const nx = Math.max(2, Math.round(Math.abs(y1 - y0) / 7)) * 2;
+      stroke(saw(x0, y0, x0, y1, nx, 3)); stroke(saw(x1, y0, x1, y1, nx, -3)); stroke([[x0, y0], [x1, y0]]); stroke([[x0, y1], [x1, y1]]);
+      g.fillStyle = 'rgba(28,30,34,0.5)'; for (let t = 0; t < 1; t += 0.08) { [[lerp(x0, x1, t), y0 - 4], [lerp(x0, x1, t), y1 + 4], [x0 - 4, lerp(y0, y1, t)], [x1 + 4, lerp(y0, y1, t)]].forEach(([x, y]) => g.fillRect(x - 0.8, y - 0.8, 1.6, 1.6)); }
+    };
+    const dots = (x0, y0, x1, y1, n) => { g.fillStyle = 'rgba(28,30,34,0.5)'; for (let i = 0; i <= n; i++) g.fillRect(lerp(x0, x1, i / n) - 0.9, lerp(y0, y1, i / n) - 0.9, 1.8, 1.8); };
+    return { cv, hv, g, hg, stroke, door, dots, saw };
+  };
+  /* the body, unwrapped: across = along the body (nose left), down = round it (right chine, top, left chine, belly) */
+  const BW = 1024, BH = 512, B = paintKit(BW, BH);
+  const bu = (z) => (z - Z0) / (Z1 - Z0) * BW, bv = (th) => th / (2 * PI) * BH;
+  [0.12, 0.38, 0.62, 0.88].forEach((v) => B.stroke([[bu(-1.1), v * BH], [bu(1.1), v * BH]], 1.3));
+  [-0.98, -0.4, -0.12, 0.2, 0.48, 0.78, 1.0].forEach((z) => { if (z > -1.0 && z < -0.4) return; B.stroke([[bu(z), 0], [bu(z + 0.01), BH]], 1.4); });
+  B.stroke([[bu(-1.0), 0], [bu(-1.0), BH]], 1.6);                                              // the radome's joint
+  [[0.03, 0.18], [0.32, 0.47], [0.53, 0.68], [0.82, 0.97]].forEach(([v0, v1], k) => {
+    B.door(bu(-0.3), v0 * BH + 6, bu(-0.14), v1 * BH - 6, 5); B.door(bu(0.26), v0 * BH + 6, bu(0.44), v1 * BH - 6, 5);
+    if (k % 2) B.door(bu(0.56), v0 * BH + 8, bu(0.72), v1 * BH - 8, 4);
+  });
+  B.door(bu(-0.05), bv(PI * 1.5) - 40, bu(0.6), bv(PI * 1.5) + 40, 9);                       // the belly's bay doors
+  B.door(bu(-0.3), bv(PI * 0.5) - 8, bu(-0.18), bv(PI * 0.5) + 8, 3);                          // a door on the spine
+  B.dots(bu(-0.4), 0.12 * BH - 4, bu(1.0), 0.12 * BH - 4, 90); B.dots(bu(-0.4), 0.38 * BH + 4, bu(1.0), 0.38 * BH + 4, 90);
+  [0, 0.5, 1].forEach((v) => { B.g.fillStyle = EDGE; B.g.fillRect(0, v * BH - 3, BW, 6); });   // the chines' edge material
+  B.g.fillStyle = 'rgba(40,42,46,0.28)'; B.g.fillRect(bu(-1.1), bv(PI * 0.5) - 30, bu(-0.97) - bu(-1.1), 60);   // a darker panel ahead of the windscreen
+  /* the wings, tail planes and intakes, from above: across = x, down = z */
+  const WW = 1024, WH = 1024, Wk = paintKit(WW, WH), UZ0 = -1.45, UZ1 = 1.45;
+  const wu = (x) => (x * 0.5 + 0.5) * WW, wv = (z) => (z - UZ0) / (UZ1 - UZ0) * WH;
+  [-1, 1].forEach((sd) => {
+    const P2 = (x, z) => [wu(sd * x), wv(z)];
+    Wk.g.strokeStyle = 'rgba(38,40,44,0.5)'; Wk.g.lineWidth = 9; Wk.g.beginPath(); for (let x = WX0; x <= WX1; x += 0.01) { const p = P2(x, wingLE(x) + 0.014); if (x === WX0) Wk.g.moveTo(p[0], p[1]); else Wk.g.lineTo(p[0], p[1]); } Wk.g.stroke();   // the leading edges' darker edge material
+    Wk.stroke([P2(WX0 + 0.02, wingLE(WX0 + 0.02) + 0.09), P2(0.5, wingLE(0.5) + 0.07), P2(WX1 - 0.03, wingLE(WX1 - 0.03) + 0.06)]);   // the leading-edge flap
+    Wk.stroke([P2(0.27, wingTE(0.27) - 0.15), P2(0.6, wingTE(0.6) - 0.14)]); Wk.stroke([P2(0.6, wingTE(0.6) - 0.14), P2(0.92, wingTE(0.92) - 0.11)]);   // the flaperon, the aileron
+    Wk.stroke([P2(0.6, wingTE(0.6) - 0.14), P2(0.6, wingTE(0.6))]);
+    Wk.door(...P2(0.36, 0.3), ...P2(0.46, 0.42), 4); Wk.door(...P2(0.62, 0.42), ...P2(0.7, 0.5), 3); Wk.door(...P2(0.3, 0.55), ...P2(0.38, 0.66), 3);
+    Wk.dots(...P2(0.255, -0.1), ...P2(0.255, 0.8), 40); Wk.dots(...P2(0.4, wingLE(0.4) + 0.12), ...P2(0.85, wingLE(0.85) + 0.1), 30);
+    Wk.stroke([P2(0.19, 0.98), P2(0.55, 1.12)], 1.3); Wk.stroke([P2(0.2, 1.2), P2(0.58, 1.27)], 1.3);
+    Wk.g.fillStyle = EDGE; Wk.g.fillRect(wu(sd * WX1) - 6, wv(wingLE(WX1)), 12, wv(wingTE(WX1)) - wv(wingLE(WX1)));   // the tips' edge material
+  });
+  /* the fins, from the side: across = z, down = height */
+  const Fk = paintKit(512, 512), fu = (z) => (z - 0.45) / 0.9 * 512, fvv = (h) => (1 - h / 0.45) * 512;
+  Fk.stroke([[fu(1.0), fvv(0)], [fu(1.0 + 0.4 * 0.268 - 0.05), fvv(0.4)]], 2.2);              // the rudder's hinge line
+  Fk.door(fu(0.66), fvv(0.16), fu(0.82), fvv(0.06), 4); Fk.stroke([[fu(0.56), fvv(0.05)], [fu(0.9), fvv(0.05)]], 1.6);
+  Fk.g.strokeStyle = 'rgba(38,40,44,0.5)'; Fk.g.lineWidth = 10; Fk.g.beginPath(); Fk.g.moveTo(fu(0.52), fvv(0) - 4); Fk.g.lineTo(fu(0.52 + 0.4 * 0.839), fvv(0.4) - 4); Fk.g.stroke();
+  const tex = (c, rep) => { const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t; };
+  const bodyMap = tex(B.cv), bodyNrm = tex(normalFrom(B.hv, 2.2)), wingMap = tex(Wk.cv), wingNrm = tex(normalFrom(Wk.hv, 2.2)), finMap = tex(Fk.cv), finNrm = tex(normalFrom(Fk.hv, 2.2));
+  const satin = (map, nrm) => new THREE.MeshStandardMaterial({ color: 0xffffff, map, normalMap: nrm, normalScale: new THREE.Vector2(0.45, 0.45), roughness: 0.52, metalness: 0.2, envMap: env, envMapIntensity: 0.5, vertexColors: true, side: THREE.DoubleSide });
+  const mats = {
+    body: satin(bodyMap, bodyNrm), wing: satin(wingMap, wingNrm), fin: satin(finMap, finNrm),
+    glass: new THREE.MeshPhysicalMaterial({ color: 0x4b4636, metalness: 0.55, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.02, envMap: env, envMapIntensity: 1.5, transparent: true, opacity: 0.84, depthWrite: false, side: THREE.DoubleSide }),
+    frame: new THREE.MeshStandardMaterial({ color: 0x3a3d42, roughness: 0.5, metalness: 0.4, envMap: env, envMapIntensity: 0.5, side: THREE.DoubleSide }),
+    cockpit: new THREE.MeshStandardMaterial({ color: 0x17191c, roughness: 0.85, metalness: 0.1, side: THREE.DoubleSide }),
+    duct: new THREE.MeshStandardMaterial({ color: 0x121416, roughness: 0.9, metalness: 0.1, side: THREE.DoubleSide }),
+    nozzle: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.38, metalness: 0.85, envMap: env, envMapIntensity: 0.7, vertexColors: true, side: THREE.DoubleSide })
+  };
+  /* where parts meet, the light is lower: a soft shade near the wing roots, the fins' roots, the intakes, and under the body */
+  const shade = (m, p) => {
+    const [x, y, z] = p, ax = Math.abs(x); let k = 1;
+    if (m === 'body' && p.length === 4) return 1;   // the hump flows into the deck: no seam to shade
+    if (m === 'body') {
+      if (z > -0.35 && z < 0.9) k -= 0.22 * Math.exp(-Math.pow((y - wingY(WX0)) / 0.022, 2)) * sm(0.14, 0.22, ax);
+      if (z > 0.5 && z < 1.12) k -= 0.2 * Math.exp(-Math.pow((ax - FIN.x0) / 0.03, 2)) * sm(-0.02, 0.02, y);
+      if (z > -0.5 && z < 0.3) k -= 0.18 * sm(0.1, 0.16, ax) * sm(0.02, -0.04, y);
+      if (y < sec(z).yc - 0.01) k -= 0.06;
+      if (z < CZR && z > -0.99 && Math.abs(x) < 0.14 && y > sec(z).yc + 0.02) k -= 0.12 * Math.exp(-Math.pow((Math.abs(x) - 0.1) / 0.02, 2));   // the canopy's sill
+    } else if (m === 'wing') { if (ax < 0.34 && z < 0.95) k -= 0.2 * (1 - sm(WX0, 0.34, ax)); if (ax < 0.24 && z > 0.85) k -= 0.15 * (1 - sm(0.17, 0.24, ax)); }
+    else if (m === 'fin') { k -= 0.2 * (1 - sm(0, 0.06, (y - finY0) / Math.cos(FIN.cant))); }
+    return clamp(k, 0.55, 1);
+  };
+  const grp = new THREE.Group();
+  parts.forEach((pa) => {
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute([].concat.apply([], pa.P), 3));
+    let uv = pa.UV;
+    if (!uv && pa.top) uv = pa.P.map((p) => [wu(p[0]) / WW, 1 - wv(p[2]) / WH]);
+    if (uv) geo.setAttribute('uv', new THREE.Float32BufferAttribute([].concat.apply([], pa.m === 'body' ? uv.map(([a, b]) => [a, 1 - b]) : uv), 2));
+    if (mats[pa.m].vertexColors) {
+      const col = pa.P.map((p) => {
+        if (pa.m === 'nozzle') { const t = clamp((p[2] - 1.1) / 0.2, 0, 1); return [lerp(0.6, 0.68, t), lerp(0.58, 0.54, t), lerp(0.56, 0.44, t)]; }   // the petals' heat tint: warmer toward the end
+        const k = shade(pa.m, pa.hump ? p.concat([1]) : p); return [k, k, k];
+      });
+      geo.setAttribute('color', new THREE.Float32BufferAttribute([].concat.apply([], col), 3));
+    }
+    geo.setIndex([].concat.apply([], pa.I));
+    geo.computeVertexNormals();
+    const me = new THREE.Mesh(geo, mats[pa.m]); me.userData.part = pa.m === 'glass' ? 'glass' : pa.m; if (pa.m === 'glass') me.renderOrder = 2; grp.add(me);
+  });
+  /* the pilot: a seat, a helmet with a dark visor, seen through the glass */
+  (function pilot() {
+    const z = -0.74, s = sec(z), y0 = topY(s, 0);   // the pilot sits further forward, under the shorter canopy
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.07, 0.02), mats.cockpit); seat.position.set(0, y0 + 0.035, z + 0.03); seat.rotation.x = -0.25; grp.add(seat);
+    const suit = new THREE.Mesh(new THREE.SphereGeometry(0.024, 16, 12), new THREE.MeshStandardMaterial({ color: 0x3b3f33, roughness: 0.8 })); suit.scale.set(1.2, 0.8, 0.9); suit.position.set(0, y0 + 0.022, z + 0.005); grp.add(suit);
+    const helm = new THREE.Mesh(new THREE.SphereGeometry(0.0165, 20, 16), new THREE.MeshStandardMaterial({ color: 0x5a5e62, roughness: 0.45, metalness: 0.2 })); helm.position.set(0, y0 + 0.056, z - 0.004); grp.add(helm);
+    const visor = new THREE.Mesh(new THREE.SphereGeometry(0.0172, 20, 12, Math.PI * 0.62, Math.PI * 0.76, Math.PI * 0.3, Math.PI * 0.32), new THREE.MeshStandardMaterial({ color: 0x0c0d10, roughness: 0.1, metalness: 0.9, envMap: env, envMapIntensity: 1.2 })); visor.position.copy(helm.position); grp.add(visor);
+    const glare = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.012, 0.05), mats.cockpit); glare.position.set(0, topY(sec(-0.81), 0) + 0.012, -0.8); grp.add(glare);
+  })();
+  /* lights: red and green at the wing tips, soft green strips on the forward body and the fins */
+  const lamp = (col, inten) => new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: inten });
+  [-1, 1].forEach((sd) => {
+    const nav = new THREE.Mesh(new THREE.SphereGeometry(0.008, 10, 8), lamp(sd < 0 ? 0xff3b30 : 0x34ff6a, 0.95)); nav.position.set(sd * (WX1 - 0.004), wingY(WX1), wingLE(WX1) + 0.03); grp.add(nav);
+    const strip = new THREE.Mesh(new THREE.BoxGeometry(0.003, 0.006, 0.07), lamp(0xb9ffb0, 0.55)); const z = -0.78, s = sec(z); strip.position.set(sd * (s.w + 0.001), s.yc + 0.012, z); grp.add(strip);
+  });
+  /* the engines' glow: deep in each nozzle a hot ring and a core; a short, faint plume (additive, it only adds light) */
+  const pc = canvas(16, 128), pq = pc.getContext('2d'), pg = pq.createLinearGradient(0, 0, 0, 128);
+  pg.addColorStop(0, 'rgba(255,255,255,0)'); pg.addColorStop(0.6, 'rgba(255,150,80,0.22)'); pg.addColorStop(0.92, 'rgba(255,205,150,0.7)'); pg.addColorStop(1, 'rgba(255,235,205,0.95)'); pq.fillStyle = pg; pq.fillRect(0, 0, 16, 128);
+  const plumeTex = new THREE.CanvasTexture(pc), plumes = [];
+  glowAt.forEach(([x, y, z]) => {
+    const core = new THREE.Mesh(new THREE.CircleGeometry(0.052, 32), new THREE.MeshBasicMaterial({ color: 0xff8a3d })); core.position.set(x, y, z); core.rotation.y = Math.PI; grp.add(core);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.038, 0.004, 8, 32), new THREE.MeshBasicMaterial({ color: 0xffc070 })); ring.position.set(x, y, z + 0.01); grp.add(ring);
+    const pl = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.054, 0.2, 24, 1, true), new THREE.MeshBasicMaterial({ map: plumeTex, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+    pl.rotation.x = Math.PI / 2; pl.position.set(x, y, z + 0.215); grp.add(pl); plumes.push(pl);
+  });
+  grp.userData.anim = (t) => { const k = 0.92 + Math.sin(t * 29) * 0.05 + Math.sin(t * 11) * 0.04; plumes.forEach((p) => { p.scale.set(1, k, 1); p.material.opacity = 0.26 + 0.1 * k; }); };
+  grp.userData.props = [];
+  return grp;
+}
 return { duck, ufo, sofa, pizza, jet };
 })();
 let FUN_REF = null;                                              // the 5" freestyle's size and centre height: every character is fitted to it
