@@ -980,7 +980,7 @@ body.ed-on:not(.edop) #edTop{left:0}
 .edtiles .b.on{background:var(--acfill);color:var(--ot,#06222b)}
 .edtiles .b:disabled{opacity:.45;cursor:not-allowed}
 #edPick,#edRep{position:relative}
-.edprow{display:flex;align-items:center;gap:8px;margin:6px 0}.edprow label{flex:0 0 46px;font:600 12px var(--ui);color:var(--tx)}.edprow input[type=range]{flex:1;min-width:0;accent-color:var(--ac)}.edprow output{flex:0 0 46px;text-align:left;font:600 12px var(--ui);color:var(--ti,#fff);direction:ltr}
+.edprow{display:flex;align-items:center;gap:8px;margin:6px 0}.edprow input.edpnum{flex:0 0 62px;width:62px;min-width:0}.edpar .b{flex:0 0 auto;min-width:32px;padding:2px 6px;font-size:16px;line-height:1.15}.edprow label{flex:0 0 46px;font:600 12px var(--ui);color:var(--tx)}.edprow input[type=range]{flex:1;min-width:0;accent-color:var(--ac)}.edprow output{flex:0 0 46px;text-align:left;font:600 12px var(--ui);color:var(--ti,#fff);direction:ltr}
 .edprow2{display:flex;align-items:center;gap:6px;margin:6px 0}.edprow2 label{flex:none;font:600 12px var(--ui);color:var(--tx)}.edprow2 input{flex:1;min-width:0;width:0}
 .ednav{display:flex;align-items:center;gap:6px;margin-bottom:8px}.ednav .b{padding:8px 10px;flex:none}#edNavLbl{flex:1;text-align:center;font:600 12px var(--ui);color:var(--ti,#fff);min-width:0}
 #edRep{margin-top:6px}
@@ -1889,7 +1889,10 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
         </div>
         <div class="edcol"><div class="edsh">סיבוב וגודל</div>
           <div class="edprow"><label>סיבוב</label><input type="range" id="edpYaw" min="0" max="360" step="1"><output id="edpYawV"></output></div>
-          <div class="edprow"><label>גודל</label><input type="range" id="edpSz" min="0.4" max="4" step="0.05"><output id="edpSzV"></output></div>
+          <div class="edprow"><label>גודל</label><input type="range" id="edpSz" min="0" max="1000" step="1" aria-label="גודל"><input type="number" id="edpSzN" class="edpnum" min="0.05" step="0.05" title="אפשר להקליד כל גודל" aria-label="גודל במספר"><output id="edpSzV" style="display:none"></output></div>
+          <div class="edprow" id="edpSyRow"><label>גובה האלמנט</label><input type="range" id="edpSy" min="0" max="1000" step="1" aria-label="גובה האלמנט"><input type="number" id="edpSyN" class="edpnum" min="0.05" step="0.05" title="מותח את האלמנט לגובה בלי לשנות את הרוחב" aria-label="גובה האלמנט במספר"></div>
+          <div class="edprow" id="edpArRow" style="display:none;align-items:flex-start"><label>כיוון החץ</label><div class="gmseg edpar" role="group" aria-label="כיוון החץ" style="display:flex;flex-wrap:wrap;gap:4px;flex:1;min-width:0"><button class="b" type="button" data-ar="0" aria-pressed="false" title="ימינה" aria-label="ימינה"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="display:block;margin:auto;transform:rotate(0deg)"><path d="M4 12h14M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="b" type="button" data-ar="45" aria-pressed="false" title="ימינה ולמעלה" aria-label="ימינה ולמעלה"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="display:block;margin:auto;transform:rotate(-45deg)"><path d="M4 12h14M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="b" type="button" data-ar="90" aria-pressed="false" title="למעלה" aria-label="למעלה"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="display:block;margin:auto;transform:rotate(-90deg)"><path d="M4 12h14M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="b" type="button" data-ar="135" aria-pressed="false" title="שמאלה ולמעלה" aria-label="שמאלה ולמעלה"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="display:block;margin:auto;transform:rotate(-135deg)"><path d="M4 12h14M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="b" type="button" data-ar="180" aria-pressed="false" title="שמאלה" aria-label="שמאלה"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="display:block;margin:auto;transform:rotate(-180deg)"><path d="M4 12h14M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="b" type="button" data-ar="225" aria-pressed="false" title="שמאלה ולמטה" aria-label="שמאלה ולמטה"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="display:block;margin:auto;transform:rotate(-225deg)"><path d="M4 12h14M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="b" type="button" data-ar="270" aria-pressed="false" title="למטה" aria-label="למטה"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="display:block;margin:auto;transform:rotate(-270deg)"><path d="M4 12h14M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="b" type="button" data-ar="315" aria-pressed="false" title="ימינה ולמטה" aria-label="ימינה ולמטה"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="display:block;margin:auto;transform:rotate(-315deg)"><path d="M4 12h14M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+          <div class="edprow" id="edpHolRow" style="display:none"><label>פתחים</label><div class="gmseg" role="group" aria-label="פתחים בחומה" style="display:flex;flex:1;min-width:0"><button class="b" type="button" id="edpHol0" aria-pressed="true">חומה סגורה</button><button class="b" type="button" id="edpHol1" aria-pressed="false">עם פתחים</button></div></div>
           <div class="edprow" id="edpTubeRow" style="display:none"><label>מצב</label><div class="gmseg" role="group" aria-label="מצב הצינור" style="display:flex;flex:1;min-width:0"><button class="b" type="button" id="edpTubeLie" aria-pressed="true" title="הצינור שוכב על הקרקע: טסים דרכו לרוחב">שוכב</button><button class="b" type="button" id="edpTubeUp" aria-pressed="false" title="הצינור עומד על ארבע רגליים: צוללים דרכו מלמעלה למטה">עומד</button></div></div>
           <div class="edprow" id="edpPartsRow" style="display:none;align-items:flex-start"><label>צבעים</label><div id="edpParts" style="display:flex;flex-wrap:wrap;gap:6px 10px;flex:1;min-width:0;align-items:center"></div></div>
           <div class="edprow" id="edpLenRow" style="display:none"><label>אורך</label><input type="range" id="edpLen" step="0.5" aria-label="אורך במטרים"><output id="edpLenV"></output></div>
@@ -2244,7 +2247,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 639</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 640</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -4866,12 +4869,12 @@ function makeLabelTexture(n, st) {                               // game-style n
    meshes so they can glow in different colours. The drone must fly through in local -Z direction. */
 /* per-gate shape and size: d.k = ring | square | arch | wide | tall (default: the map's type), d.sz = size multiplier */
 const GATE_KINDS = { ring: 'טבעת', square: 'ריבוע', arch: 'קשת (ללא בסיס)', wide: 'רחב ושטוח', tall: 'גבוה וצר', hex: 'משושה', double: 'שער כפול', triple: 'שער משולש', archwide: 'קשת רחבה', archtall: 'קשת גבוהה', slit: 'חריץ צר וגבוה', ledge: 'פס רחב נמוך', race: 'שער מירוץ לבן (עומד על הקרקע)', banner: 'שער באנר (עמודים משובצים)', flag: 'דגל נוצה (עוברים לידו מצד אחד)', wsq: 'ריבוע לבן חלק', wh: 'ח לבן חלק (עומד על הקרקע)', none: 'נסתר (קו מדידה בלבד)' };
-function gateSzMax(k) { return k === 'flag' ? 6 : (typeof GATE_MODELS !== 'undefined' && GATE_MODELS[k] && GATE_MODELS[k].szMax) || 1.8; }   // build 572: the feather-flag gate can grow up to ×6; build 594: the new race gates up to ×3
+function gateSzMax(k) { return 1000; }   // build 640: any size (it was ×1.8, some ×3 or ×6)   // build 572: the feather-flag gate can grow up to ×6; build 594: the new race gates up to ×3
 function gateSpec(d) {
   let kind = d && d.k && GATE_KINDS[d.k] ? d.k : GATE_TYPE;
   if (!GATE_KINDS[kind]) kind = 'square';
   if (!GATE_KINDS[kind]) kind = 'square';
-  const s = d && d.sz ? clamp(Number(d.sz) || 1, 0.5, gateSzMax(kind)) : 1;
+  const s = d && d.sz ? clamp(Number(d.sz) || 1, 0.1, gateSzMax(kind)) : 1;
   if (GATE_MODELS && GATE_MODELS[kind]) return gateModelSpec(kind, d, s);   // build 568: gates that are their own 3D models
   const t = (GATE_OUTER - GATE_INNER) * s;
   let iw = GATE_INNER * s, ih = iw;
@@ -5344,7 +5347,7 @@ function importJSON(text) {
     if (!isFinite(yaw) || !isFinite(pitch)) { setJSONMsg('בשער ' + (i + 1) + ' הערכים yaw/pitch אינם מספריים.', false); return false; }
     const ng = { x, y: Math.max(y, 0.5), z, yaw, pitch: clamp(pitch, -85, 85) };
     if (g.k && GATE_KINDS[g.k]) ng.k = g.k;
-    if (Number(g.sz) && Number(g.sz) !== 1) ng.sz = clamp(Number(g.sz), 0.5, gateSzMax(g.k));
+    if (Number(g.sz) && Number(g.sz) !== 1) ng.sz = clamp(Number(g.sz), 0.1, gateSzMax(g.k));
     if (typeof g.c === 'string' && /^#[0-9a-f]{6}$/i.test(g.c)) ng.c = g.c;
     if (g.p && GATE_PATS[g.p]) ng.p = g.p;
     if (g.sd === -1) ng.sd = -1;
@@ -5407,7 +5410,7 @@ function editorNudge(act, big) {
   if (selProp >= 0) { propNudge(act, big); return; }
   if (selected < 0 || !gates[selected]) return;
   const g = gates[selected];
-  if (act === 'sz+' || act === 'sz-') { setGateShape(g.k, round2(clamp((g.sz || 1) + (act === 'sz+' ? 0.1 : -0.1) * (big ? 3 : 1), 0.5, gateSzMax(g.k)))); return; }
+  if (act === 'sz+' || act === 'sz-') { setGateShape(g.k, round2(clamp((g.sz || 1) + (act === 'sz+' ? 0.1 : -0.1) * (big ? 3 : 1), 0.1, gateSzMax(g.k)))); return; }
   const step = (parseFloat($('edStep').value) || 1) * (big ? 5 : 1);
   const ys = (parseFloat($('edYawStep').value) || 5) * (big ? 3 : 1);
   switch (act) {
@@ -5684,9 +5687,11 @@ function cleanProps(arr) {
     if (!isFinite(x) || !isFinite(z)) continue;
     const o = {
       t: p.t, x: clamp(x, -3000, 3000), z: clamp(z, -3000, 3000), yaw: Number(p.yaw) || 0,
-      s: clamp(Number(p.s) || 1, 0.4, propSzMax(p.t)), c: /^#[0-9a-f]{6}$/i.test(p.c) ? p.c : PROP_COLORS.orange   // build 632: some grow up to x10
+      s: clamp(Number(p.s) || 1, propSzMin(), propSzMax(p.t)), c: /^#[0-9a-f]{6}$/i.test(p.c) ? p.c : PROP_COLORS.orange   // build 632: some grow up to x10
     };
     ['c2', 'c3'].forEach((k) => { if (/^#[0-9a-f]{6}$/i.test(p[k] || '')) o[k] = p[k]; });   // build 631: the colours of an element's other parts
+    { const sy = Number(p.sy); if (isFinite(sy) && sy > 0 && Math.abs(sy - 1) > 0.001) o.sy = clamp(Math.round(sy * 100) / 100, propSzMin(), propSzMax(p.t)); }   // build 640: its own height, stretched up or down
+    { const ar = Math.round(Number(p.ar)); if (isFinite(ar) && ar % 360) o.ar = ((ar % 360) + 360) % 360; if (p.hol) o.hol = 1; }   // build 640: the standing arrow's direction, the wall's openings
     { const D = PROP_TYPES[p.t].dims; if (D) ['len', 'wid'].forEach((k) => { const q = D[k], v = Number(p[k]); if (q && isFinite(v) && v > 0) o[k] = clamp(Math.round(v * 100) / 100, q[0], q[1]); }); }   // build 632: a road's own length and width
     if (Number(p.y) > 0.05) o.y = clamp(Math.round(Number(p.y) * 100) / 100, 0, 300);       // an element lifted off the ground (a cone path at the gates' height)
     out.push(o);
@@ -6010,20 +6015,21 @@ function pcBuild(meshes) {                       // parts of all meshes, without
   return keep.slice(0, 160);
 }
 const _pcCache = {};
-function pcTemplate(type) {                      // measured once per prop type from its real mesh; null when it cannot be measured
-  if (type in _pcCache) return _pcCache[type];
+function pcTemplate(type, p) {                   // measured once per prop type from its real mesh; null when it cannot be measured
+  const T0 = PROP_TYPES[type], key = type + (p && T0 && T0.dims ? '|' + propDim(p, 'len') + '|' + propDim(p, 'wid') : '') + (p && p.hol ? '|h' : '');   // build 640: a wall's length and openings change its shape
+  if (key in _pcCache) return _pcCache[key];
   let res = null;
   try {
-    const g = buildPropMesh({ t: type, x: 0, z: 0, yaw: 0, s: 1 });
+    const g = buildPropMesh({ t: type, x: 0, z: 0, yaw: 0, s: 1, len: p && p.len, wid: p && p.wid, hol: p && p.hol });
     if (g && Array.isArray(g.children) && g.children.length) { const parts = pcBuild(g.children.filter((m) => m && m.geometry && !(m.userData && m.userData.nc))), T = PROP_TYPES[type], top = parts.reduce((m, q) => Math.max(m, q.y1), 0); if (parts.length && top >= 0.5 * T.h && top <= 2 * T.h + 6) res = parts; }          // sanity: the measured shape must reach about the height the prop is meant to have
   } catch (e) { res = null; }
-  _pcCache[type] = res; return res;
+  _pcCache[key] = res; return res;
 }
 /* build 613: measured parts (in a model's own frame) set down at x, z, turned yawDeg about y, scaled s, lifted py: the colliders */
-function pcPlace(tpl, x, z, yawDeg, s, py, prop) {
+function pcPlace(tpl, x, z, yawDeg, s, py, prop, sy) {
   const a0 = (yawDeg || 0) * DEG, c0 = Math.cos(a0), s0 = Math.sin(a0), out = []; s = s || 1; py = py || 0;
   (tpl || []).forEach((q) => {
-    const X = x + (q.x * c0 + q.z * s0) * s, Z = z + (-q.x * s0 + q.z * c0) * s, y0 = q.y0 * s + py, y1 = q.y1 * s + py, lo = y0 > 0.05 ? y0 : undefined;
+    const X = x + (q.x * c0 + q.z * s0) * s, Z = z + (-q.x * s0 + q.z * c0) * s, y0 = q.y0 * s * (sy || 1) + py, y1 = q.y1 * s * (sy || 1) + py, lo = y0 > 0.05 ? y0 : undefined;
     const c = q.k === 'c' ? { t: 0, x: X, z: Z, r: q.r * s, h: y1, y0: lo } : (() => { const a = q.a + a0, hx = q.hx * s, hz = q.hz * s; return { t: 2, x: X, z: Z, hx, hz, c: Math.cos(a), s: Math.sin(a), br2: Math.pow(Math.hypot(hx, hz) + 0.3, 2), h: y1, y0: lo }; })();
     if (prop) c.prop = true;
     out.push(c);
@@ -6056,23 +6062,23 @@ function pcObject(obj) {
 }
 function pushSolid(obj) { const out = pcPlace(pcObject(obj), 0, 0, 0, 1, 0); out.forEach((c) => world.colliders.push(c)); return out; }
 function propColliders(p) {
-  const T = PROP_TYPES[p.t], s = p.s || 1, out = [];
+  const T = PROP_TYPES[p.t], s = p.s || 1, sy = p.sy || 1, out = [];   // build 640: sy - the element's own height
   if (T.nc) return out;                          // flat markers on the ground are never solid
-  const tpl = pcTemplate(p.t);                   // real geometry: legs, poles, roofs and the gaps between them
+  const tpl = pcTemplate(p.t, p);                // real geometry: legs, poles, roofs and the gaps between them
   const py = Number(p.y) > 0 ? Number(p.y) : 0;  // build 581: an element lifted off the ground is solid where it is
-  if (tpl) return pcPlace(tpl, p.x, p.z, p.yaw, s, py, true);
+  if (tpl) return pcPlace(tpl, p.x, p.z, p.yaw, s, py, true, sy);
   if (PROP_OPEN[p.t]) {                         // open underneath: the legs are solid, the space between them is not
     const a0 = (p.yaw || 0) * DEG, c0 = Math.cos(a0), s0 = Math.sin(a0);
-    PROP_OPEN[p.t](T).forEach((q) => out.push({ t: 0, x: p.x + (q.x * c0 + q.z * s0) * s, z: p.z + (-q.x * s0 + q.z * c0) * s, r: q.r * s, h: q.h * s, y0: q.y0 !== undefined ? q.y0 * s : undefined, prop: true }));
+    PROP_OPEN[p.t](T).forEach((q) => out.push({ t: 0, x: p.x + (q.x * c0 + q.z * s0) * s, z: p.z + (-q.x * s0 + q.z * c0) * s, r: q.r * s, h: q.h * s * sy, y0: q.y0 !== undefined ? q.y0 * s * sy : undefined, prop: true }));
     return out;
   }
   if (T.len) {                                   // long props (barrier, buildings, fences...): a row of round colliders along the length
     const cr = (T.cr || 0.42) * s, L = T.len * s, n = Math.max(3, Math.ceil(L / Math.max(0.5 * s, cr))), a = (p.yaw || 0) * DEG, c = Math.cos(a), sn = Math.sin(a);
     for (let i = 0; i <= n; i++) {
       const u = (i / n - 0.5) * L;
-      out.push({ t: 0, x: p.x + u * c, z: p.z - u * sn, r: cr, h: T.h * s });
+      out.push({ t: 0, x: p.x + u * c, z: p.z - u * sn, r: cr, h: T.h * s * sy });
     }
-  } else out.push({ t: 0, x: p.x, z: p.z, r: Math.max((T.cr || T.r) * s * 1.05, 0.12), h: T.h * s });
+  } else out.push({ t: 0, x: p.x, z: p.z, r: Math.max((T.cr || T.r) * s * 1.05, 0.12), h: T.h * s * sy });
   out.forEach((c) => { c.prop = true; if (py) { c.h += py; c.y0 = (c.y0 || 0) + py; } });
   return out;
 }
@@ -6090,7 +6096,7 @@ function refreshPropColliders() {
 function placePropMesh(i) {
   const p = propData[i], g = propObjs[i]; if (!p || !g) return;
   const s = p.s || 1;
-  g.position.set(p.x, p.y || 0, p.z); g.rotation.y = (p.yaw || 0) * DEG; g.scale.set(s, s, s);
+  g.position.set(p.x, p.y || 0, p.z); g.rotation.y = (p.yaw || 0) * DEG; g.scale.set(s, s * (p.sy || 1), s);   // build 640: its own height
 }
 function updatePropSel() {
   const p = propData[selProp];
@@ -6165,8 +6171,8 @@ function propNudge(act, big) {
     case 'x-': p.x -= step; break; case 'x+': p.x += step; break;
     case 'z-': p.z -= step; break; case 'z+': p.z += step; break;
     case 'yaw-': p.yaw = (p.yaw || 0) - ys; break; case 'yaw+': p.yaw = (p.yaw || 0) + ys; break;
-    case 'y+': p.s = clamp(round2((p.s || 1) + 0.1 * (big ? 5 : 1)), 0.4, propSzMax(p.t)); break;
-    case 'y-': p.s = clamp(round2((p.s || 1) - 0.1 * (big ? 5 : 1)), 0.4, propSzMax(p.t)); break;
+    case 'y+': p.s = clamp(round2((p.s || 1) + 0.1 * (big ? 5 : 1)), propSzMin(), propSzMax(p.t)); break;
+    case 'y-': p.s = clamp(round2((p.s || 1) - 0.1 * (big ? 5 : 1)), propSzMin(), propSzMax(p.t)); break;
   }
   p.x = round2(clamp(p.x, -3000, 3000)); p.z = round2(clamp(p.z, -3000, 3000));
   placePropMesh(selProp);
@@ -7310,14 +7316,14 @@ function mergeGeos(list) { const pos = [], nor = [], uv = [], idx = []; let off 
 const barkTex = (light) => canvasTex(256, 512, (g, w, h) => noiseFill(g, w, h, 1, (n, x, y) => { const v = fbm(x / 6, y / 40, 5), crack = Math.pow(Math.abs(Math.sin(x / 7 + fbm(x / 20, y / 30) * 6)), 6);
   const b = light ? 200 - crack * 120 + v * 40 : 70 + v * 50 - crack * 40; return light ? [b, b - 4, b - 10] : [b, b * 0.82, b * 0.62]; }), 0);
 const BARK = barkTex(false), BIRCH = barkTex(true); [BARK, BIRCH].forEach((t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 3); });
-function leafTex(hues, density, shape) { return canvasTex(256, 256, (g, w, h) => { g.clearRect(0, 0, w, h);
+function leafTex(hues, density, shape, tone) { return canvasTex(256, 256, (g, w, h) => { g.clearRect(0, 0, w, h);   // build 640: tone - { s: saturation x, l: lightness +, alt: the odd leaves' hues (flowers), al: their extra lightness }
   const twigs = shape === 'needle' ? 0 : Math.round(density / 38);
   for (let t = 0; t < twigs; t++) { const a0 = rnd() * Math.PI * 2, x0 = 128 + Math.cos(a0) * rr(10, 40), y0 = 128 + Math.sin(a0) * rr(10, 40), a = a0 + rr(-0.5, 0.5), L = rr(40, 90);
     g.strokeStyle = 'rgba(70,52,34,.9)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + Math.cos(a) * L, y0 + Math.sin(a) * L); g.stroke();
     const nl = shape === 'fine' ? 42 : 22, wr = shape === 'round' ? 0.85 : shape === 'fine' ? 0.6 : 0.55;
     for (let k = 0; k < nl; k++) { const d = rr(0.1, 1) * L, x = x0 + Math.cos(a) * d + rr(-9, 9), y = y0 + Math.sin(a) * d + rr(-9, 9), ang = a + rr(-1.4, 1.4), ll = shape === 'fine' ? rr(3.5, 6) : shape === 'round' ? rr(7, 12) : rr(6, 11);
-      const hue = hues[2] && rnd() < hues[2] ? rr(2, 20) : hues[0] + rnd() * (hues[1] - hues[0]), lit = rr(17, 37) + (y < 128 ? 6 : -6);
-      g.save(); g.translate(x, y); g.rotate(ang); const gr = g.createLinearGradient(-ll, 0, ll, 0); gr.addColorStop(0, `hsl(${hue},${rr(28, 42)}%,${lit - 8}%)`); gr.addColorStop(1, `hsl(${hue},${rr(32, 48)}%,${lit + 6}%)`);
+      const alt = hues[2] && rnd() < hues[2], hue = alt ? (tone && tone.alt ? rr(tone.alt[0], tone.alt[1]) : rr(2, 20)) : hues[0] + rnd() * (hues[1] - hues[0]), lit = rr(17, 37) + (y < 128 ? 6 : -6) + (tone ? (tone.l || 0) + (alt ? tone.al || 0 : 0) : 0), sk = tone ? tone.s || 1 : 1;
+      g.save(); g.translate(x, y); g.rotate(ang); const gr = g.createLinearGradient(-ll, 0, ll, 0); gr.addColorStop(0, `hsl(${hue},${rr(28, 42) * sk}%,${lit - 8}%)`); gr.addColorStop(1, `hsl(${hue},${rr(32, 48) * sk}%,${lit + 6}%)`);
       g.fillStyle = gr; g.beginPath(); g.moveTo(-ll, 0); g.quadraticCurveTo(0, -ll * wr, ll, 0); g.quadraticCurveTo(0, ll * wr, -ll, 0); g.fill(); g.restore(); } }
   if (shape === 'needle') {
     const spray = (x0, y0, a, L, wd) => { g.strokeStyle = 'rgba(78,58,38,.95)'; g.lineWidth = wd; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + Math.cos(a) * L, y0 + Math.sin(a) * L); g.stroke();
@@ -7386,6 +7392,15 @@ const CROWN = {
   shrub:    { H: 1.4, base: 0.05, W: 1.2, shape: 'ball', r: 0.03, stems: 3, leaf: 'shrub', N: 30, card: 0.6, bark: BARK },    /* a small shrub */
   bare:     { H: 9, base: 0.25, W: 4.5, shape: 'oval', r: 0.16, leaf: null, N: 70, card: 0, bark: BIRCH },                   /* winter tree, no leaves */
 };
+Object.assign(CROWN, {                                           /* build 640 */
+  olive:      { H: 6.5, base: 0.36, W: 7.5, shape: 'dome', r: 0.34, stems: 3, leaf: 'olive', N: 230, card: 1.3, bark: BARK },          /* an old olive: a few crooked stems, a wide silvery crown */
+  blossom:    { H: 7, base: 0.32, W: 6.5, shape: 'oval', r: 0.22, leaf: 'blossom', N: 250, card: 1.35, bark: BARK },               /* a tree in pink blossom */
+  eucal:      { H: 19, base: 0.42, W: 8, shape: 'oval', r: 0.4, leaf: 'eucal', N: 210, card: 1.7, bark: BIRCH },                    /* a tall eucalyptus, pale trunk, blue-green crown */
+  citrus:     { H: 4.6, base: 0.2, W: 4.2, shape: 'ball', r: 0.15, stems: 2, leaf: 'citrus', N: 170, card: 1.0, bark: BARK, fruit: 0xf28a1c },   /* an orange tree with its fruit */
+  stonepine:  { H: 14, base: 0.6, W: 11, shape: 'umbrella', r: 0.34, leaf: 'fine', N: 250, card: 1.7, bark: BARK },                /* a stone pine: a tall bare trunk, a flat umbrella crown */
+  flowerbush: { H: 2.4, base: 0.1, W: 3, shape: 'ball', r: 0.05, stems: 4, leaf: 'bougain', N: 95, card: 0.95, bark: BARK },        /* a bush in magenta flower */
+  topiary:    { H: 1.9, base: 0.06, W: 1.9, shape: 'ball', r: 0.04, stems: 1, leaf: 'topi', N: 120, card: 0.62, bark: BARK }          /* a clipped round bush */
+});
 function buildCrownTree(kind) {
   const T = CROWN[kind], grp = new THREE.Group(), wood = [], cards = [], y0 = T.H * T.base, ch = T.H - y0, R = T.W / 2;
   const limb = (a, b, r0, r1) => { const d = b.clone().sub(a), len = a.distanceTo(b); if (len < 0.01) return; const g = new THREE.CylinderGeometry(r1, r0, len, 7, 1, true); g.translate(0, len / 2, 0);
@@ -7419,7 +7434,8 @@ function buildCrownTree(kind) {
   if (T.leaf) { const card = new THREE.PlaneGeometry(T.card, T.card);
     for (let i = 0; i < T.N; i++) { const p = inCrown(Math.pow(rnd(), 0.3)); if (T.low && p.y < 0.5) p.y = 0.5 + rnd() * 0.4;
       for (let k = 0; k < 3; k++) { const c = card.clone(), sc = rr(0.75, 1.25); c.scale(sc, sc, 1); c.rotateY(rr(0, Math.PI)); c.rotateX(k === 2 ? -Math.PI / 2 + rr(-0.5, 0.5) : rr(-0.6, 0.6)); c.translate(p.x, p.y, p.z); cards.push(c); } }
-    const lm = new THREE.Mesh(shadeLeaves(mergeGeos(cards)), leafMat[T.leaf]); lm.castShadow = lm.receiveShadow = true; grp.add(lm); }
+    const lm = new THREE.Mesh(shadeLeaves(mergeGeos(cards)), xLeaf(T.leaf)); lm.castShadow = lm.receiveShadow = true; grp.add(lm); }
+  if (T.fruit) { const fg = []; for (let i = 0; i < 46; i++) { const p = inCrown(rr(0.86, 1.02)), sg = new THREE.SphereGeometry(rr(0.07, 0.1), 8, 6); sg.translate(p.x, p.y, p.z); fg.push(sg); } grp.add(new THREE.Mesh(mergeGeos(fg), SM({ color: T.fruit, roughness: 0.5 }))); }   // build 640: the fruit on a citrus tree
   return grp;
 }
 function buildPine(h) {
@@ -7931,12 +7947,141 @@ function poleWood() { const g = new THREE.Group(); box(g, 0.3, 10, 0.3, woodM, 0
 function poleUtility() { const g = streetBlock(0, 0, 0), pl = g.children.find((c) => c.isGroup && c.children.length > 8 && c.position.y === 0 && Math.abs(c.position.z - 3.4) < 0.01); const out = new THREE.Group(); if (pl) { pl.position.set(0, 0, 0); out.add(pl); } return out; }
 function poleCity() { const g = new THREE.Group(), pm = M(0x5b4a3a, 0.9); box(g, 0.28, 10, 0.28, pm, 0, 5, 0); box(g, 2.4, 0.16, 0.16, pm, 0, 9.4, 0);
   [-1.1, 1.1].forEach((x) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.18, 8), M(0xb9b4a6, 0.6)); c.position.set(x, 9.57, 0); g.add(c); }); return g; }
+/* ---------- build 640: more trees and bushes, more abandoned buildings ---------- */
+const XLEAF = {}, XTEX = {};
+function xTex(key, fn) { if (!XTEX[key]) { const sv = seed; seed = 5000 + key.length * 977 + key.charCodeAt(0) * 31; XTEX[key] = fn(); seed = sv; } return XTEX[key]; }   /* made on first use, with its own random numbers: what was made before keeps its look */
+function xLeaf(k) {
+  if (leafMat[k]) return leafMat[k];
+  if (!XLEAF[k]) { const D = { olive: [[76, 96], 1700, 'fine', { s: 0.38, l: 15 }], blossom: [[92, 116, 0.62], 1500, 'round', { alt: [326, 346], s: 1.25, l: 3, al: 24 }],
+      eucal: [[148, 172], 1500, 'fine', { s: 0.55, l: 7 }], citrus: [[96, 118], 1500, 'round', { s: 1.15, l: -5 }], bougain: [[92, 112, 0.6], 1500, 'round', { alt: [302, 322], s: 1.6, l: 2, al: 20 }],
+      topi: [[90, 114], 2400, 'fine', { s: 1, l: 0 }], hedge: [[86, 108], 2300, 'fine', { s: 0.95, l: -3 }] }[k] || [[84, 104], 1500, 'round', null];
+    XLEAF[k] = windy(SM({ map: xTex('leaf_' + k, () => leafTex(D[0], D[1], D[2], D[3])), vertexColors: true, alphaTest: 0.42, side: THREE.DoubleSide, roughness: 0.85 }), 0.12, 14); }
+  return XLEAF[k];
+}
+const frondTex = () => xTex('frond', () => canvasTex(512, 128, (g, w, h) => { g.clearRect(0, 0, w, h);
+  for (let x = 4; x < w - 26; x += 3.2) { const t = x / w, len = h * 0.46 * (1 - t * 0.5) * rr(0.75, 1.05), hue = rr(74, 98), lit = rr(20, 33);
+    [-1, 1].forEach((sd) => { g.strokeStyle = `hsl(${hue | 0},${rr(28, 44) | 0}%,${(lit + (sd > 0 ? 5 : -2)) | 0}%)`; g.lineWidth = rr(1.8, 3); g.beginPath(); g.moveTo(x, h / 2); g.quadraticCurveTo(x + 8, h / 2 + sd * len * 0.55, x + 20, h / 2 + sd * len); g.stroke(); }); }
+  g.strokeStyle = 'rgb(122,110,64)'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke(); }));
+const palmBark = () => xTex('palmBark', () => { const t = canvasTex(256, 512, (g, w, h) => { g.fillStyle = '#5c4e3b'; g.fillRect(0, 0, w, h);
+  for (let y = -16; y < h + 16; y += 16) for (let x = -32; x < w + 32; x += 32) { const ox = ((y / 16) & 1) ? 16 : 0, v = rr(0.8, 1.15);
+    g.fillStyle = `rgb(${(118 * v) | 0},${(100 * v) | 0},${(74 * v) | 0})`; g.beginPath(); g.moveTo(x + ox, y); g.lineTo(x + ox + 15, y + 8); g.lineTo(x + ox, y + 16); g.lineTo(x + ox - 15, y + 8); g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(38,30,20,.6)'; g.lineWidth = 1.6; g.stroke(); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; });
+function buildPalm(h) {                                          /* a date palm: a ringed trunk leaning a little, a crown of long arching fronds, bunches of dates */
+  const grp = new THREE.Group(), az = rr(0, Math.PI * 2), lean = rr(0.05, 0.1) * h, r = 0.3;
+  const tr = new THREE.CylinderGeometry(r * 0.8, r * 1.12, h, 12, 20, true); tr.translate(0, h / 2, 0);
+  const tp = tr.attributes.position; for (let i = 0; i < tp.count; i++) { const t = tp.getY(i) / h; tp.setX(i, tp.getX(i) + Math.cos(az) * lean * t * t); tp.setZ(i, tp.getZ(i) + Math.sin(az) * lean * t * t); }
+  tr.computeVertexNormals();
+  const bark = palmBark(); bark.repeat.set(2, Math.round(h / 1.6));
+  const tm = new THREE.Mesh(tr, SM({ map: bark, roughness: 0.95 })); tm.castShadow = tm.receiveShadow = true; grp.add(tm);
+  const top = new THREE.Vector3(Math.cos(az) * lean, h, Math.sin(az) * lean);
+  const knob = new THREE.Mesh(new THREE.SphereGeometry(r * 1.45, 12, 8), SM({ map: bark, roughness: 0.95 })); knob.scale.set(1, 1.35, 1); knob.position.copy(top).add(new THREE.Vector3(0, -0.3, 0)); grp.add(knob);
+  const fr = [], N = 18, K = h / 13;
+  for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2 + rr(-0.12, 0.12), ring = i % 3, up = [0.62, 0.25, -0.1][ring] + rr(-0.12, 0.12), L = rr(3.6, 4.6) * K, W = 1.35 * K, droop = [0.35, 0.5, 0.62][ring];
+    const g = new THREE.PlaneGeometry(L, W, 14, 2); g.translate(L / 2, 0, 0);
+    const p = g.attributes.position;
+    for (let k = 0; k < p.count; k++) { const x = p.getX(k), w = p.getY(k), t = x / L, tp2 = 1 - 0.7 * t;
+      p.setXYZ(k, x * Math.cos(up) * (1 - 0.15 * t), x * Math.sin(up) - droop * L * t * t + Math.abs(w) * tp2 * 0.5, w * tp2); }
+    g.computeVertexNormals(); g.rotateY(a); g.translate(top.x, top.y - 0.15, top.z); fr.push(g); }
+  const fm = new THREE.Mesh(mergeGeos(fr), windy(SM({ map: frondTex(), alphaTest: 0.38, side: THREE.DoubleSide, roughness: 0.85 }), 0.12, h)); fm.castShadow = true; grp.add(fm);
+  const dates = []; for (let b = 0; b < 3; b++) { const a = b * 2.1 + rr(0, 0.5), cx = top.x + Math.cos(a) * 0.55, cz = top.z + Math.sin(a) * 0.55;
+    for (let i = 0; i < 26; i++) { const sg = new THREE.SphereGeometry(rr(0.06, 0.09), 6, 5); sg.translate(cx + rr(-0.22, 0.22), top.y - 0.6 - rr(0, 0.75), cz + rr(-0.22, 0.22)); dates.push(sg); } }
+  grp.add(new THREE.Mesh(mergeGeos(dates), SM({ color: 0xb8611c, roughness: 0.6 })));
+  return grp;
+}
+function buildHedge(L, D, H) {                                   /* a clipped hedge: a dense box of leaves */
+  const grp = new THREE.Group(); box(grp, L - 0.3, H - 0.18, D - 0.3, M(0x1d3519, 1), 0, (H - 0.18) / 2, 0);
+  const cards = [], card = new THREE.PlaneGeometry(0.55, 0.55), n = Math.round(L * D * 24 + L * H * 30 + D * H * 14);
+  for (let i = 0; i < n; i++) { const f = rnd(); let x, y, z;
+    if (f < 0.32) { x = rr(-L / 2, L / 2); z = rr(-D / 2, D / 2); y = H + rr(-0.12, 0.05); }
+    else if (f < 0.88) { x = rr(-L / 2, L / 2); z = (rnd() < 0.5 ? -1 : 1) * (D / 2 + rr(-0.12, 0.05)); y = rr(0.12, H); }
+    else { z = rr(-D / 2, D / 2); x = (rnd() < 0.5 ? -1 : 1) * (L / 2 + rr(-0.12, 0.05)); y = rr(0.12, H); }
+    for (let k = 0; k < 2; k++) { const c = card.clone(); c.rotateY(rr(0, Math.PI)); c.rotateX(rr(-0.7, 0.7)); c.translate(x, y, z); cards.push(c); } }
+  const lm = new THREE.Mesh(shadeLeaves(mergeGeos(cards)), xLeaf('hedge')); lm.castShadow = lm.receiveShadow = true; grp.add(lm);
+  return grp;
+}
+const grassTex = () => xTex('grass', () => canvasTex(256, 256, (g, w, h) => { g.clearRect(0, 0, w, h);
+  for (let i = 0; i < 130; i++) { const x0 = rr(10, w - 10), lean = rr(-40, 40), hh = rr(0.5, 1) * h, hue = rr(58, 92), lit = rr(24, 48);
+    g.strokeStyle = `hsl(${hue | 0},${rr(22, 42) | 0}%,${lit | 0}%)`; g.lineWidth = rr(1.4, 3); g.beginPath(); g.moveTo(x0, h); g.quadraticCurveTo(x0 + lean * 0.3, h - hh * 0.6, x0 + lean, h - hh); g.stroke(); }
+  for (let i = 0; i < 14; i++) { const x = rr(20, w - 20), y = rr(8, h * 0.35); g.fillStyle = `hsl(${rr(34, 46) | 0},40%,${rr(42, 58) | 0}%)`; g.beginPath(); g.ellipse(x, y, 2.5, 9, rr(-0.4, 0.4), 0, Math.PI * 2); g.fill(); } }));   /* blades and a few seed heads */
+function buildGrass() {                                          /* tall grass: clumps of crossed cards; not solid */
+  const grp = new THREE.Group(), cards = [];
+  for (let c = 0; c < 9; c++) { const a = rnd() * Math.PI * 2, d = Math.sqrt(rnd()) * 1.25, x = Math.cos(a) * d, z = Math.sin(a) * d, hh = rr(1.2, 1.75), ww = rr(0.9, 1.4);
+    for (let k = 0; k < 3; k++) { const p = new THREE.PlaneGeometry(ww, hh); p.translate(0, hh / 2, 0); p.rotateY(k * Math.PI / 3 + rr(0, 0.5)); p.translate(x, 0, z); cards.push(p); } }
+  const m = new THREE.Mesh(mergeGeos(cards), windy(SM({ map: grassTex(), alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.9 }), 0.18, 1.8)); m.castShadow = true; m.userData.nc = true; grp.add(m);
+  return grp;
+}
+function buildBushGroup() {                                      /* a few bushes of different sizes together */
+  const grp = new THREE.Group();
+  [['bush', 0, 0, 1], ['bush', 1.9, 0.7, 0.75], ['shrub', -1.5, 0.9, 1.15], ['flowerbush', -0.6, -1.6, 0.7], ['shrub', 1.3, -1.3, 0.9]].forEach(([k, x, z, s]) => { const b = buildCrownTree(k); b.scale.setScalar(s); b.position.set(x, 0, z); b.rotation.y = rr(0, 6.28); grp.add(b); });
+  return grp;
+}
+function parkingRuin() {                                         /* a gutted parking garage: three decks on columns, a ramp, a bay fallen in, low parapets, burnt-out cars */
+  const g = new THREE.Group(), L = 30, D = 20, F = 4.2, n = 3, cm = stainM;
+  box(g, L, 0.2, D, cm, 0, 0.1, 0);
+  for (let i = 0; i <= 5; i++) for (let k = 0; k <= 2; k++) { if (i === 4 && k === 0) continue; box(g, 0.6, F * n, 0.6, cm, -L / 2 + 1 + i * (L - 2) / 5, F * n / 2, -D / 2 + 1 + k * (D - 2) / 2); }   /* one column is gone */
+  for (let f = 1; f <= n; f++) { const y = f * F;
+    if (f === 2) { box(g, L, 0.35, D * 0.55, cm, 0, y, -D * 0.225); box(g, L * 0.6, 0.35, D * 0.45, cm, -L * 0.2, y, D * 0.275); const fs = box(g, L * 0.38, 0.35, D * 0.45, cm, L * 0.3, y - 2.1, D * 0.27); fs.rotation.z = 0.5; }   /* a bay fell in */
+    else if (f === 3) box(g, L * 0.7, 0.35, D, cm, -L * 0.15, y, 0);
+    else box(g, L, 0.35, D, cm, 0, y, 0);
+    [-1, 1].forEach((sd) => { for (let x = -L / 2 + 2; x < L / 2 - 2; x += 4.4) if (rnd() > 0.2 && !(f === 3 && x > L * 0.15)) box(g, 4, 1, 0.22, cm, x + 2, y + 0.65, sd * (D / 2 - 0.11)); }); }   /* parapets, some broken */
+  const rp = box(g, 10.8, 0.3, 5, cm, L / 2 - 6.5, F / 2, D / 2 - 3); rp.rotation.z = Math.atan2(F, 10);   /* the ramp up to the first deck */
+  for (let i = 0; i < 4; i++) box(g, 4.2, 1.2, 1.8, M(0x4d3e33, 0.9, 0.3), rr(-L / 3, L / 3), 0.8, rr(-D / 3, D / 3)).rotation.y = rr(0, 3);   /* burnt-out cars */
+  rubble(g, 6, 4, 40, 5);
+  return g; }
+function churchRuin() {                                          /* a ruined stone church: long walls with tall arched windows, a gable front with its doorway, a few rafters, a broken bell tower */
+  const g = new THREE.Group(), m = sandM, L = 22, W = 11, H = 9, rag = (w, h, a) => { const pts = [[w / 2, h]]; let px = w / 2, y = h; while (px > -w / 2 + 0.01) { y = h * rr(1 - a, 1); pts.push([px, y]); px = Math.max(-w / 2, px - rr(0.8, 2.2)); pts.push([px, y]); } return pts; };
+  [-W / 2, W / 2].forEach((z) => holeWall(g, L, rag(L, H, 0.22), [-7.5, -2.5, 2.5, 7.5].map((cx) => [cx, 4.6, 2, 5, true]), 0.9, m, 0, 0, z, 0, 6));
+  holeWall(g, W + 0.9, [[(W + 0.9) / 2, H], [0, H + 5.5], [-(W + 0.9) / 2, H]], [[0, 3.2, 3.6, 6.4, true], [0, 10.4, 1.6, 2.4, true]], 1, m, -L / 2, 0, 0, Math.PI / 2, 6);   /* the gable front and its doorway */
+  holeWall(g, W + 0.9, rag(W + 0.9, H * 0.7, 0.5), [[0, 3.6, 2.2, 4.2, true]], 0.9, m, L / 2, 0, 0, Math.PI / 2, 6);   /* the back, half fallen */
+  for (let i = 0; i < 4; i++) { const x = -L / 2 + 3 + i * 4.5; [-1, 1].forEach((sd) => beam(g, new THREE.Vector3(x, H, sd * W / 2), new THREE.Vector3(x, H + 4.6, 0), 0.3, woodM)); }   /* a few rafters left */
+  const T = new THREE.Group(), tw = 4.4, th = 19;
+  [tw / 2, -tw / 2].forEach((z) => holeWall(T, tw, rag(tw, th, 0.12), [[0, 3, 1.6, 3, true], [0, th - 3.6, 1.5, 2.8, true]], 0.8, m, 0, 0, z, 0, 6));
+  [-tw / 2, tw / 2].forEach((x) => holeWall(T, tw - 0.8, rag(tw - 0.8, th, 0.12), [[0, th - 3.6, 1.4, 2.8, true]], 0.8, m, x, 0, 0, Math.PI / 2, 6));
+  T.position.set(-L / 2 - tw / 2 - 0.6, 0, W / 2 - tw / 2); g.add(T);   /* the bell tower */
+  rubble(g, 2, 0, 45, 5); rubble(g, L / 2 + 2, 1, 20, 3);
+  return g; }
+function waterTowerRuin() {                                      /* an abandoned water tower: four tall concrete legs tied by ring beams, a tank on top with panels gone, a rusty ladder */
+  const g = new THREE.Group(), H = 18, s = 4.2, R = 5, th = 6, cm = stainM;
+  [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b]) => box(g, 0.8, H, 0.8, cm, a * s, H / 2, b * s));
+  [6, 12, H].forEach((y) => [-1, 1].forEach((sd) => { box(g, 2 * s + 0.8, 0.6, 0.6, cm, 0, y, sd * s); box(g, 0.6, 0.6, 2 * s + 0.8, cm, sd * s, y, 0); }));
+  box(g, 2 * s + 2, 0.5, 2 * s + 2, cm, 0, H + 0.4, 0);
+  const tank = SM({ map: STAIN, color: 0xcfc8bb, roughness: 0.95, side: THREE.DoubleSide }), seg = 12;
+  for (let i = 0; i < seg; i++) { if (i === 2 || i === 7 || i === 8) continue;   /* panels gone: fly in through the holes */
+    const c = new THREE.Mesh(new THREE.CylinderGeometry(R, R, th, 3, 1, true, i / seg * Math.PI * 2, Math.PI * 2 / seg), tank); c.position.set(0, H + 0.65 + th / 2, 0); c.castShadow = true; g.add(c); }
+  const lid = new THREE.Mesh(new THREE.ConeGeometry(R + 0.3, 1.6, 24, 1, true), tank); lid.position.set(0, H + 0.65 + th + 0.8, 0); g.add(lid);
+  for (let y = 0.6; y < H; y += 0.5) box(g, 0.9, 0.06, 0.06, rustM, s + 0.9, y, s);   /* the ladder */
+  [s + 0.45, s + 1.35].forEach((x) => box(g, 0.08, H, 0.08, rustM, x, H / 2, s));
+  rubble(g, 0, 0, 25, 4);
+  return g; }
+function hangarRuin() {                                          /* a half-collapsed arched hangar: steel ribs every few metres, corrugated sheets on some bays, both ends open */
+  const g = new THREE.Group(), L = 30, R = 7.6, n = 11, sheet = SM({ map: RUST, color: 0xb9ad9c, roughness: 0.7, metalness: 0.4, side: THREE.DoubleSide });
+  box(g, L + 1, 0.2, 2 * R + 1, stainM, 0, 0.1, 0);
+  for (let i = 0; i < n; i++) { const rib = new THREE.Mesh(new THREE.TorusGeometry(R, 0.14, 6, 40, Math.PI), IRON); rib.rotation.y = Math.PI / 2; rib.position.set(-L / 2 + i * L / (n - 1), 0, 0); rib.castShadow = true; g.add(rib); }
+  for (let i = 0; i < n - 1; i++) { const w = L / (n - 1), x0 = -L / 2 + i * w;
+    [[0, 0.42], [0.42, 0.58], [0.58, 1]].forEach(([a0, a1], k) => { if (rnd() < (k === 1 ? 0.55 : 0.3)) return;   /* holes in the roof */
+      const c = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.05, R + 0.05, w - 0.1, 24, 1, true, a0 * Math.PI, (a1 - a0) * Math.PI), sheet); c.rotation.z = Math.PI / 2; c.position.set(x0 + w / 2, 0, 0); c.castShadow = true; g.add(c); }); }
+  rubble(g, -4, 2, 25, 5);
+  return g; }
+function burntHouse() {                                          /* a burnt-out two-storey house: sooty walls with black window holes, the roof fallen in, the chimney still standing */
+  const g = new THREE.Group(), L = 12, D = 9, H = 6.6;
+  const soot = SM({ map: xTex('soot', () => canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#857e74'; c.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { const v = (90 + rr(0, 70)) | 0; c.fillStyle = 'rgba(' + v + ',' + (v - 5) + ',' + (v - 12) + ',.25)'; c.fillRect(rr(0, w), rr(0, h), rr(2, 9), rr(2, 9)); }
+    for (let i = 0; i < 9; i++) { const x = rr(0, w), gw = rr(26, 70), gr = c.createLinearGradient(0, 0, 0, h * rr(0.5, 1)); gr.addColorStop(0, 'rgba(18,16,14,.62)'); gr.addColorStop(1, 'rgba(18,16,14,0)'); c.fillStyle = gr; c.fillRect(x - gw / 2, 0, gw, h); } }, 1)), roughness: 1 });   /* soot streaks up the walls */
+  const wins = (w) => [[-w / 4, 1.5, 1.3, 1.6], [w / 4, 1.5, 1.3, 1.6], [-w / 4, 4.6, 1.3, 1.5], [w / 4, 4.6, 1.3, 1.5]];
+  holeWall(g, L, [[L / 2, H], [-L / 2, H * 0.92]], wins(L).concat([[0, 1.25, 1.4, 2.5]]), 0.4, soot, 0, 0, D / 2, 0, 5);
+  holeWall(g, L, [[L / 2, H * 0.8], [0, H], [-L / 2, H * 0.7]], wins(L), 0.4, soot, 0, 0, -D / 2, 0, 5);
+  [-L / 2, L / 2].forEach((x, i) => holeWall(g, D, [[D / 2, H], [0, H + 2.6 * (i ? 0.3 : 1)], [-D / 2, H]], [[0, 1.5, 1.3, 1.6], [0, 4.6, 1.2, 1.4]], 0.4, soot, x, 0, 0, Math.PI / 2, 5));
+  box(g, L - 0.4, 0.25, D * 0.45, M(0x2b2622, 1), 0, 3.2, -D * 0.27);   /* what is left of the first floor */
+  const r1 = box(g, L * 0.7, 0.15, D * 0.6, M(0x3a332d, 1), -1, 3.4, 1.8); r1.rotation.x = 0.55; r1.rotation.z = 0.1;   /* the roof, fallen in */
+  for (let i = 0; i < 6; i++) { const x = -L / 2 + 1 + i * 2; if (rnd() < 0.35) continue; beam(g, new THREE.Vector3(x, H, -D / 2), new THREE.Vector3(x, H + 2.2, 0), 0.18, M(0x1c1a18, 1)); }   /* charred rafters */
+  box(g, 1, 9.5, 1, soot, L / 2 - 1.2, 4.75, -D / 2 + 1.2);   /* the chimney */
+  rubble(g, 0, 0, 35, 4);
+  return g; }
 const API = {
-  tree: (k) => (CROWN[k] ? buildCrownTree(k) : k === 'pine' ? buildPine(16) : k === 'spruce' ? buildPine(22) : buildTree(k)),
+  tree: (k) => (CROWN[k] ? buildCrownTree(k) : k === 'pine' ? buildPine(16) : k === 'spruce' ? buildPine(22) : k === 'palm' ? buildPalm(13) : k === 'hedge' ? buildHedge(6, 1.2, 1.7) : k === 'grass' ? buildGrass() : k === 'bushes' ? buildBushGroup() : buildTree(k)),
   city: (k) => ({ brick: () => building(0, 0, 12, 14, 6, 'brick', 0), limestone: () => building(0, 0, 15, 16, 8, 'limestone', 0), glass: () => building(0, 0, 15, 15, 16, 'glass', 0),
     tan: () => building(0, 0, 14, 15, 7, 'tan', 0), deco: () => building(0, 0, 15, 15, 14, 'deco', 0), plaster: () => building(0, 0, 12, 13, 5, 'plaster', 0) }[k]()),
   ruin: (k) => ({ skeleton: () => skeleton(0, 0), ruins: () => ruins(0, 0), house: () => house(0, 0), headframe: () => headframe(0, 0), longShed: () => longShed(0, 0),
-    facade: () => bombedFacade(0, 0, 0), block: () => streetBlock(0, 0, 0), gas: () => gasStation(0, 0, 0), stone: () => stoneRuins(0, 0, 0), graffiti: () => graffitiFrame(0, 0, 0), hall: () => factoryHall(0, 0, 0) }[k]()),
+    facade: () => bombedFacade(0, 0, 0), block: () => streetBlock(0, 0, 0), gas: () => gasStation(0, 0, 0), stone: () => stoneRuins(0, 0, 0), graffiti: () => graffitiFrame(0, 0, 0), hall: () => factoryHall(0, 0, 0), parking: parkingRuin, church: churchRuin, wtower: waterTowerRuin, hangar: hangarRuin, burnt: burntHouse }[k]()),
   rocks, pole: (k) => ({ wood: poleWood, utility: poleUtility, city: poleCity, lamp: () => lamp(0, 0, 0) }[k]()),
   gate: (k, c) => ({ banner: () => bannerGate({ top: c }), arch: () => archGate({ ink: c }), flag: () => featherFlag({ red: c }), infl: () => inflatableGate({ red: c }),
     inflCube: () => inflatableCube(), frame: () => frameGate({ red: c }), banCube: () => bannerCube() }[k]()),
@@ -7958,11 +8103,17 @@ const DLP = {                                    // type: [name, group, builder 
   dmBlock: ['בניינים ישנים וסמטה', 'ruin', 'block', 10.6, [30, 14]], dmGas: ['תחנת דלק נטושה', 'ruin', 'gas', 6, [30, 22]], dmStone: ['חורבות אבן עם ארובה', 'ruin', 'stone', 19, [20, 18]],
   dmGraf: ['שלד בטון עם גרפיטי', 'ruin', 'graffiti', 11.5, [40, 18]], dmHall: ['אולם מפעל מפורק', 'ruin', 'hall', 9.8, [31, 19]],
   dmRockS: ['סלע קטן', 'rock', 'S', 1, 0.9], dmRockM: ['סלע בינוני', 'rock', 'M', 2, 1.8], dmRockL: ['סלע גדול', 'rock', 'L', 3.5, 3], dmRocks: ['קבוצת סלעים', 'rock', 'G', 2, 3], dmRubble: ['ערימת הריסות', 'rock', 'R', 1, 3.6],
-  dmPoleW: ['עמוד חשמל מעץ', 'pole', 'wood', 10, 0.3], dmPoleU: ['עמוד חשמל עם שנאי', 'pole', 'utility', 10.5, 0.3], dmPoleC: ['עמוד חשמל עירוני', 'pole', 'city', 10, 0.3], dmLamp: ['עמוד תאורה', 'pole', 'lamp', 7, 0.3]
+  dmPoleW: ['עמוד חשמל מעץ', 'pole', 'wood', 10, 0.3], dmPoleU: ['עמוד חשמל עם שנאי', 'pole', 'utility', 10.5, 0.3], dmPoleC: ['עמוד חשמל עירוני', 'pole', 'city', 10, 0.3], dmLamp: ['עמוד תאורה', 'pole', 'lamp', 7, 0.3],
+  dmPalm: ['דקל', 'tree', 'palm', 13, 4.2], dmOlive: ['עץ זית', 'tree', 'olive', 6.5, 3.8], dmBlossom: ['עץ פורח (ורוד)', 'tree', 'blossom', 7, 3.3], dmEucal: ['אקליפטוס', 'tree', 'eucal', 19, 4],   // build 640
+  dmCitrus: ['עץ הדר עם פירות', 'tree', 'citrus', 4.6, 2.1], dmStonePine: ['אורן מטרייה', 'tree', 'stonepine', 14, 5.5], dmHedge: ['גדר חיה גזומה', 'tree', 'hedge', 1.7, [6, 1.2]],
+  dmFlowerBush: ['שיח פורח (בוגנוויליה)', 'tree', 'flowerbush', 2.4, 1.5], dmTopiary: ['שיח כדור גזום', 'tree', 'topiary', 1.9, 0.95], dmGrass: ['עשב גבוה', 'tree', 'grass', 1.7, 1.6], dmBushes: ['קבוצת שיחים', 'tree', 'bushes', 2.6, 3],
+  dmParking: ['חניון קומות נטוש', 'ruin', 'parking', 13.8, [30, 20]], dmChurch: ['כנסייה הרוסה עם מגדל פעמונים', 'ruin', 'church', 20, [28, 14]], dmWTower: ['מגדל מים נטוש', 'ruin', 'wtower', 26, [12, 12]],
+  dmHangar: ['האנגר קשתי נטוש', 'ruin', 'hangar', 7.8, [30, 16]], dmBurnt: ['בית שרוף', 'ruin', 'burnt', 9.5, [14, 11]]
 };
 Object.keys(DLP).forEach((t) => { const q = DLP[t], T = { name: q[0], h: q[3], defc: '#ffffff', cat: 'dm' + q[1] };
   if (Array.isArray(q[4])) { T.len = q[4][0]; T.dep = q[4][1]; T.cr = Math.min(q[4][0], q[4][1]) / 2; } else { T.r = q[4]; T.cr = q[4] * 0.6; }
   PROP_TYPES[t] = T; });
+PROP_TYPES.dmGrass.nc = true;                                   // build 640: tall grass is flown through
 const DLC = { proto: {}, tint: {} };
 const DL_INVIS = new THREE.MeshBasicMaterial({ visible: false });
 function dlProto(t) {                            // the model of a type, built once and laid out flat: [{ geo, mat, mx, nc, hid, tint }]
@@ -8902,12 +9053,57 @@ function prChords(cx, cy, r, ht, a0, a1, n, s) {                 // a curved ban
   Object.keys(M).forEach((k) => { M[k].key = k; GATE_MODELS[k] = M[k]; GATE_KINDS[k] = M[k].name; });
 })();
 /* ============================================================
+   BUILD 640: A FINISH GATE WITH A NET - two posts and a banner across the top, chequered like a finish line, FINISH on
+   the banner; behind the opening (the side it is flown out of) a net bag on thin poles, like a goal. Its colours: the frame,
+   the banner, the net. The posts and the banner are solid as every gate's frame; the net is not.
+   ============================================================ */
+const FIN = { OW: 8.2, OH: 6.4, pw: 0.5, bh: 1.7, ND: 6.5 };
+function finishBuild(g, d) {
+  const { OW, OH, pw, bh, ND } = FIN, c = mgCol(d, 'c', '#eceef1'), c2 = mgCol(d, 'c2', '#121316'), c3 = mgCol(d, 'c3', '#f2f3f5');
+  const chk = mgTex('finChk' + c + c2, () => { const t = prCanvas(64, 64, (q, w, h) => { q.fillStyle = c; q.fillRect(0, 0, w, h); q.fillStyle = c2; q.fillRect(0, 0, w / 2, h / 2); q.fillRect(w / 2, h / 2, w / 2, h / 2); }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.NearestFilter; return t; });
+  const cm = new THREE.MeshLambertMaterial({ map: chk }), Hp = OH + bh;
+  [-1, 1].forEach((sx) => { const geo = new THREE.BoxGeometry(pw, Hp, pw), uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setY(i, uv.getY(i) * Hp / pw);   // two squares across, all the way up
+    const m = new THREE.Mesh(geo, cm); m.position.set(sx * (OW / 2 + pw / 2), Hp / 2, 0); m.castShadow = true; g.add(m); });
+  const ban = mgTex('finBan' + c + c2, () => prCanvas(1024, 212, (q, w, h) => { q.fillStyle = c2; q.fillRect(0, 0, w, h); const sq = 18;
+    for (let x = 0; x < w; x += sq) for (let r = 0; r < 2; r++) { q.fillStyle = ((x / sq + r) & 1) ? c : c2; q.fillRect(x, r * sq, sq, sq); q.fillStyle = ((x / sq + r + 1) & 1) ? c : c2; q.fillRect(x, h - (r + 1) * sq, sq, sq); }
+    q.fillStyle = c; q.textAlign = 'center'; q.textBaseline = 'middle'; q.font = 'italic 900 104px "Arial Black", Arial'; q.fillText('FINISH', w / 2, h / 2 + 4);
+    q.font = 'italic 700 24px Arial'; q.textAlign = 'left'; q.fillText('FPV NEXUS', 22, h / 2 + 4); q.textAlign = 'right'; q.fillText('FPV NEXUS', w - 22, h / 2 + 4); }));
+  const bm = new THREE.MeshLambertMaterial({ map: ban }), side = new THREE.MeshLambertMaterial({ color: new THREE.Color(c2) });
+  const b = new THREE.Mesh(new THREE.BoxGeometry(OW + 2 * pw, bh, 0.36), [side, side, side, side, bm, bm]); b.position.set(0, OH + bh / 2, 0); b.castShadow = true; g.add(b);
+  /* the net: a bag behind the opening on the side it is flown out of (-z), its top sloping down to a lower back, a little slack */
+  const net = mgTex('finNet' + c3, () => { const t = prCanvas(128, 128, (q, w, h) => { q.clearRect(0, 0, w, h); q.strokeStyle = c3; q.lineWidth = 9; q.beginPath(); q.moveTo(0, 0); q.lineTo(w, h); q.moveTo(w, 0); q.lineTo(0, h); q.stroke(); }); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; });
+  const nm = new THREE.MeshLambertMaterial({ map: net, alphaTest: 0.35, side: THREE.DoubleSide }), HB = OH * 0.45, cell = 0.55, V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const panel = (A, B, C, D2, sag, nrm) => {                     // a net panel on the corners A B C D (A-B along u, A-D along v), bowed out by sag along nrm
+    const nu = 12, nv = 8, pos = [], uvs = [], idx = [], wu = A.distanceTo(B), wv = A.distanceTo(D2);
+    for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const u = i / nu, v = j / nv, p = A.clone().lerp(B, u).lerp(D2.clone().lerp(C, u), v), k = Math.sin(Math.PI * u) * Math.sin(Math.PI * v) * sag;
+      p.addScaledVector(nrm, k); pos.push(p.x, p.y, p.z); uvs.push(u * wu / cell, v * wv / cell); }
+    for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * (nu + 1) + i; idx.push(a, a + 1, a + nu + 2, a, a + nu + 2, a + nu + 1); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2)); geo.setIndex(idx); geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, nm); m.userData.nc = true; g.add(m); };
+  const x0 = -OW / 2, x1 = OW / 2;
+  panel(V(x0, HB, -ND), V(x1, HB, -ND), V(x1, 0, -ND), V(x0, 0, -ND), 0.45, V(0, 0, -1));              // the back
+  panel(V(x0, OH, 0), V(x1, OH, 0), V(x1, HB, -ND), V(x0, HB, -ND), 0.5, V(0, 0.55, -0.83).normalize());   // the top
+  [x0, x1].forEach((x) => panel(V(x, 0, 0), V(x, OH, 0), V(x, HB, -ND), V(x, 0, -ND), 0.3, V(Math.sign(x), 0, 0)));   // the sides
+  const pole = new THREE.MeshLambertMaterial({ color: 0x2b2e33 }), rod = (a, bb) => { const len = a.distanceTo(bb), m = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, len, 8), pole); m.position.copy(a).lerp(bb, 0.5); m.quaternion.setFromUnitVectors(V(0, 1, 0), bb.clone().sub(a).normalize()); m.userData.nc = true; g.add(m); };
+  [x0, x1].forEach((x) => { rod(V(x, 0.05, -ND), V(x, HB, -ND)); rod(V(x, OH, 0), V(x, HB, -ND)); rod(V(x, 0.05, 0), V(x, 0.05, -ND)); });
+  rod(V(x0, 0.05, -ND), V(x1, 0.05, -ND)); rod(V(x0, HB, -ND), V(x1, HB, -ND));
+}
+(function finishRegister() {
+  const PI = Math.PI, P = [['מסגרת', '#eceef1'], ['באנר', '#121316'], ['רשת', '#f2f3f5']], F = FIN;
+  GATE_MODELS.mgFinish = { name: 'שער סיום עם רשת', c: P[0][1], real: true, parts: P, szMax: 3, key: 'mgFinish',
+    spec(s) { const Hp = F.OH + F.bh; return { iw: F.OW / 2 * s, y0: 0, top: F.OH * s, t: F.pw * s, hd: 0.18 * s,
+      bars: [{ cx: -(F.OW / 2 + F.pw / 2) * s, cy: Hp / 2 * s, a: PI / 2, hl: Hp / 2 * s, ht: F.pw / 2 * s }, { cx: (F.OW / 2 + F.pw / 2) * s, cy: Hp / 2 * s, a: PI / 2, hl: Hp / 2 * s, ht: F.pw / 2 * s },
+        { cx: 0, cy: (F.OH + F.bh / 2) * s, a: 0, hl: (F.OW / 2 + F.pw) * s, ht: F.bh / 2 * s }] }; },
+    build(h, s, col, d) { const g = new THREE.Group(); finishBuild(g, d); g.scale.setScalar(s); h.grp.add(g); } };
+  GATE_KINDS.mgFinish = GATE_MODELS.mgFinish.name;
+})();
+/* ============================================================
    BUILD 598: TRACK GEAR - a new library subject, "ציוד מסלול": a canopy tent, an inflatable arch, a tent gate,
    a crowd barrier, a standing sign and a deep inflatable gate with banners. They are scenery, not counted as gates.
    Each has its colour (p.c: the canopy's and the tent's cloth, the inflatables' tubes, the barrier's steel, the sign's board),
    its size, height and turn, and is copied and deleted as every element. FPV NEXUS is printed on them.
    ============================================================ */
-const GEAR_KEYS = ['dmCanopy', 'dmInflArch', 'dmTentGate', 'dmBarrier', 'dmSign', 'dmInflBox', 'dmTriBanner', 'dmPylon', 'dmInflTunnel'];   // build 631: + a ground banner, a slalom pylon, a covered inflatable tunnel arch
+const GEAR_KEYS = ['dmCanopy', 'dmInflArch', 'dmTentGate', 'dmBarrier', 'dmSign', 'dmInflBox', 'dmTriBanner', 'dmPylon', 'dmInflTunnel', 'dmArrow'];   // build 640: + a standing arrow   // build 631: + a ground banner, a slalom pylon, a covered inflatable tunnel arch
 const GEAR = { blk: '#141414', navy: '#1b2466', or: '#e7a01e', wht: '#eceef0' };
 function gearCol(col, dflt) { return /^#[0-9a-f]{6}$/i.test(col || '') ? col.toLowerCase() : dflt; }
 function gearLam(c) { return new THREE.MeshLambertMaterial({ color: new THREE.Color(c) }); }
@@ -9024,7 +9220,8 @@ PX.dmSign = (add, T, col) => {                                   // a standing s
 };
 /* ---------- build 632: roads, sidewalks and paths - flat pieces laid on the ground (never solid, like the grass), each with its own
    length (along its own x) and width (the props panel's length and width sliders), a colour for each part, and grown up to ×10 ---------- */
-function propSzMax(t) { const T = PROP_TYPES[t]; return (T && T.szMax) || 4; }   // most elements grow up to ×4; these up to ×10
+function propSzMax(t) { return 1000; }   // build 640: any size (it was ×4, some ×10)
+function propSzMin() { return 0.05; }
 function propDim(p, k) { const T = p && PROP_TYPES[p.t], q = T && T.dims && T.dims[k]; if (!q) return 0; const v = Number(p[k]); return isFinite(v) && v > 0 ? clamp(v, q[0], q[1]) : q[2]; }
 function roadTex(kind) {                                         // grey tiles, tinted by each piece's colour; one picture is one metre (asphalt, paving) or two (gravel)
   return mgTex('road_' + kind, () => { const t = prCanvas(256, 256, (g, w, h) => {
@@ -9147,6 +9344,59 @@ PX.dmInflTunnel = (add, T, col, mm, p) => {                      // a grey infla
   [-1, 1].forEach((sx) => { gearHide(add, 2 * r + 0.05, H - 0.6 * c, D + 2 * r, sx * (W + 0.025), (H - 0.6 * c) / 2, 0);
     gearHide(add, cw, cw, D + 2 * r, sx * (W - 0.6 * c + cw / 2), H - 0.6 * c + cw / 2, 0); gearHide(add, 2 * r, 2 * r, D + 0.4 + 2 * r, sx * W, r, 0); });
   gearHide(add, 2 * (W + r) + 0.06, 2 * r + 0.05, D + 2 * r, 0, H + 0.025, 0);
+};
+/* ============================================================
+   BUILD 640: A STANDING ARROW AND A WALL. The arrow ("ציוד מסלול") shows the pilot where to fly: a big arrow on a
+   pole and a heavy foot, its colours (the arrow, its rim, the stand) and its direction in its own plane (8 directions)
+   set in the editor; its colour glows a little so it reads from far. The wall ("מכשולים") is a stone wall with a coping and
+   battlements on top, as long as the editor's length slider says; with "פתחים" it gets an arched gateway and windows to fly through.
+   ============================================================ */
+const ARROW_DIRS = [0, 45, 90, 135, 180, 225, 270, 315];
+PROP_TYPES.dmArrow = { name: 'חץ עומד (מראה לתלמיד לאן לטוס)', h: 3.6, len: 2.8, dep: 1, cr: 0.35, defc: '#ff6a1a', cat: 'dmgear', szMax: 10, parts: [['חץ', '#ff6a1a'], ['מסגרת', '#ffffff'], ['עמוד ובסיס', '#202327']] };
+PX.dmArrow = (add, T, col, mm, p) => {
+  const c = gearCol(col, '#ff6a1a'), c2 = gearCol(p && p.c2, '#ffffff'), c3 = gearCol(p && p.c3, '#202327'), Yc = 2.45, ar = (Number(p && p.ar) || 0) * Math.PI / 180;
+  const shp = (g) => { const s = new THREE.Shape(), tip = 1.22 + g * 1.6, hh = 0.66 + g, sw = 0.27 + g, x0 = -1.2 - g, xh = 0.12 - g * 0.5;   // a fat arrow pointing to +x
+    s.moveTo(x0, -sw); s.lineTo(xh, -sw); s.lineTo(xh, -hh); s.lineTo(tip, 0); s.lineTo(xh, hh); s.lineTo(xh, sw); s.lineTo(x0, sw); s.closePath(); return s; };
+  const lit = (cc, k) => new THREE.MeshLambertMaterial({ color: new THREE.Color(cc), emissive: new THREE.Color(cc).multiplyScalar(k) });
+  const f = new THREE.ExtrudeGeometry(shp(0), { depth: 0.16, bevelEnabled: false }); f.translate(0, 0, -0.08); f.rotateZ(ar);
+  const r = new THREE.ExtrudeGeometry(shp(0.11), { depth: 0.1, bevelEnabled: false }); r.translate(0, 0, -0.05); r.rotateZ(ar);
+  add(f, lit(c, 0.38), 0, Yc, 0).userData.nc = true; add(r, lit(c2, 0.16), 0, Yc, 0).userData.nc = true;
+  const st = gearLam(c3);
+  add(new THREE.CylinderGeometry(0.065, 0.065, Yc, 14), st, 0, Yc / 2, 0.15);                 // the pole behind the sign, up to its middle
+  add(new THREE.CylinderGeometry(0.13, 0.13, 0.2, 18), st, 0, Yc, 0.12).rotation.x = Math.PI / 2;   // the clamp
+  add(new THREE.BoxGeometry(1.15, 0.16, 0.85), st, 0, 0.08, 0.15);                           // the heavy foot
+  add(new THREE.BoxGeometry(0.5, 0.1, 0.5), st, 0, 0.21, 0.15);
+  gearHide(add, 2.7, 2.7, 0.24, 0, Yc, 0);                                                   // solid where the sign can turn
+};
+const RAMP = { H: 8, D: 2.6 };
+PROP_TYPES.dmRampart = { name: 'חומה (טסים מעליה או דרך הפתחים)', h: 9.4, len: 24, dep: RAMP.D, cr: 1.3, defc: '#c9bb9f', cat: 'dmobst', szMax: 10, dims: { len: [4, 400, 24] }, parts: [['אבן', '#c9bb9f'], ['ראש החומה', '#a8977a']] };
+function rampTex() { return mgTex('rampStone', () => { const t = prCanvas(512, 512, (g, w, h) => {
+    const r = mulberry(6401), rows = 8, bh = h / rows; g.fillStyle = '#8c8781'; g.fillRect(0, 0, w, h);   /* mortar, then the blocks */
+    for (let i = 0; i < rows; i++) { let x = -r() * 60; while (x < w) { const bw = 62 + r() * 56, v = (200 + r() * 50) | 0; g.fillStyle = 'rgb(' + v + ',' + (v - 4) + ',' + (v - 11) + ')'; g.fillRect(x + 3, i * bh + 3, bw - 6, bh - 6);
+        for (let k = 0; k < 14; k++) { g.fillStyle = (r() < 0.5 ? 'rgba(255,255,255,' : 'rgba(40,36,30,') + (0.05 + r() * 0.1).toFixed(2) + ')'; g.fillRect(x + 3 + r() * (bw - 14), i * bh + 3 + r() * (bh - 14), 6 + r() * 14, 4 + r() * 8); }
+        x += bw; } } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }); }
+function rampRects(x0, x1, H, holes) {                           // the wall minus its holes, as solid rectangles (as the library's walls)
+  let cuts = [[x0, x1, 0, H]];
+  holes.forEach((h) => { const next = []; cuts.forEach((q) => { if (h[1] <= q[0] || h[0] >= q[1] || h[3] <= q[2] || h[2] >= q[3]) { next.push(q); return; }
+    if (h[0] > q[0]) next.push([q[0], h[0], q[2], q[3]]); if (h[1] < q[1]) next.push([h[1], q[1], q[2], q[3]]);
+    const a = Math.max(q[0], h[0]), b = Math.min(q[1], h[1]); if (h[2] > q[2]) next.push([a, b, q[2], h[2]]); if (h[3] < q[3]) next.push([a, b, h[3], q[3]]); }); cuts = next; });
+  return cuts.filter((q) => q[1] - q[0] > 0.05 && q[3] - q[2] > 0.05); }
+PX.dmRampart = (add, T, col, mm, p) => {
+  const L = propDim(p, 'len'), { H, D } = RAMP, c = gearCol(col, '#c9bb9f'), c2 = gearCol(p && p.c2, '#a8977a'), holes = !!(p && p.hol);
+  const sh = new THREE.Shape(), cut = [], gw = Math.min(5.6, L * 0.4), gh = 6.4;
+  sh.moveTo(-L / 2, 0);
+  if (holes) { sh.lineTo(-gw / 2, 0); sh.lineTo(-gw / 2, gh - gw / 2); sh.absarc(0, gh - gw / 2, gw / 2, Math.PI, 0, true); sh.lineTo(gw / 2, 0); cut.push([-gw / 2, gw / 2, 0, gh]);   // an arched gateway
+    for (let x = gw / 2 + 4.2; x < L / 2 - 2.2; x += 8.4) [x, -x].forEach((cx) => { const hp = new THREE.Path(), w2 = 1.25, y0 = 3.3, y1 = 6.4;   // windows, arched, either side of it
+      hp.moveTo(cx - w2, y0); hp.lineTo(cx + w2, y0); hp.lineTo(cx + w2, y1 - w2); hp.absarc(cx, y1 - w2, w2, 0, Math.PI, false); hp.lineTo(cx - w2, y0); sh.holes.push(hp); cut.push([cx - w2, cx + w2, y0, y1]); }); }
+  sh.lineTo(L / 2, 0); sh.lineTo(L / 2, H); sh.lineTo(-L / 2, H); sh.closePath();
+  const geo = new THREE.ExtrudeGeometry(sh, { depth: D, bevelEnabled: false, curveSegments: 16 }); geo.translate(0, 0, -D / 2);
+  const P = geo.attributes.position, U = geo.attributes.uv; for (let i = 0; i < P.count; i++) U.setXY(i, (P.getX(i) + P.getZ(i)) / 4, P.getY(i) / 4);   // 4 m to a tile of blocks
+  const sm = new THREE.MeshLambertMaterial({ map: rampTex(), color: new THREE.Color(c) }), cm = new THREE.MeshLambertMaterial({ map: rampTex(), color: new THREE.Color(c2) });
+  add(geo, sm, 0, 0, 0).userData.nc = true;
+  rampRects(-L / 2, L / 2, H, cut).forEach((q) => gearHide(add, q[1] - q[0], q[3] - q[2], D, (q[0] + q[1]) / 2, (q[2] + q[3]) / 2, 0));
+  add(new THREE.BoxGeometry(L + 0.24, 0.3, D + 0.24), cm, 0, H + 0.15, 0);                   // the coping
+  const n = Math.max(2, Math.round(L / 2.5));
+  for (let i = 0; i < n; i++) add(new THREE.BoxGeometry(1.45, 1.1, D), cm, -L / 2 + (i + 0.5) * L / n, H + 0.3 + 0.55, 0);   // battlements
 };
 /* ============================================================
    BUILD 627: OBSTACLES - a new library subject, "מכשולים". The first is a big concrete pipe to fly through, cast like the
@@ -17568,7 +17818,7 @@ function edGroupNudge(act, big) {
     it.forEach((m) => { const x = m.el.x - cx, z = m.el.z - cz; put(m, cx + x * c + z * s, cz - x * s + z * c); m.el.yaw = round2((m.el.yaw || 0) + (act === 'yaw+' ? ys : -ys)); });
   } else if (act === 'sz+' || act === 'sz-') {
     const d = (act === 'sz+' ? 0.1 : -0.1) * (big ? 3 : 1);
-    it.forEach((m) => { if (m.kind === 'gate') { const v = round2(clamp((m.el.sz || 1) + d, 0.5, gateSzMax(m.el.k))); if (v !== 1) m.el.sz = v; else delete m.el.sz; } else m.el.s = round2(clamp((m.el.s || 1) + d, 0.4, propSzMax(m.el.t))); });
+    it.forEach((m) => { if (m.kind === 'gate') { const v = round2(clamp((m.el.sz || 1) + d, 0.1, gateSzMax(m.el.k))); if (v !== 1) m.el.sz = v; else delete m.el.sz; } else m.el.s = round2(clamp((m.el.s || 1) + d, propSzMin(), propSzMax(m.el.t))); });
   } else return;
   edGroupCommit();
 }
@@ -17597,15 +17847,15 @@ function edAlignUndo() {
   edAlUndo = null; rebuildTrack(); trackEdited(); edMultiSync();
 }
 const ED_CATS = [                                                  // build 581: the library is the new element set, by subject
-  { name: 'עצים ושיחים', items: edPropItems(['dmOak', 'dmBirch', 'dmAutumn', 'dmPoplar', 'dmWillow', 'dmPine', 'dmSpruce', 'dmLinden', 'dmColumnar', 'dmMaple', 'dmDome', 'dmAcacia', 'dmCypress', 'dmBare', 'dmBush', 'dmShrub']) },
-  { name: 'שערים', items: ['dmBanner', 'dmArch', 'dmFlag', 'dmInfl', 'dmInflCube', 'dmFrame', 'dmBanCube', 'dmPvcSq', 'dmPvcCube', 'dmPvcPole'].concat(MG_KEYS, PR_KEYS).map((k) => ({ id: 'g:' + k, kind: 'gate', k, name: GATE_KINDS[k] })) },   // build 592: + the 5-inch race gates and the swoosh flag
+  { name: 'עצים ושיחים', items: edPropItems(['dmOak', 'dmBirch', 'dmAutumn', 'dmPoplar', 'dmWillow', 'dmPine', 'dmSpruce', 'dmLinden', 'dmColumnar', 'dmMaple', 'dmDome', 'dmAcacia', 'dmCypress', 'dmBare', 'dmBush', 'dmShrub', 'dmPalm', 'dmOlive', 'dmBlossom', 'dmEucal', 'dmCitrus', 'dmStonePine', 'dmHedge', 'dmFlowerBush', 'dmTopiary', 'dmGrass', 'dmBushes']) },   // build 640: + 6 trees, 5 bushes
+  { name: 'שערים', items: ['dmBanner', 'dmArch', 'dmFlag', 'dmInfl', 'dmInflCube', 'dmFrame', 'dmBanCube', 'dmPvcSq', 'dmPvcCube', 'dmPvcPole', 'mgFinish'].concat(MG_KEYS, PR_KEYS).map((k) => ({ id: 'g:' + k, kind: 'gate', k, name: GATE_KINDS[k] })) },   // build 592: + the 5-inch race gates and the swoosh flag
   { name: 'לדים', items: LED_KEYS.map((k) => ({ id: 'g:' + k, kind: 'gate', k, name: GATE_KINDS[k] })) },   // build 596: the LED gates
   { name: 'ציוד מסלול', items: edPropItems(GEAR_KEYS) },
   { name: 'כבישים ושבילים', items: edPropItems(['dmRoad', 'dmSidewalk', 'dmPath']) },   // build 632: flat pieces to lay on the ground          // build 598: tents, inflatables, a barrier and a sign - scenery, not gates
-  { name: 'מבנים ומבנים נטושים', items: edPropItems(['dmBrick', 'dmLime', 'dmGlass', 'dmTan', 'dmDeco', 'dmPlaster', 'dmSkel', 'dmRuins', 'dmHouse', 'dmHead', 'dmShed', 'dmFacade', 'dmBlock', 'dmGas', 'dmStone', 'dmGraf', 'dmHall']) },
+  { name: 'מבנים ומבנים נטושים', items: edPropItems(['dmBrick', 'dmLime', 'dmGlass', 'dmTan', 'dmDeco', 'dmPlaster', 'dmSkel', 'dmRuins', 'dmHouse', 'dmHead', 'dmShed', 'dmFacade', 'dmBlock', 'dmGas', 'dmStone', 'dmGraf', 'dmHall', 'dmParking', 'dmChurch', 'dmWTower', 'dmHangar', 'dmBurnt']) },   // build 640: + 5 abandoned buildings
   { name: 'סלעים', items: edPropItems(['dmRockS', 'dmRockM', 'dmRockL', 'dmRocks', 'dmRubble']) },
   { name: 'עמודי חשמל', items: edPropItems(['dmPoleW', 'dmPoleU', 'dmPoleC', 'dmLamp']) },
-  { name: 'מכשולים', items: edPropItems(['dmTube', 'dmChimney', 'dmCrane', 'dmTurbine']) }   // build 627: obstacles to fly through - a concrete pipe, a chimney, a tower crane, a wind turbine
+  { name: 'מכשולים', items: edPropItems(['dmTube', 'dmChimney', 'dmCrane', 'dmTurbine', 'dmRampart']) }   // build 627: obstacles to fly through - a concrete pipe, a chimney, a tower crane, a wind turbine
 ];
 const ED_OLD = [                                                   // build 581: the former library, no longer listed; its elements still load and can be placed by id
   { name: 'שערים', items: ['banner'].concat(Object.keys(GATE_KINDS).filter((k) => k !== 'banner')).map((k) => ({ id: 'g:' + k, kind: 'gate', k, name: GATE_KINDS[k] })) },   // build 499: the banner gate first, easy to find
@@ -18198,21 +18448,24 @@ function edpEntity() {
   return null;
 }
 function edpYaw(v) { return ((Math.round(v) % 360) + 360) % 360; }
+function edLog(v, lo, hi) { return lo * Math.pow(hi / lo, clamp(v, 0, 1000) / 1000); }   // build 640: a slider position (0..1000) to a size, evenly by ratio
+function edUnlog(x, lo, hi) { return Math.round(1000 * Math.log(clamp(x, lo, hi) / lo) / Math.log(hi / lo)); }
 function edPropsSync() {
   const box = $('edProps'); if (!box) return;
   const e = edpEntity();
   box.style.display = e ? '' : 'none'; { const hn = $('edMoveHint'); if (hn) hn.style.display = e ? 'none' : ''; }
   if (!e) { edpKey = ''; return; }
   const d = e.d, sz = d.s || d.sz || 1;
-  const key = e.kind + '|' + (e.kind === 'prop' ? selProp + ':' + d.t : selected) + '|' + round2(sz) + '|' + round2(d.yaw || 0) + '|' + round2(d.x) + '|' + round2(d.y || 0) + '|' + round2(d.z) + '|' + (d.len || '') + '|' + (d.wid || '');
+  const key = e.kind + '|' + (e.kind === 'prop' ? selProp + ':' + d.t : selected) + '|' + round2(sz) + '|' + round2(d.yaw || 0) + '|' + round2(d.x) + '|' + round2(d.y || 0) + '|' + round2(d.z) + '|' + (d.len || '') + '|' + (d.wid || '') + '|' + (d.sy || '') + '|' + (d.ar || '') + '|' + (d.hol || '');
   if (key === edpKey) return;
   edpKey = key;
-  const sl = $('edpSz');
-  sl.min = e.kind === 'prop' ? 0.4 : 0.5; sl.max = e.kind === 'prop' ? propSzMax(d.t) : gateSzMax(e.d.k);
   const set = (id, v) => { const el = $(id); if (el !== document.activeElement) el.value = v; };
-  set('edpSz', sz); set('edpYaw', edpYaw(d.yaw || 0)); set('edpX', round2(d.x)); set('edpZ', round2(d.z)); set('edpY', round2(d.y || 0));
+  set('edpSz', edUnlog(sz, 0.1, 100)); set('edpSzN', round2(sz)); set('edpSy', edUnlog(d.sy || 1, 0.1, 20)); set('edpSyN', round2(d.sy || 1)); /* build 640: the slider runs ×0.1 to ×100 (log), the box takes any size */ set('edpYaw', edpYaw(d.yaw || 0)); set('edpX', round2(d.x)); set('edpZ', round2(d.z)); set('edpY', round2(d.y || 0));
   $('edpSzV').textContent = '×' + round2(sz); $('edpYawV').textContent = edpYaw(d.yaw || 0) + '°';
   ['edpYl', 'edpY', 'edpYsRow'].forEach((id) => { $(id).style.display = e.kind === 'gate' ? '' : 'none'; });
+  { const r = $('edpSyRow'); if (r) r.style.display = e.kind === 'prop' ? '' : 'none'; }
+  { const r = $('edpArRow'), on = e.kind === 'prop' && d.t === 'dmArrow'; if (r) { r.style.display = on ? '' : 'none'; if (on) r.querySelectorAll('button[data-ar]').forEach((b) => { const v = +b.dataset.ar === (d.ar || 0); b.classList.toggle('hot', v); b.setAttribute('aria-pressed', v ? 'true' : 'false'); }); } }   // build 640
+  { const r = $('edpHolRow'), on = e.kind === 'prop' && d.t === 'dmRampart'; if (r) { r.style.display = on ? '' : 'none'; if (on) [['edpHol0', !d.hol], ['edpHol1', !!d.hol]].forEach(([id, v]) => { const b = $(id); b.classList.toggle('hot', v); b.setAttribute('aria-pressed', v ? 'true' : 'false'); }); } }
   { const tb = e.kind === 'prop' && TUBE_KEYS.includes(d.t), r = $('edpTubeRow');   // build 627: the pipe lies or stands
     if (r) { r.style.display = tb ? '' : 'none'; if (tb) [['edpTubeLie', 'dmTube'], ['edpTubeUp', 'dmTubeUp']].forEach(([id, t]) => { const b = $(id); b.classList.toggle('hot', d.t === t); b.setAttribute('aria-pressed', d.t === t ? 'true' : 'false'); }); } }
   { const T = e.kind === 'prop' ? PROP_TYPES[d.t] : null, P = T && T.parts, r = $('edpPartsRow'), box = $('edpParts');   // build 631: an element whose parts each take a colour
@@ -18232,13 +18485,15 @@ function edpApply(what, v) {
   const e = edpEntity(); if (!e || !isFinite(v)) return;
   const d = e.d;
   if (e.kind === 'prop') {
-    if (what === 'sz') d.s = clamp(round2(v), 0.4, propSzMax(d.t));
+    if (what === 'sz') d.s = clamp(round2(v), propSzMin(), propSzMax(d.t));
+    else if (what === 'sy') { const y = clamp(round2(v), propSzMin(), propSzMax(d.t)); if (Math.abs(y - 1) > 0.001) d.sy = y; else delete d.sy; }   // build 640: the element's own height
     else if (what === 'yaw') d.yaw = v;
     else if (what === 'y') { const y = clamp(round2(v), 0, 300); if (y > 0.05) d.y = y; else delete d.y; refreshPropColliders(); }   // build 581: elements can be lifted too
     else if (what === 'x' || what === 'z') { const l = edLimit(what === 'x' ? v : d.x, what === 'z' ? v : d.z); d.x = l[0]; d.z = l[1]; }
-    placePropMesh(selProp); propsChanged(false); if (what === 'sz' || what === 'yaw' || what === 'x' || what === 'z') refreshPropColliders();
+    placePropMesh(selProp); propsChanged(false); if (what === 'sz' || what === 'sy' || what === 'yaw' || what === 'x' || what === 'z') refreshPropColliders();
   } else {
-    if (what === 'sz') { setGateShape(d.k, round2(clamp(v, 0.5, gateSzMax(d.k)))); edpKey = ''; return; }
+    if (what === 'sy') return;
+    if (what === 'sz') { setGateShape(d.k, round2(clamp(v, 0.1, gateSzMax(d.k)))); edpKey = ''; return; }
     if (what === 'yaw') d.yaw = v;
     else if (what === 'y') d.y = Math.max(0.5, v);
     else { const l = edLimit(what === 'x' ? v : d.x, what === 'z' ? v : d.z); d.x = l[0]; d.z = l[1]; }
@@ -18248,11 +18503,15 @@ function edpApply(what, v) {
 }
 (function wireEdProps() {
   if (!$('edpSz')) return;
-  $('edpSz').addEventListener('input', (ev) => edpApply('sz', parseFloat(ev.target.value)));
+  $('edpSz').addEventListener('input', (ev) => edpApply('sz', round2(edLog(parseFloat(ev.target.value), 0.1, 100))));
+  $('edpSy').addEventListener('input', (ev) => edpApply('sy', round2(edLog(parseFloat(ev.target.value), 0.1, 20))));   // build 640
+  [['edpSzN', 'sz'], ['edpSyN', 'sy']].forEach(([id, w]) => { const el = $(id); el.addEventListener('change', (ev) => { const v = parseFloat(ev.target.value); if (v > 0) { edpApply(w, v); trackEdited(); } }); el.addEventListener('keydown', (ev) => { if (ev.code === 'Enter') ev.target.blur(); }); });
+  $('edpArRow').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-ar]'), p = propData[selProp]; if (!b || !p || p.t !== 'dmArrow') return; const v = +b.dataset.ar; if (v) p.ar = v; else delete p.ar; edpKey = ''; buildProps(); trackEdited(); b.blur(); });
+  [['edpHol0', 0], ['edpHol1', 1]].forEach(([id, v]) => $(id).addEventListener('click', (ev) => { const p = propData[selProp]; if (!p || p.t !== 'dmRampart') return; if (v) p.hol = 1; else delete p.hol; edpKey = ''; buildProps(); trackEdited(); ev.currentTarget.blur(); }));
   $('edpYaw').addEventListener('input', (ev) => edpApply('yaw', parseFloat(ev.target.value)));
   ['x', 'y', 'z'].forEach((k) => $('edp' + k.toUpperCase()).addEventListener('change', (ev) => edpApply(k, parseFloat(ev.target.value))));
   ['X', 'Y', 'Z'].forEach((k) => $('edp' + k).addEventListener('keydown', (ev) => { if (ev.code === 'Enter') ev.target.blur(); }));
-  $('edpReset').addEventListener('click', (ev) => { edpApply('sz', 1); edpApply('yaw', 0); ev.target.blur(); });
+  $('edpReset').addEventListener('click', (ev) => { edpApply('sz', 1); edpApply('sy', 1); edpApply('yaw', 0); ev.target.blur(); });
   [['edpTubeLie', 'dmTube'], ['edpTubeUp', 'dmTubeUp']].forEach(([id, t]) => { const b = $(id); if (b) b.addEventListener('click', () => { edpTube(t); b.blur(); }); });
   [['len', 'edpLen'], ['wid', 'edpWid']].forEach(([k, id]) => { const sl2 = $(id); if (!sl2) return;   // build 632: a road's length and width
     const put = (commit) => { const p = propData[selProp], T = p && PROP_TYPES[p.t], q = T && T.dims && T.dims[k], v = parseFloat(sl2.value); if (!q || !isFinite(v)) return;
