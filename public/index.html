@@ -2247,7 +2247,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 640</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 641</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -6012,7 +6012,7 @@ function pcBuild(meshes) {                       // parts of all meshes, without
   const vol = (q) => (q.y1 - q.y0) * (q.k === 'c' ? Math.PI * q.r * q.r : 4 * q.hx * q.hz);
   parts.sort((a, b) => vol(b) - vol(a));
   const keep = []; parts.forEach((q) => { if (!keep.some((k) => pcInside(q, k))) keep.push(q); });
-  return keep.slice(0, 160);
+  return keep.slice(0, 400);                                                        // build 641: was 160
 }
 const _pcCache = {};
 function pcTemplate(type, p) {                   // measured once per prop type from its real mesh; null when it cannot be measured
@@ -6021,7 +6021,9 @@ function pcTemplate(type, p) {                   // measured once per prop type 
   let res = null;
   try {
     const g = buildPropMesh({ t: type, x: 0, z: 0, yaw: 0, s: 1, len: p && p.len, wid: p && p.wid, hol: p && p.hol });
-    if (g && Array.isArray(g.children) && g.children.length) { const parts = pcBuild(g.children.filter((m) => m && m.geometry && !(m.userData && m.userData.nc))), T = PROP_TYPES[type], top = parts.reduce((m, q) => Math.max(m, q.y1), 0); if (parts.length && top >= 0.5 * T.h && top <= 2 * T.h + 6) res = parts; }          // sanity: the measured shape must reach about the height the prop is meant to have
+    if (g && Array.isArray(g.children) && g.children.length) { const parts = pcBuild(g.children.filter((m) => m && m.geometry && !(m.userData && m.userData.nc))), T = PROP_TYPES[type], top = parts.reduce((m, q) => Math.max(m, q.y1), 0); if (parts.length && top >= 0.5 * T.h && top <= 2 * T.h + 6) res = parts;
+      if (res || !parts.length) { const fill = pcGapFill(pcFillList(g, g), res || []), all = (res || []).concat(fill), top2 = all.reduce((m, q) => Math.max(m, q.y1), 0);   // build 641: and the visible surface they miss
+        if (fill.length && (res || (top2 >= 0.5 * T.h && top2 <= 2 * T.h + 6))) res = all; } }          // sanity: the measured shape must reach about the height the prop is meant to have
   } catch (e) { res = null; }
   _pcCache[key] = res; return res;
 }
@@ -6045,7 +6047,9 @@ function pcEntries(key, entries) {
     const f = [];
     (entries || []).forEach((e) => { if (!e || e.nc || !e.geo || !e.mx) return; const q = { geometry: e.geo, material: e.mat, position: new THREE.Vector3(), quaternion: new THREE.Quaternion(), scale: new THREE.Vector3(1, 1, 1) };
       e.mx.decompose(q.position, q.quaternion, q.scale); q.rotation = new THREE.Euler().setFromQuaternion(q.quaternion); f.push(q); });
-    const parts = pcBuild(f); if (parts.length) res = parts;
+    const parts = pcBuild(f), fl = [];
+    (entries || []).forEach((e) => { if (e && !e.hid && e.geo && e.mx && pcFillMat(e.mat)) fl.push({ geo: e.geo, mx: e.mx }); });   // build 641: the visible parts, see-only ones too
+    const all = parts.concat(pcGapFill(fl, parts)); if (all.length) res = all;
   } catch (e) { res = null; }
   return (_pcEnt[key] = res);
 }
@@ -6057,10 +6061,181 @@ function pcObject(obj) {
     obj.traverse((m) => { if (!m.isMesh || !m.geometry || (m.userData && m.userData.nc)) return;
       const q = { geometry: m.geometry, material: m.material, position: new THREE.Vector3(), quaternion: new THREE.Quaternion(), scale: new THREE.Vector3(1, 1, 1) };
       m.matrixWorld.decompose(q.position, q.quaternion, q.scale); q.rotation = new THREE.Euler().setFromQuaternion(q.quaternion); f.push(q); });
-    return pcBuild(f);
+    const parts = pcBuild(f); return parts.concat(pcGapFill(pcFillList(obj, null), parts));   // build 641: and the visible surface they miss
   } catch (e) { return []; }
 }
-function pushSolid(obj) { const out = pcPlace(pcObject(obj), 0, 0, 0, 1, 0); out.forEach((c) => world.colliders.push(c)); return out; }
+/* ---------- build 641: whatever you can see is solid ----------
+   The measured parts above miss what is thin or drawn for the eye only: a pole, a lattice beam, a cable, a flag, a ladder,
+   walls whose solid boxes leave gaps around their openings. After them, the visible surface that is still more than 10 cm from
+   every part is sampled and closed with small tight boxes (cells of about 40 cm, snapped out to 10 cm) joined along their
+   length: a pole becomes one tall box, a beam one long box, a diagonal brace a short stair of boxes - and the gaps between the
+   beams stay open. Soft things stay soft: leaves and grass that sway in the wind, the turning blades, glows and smoke, birds,
+   and anything flagged to be flown through (userData.pass). */
+const PCF = { M: 0.10, Q: 0.1, MAXB: 2500, YMIN: 0.25, ms: 0, calls: 0, boxes: 0, mapMs: 0, mapBoxes: 0, now: () => (typeof performance !== 'undefined' ? performance.now() : Date.now()) };
+function pcFillMat(mat) {                          // a surface that is felt: not a glow, not smoke, not leaves in the wind
+  const L = Array.isArray(mat) ? mat : [mat];
+  return L.some((m) => m && m.visible !== false && m.colorWrite !== false && m.depthWrite !== false && !(m.userData && m.userData.soft) &&
+    m.blending !== THREE.AdditiveBlending && !(m.transparent && m.opacity < 0.3));
+}
+function pcFillSkip(o) { const u = o.userData || {}; return !!(u.pass || u.blade !== undefined || u.fl || u.anim || u.spinFx); }
+function pcFillList(root, rel) {                   // the visible meshes under root: [{ geo, mx }] with mx in rel's frame (the world's when rel is null)
+  const out = [];
+  try {
+    let top = root; for (let k = 0; k < 64 && top.parent; k++) top = top.parent; top.updateMatrixWorld(true);
+    const inv = rel ? new THREE.Matrix4().copy(rel.matrixWorld).invert() : null;
+    root.traverse((m) => {
+      if (!m.isMesh || !m.geometry || !m.geometry.attributes || !m.geometry.attributes.position) return;
+      for (let o = m; o; o = o.parent) { if (o.visible === false || pcFillSkip(o)) return; if (o === root) break; }
+      if (!pcFillMat(m.material)) return;
+      if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+      const W = m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld); if (W.max.x - W.min.x > 120 && W.max.z - W.min.z > 120) return;   // a hill: its round parts hold it
+      const M = inv ? new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld) : m.matrixWorld.clone();
+      if (m.isInstancedMesh) { const I = new THREE.Matrix4(); for (let i = 0; i < m.count; i++) { m.getMatrixAt(i, I); out.push({ geo: m.geometry, mx: new THREE.Matrix4().multiplyMatrices(M, I) }); } }
+      else out.push({ geo: m.geometry, mx: M });
+    });
+  } catch (e) { /* a model that cannot be read keeps its measured parts */ }
+  return out;
+}
+function pcFillVox(list, covered, area, V, cap) {   // the visible surface that nothing covers yet, as voxels of V metres: Map key -> [i, j, k, minx, maxx, miny, maxy, minz, maxz]
+  const vox = new Map(), A = area, s = V / 2, Y0 = PCF.YMIN;
+  let pts = 0;
+  for (const q of list) {
+    const P = q.geo.attributes.position, I = q.geo.index, n = Math.floor((I ? I.count : P.count) / 3), e = q.mx.elements;
+    for (let t = 0; t < n; t++) {
+      const ia = I ? I.getX(3 * t) : 3 * t, ib = I ? I.getX(3 * t + 1) : 3 * t + 1, ic = I ? I.getX(3 * t + 2) : 3 * t + 2;
+      const v = [ia, ib, ic].map((i) => { const x = P.getX(i), y = P.getY(i), z = P.getZ(i); return [e[0] * x + e[4] * y + e[8] * z + e[12], e[1] * x + e[5] * y + e[9] * z + e[13], e[2] * x + e[6] * y + e[10] * z + e[14]]; });
+      const L2 = (p, q) => (p[0] - q[0]) * (p[0] - q[0]) + (p[1] - q[1]) * (p[1] - q[1]) + (p[2] - q[2]) * (p[2] - q[2]), lab = L2(v[0], v[1]), lbc = L2(v[1], v[2]), lca = L2(v[2], v[0]);
+      const [a, b, c] = lbc >= lab && lbc >= lca ? v : lca >= lab ? [v[1], v[2], v[0]] : [v[2], v[0], v[1]];   // from the corner facing the longest side: a sliver costs its size, not its length squared
+      if (a[1] < Y0 && b[1] < Y0 && c[1] < Y0) continue;
+      if (A && ((a[0] < A.x0 && b[0] < A.x0 && c[0] < A.x0) || (a[0] > A.x1 && b[0] > A.x1 && c[0] > A.x1) || (a[2] < A.z0 && b[2] < A.z0 && c[2] < A.z0) || (a[2] > A.z1 && b[2] > A.z1 && c[2] > A.z1) || (a[1] > A.y1 && b[1] > A.y1 && c[1] > A.y1))) continue;
+      if (covered.part) { const q = covered.part(a[0], a[1], a[2]); if (q && covered.holds(q, b[0], b[1], b[2]) && covered.holds(q, c[0], c[1], c[2])) continue; }   // inside one solid part (they are convex): nothing to fill
+      const e1 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], e2 = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+      const n1 = Math.max(1, Math.ceil(Math.hypot(e1[0], e1[1], e1[2]) / s)), n2 = Math.max(1, Math.ceil(Math.hypot(e2[0], e2[1], e2[2]) / s));
+      if ((pts += (n1 + 1) * (n2 + 2) / 2) > cap) return { vox, over: true };
+      for (let i = 0; i <= n1; i++) {                 // a lattice on the triangle, no step longer than half a voxel along either side
+        const u = i / n1, jm = Math.floor((1 - u) * n2 + 1e-9);
+        for (let j = 0; j <= jm; j++) {
+          const w = j / n2, x = a[0] + e1[0] * u + e2[0] * w, y = a[1] + e1[1] * u + e2[1] * w, z = a[2] + e1[2] * u + e2[2] * w;
+          if (y < Y0 || (A && (x < A.x0 || x > A.x1 || z < A.z0 || z > A.z1 || y > A.y1)) || covered(x, y, z)) continue;
+          const ki = Math.floor(x / V), kj = Math.floor(y / V), kk = Math.floor(z / V), key = ki + ',' + kj + ',' + kk, cc = vox.get(key);
+          if (!cc) vox.set(key, [ki, kj, kk, x, x, y, y, z, z]);
+          else { if (x < cc[3]) cc[3] = x; if (x > cc[4]) cc[4] = x; if (y < cc[5]) cc[5] = y; if (y > cc[6]) cc[6] = y; if (z < cc[7]) cc[7] = z; if (z > cc[8]) cc[8] = z; }
+        }
+      }
+    }
+  }
+  return { vox, over: false };
+}
+function pcFillMerge(vox) {                         // voxels joined into boxes along the way that leaves the fewest (a pole up first, a rail along its length); a one-voxel gap is bridged
+  let L0 = []; vox.forEach((c) => L0.push({ r: [c[0], c[0], c[1], c[1], c[2], c[2]], e: [c[3], c[4], c[5], c[6], c[7], c[8]] }));
+  const join = (L, a) => {                          // a: 0 x, 2 y, 4 z; boxes with the same index range in the other two axes join along a
+    const G = new Map(), out = [];
+    L.forEach((b) => { const key = b.r.filter((v, i) => i !== a && i !== a + 1).join(','); let g = G.get(key); if (!g) G.set(key, (g = [])); g.push(b); });
+    G.forEach((g) => { g.sort((p, q) => p.r[a] - q.r[a]); let cur = { r: g[0].r.slice(), e: g[0].e.slice() };
+      for (let i = 1; i < g.length; i++) { const b = g[i];
+        if (b.r[a] <= cur.r[a + 1] + 2) { cur.r[a + 1] = Math.max(cur.r[a + 1], b.r[a + 1]); for (let k = 0; k < 6; k += 2) { cur.e[k] = Math.min(cur.e[k], b.e[k]); cur.e[k + 1] = Math.max(cur.e[k + 1], b.e[k + 1]); } }
+        else { out.push(cur); cur = { r: b.r.slice(), e: b.e.slice() }; } }
+      out.push(cur); });
+    return out;
+  };
+  let best = null;
+  for (const ord of [[2, 0, 4, 2], [4, 0, 2, 4], [0, 4, 2, 0]]) { let M = L0; ord.forEach((a) => { M = join(M, a); }); if (!best || M.length < best.length) best = M; }
+  const Q = PCF.Q;                                  // each box tight round the surface it holds, snapped out to 10 cm
+  const B = (best || []).map((b) => { const e = b.e, o = [Math.floor(e[0] / Q) * Q, Math.ceil(e[1] / Q) * Q, Math.floor(e[2] / Q) * Q, Math.ceil(e[3] / Q) * Q, Math.floor(e[4] / Q) * Q, Math.ceil(e[5] / Q) * Q];
+    for (let k = 0; k < 6; k += 2) if (o[k + 1] - o[k] < Q * 0.99) o[k + 1] = o[k] + Q; return o; });
+  B.sort((p, q) => (q[1] - q[0]) * (q[3] - q[2]) * (q[5] - q[4]) - (p[1] - p[0]) * (p[3] - p[2]) * (p[5] - p[4]));   // a sliver left inside a bigger box (15 cm slack) goes
+  const S = 4, G = new Map(), keep = [];
+  for (const b of B) {
+    let inside = false;
+    for (let i = Math.floor(b[0] / S); i <= Math.floor(b[1] / S) && !inside; i++) for (let k = Math.floor(b[4] / S); k <= Math.floor(b[5] / S) && !inside; k++) {
+      const L = G.get(i * 100003 + k); if (L) for (const o of L) if (b[0] >= o[0] - 0.15 && b[1] <= o[1] + 0.15 && b[2] >= o[2] - 0.15 && b[3] <= o[3] + 0.15 && b[4] >= o[4] - 0.15 && b[5] <= o[5] + 0.15) { inside = true; break; } }
+    if (inside) continue;
+    keep.push(b);
+    for (let i = Math.floor(b[0] / S); i <= Math.floor(b[1] / S); i++) for (let k = Math.floor(b[4] / S); k <= Math.floor(b[5] / S); k++) { const key = i * 100003 + k; let L = G.get(key); if (!L) G.set(key, (L = [])); L.push(b); }
+  }
+  return keep;
+}
+function pcFillSolve(list, covered, area, cap, maxLeaves) {   // [[x0, x1, y0, y1, z0, z1]]: finer voxels first, coarser when the surface is too big or the boxes too many
+  let L = [];
+  for (const V of [0.25, 0.4, 0.6]) {
+    const r = pcFillVox(list, covered, area, V, maxLeaves || 900000);
+    if (r.over && V < 0.6) continue;
+    L = pcFillMerge(r.vox);
+    if (L.length <= cap || V >= 0.6) break;
+  }
+  return L.slice(0, cap * 2);
+}
+function pcCoverParts(parts) {                     // is a point within 10 cm of one of the measured parts (in their own frame)? parts by 2 m cell
+  const S = 2, M = PCF.M, G = new Map();
+  parts.forEach((q) => { const e = (q.k === 'c' ? q.r : Math.hypot(q.hx, q.hz)) + M;
+    for (let a = Math.floor((q.x - e) / S); a <= Math.floor((q.x + e) / S); a++) for (let b = Math.floor((q.z - e) / S); b <= Math.floor((q.z + e) / S); b++) { const k = a * 100003 + b; let L = G.get(k); if (!L) G.set(k, (L = [])); L.push(q); } });
+  const holds = (q, x, y, z) => {
+    if (y > q.y1 + M || (q.y0 > 0.05 && y < q.y0 - M)) return false;
+    const dx = x - q.x, dz = z - q.z;
+    if (q.k === 'c') { const rr = q.r + M; return dx * dx + dz * dz <= rr * rr; }
+    const c = Math.cos(q.a || 0), s = Math.sin(q.a || 0); return Math.abs(dx * c - dz * s) <= q.hx + M && Math.abs(dx * s + dz * c) <= q.hz + M;
+  };
+  const part = (x, y, z) => { const L = G.get(Math.floor(x / S) * 100003 + Math.floor(z / S)); if (L) for (const q of L) if (holds(q, x, y, z)) return q; return null; };
+  const f = (x, y, z) => !!part(x, y, z);
+  f.part = part; f.holds = holds;
+  return f;
+}
+function pcGapFill(list, parts) {                  // -> more parts { k: 'b', a: 0 } for the visible surface the measured parts miss, in the frame of list's matrices
+  try {
+    if (!list || !list.length) return [];
+    const Q = PCF.Q, t0 = PCF.now();
+    const out = pcFillSolve(list, pcCoverParts(parts || []), null, PCF.MAXB).map((b) => ({ k: 'b', x: (b[0] + b[1]) / 2, z: (b[4] + b[5]) / 2, hx: (b[1] - b[0]) / 2, hz: (b[5] - b[4]) / 2, a: 0, y0: b[2], y1: b[3], fill: true }));
+    PCF.ms += PCF.now() - t0; PCF.calls++; PCF.boxes += out.length;
+    return out;
+  } catch (e) { return []; }
+}
+/* the map itself: its own pieces that no measured part covers (the columns, roof beams and rails of the halls, ...). Models measured
+   once per type (merged or repeated with dmBaker and dmInstance) are filled in their own measuring; the shell of a hall (seen from
+   inside) and the ground and far hills are held by the bounds and the floor. */
+function mapGapFill(gts) {
+  const g = world.group; if (!g) return 0;
+  const B = world.bounds, list = [], bb = new THREE.Box3(), I = new THREE.Matrix4(), MI = new THREE.Matrix4();
+  g.updateMatrixWorld(true);
+  if (g.traverse) g.traverse((m) => {
+    if (!m.isMesh || !m.geometry || !m.geometry.attributes || !m.geometry.attributes.position) return;
+    for (let o = m; o; o = o.parent) { if (o.visible === false || pcFillSkip(o) || (o.userData && o.userData.tpl)) return; if (o === g) break; }
+    const mats = Array.isArray(m.material) ? m.material : [m.material];
+    if (!pcFillMat(m.material) || mats.some((q) => q && q.side === THREE.BackSide)) return;
+    if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+    const big = (M) => { bb.copy(m.geometry.boundingBox).applyMatrix4(M); return (bb.max.x - bb.min.x > 120 && bb.max.z - bb.min.z > 120) || bb.max.y < PCF.YMIN || bb.min.y > (B && B.ymax ? B.ymax + 0.15 : 220); };   // over the ceiling the drone cannot reach
+    if (m.isInstancedMesh) { for (let i = 0; i < m.count; i++) { m.getMatrixAt(i, I); MI.multiplyMatrices(m.matrixWorld, I); if (!big(MI)) list.push({ geo: m.geometry, mx: MI.clone() }); } }
+    else if (!big(m.matrixWorld)) list.push({ geo: m.geometry, mx: m.matrixWorld.clone() });
+  });
+  if (!list.length) return 0;
+  const cs = world.colliders, S = 4, M = PCF.M, G = new Map(), far = [];
+  cs.forEach((c) => {
+    let f; if (c.t === 1) f = [c.minx, c.maxx, c.minz, c.maxz]; else { const e = c.t === 0 ? c.r : Math.sqrt(c.br2 || 0); f = [c.x - e, c.x + e, c.z - e, c.z + e]; }
+    if (!f.every(isFinite) || (f[1] - f[0]) * (f[3] - f[2]) > 4e4) { far.push(c); return; }
+    for (let a = Math.floor((f[0] - M) / S); a <= Math.floor((f[1] + M) / S); a++) for (let b = Math.floor((f[2] - M) / S); b <= Math.floor((f[3] + M) / S); b++) { const k = a * 100003 + b; let L = G.get(k); if (!L) G.set(k, (L = [])); L.push(c); } });
+  const hit = (c, x, y, z) => {
+    if (y > c.h + M || (c.y0 !== undefined && y < c.y0 - M)) return false;
+    if (c.t === 0) { const dx = x - c.x, dz = z - c.z, rr = c.r + M; return dx * dx + dz * dz <= rr * rr; }
+    if (c.t === 1) return x >= c.minx - M && x <= c.maxx + M && z >= c.minz - M && z <= c.maxz + M;
+    const dx = x - c.x, dz = z - c.z; return Math.abs(dx * c.c - dz * c.s) <= c.hx + M && Math.abs(dx * c.s + dz * c.c) <= c.hz + M;
+  };
+  const part = (x, y, z) => { const L = G.get(Math.floor(x / S) * 100003 + Math.floor(z / S)); if (L) for (const c of L) if (hit(c, x, y, z)) return c; for (const c of far) if (hit(c, x, y, z)) return c; return null; };
+  const covered = (x, y, z) => !!part(x, y, z); covered.part = part; covered.holds = hit;
+  let area = null;
+  if (B && B.x) area = { x0: -B.x - 0.15, x1: B.x + 0.15, z0: -B.z - 0.15, z1: B.z + 0.15, y1: (B.ymax || 220) + 0.15 };   // the drone's body reaches 13 cm past where it can be
+  else if (gts && gts.length) { const xs = gts.map((q) => q.x), zs = gts.map((q) => q.z); area = { x0: Math.min(...xs) - 150, x1: Math.max(...xs) + 150, z0: Math.min(...zs) - 150, z1: Math.max(...zs) + 150, y1: 160 }; }
+  else area = { x0: -250, x1: 250, z0: -250, z1: 250, y1: 160 };
+  const L = pcFillSolve(list, covered, area, 12000, 2500000);
+  L.forEach((b) => { cs.push({ t: 1, minx: b[0], maxx: b[1], minz: b[4], maxz: b[5], h: b[3], y0: b[2] > 0.05 ? b[2] : undefined, fill: true }); });
+  return L.length;
+}
+if (typeof loadEnvironment === 'function') {
+  const _le641 = loadEnvironment;
+  loadEnvironment = function (stage, gts) {   // eslint-disable-line no-func-assign
+    _le641(stage, gts);
+    try { const t0 = PCF.now(); PCF.mapBoxes = mapGapFill(gts); PCF.mapMs = PCF.now() - t0; } catch (e) { console.warn('[FPV maps] solid fill', e); }
+  };
+}
+function pushSolid(obj) { const out = pcPlace(pcObject(obj), 0, 0, 0, 1, 0); if (obj && obj.userData) obj.userData.tpl = true; out.forEach((c) => world.colliders.push(c)); return out; }
 function propColliders(p) {
   const T = PROP_TYPES[p.t], s = p.s || 1, sy = p.sy || 1, out = [];   // build 640: sy - the element's own height
   if (T.nc) return out;                          // flat markers on the ground are never solid
@@ -7304,7 +7479,7 @@ function windy(mat, amp, hgt) {                  // build 583: leaves sway in th
   #endif
   float k = clamp(position.y / ${(hgt || 1).toFixed(2)}, 0.0, 1.0); float wv = sin(time * 1.7 + wp.x * 0.15 + wp.z * 0.11) + 0.5 * sin(time * 3.1 + wp.x * 0.4 + position.x * 0.7);
   transformed.x += wv * ${amp.toFixed(3)} * k * k; transformed.z += wv * ${(amp * 0.6).toFixed(3)} * k * k;`); };
-  mat.customProgramCacheKey = () => 'dlwind' + amp + '|' + hgt;
+  mat.customProgramCacheKey = () => 'dlwind' + amp + '|' + hgt; mat.userData.soft = true;   // build 641: leaves and grass in the wind are not filled solid
   return mat; }
 function mergeGeos(list) { const pos = [], nor = [], uv = [], idx = []; let off = 0;
   list.forEach((g) => { const gi = g.index ? g : g; const P2 = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv;
@@ -8265,7 +8440,7 @@ function dmInstance(g, entries, list) {
   if (!list.length) return;
   entries.forEach((e) => {
     if (e.hid) return;
-    const im = new THREE.InstancedMesh(e.geo, e.mat, list.length);
+    const im = new THREE.InstancedMesh(e.geo, e.mat, list.length); im.userData.tpl = true;   // build 641: solid through its type's measured parts
     list.forEach((q, i) => im.setMatrixAt(i, dmMatrix(q.x, q.y || 0, q.z, q.yaw || 0, q.s || 1).multiply(e.mx)));
     im.instanceMatrix.needsUpdate = true; im.frustumCulled = false; im.castShadow = im.receiveShadow = true; const dm = dlDepth(e.mat); if (dm) im.customDepthMaterial = dm; g.add(im);
   });
@@ -8297,7 +8472,7 @@ function dmBaker() {
         geo.setAttribute('position', new THREE.Float32BufferAttribute(b.pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(b.nor, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(b.uv, 2));
         if (b.mat.vertexColors) geo.setAttribute('color', new THREE.Float32BufferAttribute(b.col, 3));
         geo.computeBoundingSphere();
-        const m = new THREE.Mesh(geo, b.mat); m.castShadow = m.receiveShadow = true; const dm = dlDepth(b.mat); if (dm) m.customDepthMaterial = dm; g.add(m);
+        const m = new THREE.Mesh(geo, b.mat); m.castShadow = m.receiveShadow = true; m.userData.tpl = true; const dm = dlDepth(b.mat); if (dm) m.customDepthMaterial = dm; g.add(m);
       });
       B.clear();
     }
