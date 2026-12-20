@@ -2247,7 +2247,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 643</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 644</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -19442,10 +19442,52 @@ function vidFrames(v) { return Math.floor(v.d.length / 11); }
 function vidLen(v) { return vidFrames(v) / (v.fps || VID_FPS); }
 function vidFmt(s) { s = Math.max(0, Math.round(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
 
+/* build 644: the explanation video plays smoothly. The recorder used to take the drone as it happened to be whenever 1/30 s
+   had gone by - a frame late, or twice the same when a frame was slow - so the film stood still and then jumped. Now every
+   sample is read at its own moment, between the two frames around it. Films recorded before are evened out when they play
+   (a held sample spread between its neighbours, then a light smoothing), and the turn of the drone is drawn as a curve too. */
+const _vs0 = new THREE.Quaternion(), _vs1 = new THREE.Quaternion();
+function vidSnap() { return [drone.pos.x, drone.pos.y, drone.pos.z, drone.quat.x, drone.quat.y, drone.quat.z, drone.quat.w, input.throttle, input.roll, input.pitch, input.yaw]; }
+function vidMix(A, B, a) {
+  _vs0.set(A[3], A[4], A[5], A[6]); _vs1.set(B[3], B[4], B[5], B[6]); _vs0.slerp(_vs1, a);
+  const L = (k) => A[k] + (B[k] - A[k]) * a;
+  return [L(0), L(1), L(2), _vs0.x, _vs0.y, _vs0.z, _vs0.w, L(7), L(8), L(9), L(10)];
+}
+function vidPush(d, S) { d.push(+S[0].toFixed(2), +S[1].toFixed(2), +S[2].toFixed(2), +S[3].toFixed(4), +S[4].toFixed(4), +S[5].toFixed(4), +S[6].toFixed(4), +S[7].toFixed(2), +S[8].toFixed(2), +S[9].toFixed(2), +S[10].toFixed(2)); }
+const VID_SM = new WeakMap();
+function vidData(v) {                                              // the samples to play: a film from before build 644 evened out once (kept aside, never saved)
+  if (!v || !v.d || v.ver >= 2) return v ? v.d : [];
+  const c = VID_SM.get(v); if (c && c.src === v.d) return c.d;
+  const n = Math.floor(v.d.length / 11), d = v.d.slice(0, n * 11);
+  const S = (i) => d.slice(i * 11, i * 11 + 11), put = (i, a) => { for (let k = 0; k < 11; k++) d[i * 11 + k] = a[k]; };
+  const same = (i, j) => { for (let k = 0; k < 7; k++) if (d[i * 11 + k] !== d[j * 11 + k]) return false; return true; };
+  const jump = (i, j) => Math.hypot(d[i * 11] - d[j * 11], d[i * 11 + 1] - d[j * 11 + 1], d[i * 11 + 2] - d[j * 11 + 2]) > 5;
+  for (let i = 1; i < n - 1; i++) {                                // a sample held for a slow frame: the run is spread between the moments around it
+    if (!same(i, i - 1)) continue;
+    let j = i; while (j < n - 1 && same(j, i - 1)) j++;
+    const a0 = Math.max(0, i - 2), A = S(a0), B = S(j), m = j - (i - 1);
+    if (!jump(a0, j)) for (let k = 0; k < m; k++) put(i - 1 + k, vidMix(A, B, (k + 1) / (m + 1)));
+    i = j;
+  }
+  for (let pass = 0; pass < 2; pass++) {                           // then twice a light smoothing (1/4, 1/2, 1/4), never across a jump
+    const e = d.slice();
+    for (let i = 1; i < n - 1; i++) {
+      if (jump(i - 1, i) || jump(i, i + 1)) continue;
+      const o = i * 11, p = o - 11, q = o + 11;
+      for (const k of [0, 1, 2, 7, 8, 9, 10]) e[o + k] = 0.25 * d[p + k] + 0.5 * d[o + k] + 0.25 * d[q + k];
+      const sp = d[p + 3] * d[o + 3] + d[p + 4] * d[o + 4] + d[p + 5] * d[o + 5] + d[p + 6] * d[o + 6] < 0 ? -1 : 1, sq = d[q + 3] * d[o + 3] + d[q + 4] * d[o + 4] + d[q + 5] * d[o + 5] + d[q + 6] * d[o + 6] < 0 ? -1 : 1;
+      let x = 0.25 * sp * d[p + 3] + 0.5 * d[o + 3] + 0.25 * sq * d[q + 3], y = 0.25 * sp * d[p + 4] + 0.5 * d[o + 4] + 0.25 * sq * d[q + 4], z = 0.25 * sp * d[p + 5] + 0.5 * d[o + 5] + 0.25 * sq * d[q + 5], w = 0.25 * sp * d[p + 6] + 0.5 * d[o + 6] + 0.25 * sq * d[q + 6];
+      const l = Math.hypot(x, y, z, w) || 1; e[o + 3] = x / l; e[o + 4] = y / l; e[o + 5] = z / l; e[o + 6] = w / l;
+    }
+    for (let k = 0; k < d.length; k++) d[k] = e[k];
+  }
+  VID_SM.set(v, { src: v.d, d });
+  return d;
+}
 /* ---------- recording (admin) ---------- */
 function vidRecStart(id) {
   if (!STAGES[id] || NX.role !== 'admin' || fadeBusy) return;
-  VID.rec = { id, d: [], acc: 0, t: 0, armed: false, from: typeof editorMode !== 'undefined' && editorMode ? 'editor' : 'menu' };
+  VID.rec = { id, d: [], t: 0, sp: null, tp: 0, next: 0, armed: false, from: typeof editorMode !== 'undefined' && editorMode ? 'editor' : 'menu' };
   vidCloseWins();
   nxOpen(false);
   selectTrack(id); startStage(id);
@@ -19457,13 +19499,14 @@ function vidRecTick(dt) {
   if (inMenu || !currentStage || currentStage.id !== r.id) { vidRecCancel(); return; }
   const moving = !paused && !editorMode && (state === 'racing' || (state === 'free' && !lockOn() && !stageIntro) || state === 'crashed');
   if (!r.armed) { if (state === 'racing' || (state === 'free' && !stageIntro && (input.throttle > 0.05 || Math.abs(input.pitch) > 0.1))) r.armed = true; else { vidRecPanel(); return; } }
-  if (moving) {
-    r.acc += dt; r.t += dt;
-    while (r.acc >= 1 / VID_FPS) {
-      r.acc -= 1 / VID_FPS;
-      r.d.push(+drone.pos.x.toFixed(2), +drone.pos.y.toFixed(2), +drone.pos.z.toFixed(2), +drone.quat.x.toFixed(3), +drone.quat.y.toFixed(3), +drone.quat.z.toFixed(3), +drone.quat.w.toFixed(3),
-        +input.throttle.toFixed(2), +input.roll.toFixed(2), +input.pitch.toFixed(2), +input.yaw.toFixed(2));
+  if (moving) {                                                     // build 644: each sample at its own moment, 1/30 s apart, read between the two frames around it
+    const S = vidSnap();                                            // the drone as the last frame's flight left it: at time r.t
+    if (!r.sp) { vidPush(r.d, S); r.next = 1 / VID_FPS; }
+    else {
+      const t0 = r.tp, t1 = r.t, far = Math.hypot(S[0] - r.sp[0], S[1] - r.sp[1], S[2] - r.sp[2]) > 8;   // a jump (back to the start after a crash) is not flown through
+      while (r.next <= t1 + 1e-6) { vidPush(r.d, far || t1 <= t0 ? S : vidMix(r.sp, S, (r.next - t0) / (t1 - t0))); r.next += 1 / VID_FPS; }
     }
+    r.sp = S; r.tp = r.t; r.t += dt;                                // this frame's flight moves it on by dt
   }
   if (state === 'finished' || r.t >= VID_MAX_S) { vidRecStop(true); return; }
   vidRecPanel();
@@ -19490,7 +19533,7 @@ function vidRecStop(save) {
   if (save && r.d.length >= 11 * VID_FPS) {
     const k = vidKey(r.id), g = NX.draft.guides = NX.draft.guides || {};
     g[k] = g[k] || {};
-    g[k].vid = { fps: VID_FPS, d: r.d, drone: settings.preset, at: Date.now(), by: NX.me && NX.me.name || '' };
+    g[k].vid = { fps: VID_FPS, d: r.d, drone: settings.preset, at: Date.now(), by: NX.me && NX.me.name || '', ver: 2 };   // build 644: samples at their own moments
     g[k].vidOn = true;
     nxTouch();
     if (typeof nxToast === 'function') nxToast('הסרטון נשמר: ' + vidFmt(vidLen(g[k].vid)) + ' · לחץ "שמירה" כדי לפרסם לתלמידים');
@@ -19532,21 +19575,21 @@ function vidPlayStart(id, opts) {
   return true;
 }
 function vidSetFrame(v, t) {                                     // puts the drone and the sticks where the recording was at time t (smooth between samples)
-  const fps = v.fps || VID_FPS, n = vidFrames(v), d = v.d, f = Math.max(0, Math.min(n - 1, t * fps)), i1 = Math.floor(f), a = f - i1;
+  const fps = v.fps || VID_FPS, n = vidFrames(v), d = vidData(v), f = Math.max(0, Math.min(n - 1, t * fps)), i1 = Math.floor(f), a = f - i1;   // build 644: evened out
   const i0 = Math.max(0, i1 - 1), i2 = Math.min(n - 1, i1 + 1), i3 = Math.min(n - 1, i1 + 2);
   const cr = (p0, p1, p2, p3) => 0.5 * ((2 * p1) + (-p0 + p2) * a + (2 * p0 - 5 * p1 + 4 * p2 - p3) * a * a + (-p0 + 3 * p1 - 3 * p2 + p3) * a * a * a);
   const P = (k) => cr(d[i0 * 11 + k], d[i1 * 11 + k], d[i2 * 11 + k], d[i3 * 11 + k]);
   drone.pos.set(P(0), P(1), P(2));
   const A = i1 * 11, B = i2 * 11;
-  _vq0.set(d[A + 3], d[A + 4], d[A + 5], d[A + 6]); _vq1.set(d[B + 3], d[B + 4], d[B + 5], d[B + 6]);
-  drone.quat.copy(_vq0).slerp(_vq1, a).normalize();
+  { const q = (i) => [d[i * 11 + 3], d[i * 11 + 4], d[i * 11 + 5], d[i * 11 + 6]], Q1 = q(i1), al = (Q) => (Q[0] * Q1[0] + Q[1] * Q1[1] + Q[2] * Q1[2] + Q[3] * Q1[3] < 0 ? Q.map((x) => -x) : Q);   // build 644: the turn as a curve through the samples, not a bend at each
+    const Q0 = al(q(i0)), Q2 = al(q(i2)), Q3 = al(q(i3)); drone.quat.set(cr(Q0[0], Q1[0], Q2[0], Q3[0]), cr(Q0[1], Q1[1], Q2[1], Q3[1]), cr(Q0[2], Q1[2], Q2[2], Q3[2]), cr(Q0[3], Q1[3], Q2[3], Q3[3])).normalize(); }
   drone.vel.set(0, 0, 0); drone.thrAct = d[A + 7];
   input.throttle = d[A + 7] + (d[B + 7] - d[A + 7]) * a; input.roll = d[A + 8] + (d[B + 8] - d[A + 8]) * a; input.pitch = d[A + 9] + (d[B + 9] - d[A + 9]) * a; input.yaw = d[A + 10] + (d[B + 10] - d[A + 10]) * a;
 }
 function vidPlayFrame(t) { const p = VID.play; if (p) vidSetFrame(p.v, t); }
 function vidPlayTick(dt) {
   const p = VID.play; if (!p) return;
-  const len = p.n / (p.v.fps || VID_FPS), now = performance.now();
+  const len = p.n / (p.v.fps || VID_FPS), now = nowSec > 0 ? nowSec * 1000 : performance.now();   // build 644: the frame's own time
   if (p.playing) {                                                  // wall-clock time: a slow frame skips ahead instead of slowing the film down
     if (p.t0 === undefined) p.t0 = now - p.t * 1000;
     p.t = (now - p.t0) / 1000;
