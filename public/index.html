@@ -40,7 +40,7 @@ input[type=range],input[type=number],textarea,.ltr{direction:ltr}
 .gim{text-align:center}
 .gim canvas{width:112px;height:112px;display:block;margin:0 auto}
 #propHud{position:absolute;left:91%;top:50%;transform:translate(-50%,-50%);width:200px;height:200px}
-#osd.hudoff>*:not(#countdown):not(#flash):not(#crashMsg):not(#editBadge){display:none!important}
+#osd.hudoff>*:not(#countdown):not(#flash):not(#crashMsg):not(#editBadge):not(#holdHud){display:none!important}
 body.hudoff #menuBtn{opacity:0;pointer-events:none}
 .ptitle{font-size:17px;font-weight:500;color:var(--ti,#fff);margin-bottom:6px}
 .ptitle small{display:block;font:11px var(--mono);letter-spacing:.2em;color:var(--mu)}
@@ -65,6 +65,18 @@ body.hudoff #menuBtn{opacity:0;pointer-events:none}
 #crashMsg.on{display:block}
 #crashMsg .t1{font-size:clamp(28px,4.4vw,52px);font-weight:700}
 #crashMsg .t2{font-size:clamp(16px,2.2vw,24px);color:#fff;margin-top:4px}
+/* build 645: the hold point - a ring round the crosshair that fills while the drone holds; the time left and what to do under the race clock */
+#holdHud{position:absolute;inset:0;display:none;pointer-events:none;--hc:#fff;--hs:min(220px,40vh)}
+#holdHud.on{display:block}
+#holdHud svg{position:absolute;left:50%;top:50%;width:var(--hs);height:var(--hs);margin:calc(var(--hs) / -2) 0 0 calc(var(--hs) / -2);overflow:visible}#holdHud.noring svg{display:none}
+#holdHud .hhK{fill:none;stroke:rgba(0,0,0,.55);stroke-width:10}#holdHud .hhB{fill:none;stroke:rgba(255,255,255,.34);stroke-width:4}
+#holdHud .hhP{fill:none;stroke:var(--hc);stroke-width:6}#holdHud .hhTk{stroke:#fff;stroke-width:2;opacity:.55;fill:none}
+#holdHud .hhA,#holdHud .hhAo{fill:none;stroke-linecap:round;stroke-linejoin:round;display:none}#holdHud .hhA{stroke:var(--hc);stroke-width:5}#holdHud .hhAo{stroke:#000;stroke-width:9}
+#holdHud.tl .hhAL,#holdHud.tr .hhAR{display:inline;animation:hhBl .7s steps(2) infinite}@keyframes hhBl{50%{opacity:.15}}
+#holdHud .hhT{position:absolute;left:50%;top:104px;transform:translateX(-50%);white-space:nowrap;text-align:center;direction:rtl}
+#holdHud .hhN .lbl{font-size:17px;vertical-align:middle}#holdHud .hhN b{font-size:42px;font-weight:400;line-height:1.1;color:var(--hc);vertical-align:middle;margin-inline-start:10px;direction:ltr;unicode-bidi:isolate}
+#holdHud .hhS{font:700 21px var(--ui);color:var(--hc);margin-top:2px}
+#holdHud.hold{--hc:#33ff7a}#holdHud.wait{--hc:#ffc21a}#holdHud.rst{--hc:#ff4d4d}
 @keyframes wwBlink{0%{opacity:1}50%{opacity:.25}}
 #navCanvas{position:absolute;inset:0;width:100%;height:100%}
 #navDist{display:none}
@@ -970,6 +982,7 @@ body.ed-on:not(.edop) #edTop{left:0}
 #edCtl .edcst{display:grid;grid-template-columns:28px minmax(0,1fr) 26px 26px;grid-template-areas:"n o o o" ". r u x";gap:3px;align-items:center;margin:4px 0;padding:3px 2px;border-radius:3px;cursor:pointer}#edCtl .edcst b{grid-area:n}#edCtl .edcst [data-f=o]{grid-area:o}#edCtl .edcst [data-f=r]{grid-area:r}#edCtl .edcst [data-f=up]{grid-area:u}#edCtl .edcst [data-f=x]{grid-area:x}#edCtl .edcst.on{background:rgba(255,255,255,.09);box-shadow:inset 3px 0 0 var(--ac)}
 #edCtl .edcst b{font:800 12px var(--mono,monospace);color:var(--am);text-align:center}#edCtl .edcst select{min-width:0;height:28px;padding:2px 4px;font-size:11.5px}#edCtl .edcst .b{height:26px;min-width:0;width:26px;padding:0;margin:0;font-size:12px}#edCtl .edcst .b:disabled{opacity:.35}
 #edcMg .edcsd{margin:6px 0 2px}#edCtl .edccl .edclu{grid-column:1/-1;display:flex;align-items:center;gap:6px;color:var(--tx,#e8edf2);font-size:12.5px;cursor:pointer}#edCtl .edccl .edclu input{width:16px;height:16px}#edCtl .edccl input:disabled{opacity:.3;cursor:default}
+#edcHold .edchr{display:grid;grid-template-columns:76px minmax(0,1fr) 46px;gap:6px;align-items:center;margin:5px 0}#edcHold .edchr label{font-size:12.5px;color:var(--mu)}#edcHold .edchr output{font:700 13px var(--mono,monospace);color:var(--it,#fff);text-align:center;white-space:nowrap}#edcHold .edchk{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--tx,#e8edf2);margin:7px 0;cursor:pointer}#edcHold .edchk input{width:16px;height:16px;flex:none;margin:0}#edcHold .edcsd{grid-template-columns:1fr;margin-top:6px}
 #edcMsg{min-height:16px;margin-top:8px;font-size:12px}
 #edcCount{color:var(--mu);font-size:11.5px;margin-top:6px}
 
@@ -1837,6 +1850,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
   <div id="tiltPop"><span class="tl">זווית מצלמה</span><b id="tiltPopV">30&deg;</b></div>
   <div id="flash"></div>
   <div id="countdown"></div>
+  <div id="holdHud"><svg viewBox="-110 -110 220 220" aria-hidden="true"><circle class="hhK" r="92"></circle><circle class="hhB" r="92"></circle><circle class="hhP" id="hhP" r="92" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90)"></circle><path class="hhTk" d="M0.0 -99.0 L0.0 -107.0 M49.5 -85.7 L53.5 -92.7 M85.7 -49.5 L92.7 -53.5 M99.0 0.0 L107.0 0.0 M85.7 49.5 L92.7 53.5 M49.5 85.7 L53.5 92.7 M-0.0 99.0 L-0.0 107.0 M-49.5 85.7 L-53.5 92.7 M-85.7 49.5 L-92.7 53.5 M-99.0 -0.0 L-107.0 -0.0 M-85.7 -49.5 L-92.7 -53.5 M-49.5 -85.7 L-53.5 -92.7"></path><path class="hhAo hhAL" d="M-122 -18 L-140 0 L-122 18 M-136 -18 L-154 0 L-136 18"></path><path class="hhA hhAL" d="M-122 -18 L-140 0 L-122 18 M-136 -18 L-154 0 L-136 18"></path><path class="hhAo hhAR" d="M122 -18 L140 0 L122 18 M136 -18 L154 0 L136 18"></path><path class="hhA hhAR" d="M122 -18 L140 0 L122 18 M136 -18 L154 0 L136 18"></path></svg><div class="hhT"><div class="hhN"><span class="lbl">נשארו</span><b id="hhV">2:00</b></div><div class="hhS" id="hhS"></div></div></div>
   <div id="crashMsg"><div class="t1">התרסקות!</div><div class="t2">לחץ <kbd>R</kbd> לאיפוס</div></div>
   <div id="navDist"></div>
   <div id="editBadge">מצב עריכה &mdash; לחץ על שער לבחירה &middot; גרור לסיבוב &middot; גלגלת לזום &middot; Esc ליציאה</div>
@@ -2247,7 +2261,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 644</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 645</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -4875,6 +4889,7 @@ function gateSpec(d) {
   if (!GATE_KINDS[kind]) kind = 'square';
   if (!GATE_KINDS[kind]) kind = 'square';
   const s = d && d.sz ? clamp(Number(d.sz) || 1, 0.1, gateSzMax(kind)) : 1;
+  if (kind === 'hold') return holdSpec(d, s);                                 // build 645: the hold point
   if (GATE_MODELS && GATE_MODELS[kind]) return gateModelSpec(kind, d, s);   // build 568: gates that are their own 3D models
   const t = (GATE_OUTER - GATE_INNER) * s;
   let iw = GATE_INNER * s, ih = iw;
@@ -4978,13 +4993,14 @@ function gateCopy(g) {
   const st = mgCleanSt(g.st); if (st) o.st = st;                  // and the order of its passes
   if (g.lu === 0 || g.lu === 1) o.lu = g.lu;                      // build 596: an LED gate lit in one colour (1) or flowing (0)
   const nn = cleanNum(g.n); if (nn) o.n = nn;
+  if (g.k === 'hold') { const t = Math.round(Number(g.ht)); if (t >= 5 && t !== HOLD_DEF_T) o.ht = Math.min(600, t); if (g.hf === 0) o.hf = 0; if (g.hr === 1) o.hr = 1; }   // build 645: the hold point's time and rules
   return o;
 }
 
 /* physical details so a gate reads as a real race gate: dark corner joints, clamps on rings, a safety-striped stand with a weighted foot */
 const GATE_RECT = { square: 1, wide: 1, tall: 1, double: 1, triple: 1, slit: 1, ledge: 1 };
 function gateDeco(grp, sp, d, k) {
-  if (sp.kind === 'none' || sp.race || sp.flag || sp.white) return;
+  if (sp.kind === 'none' || sp.race || sp.flag || sp.white || sp.hold) return;
   const dk = () => new THREE.MeshLambertMaterial({ color: 0x23272e }), add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; grp.add(m); return m; };
   const t = sp.t;
   if (sp.ring) {
@@ -5027,6 +5043,8 @@ function buildGateObj(i, d) {
     mk(new THREE.TorusGeometry(Rr, tube * 0.72, 12, 96), true, 2 * Math.PI * Rr).position.z = tube * 0.45;
     mk(new THREE.TorusGeometry(Rr, tube * 0.72, 12, 96), false, 2 * Math.PI * Rr).position.z = -tube * 0.45;
     halo(new THREE.TorusGeometry(Rr, tube * 1.9, 12, 96), 0, 0, tube * 0.45);
+  } else if (sp.hold) {
+    holdBuild(grp, sp, d, i, bars, halos);                         // build 645
   } else if (sp.mdl) {
     try { buildGateModel(grp, sp, d, i, bars); } catch (e) { console.warn('[FPV gates] model', sp.mdl, e); }
     halo(new THREE.BoxGeometry(2 * sp.ow, sp.ih + sp.gy, sp.hd ? 2 * sp.hd + 0.2 : 0.8), sp.ox, (sp.ih - sp.gy) / 2, 0);   // build 592: as deep as a cube or a tower's base
@@ -5073,7 +5091,7 @@ function buildGateObj(i, d) {
     grp.add(label);
   }
   // support pole for upright gates
-  if (!sp.ring && !sp.race && !sp.flag && !sp.white && !GATE_RECT[sp.kind] && sp.kind !== 'none' && Math.abs(d.pitch || 0) < 5 && d.y - oh > 0.2) {
+  if (!sp.ring && !sp.race && !sp.flag && !sp.white && !sp.hold && !GATE_RECT[sp.kind] && sp.kind !== 'none' && Math.abs(d.pitch || 0) < 5 && d.y - oh > 0.2) {
     const h = d.y - oh;
     const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06 * k, 0.06 * k, h, 8), new THREE.MeshLambertMaterial({ color: 0x555b66 }));
     pole.position.set(0, -oh - h / 2, 0);
@@ -5082,7 +5100,7 @@ function buildGateObj(i, d) {
   }
   gateDeco(grp, sp, d, k);
   grp.position.set(d.x, d.y, d.z);
-  grp.rotation.set(sp.race || sp.flag ? 0 : (d.pitch || 0) * DEG, (d.yaw || 0) * DEG, 0, 'YXZ');      // a race gate always stands upright on the ground
+  grp.rotation.set(sp.race || sp.flag || sp.hold ? 0 : (d.pitch || 0) * DEG, (d.yaw || 0) * DEG, 0, 'YXZ');      // a race gate always stands upright on the ground
   grp.updateMatrixWorld(true);
   gateGroup.add(grp);
   const steps = sp.ops ? mgSteps(d, sp) : null;                   // build 592: a gate of several openings is flown in passes (5.1, 5.2 ...)
@@ -5092,7 +5110,7 @@ function buildGateObj(i, d) {
 
 function minGateY(d) {
   if (d && (d.k === 'race' || d.k === 'banner' || d.k === 'wh' || d.k === 'flag' || (typeof GATE_MODELS !== 'undefined' && GATE_MODELS[d.k]))) return 0.6;                            // the posts reach the ground from any height
-  const p = Math.abs(d.pitch || 0) * DEG, sp = gateSpec(d);
+  const sp = gateSpec(d), p = sp.hold ? 0 : Math.abs(d.pitch || 0) * DEG;   // build 645: the hold point never tilts
   const ext = sp.ring ? sp.oh : sp.oh * Math.cos(p) + sp.ow * Math.sin(p);
   return ext + 0.3;
 }
@@ -5230,10 +5248,11 @@ function refreshGateTransform(i) {
   }
   const go = gateObjs[i];
   go.group.position.set(d.x, d.y, d.z);
-  go.group.rotation.set(go.spec.race || go.spec.flag ? 0 : (d.pitch || 0) * DEG, (d.yaw || 0) * DEG, 0, 'YXZ');
+  go.group.rotation.set(go.spec.race || go.spec.flag || go.spec.hold ? 0 : (d.pitch || 0) * DEG, (d.yaw || 0) * DEG, 0, 'YXZ');
   go.group.updateMatrixWorld(true);
   go.inv.copy(go.group.matrixWorld).invert();
   go.center.set(d.x, d.y, d.z);
+  if (go.spec.hold) holdLift(go.group, d);                      // build 645: its line to the ground
   if (go.spec.ox) go.center.set(go.spec.ox, typeof gateOpenCY === 'function' ? gateOpenCY(go.spec) : 0, 0).applyMatrix4(go.group.matrixWorld);   // a flag gate: aim at the opening beside the flag, not at its pole
   if (go.steps) mgAim(go, !editorMode && (state === 'racing' || state === 'countdown') && i === nextGate ? Math.min(gsub, go.steps.length - 1) : 0);   // build 592: at the pass that is next
 }
@@ -5355,6 +5374,7 @@ function importJSON(text) {
     { const st = mgCleanSt(g.st); if (st) ng.st = st; }
     if (g.lu === 0 || g.lu === 1) ng.lu = g.lu;
     { const nn = cleanNum(g.n); if (nn) ng.n = nn; }
+    if (g.k === 'hold') { const t = Math.round(Number(g.ht)); if (t >= 5 && t !== HOLD_DEF_T) ng.ht = Math.min(600, t); if (g.hf === 0) ng.hf = 0; if (g.hr === 1) ng.hr = 1; }
     out.push(ng);
   }
   gates = out;
@@ -5637,6 +5657,204 @@ function buildGateModel(grp, sp, d, i, bars) {
   g.position.set(0, -sp.gy, 0);
   g.traverse((m) => { if (m.isMesh) { m.userData.gateIndex = i; bars.push(m); } });
   grp.add(g);
+}
+/* ============================================================
+   BUILD 645: THE HOLD POINT (נקודת עמידה). A see-through box set in front of a pole. In a race it is passed in its
+   turn, like any gate: it counts once the drone has stayed inside it - in the air, its nose toward the arrow on the
+   box's floor (the pole) and nearly still - for the set time. Out of the box the clock stops; on a strict track it
+   starts again from zero. Flying through the box does nothing, and the gates after it stay dark until it counts.
+   gate data: k 'hold', sz = the box's size (2 m x sz), ht = seconds to hold (default 120),
+   hf 0 = the nose may point anywhere, hr 1 = leaving the box resets the clock
+   ============================================================ */
+GATE_KINDS.hold = 'נקודת עמידה';
+const HOLD_SIDE = 2, HOLD_DEF_T = 120, HOLD_FACE = 20, HOLD_V = 1.5;
+const HOLD_STEPS = (() => { const a = []; for (let t = 5; t <= 60; t += 5) a.push(t); for (let t = 75; t <= 300; t += 15) a.push(t); for (let t = 330; t <= 600; t += 30) a.push(t); return a; })();
+const HOLD = { gi: -1, t: 0, st: '', in: false, near: false, zone: false, ang: 0, rest: -9, rst: -9, tick: -1, key: '', hid: null };
+const HOLD_GOLD = new THREE.Color(0xffc21a);
+const _hp = new THREE.Vector3(), _hq = new THREE.Vector3();
+function holdTime(d) { const t = Math.round(Number(d && d.ht)); return t >= 5 ? Math.min(600, t) : HOLD_DEF_T; }
+function holdSum() { let s = 0; for (const g of gates) if (g && g.k === 'hold') s += holdTime(g); return s; }   // the par time waits for the holds too
+function holdFmt(s) { s = Math.max(0, Math.ceil(s - 1e-6)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function holdSpec(d, s) {
+  const L = clamp(HOLD_SIDE * s, 0.6, 40), h = L / 2;
+  return { kind: 'hold', hold: true, L, ring: false, arch: false, hex: false, dbl: false, banner: false, flag: false, white: false, race: false,
+    ox: 0, y0: 0, circ: null, div: [], s, t: 0.05, tp: 0.05, tb: 0.05, dz: L, gy: 0, iw: h, ih: h, ow: h, oh: h, bars: [], hd: 0, ops: null, c3: null };
+}
+function holdMerge(geos) {                                        // several boxes drawn as one
+  const parts = geos.map((g) => { const n = g.toNonIndexed(); g.dispose(); return n; });
+  let len = 0; parts.forEach((g) => { len += g.attributes.position.array.length; });
+  const pos = new Float32Array(len); let o = 0;
+  parts.forEach((g) => { pos.set(g.attributes.position.array, o); o += g.attributes.position.array.length; g.dispose(); });
+  const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.BufferAttribute(pos, 3)); return out;
+}
+function holdBrackets(L, arm, th) {                               // the box's 8 corners, three arms each
+  const h = L / 2, list = [], a = h - arm / 2 + th / 2;
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
+    list.push(new THREE.BoxGeometry(arm, th, th).translate(sx * a, sy * h, sz * h));
+    list.push(new THREE.BoxGeometry(th, arm, th).translate(sx * h, sy * a, sz * h));
+    list.push(new THREE.BoxGeometry(th, th, arm).translate(sx * h, sy * h, sz * a));
+  }
+  return holdMerge(list);
+}
+function holdBuild(grp, sp, d, i, bars, halos) {
+  const L = sp.L, h = L / 2, c0 = COL.frontIdle, H = { L, mats: [] };
+  const mat = (op, x) => { const m = new THREE.MeshBasicMaterial(Object.assign({ color: c0.clone(), transparent: true, opacity: op, depthWrite: false }, x || {})); H.mats.push(m); return m; };
+  const faces = new THREE.Mesh(new THREE.BoxGeometry(L, L, L), mat(0.07));   // seen from outside only: inside, the view stays clear
+  faces.userData.gateIndex = i; faces.renderOrder = 2; grp.add(faces); bars.push(faces); H.faces = faces;
+  const lm = new THREE.LineBasicMaterial({ color: c0.clone(), transparent: true, opacity: 0.5, depthWrite: false }); H.mats.push(lm);
+  grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(L, L, L)), lm));
+  const arm = Math.min(L * 0.3, 1.5), th = clamp(L * 0.022, 0.03, 0.14);
+  const br = new THREE.Mesh(holdBrackets(L, arm, th), new THREE.MeshBasicMaterial({ color: c0.clone() })); H.mats.push(br.material);
+  br.userData.gateIndex = i; grp.add(br); bars.push(br); H.br = br;
+  const hb = new THREE.Mesh(holdBrackets(L + th, arm + th, th * 2.6), new THREE.MeshBasicMaterial({ color: c0.clone(), transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false }));
+  grp.add(hb); halos.push(hb);                                    // the glow: around the corners only, so the pole behind the box stays clear
+  const aw = L * 0.12, al = L * 0.72, hw = L * 0.27, hl = L * 0.28, sh = new THREE.Shape();   // the arrow on the box's floor: where the nose must point
+  sh.moveTo(-aw, -al / 2); sh.lineTo(aw, -al / 2); sh.lineTo(aw, al / 2 - hl); sh.lineTo(hw, al / 2 - hl); sh.lineTo(0, al / 2); sh.lineTo(-hw, al / 2 - hl); sh.lineTo(-aw, al / 2 - hl); sh.closePath();
+  const ar = new THREE.Mesh(new THREE.ShapeGeometry(sh), mat(0.85, { side: THREE.DoubleSide }));
+  ar.rotation.x = -Math.PI / 2; ar.position.y = -h + 0.03; ar.userData.gateIndex = i; grp.add(ar); bars.push(ar);
+  H.drop = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1, 6).translate(0, -0.5, 0), mat(0.45)); grp.add(H.drop);   // a thin line to the ground
+  H.foot = new THREE.Mesh(new THREE.PlaneGeometry(L, L).rotateX(-Math.PI / 2), mat(0.13, { side: THREE.DoubleSide })); grp.add(H.foot);   // and the box's square on it
+  H.footL = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(L, L).rotateX(-Math.PI / 2)), lm); grp.add(H.footL);
+  grp.userData.hold = H;
+  holdLift(grp, d);
+}
+function holdLift(grp, d) {                                       // the line and the square follow the box's height
+  const H = grp && grp.userData.hold; if (!H) return;
+  const h = H.L / 2;
+  H.drop.position.y = -h; H.drop.scale.y = Math.max(0.01, d.y - h);
+  H.foot.position.y = -d.y + 0.03; H.footL.position.y = -d.y + 0.04;
+}
+function holdPaint(go, fc, haloOp) {
+  const H = go.group.userData.hold; if (!H) return;
+  const live = !editorMode && state === 'racing' && HOLD.in && gateObjs[HOLD.gi] === go, c = live ? HOLD_GOLD : fc;   // the drone inside: gold
+  H.mats.forEach((m) => m.color.copy(c));
+  H.faces.material.opacity = live ? 0.13 : fc === COL.frontNext ? 0.1 : 0.06;
+  for (const hh of go.halos) { hh.material.color.copy(c); hh.material.opacity = haloOp; }
+  go.arrow.material.color.copy(c);
+}
+function holdAngle(d) {                                           // degrees from the nose to the box's arrow, flat on the ground (+ = the arrow is to the left); NaN: the nose points up or down
+  _hq.set(0, 0, -1).applyQuaternion(drone.quat);
+  const fx = _hq.x, fz = _hq.z; if (Math.hypot(fx, fz) < 0.25) return NaN;
+  const y = (d.yaw || 0) * DEG, tx = -Math.sin(y), tz = -Math.cos(y);
+  return Math.atan2(fz * tx - fx * tz, fx * tx + fz * tz) / DEG;
+}
+function holdReset() { HOLD.gi = -1; HOLD.t = 0; HOLD.in = false; HOLD.st = ''; HOLD.near = false; HOLD.tick = -1; HOLD.rst = -9; }
+function holdTick(dt) {                                           // physics step, in a race: the hold point that is next
+  const N = gates.length, gi = N ? seq % N : -1, go = gateObjs[gi], d = gates[gi];
+  if (!go || !go.spec.hold) { if (HOLD.gi !== -1 || HOLD.in) { holdReset(); updateGateColors(); } return; }
+  if (HOLD.gi !== gi) { holdReset(); HOLD.gi = gi; }
+  const h = go.spec.L / 2, p = _hp.copy(drone.pos).applyMatrix4(go.inv);
+  const inside = restartT <= 0 && Math.abs(p.x) <= h && Math.abs(p.y) <= h && Math.abs(p.z) <= h;
+  HOLD.ang = holdAngle(d);
+  let st = 'out';
+  if (inside) st = drone.onGround || nowSec - HOLD.rest < 0.4 ? 'air' : d.hf !== 0 && !(Math.abs(HOLD.ang) <= HOLD_FACE) ? 'face' : drone.vel.length() > HOLD_V ? 'slow' : 'hold';
+  if (!inside && HOLD.in && d.hr === 1 && HOLD.t > 0) { HOLD.t = 0; HOLD.tick = -1; HOLD.rst = nowSec; Sound.beep(196, 0.3, 'square', 0.25); }   // a strict track: out of the box, back to zero
+  const was = HOLD.in; HOLD.in = inside; HOLD.st = st;
+  if (st === 'hold') {
+    HOLD.t += dt;
+    const left = Math.ceil(holdTime(d) - HOLD.t);
+    if (left <= 5 && left > 0 && left !== HOLD.tick) { HOLD.tick = left; Sound.tick(); }   // the last five seconds
+  }
+  if (was !== inside) updateGateColors();
+  if (HOLD.t >= holdTime(d)) holdDone();
+}
+function holdDone() {                                             // the hold counts: as passing a gate (it may start the run, end a lap or end the track)
+  const N = gates.length, k = seq;
+  holdReset();
+  seq++; nextGate = seq % N; gsub = 0;
+  if (k === 0) { startLap(0); Sound.gate(); gxGate(); showFlash('העמידה הושלמה!', '#5fd08a'); }
+  else if (trackLaps() === 1 && k === N - 1) { Sound.gate(); gxGate(); completeLap(1, lapTime, 0); }
+  else if (k % N === 0) completeLap(k / N, lapTime, 0);
+  else { Sound.gate(); gxGate(); showFlash('העמידה הושלמה!', '#5fd08a'); }
+  updateGateColors();
+}
+function holdShow(go, on) {                                       // the corners and their glow: hidden while the camera is at the box (inside it they fill the view)
+  const H = go && go.group && go.group.userData.hold; if (!H) return;
+  H.br.visible = on; go.halos.forEach((hh) => { hh.visible = on; });
+}
+function holdHud() {                                              // every frame: the ring round the crosshair, the time left and what to do
+  const el = $('holdHud'); if (!el) return;
+  HOLD.near = false; HOLD.zone = false;
+  let key = '', close = null;
+  const N = gates.length;
+  if (!inMenu && !editorMode && state === 'racing' && N) {
+    const gi = seq % N, go = gateObjs[gi], d = gates[gi];
+    if (go && go.spec.hold) {
+      const L = go.spec.L, dist = go.center.distanceTo(drone.pos), T = holdTime(d), t = HOLD.gi === gi ? HOLD.t : 0;
+      HOLD.near = dist < L * 0.9 + 2;                             // this close the ring leads, not the gate marks (nor the racing line)
+      HOLD.zone = dist < L * 2 + 12;                             // the racing line steps aside here: it runs through the box, where the drone waits
+      const rst = !HOLD.in && nowSec - HOLD.rst < 1.8;
+      if (HOLD.in || t > 0 || rst || HOLD.zone) {
+        const st = rst ? 'rst' : HOLD.in ? HOLD.st : 'out', a = HOLD.ang;
+        const turn = st === 'face' && isFinite(a) ? (a > 0 ? 'tl' : 'tr') : '';
+        const cls = st === 'hold' ? 'hold' : st === 'rst' ? 'rst' : st === 'out' ? 'out' : 'wait';
+        const msg = st === 'hold' ? (d.hf !== 0 ? 'מחזיקים מול העמוד' : 'מחזיקים') : st === 'face' ? (turn === 'tl' ? 'פנו שמאלה אל העמוד' : turn === 'tr' ? 'פנו ימינה אל העמוד' : 'פנו אל העמוד')
+          : st === 'slow' ? 'האטו ועמדו במקום' : st === 'air' ? 'בלי לנחות: רק באוויר' : st === 'rst' ? 'יצאתם מהאזור: הזמן התאפס' : t > 0 ? 'חזרו לאזור: הזמן נעצר' : 'היכנסו לאזור העמידה';
+        const pc = Math.min(100, t / T * 100).toFixed(1), tm = holdFmt(T - t);
+        const ring = HOLD.in || t > 0 || rst;                     // still on the way: the words alone
+        key = cls + '|' + turn + '|' + msg + '|' + tm + '|' + pc + '|' + ring;
+        if (key !== HOLD.key) {
+          el.className = 'on ' + cls + (turn ? ' ' + turn : '') + (ring ? '' : ' noring');
+          $('hhS').textContent = msg; $('hhV').textContent = tm;
+          $('hhP').setAttribute('stroke-dasharray', pc + ' 100');
+        }
+      }
+    }
+  }
+  if (!key && HOLD.key) el.className = '';
+  HOLD.key = key;
+  if (!inMenu && !editorMode) for (const g of gateObjs) if (g.spec.hold && g.center.distanceTo(drone.pos) < g.spec.L * 0.9 + 2) { close = g; break; }   // any hold box the camera is at (a done one too)
+  if (close !== HOLD.hid) { if (HOLD.hid) holdShow(HOLD.hid, true); HOLD.hid = close; if (close) holdShow(close, false); }
+}
+/* the editor: the hold point's own settings in the control card, under its name */
+function holdUiBuild(c) {
+  const at = c && c.querySelector('#edcDl'); if (!at || !at.parentNode || $('edcHold')) return;
+  const w = document.createElement('div'); w.id = 'edcHold'; w.style.display = 'none';
+  w.innerHTML = '<div class="edsh">נקודת עמידה</div>' +
+    '<div class="keys" style="font-size:11px;margin:0 0 6px">השעון רץ רק כשהרחפן בתוך הקופסה, באוויר, כמעט לא זז ופונה לכיוון החץ שעל הרצפה שלה. השער הבא נדלק רק כשהזמן נגמר.</div>' +
+    '<div class="edchr"><label for="edcHt">זמן עמידה</label><input type="range" id="edcHt" min="0" max="' + (HOLD_STEPS.length - 1) + '" step="1"><output id="edcHtV"></output></div>' +
+    '<div class="edchr"><label for="edcHz">גודל הקופסה</label><input type="range" id="edcHz" min="0.6" max="10" step="0.2"><output id="edcHzV"></output></div>' +
+    '<label class="edchk"><input type="checkbox" id="edcHf"> חייבים לפנות אל העמוד (עד 20°)</label>' +
+    '<label class="edchk"><input type="checkbox" id="edcHr"> יציאה מהקופסה מאפסת את הזמן</label>' +
+    '<div class="edcsd"><button class="b" type="button" id="edcHaim" title="מסובב את הקופסה כך שהחץ שלה יפנה אל האלמנט הקרוב ביותר">כוון אל האלמנט הקרוב</button></div>';
+  at.parentNode.insertBefore(w, at);
+  w.addEventListener('keydown', (e) => e.stopPropagation());
+  const cur = () => (selected >= 0 && selProp < 0 && gates[selected] && gates[selected].k === 'hold' ? gates[selected] : null);
+  $('edcHt').addEventListener('input', (e) => { const g = cur(); if (!g) return; const t = HOLD_STEPS[+e.target.value] || HOLD_DEF_T; if (t === HOLD_DEF_T) delete g.ht; else g.ht = t; $('edcHtV').textContent = holdFmt(t); });
+  $('edcHt').addEventListener('change', (e) => { if (cur()) trackEdited(); e.target.blur(); });
+  $('edcHz').addEventListener('input', (e) => { $('edcHzV').textContent = round2(parseFloat(e.target.value)) + " מ'"; });
+  $('edcHz').addEventListener('change', (e) => { if (cur()) setGateShape('hold', round2(parseFloat(e.target.value) / HOLD_SIDE)); e.target.blur(); });
+  $('edcHf').addEventListener('change', (e) => { const g = cur(); if (!g) return; if (e.target.checked) delete g.hf; else g.hf = 0; trackEdited(); e.target.blur(); });
+  $('edcHr').addEventListener('change', (e) => { const g = cur(); if (!g) return; if (e.target.checked) g.hr = 1; else delete g.hr; trackEdited(); e.target.blur(); });
+  $('edcHaim').addEventListener('click', (e) => { e.currentTarget.blur(); holdAim(); });
+}
+function holdUiSync(e) {
+  const w = $('edcHold'); if (!w) return;
+  const g = e && e.kind === 'gate' && e.d && e.d.k === 'hold' ? e.d : null;
+  w.style.display = g ? '' : 'none'; if (!g) return;
+  const t = holdTime(g), set = (id, v) => { const el = $(id); if (el !== document.activeElement) el.value = v; };
+  let ix = HOLD_STEPS.indexOf(t);
+  if (ix < 0) ix = HOLD_STEPS.reduce((b, v, j) => (Math.abs(v - t) < Math.abs(HOLD_STEPS[b] - t) ? j : b), 0);
+  set('edcHt', ix); $('edcHtV').textContent = holdFmt(t);
+  const L = gateSpec(g).L; set('edcHz', L); $('edcHzV').textContent = round2(L) + " מ'";
+  $('edcHf').checked = g.hf !== 0; $('edcHr').checked = g.hr === 1;
+}
+function holdAim() {                                              // turn the box so its arrow points at the nearest element (the pole)
+  const g = selected >= 0 && selProp < 0 ? gates[selected] : null; if (!g || g.k !== 'hold') return;
+  let best = null, bd = 1e9;
+  propData.forEach((p) => { const dd = Math.hypot(p.x - g.x, p.z - g.z); if (dd > 0.5 && dd < bd) { bd = dd; best = p; } });
+  if (!best || bd > 150) { nxToast('אין אלמנט קרוב לכוון אליו'); return; }
+  g.yaw = round2(yawFromDir(best.x - g.x, best.z - g.z));
+  refreshGateTransform(selected); trackEdited(); updateGateColors();
+  nxToast('הקופסה מכוונת אל ' + ((PROP_TYPES[best.t] || {}).name || 'האלמנט') + ', ' + Math.round(bd) + " מ' ממנה");
+}
+function holdCheck(out) {                                         // the track check: a hold point with nothing in front of its arrow
+  gates.forEach((g, i) => {
+    if (g.k !== 'hold') return;
+    const y = (g.yaw || 0) * DEG, fx = -Math.sin(y), fz = -Math.cos(y);
+    const ok = propData.some((p) => { const dx = p.x - g.x, dz = p.z - g.z, dd = Math.hypot(dx, dz); return dd > 0.5 && dd < 80 && (dx * fx + dz * fz) / dd > Math.cos(25 * DEG); });
+    if (!ok) out.push('נקודת עמידה ' + (i + 1) + ': אין אלמנט מול החץ');
+  });
 }
 /* ============================================================
    PROPS: cones, flags, pylons, barriers, tyre stacks.
@@ -10194,7 +10412,7 @@ function gateRespawnPose(i, dist) {    // build 616: on the floor, `dist` metres
   let ox, oy, oz, nx, ny, nz;                                     // the opening's middle and the side it is flown from, in the gate's space (gate forward = local -Z)
   if (st) { const op = st.op, sg = st.r ? -1 : 1; ox = op.x; oy = op.y; oz = op.z; nx = op.n === 'x' ? -sg : 0; ny = op.n === 'y' ? sg : 0; nz = op.n === 'z' ? sg : 0; }
   else { ox = sp.ox || 0; oy = gateOpenCY(sp); oz = 0; nx = 0; ny = 0; nz = 1; }
-  const pa = sp.race || sp.flag ? 0 : (g.pitch || 0) * DEG, ya = (g.yaw || 0) * DEG, cP = Math.cos(pa), sP = Math.sin(pa), cY = Math.cos(ya), sY = Math.sin(ya);
+  const pa = sp.race || sp.flag || sp.hold ? 0 : (g.pitch || 0) * DEG, ya = (g.yaw || 0) * DEG, cP = Math.cos(pa), sP = Math.sin(pa), cY = Math.cos(ya), sY = Math.sin(ya);
   const rot = (vx, vy, vz) => { const y1 = vy * cP - vz * sP, z1 = vy * sP + vz * cP; return [vx * cY + z1 * sY, y1, -vx * sY + z1 * cY]; };   // as the gate is turned (YXZ: its pitch, then its yaw)
   const o = rot(ox, oy, oz), n = rot(nx, ny, nz);
   let fx = -n[0], fz = -n[2], h = Math.hypot(fx, fz);
@@ -10304,7 +10522,7 @@ function collideWorld() {
       if (d2 >= rr * rr) continue;
       const d = Math.sqrt(d2) || 1e-4, nx = dx / d, nz = dz / d;
       const pt = (c.h + R) - pos.y, pb = c.y0 !== undefined ? pos.y - (c.y0 - R) : 1e9, m = Math.min(rr - d, pt, pb);
-      if (m === pt) { pos.y = c.h + R; if (vel.y < 0) { impact(-vel.y, 0, 1, 0); vel.y *= -0.2; } vel.x *= 0.92; vel.z *= 0.92; }        // on top of it
+      if (m === pt) { pos.y = c.h + R; HOLD.rest = nowSec; if (vel.y < 0) { impact(-vel.y, 0, 1, 0); vel.y *= -0.2; } vel.x *= 0.92; vel.z *= 0.92; }        // on top of it
       else if (m === pb) { pos.y = c.y0 - R; if (vel.y > 0) { impact(vel.y, 0, -1, 0); vel.y *= -0.2; } vel.x *= 0.92; vel.z *= 0.92; }   // under it
       else {
         pos.x = c.x + nx * rr; pos.z = c.z + nz * rr;
@@ -10320,7 +10538,7 @@ function collideWorld() {
       const a1 = lx + c.hx + R, a2 = c.hx + R - lx, a3 = lz + c.hz + R, a4 = c.hz + R - lz, a5 = (c.h + R) - pos.y;
       const a6 = c.y0 !== undefined ? pos.y - (c.y0 - R) : 1e9, m = Math.min(a1, a2, a3, a4, a5, a6);
       if (m === a6) { pos.y = c.y0 - R; if (vel.y > 0) { impact(vel.y, 0, -1, 0); vel.y *= -0.2; } vel.x *= 0.92; vel.z *= 0.92; }
-      else if (m === a5) { pos.y = c.h + R; if (vel.y < 0) { impact(-vel.y, 0, 1, 0); vel.y *= -0.2; } vel.x *= 0.92; vel.z *= 0.92; }
+      else if (m === a5) { pos.y = c.h + R; HOLD.rest = nowSec; if (vel.y < 0) { impact(-vel.y, 0, 1, 0); vel.y *= -0.2; } vel.x *= 0.92; vel.z *= 0.92; }
       else {
         let nlx = 0, nlz = 0;
         if (m === a1) { lx = -(c.hx + R); nlx = -1; } else if (m === a2) { lx = c.hx + R; nlx = 1; } else if (m === a3) { lz = -(c.hz + R); nlz = -1; } else { lz = c.hz + R; nlz = 1; }
@@ -10334,7 +10552,7 @@ function collideWorld() {
       const a1 = pos.x - (c.minx - R), a2 = (c.maxx + R) - pos.x, a3 = pos.z - (c.minz - R), a4 = (c.maxz + R) - pos.z, a5 = (c.h + R) - pos.y;
       const a6 = c.y0 !== undefined ? pos.y - (c.y0 - R) : 1e9, m = Math.min(a1, a2, a3, a4, a5, a6);
       if (m === a6) { pos.y = c.y0 - R; if (vel.y > 0) { impact(vel.y, 0, -1, 0); vel.y *= -0.2; } vel.x *= 0.92; vel.z *= 0.92; }
-      else if (m === a5) { pos.y = c.h + R; if (vel.y < 0) { impact(-vel.y, 0, 1, 0); vel.y *= -0.2; } vel.x *= 0.92; vel.z *= 0.92; }
+      else if (m === a5) { pos.y = c.h + R; HOLD.rest = nowSec; if (vel.y < 0) { impact(-vel.y, 0, 1, 0); vel.y *= -0.2; } vel.x *= 0.92; vel.z *= 0.92; }
       else if (m === a1) { pos.x = c.minx - R; if (vel.x > 0) { impact(vel.x, -1, 0, 0); vel.x *= -0.3; } }
       else if (m === a2) { pos.x = c.maxx + R; if (vel.x < 0) { impact(-vel.x, 1, 0, 0); vel.x *= -0.3; } }
       else if (m === a3) { pos.z = c.minz - R; if (vel.z > 0) { impact(vel.z, 0, 0, -1); vel.z *= -0.3; } }
@@ -10730,6 +10948,7 @@ function stepPhysics(dt) {
         rec.push(drone.pos.x, drone.pos.y, drone.pos.z, drone.quat.x, drone.quat.y, drone.quat.z, drone.quat.w);
       }
     }
+    holdTick(dt);                                                 // build 645: the hold point
     checkGate(_prev, drone.pos, dt);
     checkWrongWay(_prev, drone.pos, dt);
   }
@@ -10777,7 +10996,7 @@ function pathLength() {
 }
 function parInfo() {
   const v = (currentStage ? currentStage.parV : 12) * (settings.preset === 'whoop' ? 0.62 : settings.preset === 'cine25' ? 0.8 : 1);
-  const par3 = trackLaps() * pathLength() / v;
+  const par3 = trackLaps() * (pathLength() / v + holdSum());    // build 645: + the time held at hold points
   return { par3, par2: par3 * 1.25 };
 }
 function calcStars(total) {
@@ -10801,6 +11020,7 @@ function showFlash(text, color) {
 }
 
 function paintGate(go, fc, bc, haloOp) {
+  if (go.spec.hold) { holdPaint(go, fc, haloOp); return; }      // build 645
   if (go.fixed) {                                                 // a white race gate stays white: only the editor's selection glows
     for (const h of go.halos) { h.material.color.copy(fc); h.material.opacity = haloOp >= 0.5 ? haloOp : 0; }
     go.arrow.material.color.copy(fc); return;
@@ -10813,7 +11033,7 @@ function paintGate(go, fc, bc, haloOp) {
 function gateArrowSync(go) {
   if (!go || !go.arrow) return;
   const sp = go.spec, k = Math.max(sp.ow, sp.oh) / 1.55;
-  go.arrow.visible = !!editorMode && sp.kind !== 'none';
+  go.arrow.visible = !!editorMode && sp.kind !== 'none' && !sp.hold;   // build 645: the hold point has its arrow on its floor
   go.arrow.position.y = -(sp.oh + 0.55 * k);
 }
 const GMK = { grp: null, gate: -1, arrows: [], t: 0, key: '' };
@@ -10851,7 +11071,7 @@ function grkClear() {
   GRK.list = []; GRK.key = '';
 }
 function grkMark(i, col, cross, back, j) {
-  const go = gateObjs[i]; if (!go || go.spec.kind === 'none') return;
+  const go = gateObjs[i]; if (!go || go.spec.kind === 'none' || go.spec.hold) return;
   const st = go.steps ? go.steps[Math.min(j || 0, go.steps.length - 1)] : null;   // build 592: a gate flown in passes shows its pass j
   const sp = go.spec, D = gmDesign(), R = Math.max(0.3, Math.min(st ? st.op.hw : sp.iw, st ? st.op.hh : gateOpenHH(sp)) * 0.6 * D.size), w = R * 0.17;
   const g = new THREE.Group(), mat = () => new THREE.MeshBasicMaterial({ color: new THREE.Color(col), transparent: true, opacity: 0.95, depthWrite: false });
@@ -10883,7 +11103,7 @@ function grkFrame() {
   if (nxt >= 0 && (nxt !== cur || nj !== cj)) grkMark(nxt, D.cb, true, false, nj);
 }
 function gmkFrame(dt) {
-  const D = gmDesign(), ok = (i) => D.on && D.mk !== 'ring' && gateObjs[i] && gateObjs[i].spec.kind !== 'none';
+  const D = gmDesign(), ok = (i) => D.on && D.mk !== 'ring' && gateObjs[i] && gateObjs[i].spec.kind !== 'none' && !gateObjs[i].spec.hold;
   // flying: the next gate. Editing: a live preview on the selected gate, so the design can be judged on the map
   const want = editorMode ? (selected >= 0 && ok(selected) ? selected : -1) : (!inMenu && (state === 'racing' || state === 'countdown') && ok(nextGate) ? nextGate : -1);
   if (want !== GMK.gate || (want >= 0 && GMK.key !== gmkKey(want)) || (want >= 0 && GMK.grp && GMK.grp.parent !== gateObjs[want].group)) { if (want < 0) gmkClear(); else gmkBuild(want); }
@@ -10923,7 +11143,7 @@ let wrongT = 0, wrongIdx = -1, wrongLit = false, wrongBeep = 0;
 const _wa = new THREE.Vector3(), _wb = new THREE.Vector3();
 function checkWrongWay(prev, cur, dt) {
   const N = gates.length, go = gateObjs[seq % N];
-  if (!go) return;
+  if (!go || go.spec.hold) return;
   _wa.copy(prev).applyMatrix4(go.inv);
   _wb.copy(cur).applyMatrix4(go.inv);
   const st = go.steps ? go.steps[Math.min(gsub, go.steps.length - 1)] : null;
@@ -11005,6 +11225,7 @@ function resetRace() {
   battery = 1; lowBatT = 0; wrongT = 0; wrongLit = false; $('crashMsg').classList.remove('on');
   atCrash = 0; seq = 0; nextGate = 0; gsub = 0; lapNo = 1; lapTime = 0; lapRunning = false; laps = []; lastTime = null;
   gateObjs.forEach((go) => { if (go.steps) mgAim(go, 0); });     // build 592: every gate flown in passes starts at its first pass
+  holdReset();                                                    // build 645
   rec = []; recAcc = 0;
   cdRemain = 3; cdShown = 4;
   state = flightMode === 'free' ? 'free' : 'countdown';
@@ -11051,7 +11272,7 @@ function apertureOK(x, y, sp) {
 function checkGate(prev, cur, dt) {
   const N = gates.length;
   const go = gateObjs[seq % N];
-  if (!go) return;
+  if (!go || go.spec.hold) return;                               // build 645: a hold point counts by holdTick, not by flying through it
   _a.copy(prev).applyMatrix4(go.inv);
   _b.copy(cur).applyMatrix4(go.inv);
   if (go.steps && gsub >= go.steps.length) gsub = 0;
@@ -11744,7 +11965,7 @@ let rlLast = 0;
 function updateRaceLineVis() {
   if (!raceLine) return;
   const playing = state === 'countdown' || state === 'racing' || state === 'crashed' || state === 'finished';
-  const show = (typeof nxTrackHud === 'function' ? nxTrackHud('line') : settings.raceLine) && !inMenu && (editorMode || (flightMode === 'race' ? playing : (state === 'free' || state === 'crashed') && raceLineFree));
+  const show = (typeof nxTrackHud === 'function' ? nxTrackHud('line') : settings.raceLine) && !inMenu && (editorMode || (flightMode === 'race' ? playing && !HOLD.zone : (state === 'free' || state === 'crashed') && raceLineFree));   // build 645: not at the hold point (it runs through the box)
   raceLine.visible = show;
   if (show && raceChev) {                 // build 485: chevrons slide along the path
     const now = performance.now(), dt = Math.min(0.1, Math.max(0, (now - rlLast) / 1000)); rlLast = now; placeRaceChevrons(dt);
@@ -11756,6 +11977,7 @@ function updateRaceLineVis() {
   } else rlLast = performance.now();
 }
 function updateNav() {
+  holdHud();                                                       // build 645
   updateRaceLineVis();
   const W = navCv.width, H = navCv.height;
   nctx.clearRect(0, 0, W, H);
@@ -11765,6 +11987,7 @@ function updateNav() {
   if (settings.ladder) drawHorizon(W, H);
   if ((state !== 'racing' && state !== 'countdown') || !gateObjs[nextGate]) return;
   const go = gateObjs[nextGate], c = go.center;
+  if (go.spec.hold && HOLD.near) return;                          // build 645: at the hold point the ring leads
   const dist = c.distanceTo(drone.pos);
   const wrong = wrongT > 0;
   const colHex = wrong ? 0xff3b30 : dist < 25 ? 0x5fd08a : 0x4cc3e6;
@@ -18071,7 +18294,7 @@ function edAlignUndo() {
 }
 const ED_CATS = [                                                  // build 581: the library is the new element set, by subject
   { name: 'עצים ושיחים', items: edPropItems(['dmOak', 'dmBirch', 'dmAutumn', 'dmPoplar', 'dmWillow', 'dmPine', 'dmSpruce', 'dmLinden', 'dmColumnar', 'dmMaple', 'dmDome', 'dmAcacia', 'dmCypress', 'dmBare', 'dmBush', 'dmShrub', 'dmPalm', 'dmOlive', 'dmBlossom', 'dmEucal', 'dmCitrus', 'dmStonePine', 'dmHedge', 'dmFlowerBush', 'dmTopiary', 'dmGrass', 'dmBushes']) },   // build 640: + 6 trees, 5 bushes
-  { name: 'שערים', items: ['dmBanner', 'dmArch', 'dmFlag', 'dmInfl', 'dmInflCube', 'dmFrame', 'dmBanCube', 'dmPvcSq', 'dmPvcCube', 'dmPvcPole', 'mgFinish'].concat(MG_KEYS, PR_KEYS).map((k) => ({ id: 'g:' + k, kind: 'gate', k, name: GATE_KINDS[k] })) },   // build 592: + the 5-inch race gates and the swoosh flag
+  { name: 'שערים', items: ['dmBanner', 'dmArch', 'dmFlag', 'dmInfl', 'dmInflCube', 'dmFrame', 'dmBanCube', 'dmPvcSq', 'dmPvcCube', 'dmPvcPole', 'mgFinish', 'hold'].concat(MG_KEYS, PR_KEYS).map((k) => ({ id: 'g:' + k, kind: 'gate', k, name: GATE_KINDS[k] })) },   // build 592: + the 5-inch race gates and the swoosh flag
   { name: 'לדים', items: LED_KEYS.map((k) => ({ id: 'g:' + k, kind: 'gate', k, name: GATE_KINDS[k] })) },   // build 596: the LED gates
   { name: 'ציוד מסלול', items: edPropItems(GEAR_KEYS) },
   { name: 'כבישים ושבילים', items: edPropItems(['dmRoad', 'dmSidewalk', 'dmPath']) },   // build 632: flat pieces to lay on the ground          // build 598: tents, inflatables, a barrier and a sign - scenery, not gates
@@ -18378,7 +18601,8 @@ function edPlaceAt(it, x, z) {
     if (!b || Math.hypot(p[0] - b.x, p[1] - b.z) < 1) n.yaw = b ? (b.yaw || 0) : 0;
     n.k = it.k;
     if (b && b.sz && (!GATE_MODELS[n.k] || GATE_MODELS[n.k].real === (GATE_MODELS[b.k] || {}).real)) n.sz = b.sz;
-    n.y = minGateY(n);                                 // build 588: a new gate stands on the ground
+    if (n.k === 'hold') delete n.sz;                   // build 645: a hold point starts as a 2 m box, 3 m up
+    n.y = n.k === 'hold' ? Math.max(3, minGateY(n)) : minGateY(n);   // build 588: a new gate stands on the ground
     gates.splice(idx + 1, 0, n);
     selected = idx + 1; selProp = -1;
     markCustom(); rebuildTrack();
@@ -19003,6 +19227,7 @@ function edcBuild() {
     '<div id="edcMsg" class="keys"></div><div id="edcCount"></div>';
   tabs.after(c);
   if (typeof mgUiBuild === 'function') mgUiBuild(c);             // build 592: colours by part and the order of passes
+  holdUiBuild(c);                                                 // build 645: the hold point's settings
   tabs.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { edcTab(b.dataset.t); b.blur(); }));
   c.querySelectorAll('input[name=edcu]').forEach((r) => {
     r.checked = r.value === EDC.unit;
@@ -19075,6 +19300,7 @@ function edcCheck() {                                           // a quick look 
     if (gates.length > 1 && Math.hypot(a.x - b.x, a.z - b.z) < 3) out.push('שער ' + (i + 1) + ' קרוב מדי לשער ' + ((i + 1) % gates.length + 1));
     if (a.y < minGateY(a) - 0.01) out.push('שער ' + (i + 1) + ' נמוך מדי');
   }
+  holdCheck(out);                                                 // build 645
   const m = $('edcMsg');
   m.textContent = out.length ? out.slice(0, 4).join(' · ') + (out.length > 4 ? ' · ועוד ' + (out.length - 4) : '') : '✓ המסלול תקין: ' + gates.length + ' שערים';
   m.style.color = out.length ? 'var(--rd)' : 'var(--gr)';
@@ -19083,7 +19309,7 @@ function edcCheck() {                                           // a quick look 
 function edcSync(force) {
   const c = $('edCtl'); if (!c || !editorMode) return;
   const e = edpEntity(), d = e && e.d, dist = e ? edcDist() : null;
-  const key = EDC.unit + '|' + (e ? e.kind + (e.kind === 'gate' ? selected : selProp) + '|' + [d.x, d.y, d.z, d.yaw, d.pitch, d.s, d.sz, d.k, d.t, d.sd, d.c, d.c2, d.c3, d.lu, d.st ? JSON.stringify(d.st) : ''].join(',') : '-') + '|' + gates.length + '|' + propData.length + (dist ? '|' + dist.x + dist.z : '');
+  const key = EDC.unit + '|' + (e ? e.kind + (e.kind === 'gate' ? selected : selProp) + '|' + [d.x, d.y, d.z, d.yaw, d.pitch, d.s, d.sz, d.k, d.t, d.sd, d.c, d.c2, d.c3, d.lu, d.ht, d.hf, d.hr, d.st ? JSON.stringify(d.st) : ''].join(',') : '-') + '|' + gates.length + '|' + propData.length + (dist ? '|' + dist.x + dist.z : '');
   if (!force && key === EDC.key) return;
   EDC.key = key;
   $('edcNone').style.display = e ? 'none' : '';
@@ -19093,7 +19319,7 @@ function edcSync(force) {
   if (nm) { const g = selected >= 0 && selProp < 0 && gates[selected]; nm.disabled = !g; nm.max = gates.length; if (nm !== document.activeElement) nm.value = g ? selected + 1 : ''; $('edcNumGo').disabled = !g; }
   if (!e) return;
   const set = (id, v) => { const el = $(id); if (el !== document.activeElement) el.value = v; };
-  const isG = e.kind === 'gate', sp = isG ? gateSpec(d) : null, up = isG && (sp.race || sp.flag);
+  const isG = e.kind === 'gate', sp = isG ? gateSpec(d) : null, up = isG && (sp.race || sp.flag || sp.hold);
   $('edcName').textContent = isG ? 'שער ' + (selected + 1) + ' · ' + (GATE_KINDS[d.k] || GATE_KINDS[GATE_TYPE] || 'שער') : ((PROP_TYPES[d.t] || {}).name || 'אלמנט');
   set('edcX', edcFmt(d.x)); set('edcZ', edcFmt(d.z));
   set('edcY', isG ? edcFmt(d.y) : edcFmt(d.y || 0)); $('edcY').disabled = false; $('edcY').placeholder = '';   // build 581: elements have a height too
@@ -19103,6 +19329,7 @@ function edcSync(force) {
   $('edcSide').style.display = side ? '' : 'none';
   if (side) $('edcSide').querySelectorAll('button').forEach((b) => b.classList.toggle('on', (b.dataset.s === '-1') === (d.sd === -1)));
   if (typeof mgUiSync === 'function') mgUiSync(e, false);       // build 592: redrawn when its own values change
+  holdUiSync(e);                                                  // build 645
   ['edcX', 'edcY', 'edcZ', 'edcS'].forEach((id) => { $(id).step = id === 'edcS' ? '0.1' : '0.5'; });
   $('edcDl').textContent = dist && dist.gate ? 'מרחק מהשער הקודם' : 'מרחק מהשער הקרוב';
   const u = EDC.unit === 'ft' ? ' ft' : ' m';
