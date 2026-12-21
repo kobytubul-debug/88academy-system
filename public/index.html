@@ -2261,7 +2261,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 647</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 648</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -3865,11 +3865,28 @@ function applyAtmosphere(id) {
   sky.material.needsUpdate = true;
   ground.material.needsUpdate = true;
 }
+/* build 648: a custom track's forest and scenery grow around points kept with the track (its gates where they stood when its map
+   was first built), so moving a gate in the editor never reshuffles the trees around it. A new map type starts them again. */
+function normEnvG(a) {
+  if (!Array.isArray(a)) return null;
+  const out = [];
+  for (const p of a) { const x = Number(p && p[0]), z = Number(p && p[1]); if (isFinite(x) && isFinite(z) && Math.abs(x) < 1e5 && Math.abs(z) < 1e5) out.push([x, z]); if (out.length >= 400) break; }
+  return out.length ? out : null;
+}
+function envGatesOf(stage, gts) {
+  if (!stage || !stage.custom) return gts;
+  if (!stage.envG) {
+    stage.envG = normEnvG((gts || []).map((g) => [g.x, g.z]));
+    if (stage.envG && !stage.pub) { try { saveCustomList(); } catch (e) { /* kept for this visit */ } }
+  }
+  return stage.envG ? stage.envG.map((p) => ({ x: p[0], z: p[1] })) : gts;
+}
 function loadEnvironment(stage, gts) {
   clearWorld();
   const base = stage.base || stage.id;
   applyAtmosphere(base);
-  const grp = (typeof NEW_BASES !== 'undefined' && NEW_BASES[base]) ? NEW_BASES[base].build(gts) : base === 'arena' ? buildArena() : base === 'redwood' ? buildForest(gts) : base === 'city' ? buildCity() : buildOpenMap(base, gts);
+  const eg = envGatesOf(stage, gts);                                 // build 648: where its forest and scenery grow
+  const grp = (typeof NEW_BASES !== 'undefined' && NEW_BASES[base]) ? NEW_BASES[base].build(gts) : base === 'arena' ? buildArena() : base === 'redwood' ? buildForest(eg) : base === 'city' ? buildCity() : buildOpenMap(base, eg);
   scene.add(grp);
   world.group = grp;
   world.stage = stage.id;
@@ -6446,9 +6463,19 @@ function pcBuild(meshes) {                       // parts of all meshes, without
 }
 const _pcCache = {};
 function pcTemplate(type, p) {                   // measured once per prop type from its real mesh; null when it cannot be measured
-  const T0 = PROP_TYPES[type], key = type + (p && T0 && T0.dims ? '|' + propDim(p, 'len') + '|' + propDim(p, 'wid') : '') + (p && p.hol ? '|h' : '');   // build 640: a wall's length and openings change its shape
-  if (key in _pcCache) return _pcCache[key];
+  const T0 = PROP_TYPES[type], key = type + (p && T0 && T0.dims ? '|' + propDim(p, 'len') + '|' + propDim(p, 'wid') : '') + (p && p.hol ? '|h' : '') + (p && Number(p.ar) ? '|a' + Number(p.ar) : '');   // build 640: a wall's length and openings change its shape
+  const seed = MC.on && p && MC_SEED[type] ? key + '|' + (Number(p.x) || 0) + ',' + (Number(p.z) || 0) : '';   // build 648: these grow their branches from where they stand (and the arrow's direction is in its key)
+  if (seed && MCS.has(seed)) return MCS.get(seed);
+  if (!seed && key in _pcCache) return _pcCache[key];
   let res = null;
+  if (MC.on) {                                                                       // build 648: solid as drawn, triangle by triangle
+    let T = null;
+    try { if (DLP[type]) T = mcFromEntries(dlProto(type)); } catch (e) { T = null; }
+    try { if (!T) { const g0 = buildPropMesh({ t: type, x: seed ? p.x : 0, z: seed ? p.z : 0, yaw: 0, s: 1, len: p && p.len, wid: p && p.wid, hol: p && p.hol, ar: p && p.ar }); if (g0) T = mcFromRoot(g0, g0, 'prop'); } } catch (e) { T = null; }
+    if (T && seed) { MCS.set(seed, T); if (MCS.size > 96) MCS.delete(MCS.keys().next().value); return T; }
+    if (T) return (_pcCache[key] = T);
+  }
+  if (key in _pcCache) return _pcCache[key];
   try {
     const g = buildPropMesh({ t: type, x: 0, z: 0, yaw: 0, s: 1, len: p && p.len, wid: p && p.wid, hol: p && p.hol });
     if (g && Array.isArray(g.children) && g.children.length) { const parts = pcBuild(g.children.filter((m) => m && m.geometry && !(m.userData && m.userData.nc))), T = PROP_TYPES[type], top = parts.reduce((m, q) => Math.max(m, q.y1), 0); if (parts.length && top >= 0.5 * T.h && top <= 2 * T.h + 6) res = parts;
@@ -6459,6 +6486,7 @@ function pcTemplate(type, p) {                   // measured once per prop type 
 }
 /* build 613: measured parts (in a model's own frame) set down at x, z, turned yawDeg about y, scaled s, lifted py: the colliders */
 function pcPlace(tpl, x, z, yawDeg, s, py, prop, sy) {
+  if (tpl && tpl.mc) { const c = mcPlace(tpl, mcMatrix(x, py || 0, z, (yawDeg || 0) * DEG, s || 1, sy), prop); return c ? [c] : []; }   // build 648: one copy of its triangles
   const a0 = (yawDeg || 0) * DEG, c0 = Math.cos(a0), s0 = Math.sin(a0), out = []; s = s || 1; py = py || 0;
   (tpl || []).forEach((q) => {
     const X = x + (q.x * c0 + q.z * s0) * s, Z = z + (-q.x * s0 + q.z * c0) * s, y0 = q.y0 * s * (sy || 1) + py, y1 = q.y1 * s * (sy || 1) + py, lo = y0 > 0.05 ? y0 : undefined;
@@ -6472,6 +6500,7 @@ function pcPlace(tpl, x, z, yawDeg, s, py, prop, sy) {
 const _pcEnt = {};
 function pcEntries(key, entries) {
   if (key in _pcEnt) return _pcEnt[key];
+  if (MC.on) { let T = null; try { T = mcFromEntries(entries); } catch (e) { T = null; } if (T) return (_pcEnt[key] = T); }   // build 648
   let res = null;
   try {
     const f = [];
@@ -6485,6 +6514,7 @@ function pcEntries(key, entries) {
 }
 /* build 613: a map object built from meshes, standing where it stands in its map group (the group sits at the origin): its measured parts become colliders */
 function pcObject(obj) {
+  if (MC.on) { try { const T = mcFromRoot(obj, null, 'object'); if (T) return T; } catch (e) { /* its measured parts */ } }   // build 648: its own triangles, where it stands
   const f = [];
   try {
     let root = obj; for (let k = 0; k < 64 && root.parent; k++) root = root.parent; root.updateMatrixWorld(true);
@@ -6639,10 +6669,11 @@ function mapGapFill(gts) {
   if (!list.length) return 0;
   const cs = world.colliders, S = 4, M = PCF.M, G = new Map(), far = [];
   cs.forEach((c) => {
-    let f; if (c.t === 1) f = [c.minx, c.maxx, c.minz, c.maxz]; else { const e = c.t === 0 ? c.r : Math.sqrt(c.br2 || 0); f = [c.x - e, c.x + e, c.z - e, c.z + e]; }
+    let f; if (c.t === 1) f = [c.minx, c.maxx, c.minz, c.maxz]; else if (c.t === 3) f = [c.x0, c.x1, c.z0, c.z1]; else { const e = c.t === 0 ? c.r : Math.sqrt(c.br2 || 0); f = [c.x - e, c.x + e, c.z - e, c.z + e]; }
     if (!f.every(isFinite) || (f[1] - f[0]) * (f[3] - f[2]) > 4e4) { far.push(c); return; }
     for (let a = Math.floor((f[0] - M) / S); a <= Math.floor((f[1] + M) / S); a++) for (let b = Math.floor((f[2] - M) / S); b <= Math.floor((f[3] + M) / S); b++) { const k = a * 100003 + b; let L = G.get(k); if (!L) G.set(k, (L = [])); L.push(c); } });
   const hit = (c, x, y, z) => {
+    if (c.t === 3) return mcNear(c, x, y, z, M);
     if (y > c.h + M || (c.y0 !== undefined && y < c.y0 - M)) return false;
     if (c.t === 0) { const dx = x - c.x, dz = z - c.z, rr = c.r + M; return dx * dx + dz * dz <= rr * rr; }
     if (c.t === 1) return x >= c.minx - M && x <= c.maxx + M && z >= c.minz - M && z <= c.maxz + M;
@@ -6662,7 +6693,8 @@ if (typeof loadEnvironment === 'function') {
   const _le641 = loadEnvironment;
   loadEnvironment = function (stage, gts) {   // eslint-disable-line no-func-assign
     _le641(stage, gts);
-    try { const t0 = PCF.now(); PCF.mapBoxes = mapGapFill(gts); PCF.mapMs = PCF.now() - t0; } catch (e) { console.warn('[FPV maps] solid fill', e); }
+    try { const t0 = PCF.now(); PCF.mapBoxes = MC.on ? mapMeshSolid() : mapGapFill(envGatesOf(stage, gts)); PCF.mapMs = PCF.now() - t0; }   // build 648: the map's own pieces as drawn
+    catch (e) { console.warn('[FPV maps] solid', e); try { PCF.mapBoxes = mapGapFill(envGatesOf(stage, gts)); } catch (e2) { /* the colliders set down so far */ } }
   };
 }
 function pushSolid(obj) { const out = pcPlace(pcObject(obj), 0, 0, 0, 1, 0); if (obj && obj.userData) obj.userData.tpl = true; out.forEach((c) => world.colliders.push(c)); return out; }
@@ -6697,6 +6729,395 @@ function disposeProps() {
 function refreshPropColliders() {
   world.colliders = world.colliders.filter((c) => !c.prop);
   propData.forEach((p) => propColliders(p).forEach((c) => world.colliders.push(c)));
+}
+/* ============================================================
+   BUILD 648: SOLID EXACTLY AS DRAWN. Every model on a map and every element of the editor is solid in its own triangles:
+   a trunk as thick as its bark, a branch as far as it reaches, a leaf card only where its leaves are drawn, an opening open,
+   the space under the branches free. The measured rounds and boxes before it wrapped each model in an envelope (a tree in a
+   ball as wide as its widest branches) - the drone stopped in the air around it.
+   Each model's triangles are sorted once into a box tree in the model's own frame; a placed copy keeps only its frame (where
+   it stands, its turn, its size). The drone - a ball of 13 cm - is tested against the few triangles near it and kept on the
+   side it came from; a fast step is followed in pieces of 10 cm, so a thin card, cable or post is met where the drone reaches it.
+   ============================================================ */
+const MC = { on: true, YG: 0.04, tpl: 0, tris: 0, ms: 0, mapN: 0, mapTris: 0, mapMs: 0, lx: NaN, ly: NaN, lz: NaN, out: 0 };
+const MCQ = { st: new Int32Array(256), out: new Int32Array(4096) };
+const MC_SEED = { pine: 1, oak: 1, bush: 1 }, MCS = new Map();                      // elements whose branches are drawn from where they stand: a template for each place
+const _mcW = new Float64Array(9), _mcQ = new Float64Array(7), _mcB = new Float64Array(3), _mcI = new THREE.Matrix4();
+function mcFelt(m, vis, mode) {                 // how a material is felt: 0 not at all, 1 solid, 2 solid where its picture is drawn (a leaf card)
+  if (!m) return 0;
+  if (m.userData && m.userData.solidBox) return mode === 'prop' ? 0 : 1;             // a model's own invisible solid box (an element's stand-in for parts it draws: those are solid now)
+  if (m.blending === THREE.AdditiveBlending || m.colorWrite === false) return 0;      // a glow, a beam of light
+  if (mode !== 'object' && (vis === false || m.visible === false)) return 0;         // a part that is not drawn
+  if (m.alphaTest > 0 && m.map) return 2;
+  if (m.userData && m.userData.soft) return 0;                                       // grass in the wind
+  if (mode === 'map' && (m.depthWrite === false || (m.transparent && m.opacity < 0.3))) return 0;
+  if ((mode === 'model' || mode === 'prop') && m.depthWrite === false && m.transparent) return 0;
+  return 1;
+}
+/* the meshes under root as [{ geo, mx, mat, vis }], mx in rel's frame (the world's when rel is null). mode: 'model' (a library model),
+   'prop' (an editor element: what it draws is solid, also the parts it once marked seen-only for its invisible stand-in boxes),
+   'object' (a map object made solid on purpose: all of it), 'map' (the map's own pieces: what is seen and felt) */
+function mcCollect(root, rel, mode) {
+  const out = [];
+  let top = root; for (let k = 0; k < 64 && top.parent; k++) top = top.parent; top.updateMatrixWorld(true);
+  const inv = rel ? new THREE.Matrix4().copy(rel.matrixWorld).invert() : null, I = new THREE.Matrix4();
+  root.traverse((m) => {
+    if (!m.isMesh || !m.geometry || !m.geometry.attributes || !m.geometry.attributes.position) return;
+    for (let o = m; o; o = o.parent) { const u = o.userData || {}; if ((u.nc && mode !== 'prop') || pcFillSkip(o)) return; if (o !== m && o.visible === false && mode !== 'object') return; if (o === root) break; }
+    const M = inv ? new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld) : m.matrixWorld.clone();
+    if (m.isInstancedMesh) { for (let i = 0; i < m.count; i++) { m.getMatrixAt(i, I); out.push({ geo: m.geometry, mx: new THREE.Matrix4().multiplyMatrices(M, I), mat: m.material, vis: m.visible }); } }
+    else out.push({ geo: m.geometry, mx: M, mat: m.material, vis: m.visible });
+  });
+  return out;
+}
+/* [{ geo, mx, mat, vis }] -> a template { mc, n, P, A, U, al, box, tree }, or null when nothing in it is solid */
+function mcMake(list, mode) {
+  const t0 = PCF.now(), P = [], A = [], U = [], al = [];
+  let anyA = false;
+  for (const it of list) {
+    const geo = it && it.geo, pa = geo && geo.attributes && geo.attributes.position; if (!pa) continue;
+    const ix = geo.index, ua = geo.attributes.uv, e = it.mx ? it.mx.elements : null, mats = Array.isArray(it.mat) ? it.mat : null;
+    const total = ix ? ix.count : pa.count, grs = mats && geo.groups && geo.groups.length ? geo.groups : [{ start: 0, count: total, materialIndex: 0 }];
+    for (const gr of grs) {
+      const m = mats ? mats[gr.materialIndex] : it.mat, f = mcFelt(m, it.vis, mode); if (!f) continue;
+      let ai = -1;
+      if (f === 2 && ua) { const K = pcAlphaOf(m); if (K) { ai = al.indexOf(K); if (ai < 0) ai = al.push(K) - 1; anyA = true; } }   // a picture that cannot be read: the whole card
+      const s = Math.max(0, gr.start | 0), end = Math.min(total, s + (isFinite(gr.count) ? gr.count : total));
+      for (let k = s; k + 2 < end; k += 3) {
+        const b = P.length;
+        for (let j = 0; j < 3; j++) {
+          const i = ix ? ix.getX(k + j) : k + j; let x = pa.getX(i), y = pa.getY(i), z = pa.getZ(i);
+          if (e) { const X = e[0] * x + e[4] * y + e[8] * z + e[12], Y = e[1] * x + e[5] * y + e[9] * z + e[13], Z = e[2] * x + e[6] * y + e[10] * z + e[14]; x = X; y = Y; z = Z; }
+          P.push(x, y, z);
+        }
+        const ux = P[b + 3] - P[b], uy = P[b + 4] - P[b + 1], uz = P[b + 5] - P[b + 2], vx = P[b + 6] - P[b], vy = P[b + 7] - P[b + 1], vz = P[b + 8] - P[b + 2];
+        const cx = uy * vz - uz * vy, cy = uz * vx - ux * vz, cz = ux * vy - uy * vx, a2 = cx * cx + cy * cy + cz * cz;
+        if (!(a2 > 1e-12) || !isFinite(a2)) { P.length = b; continue; }              // no area (or a broken point): nothing to touch
+        A.push(ai);
+        if (ai >= 0) { const i0 = ix ? ix.getX(k) : k, i1 = ix ? ix.getX(k + 1) : k + 1, i2 = ix ? ix.getX(k + 2) : k + 2; U.push(ua.getX(i0), ua.getY(i0), ua.getX(i1), ua.getY(i1), ua.getX(i2), ua.getY(i2)); }
+        else U.push(0, 0, 0, 0, 0, 0);
+      }
+    }
+  }
+  const n = A.length; if (!n) return null;
+  const T = { mc: true, n, P: new Float32Array(P), A: anyA ? Int16Array.from(A) : null, U: anyA ? new Float32Array(U) : null, al };
+  mcTree(T);
+  MC.tpl++; MC.tris += n; MC.ms += PCF.now() - t0;
+  return T;
+}
+/* the box tree: each node holds the box of its triangles; split at the middle of the longest side, 4 triangles to a leaf */
+function mcTree(T) {
+  const n = T.n, P = T.P, C = new Float32Array(3 * n), B = new Float32Array(6 * n), ti = new Int32Array(n);
+  for (let t = 0; t < n; t++) {
+    const o = t * 9; ti[t] = t;
+    for (let a = 0; a < 3; a++) { const p = P[o + a], q = P[o + 3 + a], r = P[o + 6 + a]; B[t * 6 + a] = Math.min(p, q, r); B[t * 6 + 3 + a] = Math.max(p, q, r); C[t * 3 + a] = (p + q + r) / 3; }
+  }
+  const max = Math.max(1, 2 * n), nb = new Float32Array(6 * max), nl = new Int32Array(max), nc = new Int32Array(max), st = [0, 0, n, 0];
+  let nn = 1;
+  while (st.length) {
+    const d = st.pop(), e = st.pop(), s = st.pop(), node = st.pop();
+    let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity, a0 = Infinity, b0 = Infinity, c0 = Infinity, a1 = -Infinity, b1 = -Infinity, c1 = -Infinity;
+    for (let k = s; k < e; k++) {
+      const t = ti[k], o = t * 6, q = t * 3;
+      if (B[o] < x0) x0 = B[o]; if (B[o + 1] < y0) y0 = B[o + 1]; if (B[o + 2] < z0) z0 = B[o + 2]; if (B[o + 3] > x1) x1 = B[o + 3]; if (B[o + 4] > y1) y1 = B[o + 4]; if (B[o + 5] > z1) z1 = B[o + 5];
+      if (C[q] < a0) a0 = C[q]; if (C[q + 1] < b0) b0 = C[q + 1]; if (C[q + 2] < c0) c0 = C[q + 2]; if (C[q] > a1) a1 = C[q]; if (C[q + 1] > b1) b1 = C[q + 1]; if (C[q + 2] > c1) c1 = C[q + 2];
+    }
+    const o = node * 6; nb[o] = x0; nb[o + 1] = y0; nb[o + 2] = z0; nb[o + 3] = x1; nb[o + 4] = y1; nb[o + 5] = z1;
+    if (e - s <= 4 || d >= 48 || nn + 2 > max) { nl[node] = s; nc[node] = e - s; continue; }
+    const ax = a1 - a0 >= b1 - b0 && a1 - a0 >= c1 - c0 ? 0 : b1 - b0 >= c1 - c0 ? 1 : 2, mid = ax === 0 ? (a0 + a1) / 2 : ax === 1 ? (b0 + b1) / 2 : (c0 + c1) / 2;
+    let i = s, j = e - 1;
+    while (i <= j) { if (C[ti[i] * 3 + ax] < mid) i++; else { const w = ti[i]; ti[i] = ti[j]; ti[j] = w; j--; } }
+    let m = i; if (m <= s || m >= e) m = (s + e) >> 1;                                // all on one side: halves by count
+    const L = nn; nn += 2; nl[node] = L; nc[node] = 0;
+    st.push(L, s, m, d + 1, L + 1, m, e, d + 1);
+  }
+  T.ti = ti; T.nb = nb.slice(0, 6 * nn); T.nl = nl.slice(0, nn); T.nc = nc.slice(0, nn);
+  T.box = [nb[0], nb[1], nb[2], nb[3], nb[4], nb[5]];
+}
+/* the triangles whose boxes meet the box x0..x1, y0..y1, z0..z1 (in the model's frame): their ids in MCQ.out, how many */
+function mcQuery(T, x0, y0, z0, x1, y1, z1) {
+  const nb = T.nb, nl = T.nl, nc = T.nc, ti = T.ti;
+  let st = MCQ.st, out = MCQ.out, sp = 0, k = 0;
+  st[sp++] = 0;
+  while (sp > 0) {
+    const i = st[--sp], o = i * 6;
+    if (nb[o] > x1 || nb[o + 3] < x0 || nb[o + 1] > y1 || nb[o + 4] < y0 || nb[o + 2] > z1 || nb[o + 5] < z0) continue;
+    const c = nc[i];
+    if (c) {
+      if (k + c > out.length) { const o2 = new Int32Array(2 * out.length + c); o2.set(out); MCQ.out = out = o2; }
+      for (let j = nl[i], e = j + c; j < e; j++) out[k++] = ti[j];
+    } else {
+      if (sp + 2 > st.length) { const s2 = new Int32Array(2 * st.length); s2.set(st); MCQ.st = st = s2; }
+      st[sp++] = nl[i]; st[sp++] = nl[i] + 1;
+    }
+  }
+  return k;
+}
+/* a placed copy: the template set into the world by the matrix M (its frame -> the world) */
+function mcPlace(T, M, prop) {
+  if (!T || !M) return null;
+  const e = M.elements, I = _mcI.copy(M), det = M.determinant(); if (!(Math.abs(det) > 1e-12)) return null;
+  I.invert(); const f = I.elements;
+  const c = { t: 3, T, m: new Float64Array([e[0], e[4], e[8], e[12], e[1], e[5], e[9], e[13], e[2], e[6], e[10], e[14]]),
+    im: new Float64Array([f[0], f[4], f[8], f[12], f[1], f[5], f[9], f[13], f[2], f[6], f[10], f[14]]) };
+  c.ex = Math.hypot(f[0], f[4], f[8]); c.ey = Math.hypot(f[1], f[5], f[9]); c.ez = Math.hypot(f[2], f[6], f[10]);   // a world ball of radius 1, seen in the model's frame: its half-size along each axis
+  const b = T.box, m = c.m; let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
+  for (let k = 0; k < 8; k++) {
+    const x = k & 1 ? b[3] : b[0], y = k & 2 ? b[4] : b[1], z = k & 4 ? b[5] : b[2];
+    const X = m[0] * x + m[1] * y + m[2] * z + m[3], Y = m[4] * x + m[5] * y + m[6] * z + m[7], Z = m[8] * x + m[9] * y + m[10] * z + m[11];
+    if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y; if (Z < z0) z0 = Z; if (Z > z1) z1 = Z;
+  }
+  c.x0 = x0; c.x1 = x1; c.z0 = z0; c.z1 = z1; c.x = (x0 + x1) / 2; c.z = (z0 + z1) / 2; c.r = Math.hypot(x1 - x0, z1 - z0) / 2; c.h = y1; c.y0 = y0;
+  if (prop) c.prop = true;
+  return c;
+}
+function mcMatrix(x, y, z, yawRad, s, sy) { return new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromAxisAngle(_UP, yawRad || 0), new THREE.Vector3(s, s * (sy || 1), s)); }
+/* the templates: a model's laid-out parts (dlFlatten entries), a built element or object */
+function mcFromEntries(entries) {
+  const list = [];
+  (entries || []).forEach((e) => { if (e && !e.nc && e.geo && e.mx) list.push({ geo: e.geo, mx: e.mx, mat: e.mat, vis: true }); });
+  return list.length ? mcMake(list, 'model') : null;
+}
+function mcFromRoot(root, rel, mode) { return mcMake(mcCollect(root, rel, mode), mode); }
+/* triangle t of c's model, set in the world: _mcW = [ax, ay, az, bx, by, bz, cx, cy, cz] */
+function mcTri(c, t) {
+  const P = c.T.P, m = c.m, o = t * 9, W = _mcW;
+  for (let k = 0; k < 9; k += 3) {
+    const x = P[o + k], y = P[o + k + 1], z = P[o + k + 2];
+    W[k] = m[0] * x + m[1] * y + m[2] * z + m[3]; W[k + 1] = m[4] * x + m[5] * y + m[6] * z + m[7]; W[k + 2] = m[8] * x + m[9] * y + m[10] * z + m[11];
+  }
+  return W;
+}
+function mcSet(Q, w0, w1, w2, W, face) {
+  Q[0] = w0 * W[0] + w1 * W[3] + w2 * W[6]; Q[1] = w0 * W[1] + w1 * W[4] + w2 * W[7]; Q[2] = w0 * W[2] + w1 * W[5] + w2 * W[8];
+  Q[3] = w0; Q[4] = w1; Q[5] = w2; Q[6] = face; return Q;
+}
+/* the point of triangle W nearest to p: Q = [x, y, z, its weights on the 3 corners, 1 inside the face / 0 on its rim] */
+function mcClosest(px, py, pz, W, Q) {
+  const ax = W[0], ay = W[1], az = W[2], abx = W[3] - ax, aby = W[4] - ay, abz = W[5] - az, acx = W[6] - ax, acy = W[7] - ay, acz = W[8] - az;
+  const apx = px - ax, apy = py - ay, apz = pz - az, d1 = abx * apx + aby * apy + abz * apz, d2 = acx * apx + acy * apy + acz * apz;
+  if (d1 <= 0 && d2 <= 0) return mcSet(Q, 1, 0, 0, W, 0);
+  const bpx = px - W[3], bpy = py - W[4], bpz = pz - W[5], d3 = abx * bpx + aby * bpy + abz * bpz, d4 = acx * bpx + acy * bpy + acz * bpz;
+  if (d3 >= 0 && d4 <= d3) return mcSet(Q, 0, 1, 0, W, 0);
+  const vc = d1 * d4 - d3 * d2;
+  if (vc <= 0 && d1 >= 0 && d3 <= 0) { const v = d1 / (d1 - d3); return mcSet(Q, 1 - v, v, 0, W, 0); }
+  const cpx = px - W[6], cpy = py - W[7], cpz = pz - W[8], d5 = abx * cpx + aby * cpy + abz * cpz, d6 = acx * cpx + acy * cpy + acz * cpz;
+  if (d6 >= 0 && d5 <= d6) return mcSet(Q, 0, 0, 1, W, 0);
+  const vb = d5 * d2 - d1 * d6;
+  if (vb <= 0 && d2 >= 0 && d6 <= 0) { const w = d2 / (d2 - d6); return mcSet(Q, 1 - w, 0, w, W, 0); }
+  const va = d3 * d6 - d5 * d4;
+  if (va <= 0 && d4 - d3 >= 0 && d5 - d6 >= 0) { const w = (d4 - d3) / ((d4 - d3) + (d5 - d6)); return mcSet(Q, 0, 1 - w, w, W, 0); }
+  const dn = 1 / (va + vb + vc), v = vb * dn, w = vc * dn;
+  return mcSet(Q, 1 - v - w, v, w, W, 1);
+}
+/* is the card's picture drawn at these weights on triangle t */
+function mcSeen(T, t, w0, w1, w2) {
+  const K = T.al[T.A[t]], U = T.U, o = t * 6;
+  K.p.set(U[o] * w0 + U[o + 2] * w1 + U[o + 4] * w2, U[o + 1] * w0 + U[o + 3] * w1 + U[o + 5] * w2); K.tx.transformUv(K.p);
+  const x = Math.min(K.w - 1, Math.max(0, Math.floor(K.p.x * K.w))), y = Math.min(K.h - 1, Math.max(0, Math.floor(K.p.y * K.h)));
+  return K.a[y * K.w + x] >= K.cut;
+}
+/* the weights of a point s of the triangle's plane on its corners (_mcB); false when s is outside the triangle */
+function mcBary(W, sx, sy, sz) {
+  const v0x = W[3] - W[0], v0y = W[4] - W[1], v0z = W[5] - W[2], v1x = W[6] - W[0], v1y = W[7] - W[1], v1z = W[8] - W[2], v2x = sx - W[0], v2y = sy - W[1], v2z = sz - W[2];
+  const d00 = v0x * v0x + v0y * v0y + v0z * v0z, d01 = v0x * v1x + v0y * v1y + v0z * v1z, d11 = v1x * v1x + v1y * v1y + v1z * v1z;
+  const d20 = v2x * v0x + v2y * v0y + v2z * v0z, d21 = v2x * v1x + v2y * v1y + v2z * v1z, den = d00 * d11 - d01 * d01;
+  if (!(Math.abs(den) > 1e-18)) return false;
+  const v = (d11 * d20 - d01 * d21) / den, w = (d00 * d21 - d01 * d20) / den, u = 1 - v - w;
+  _mcB[0] = u; _mcB[1] = v; _mcB[2] = w;
+  return u >= 0 && v >= 0 && w >= 0;
+}
+/* a leaf card within the ball's reach (the disc where the ball meets its plane): how far from the ball's centre, along the card,
+   the nearest drawn point is (0 = right under it), or -1 when only the see-through part of the card is in reach */
+function mcCard(T, t, W, X, Y, Z, nx, ny, nz, sC, R, Q) {
+  const r2 = R * R - sC * sC; if (!(r2 > 0)) return -1;
+  if (Q[6] && mcSeen(T, t, Q[3], Q[4], Q[5])) return 0;
+  const ox = X - nx * sC, oy = Y - ny * sC, oz = Z - nz * sC, rho = Math.sqrt(r2);
+  let ux = W[3] - W[0], uy = W[4] - W[1], uz = W[5] - W[2]; const ul = Math.hypot(ux, uy, uz) || 1; ux /= ul; uy /= ul; uz /= ul;
+  const vx = ny * uz - nz * uy, vy = nz * ux - nx * uz, vz = nx * uy - ny * ux;
+  for (let ring = 0; ring < 2; ring++) {
+    const L = rho * (ring ? 0.95 : 0.5);
+    for (let k = 0; k < 6; k++) {
+      const a = k * 1.0471976 + (ring ? 0.5235988 : 0), ca = Math.cos(a) * L, sa = Math.sin(a) * L;
+      if (mcBary(W, ox + ux * ca + vx * sa, oy + uy * ca + vy * sa, oz + uz * ca + vz * sa) && mcSeen(T, t, _mcB[0], _mcB[1], _mcB[2])) return L;
+    }
+  }
+  return -1;
+}
+function mcRespond(vel, ux, uy, uz) {
+  const vn = vel.x * ux + vel.y * uy + vel.z * uz;
+  if (uy > 0.7) HOLD.rest = nowSec;                                                  // on top of it
+  if (uy > 0.7 || uy < -0.7) { vel.x *= 0.92; vel.z *= 0.92; }
+  if (vn < 0) {
+    const k = uy > 0.7 || uy < -0.7 ? 1.2 : 1.3;                                     // a top or an underside: a little bounce; a side: as a wall
+    vel.x -= k * vn * ux; vel.y -= k * vn * uy; vel.z -= k * vn * uz;
+    impact(-vn, ux, uy, uz);
+  }
+}
+/* the drone's ball (radius R at pos, moving with vel) against the placed copy c. The step from where it began (_prev) is followed in
+   pieces no longer than 0.8 R: the first piece that touches a surface stops the drone there, on the side it came from. A drone just
+   set down (a start, a respawn: fresh) that finds itself shut inside c leaves it the shortest way first. */
+function mcCollide(c, R, pos, vel, fresh) {
+  const qx = fresh ? pos.x : _prev.x, qy = fresh ? pos.y : _prev.y, qz = fresh ? pos.z : _prev.z;
+  if (Math.min(pos.x, qx) > c.x1 + R || Math.max(pos.x, qx) < c.x0 - R || Math.min(pos.z, qz) > c.z1 + R || Math.max(pos.z, qz) < c.z0 - R ||
+      Math.min(pos.y, qy) > c.h + R || Math.max(pos.y, qy) < c.y0 - R) return;
+  const dX = pos.x - qx, dY = pos.y - qy, dZ = pos.z - qz, L2 = dX * dX + dY * dY + dZ * dZ;
+  if (fresh || L2 > 25) {                                                          // a jump or a new start: no side to keep
+    if (mcInside(c, pos.x, pos.y, pos.z)) mcEject(c, pos, R);
+    mcTouch(c, R, pos, vel, 0, 0, 0, true); return;
+  }
+  const k = Math.min(32, Math.max(1, Math.ceil(Math.sqrt(L2) / (0.8 * R))));
+  let sx = qx, sy = qy, sz = qz;
+  for (let s = 1; s <= k; s++) {
+    if (k > 1) { const f = s / k; pos.x = qx + dX * f; pos.y = qy + dY * f; pos.z = qz + dZ * f; }
+    if (mcTouch(c, R, pos, vel, sx, sy, sz, false)) return;
+    sx = pos.x; sy = pos.y; sz = pos.z;
+  }
+}
+/* the ball at pos against c's triangles near it, its side taken from (sx, sy, sz) where it was just before; true when it touched */
+function mcTouch(c, R, pos, vel, sx, sy, sz, jump) {
+  const T = c.T, im = c.im, Q = _mcQ;
+  let hit = false;
+  for (let pass = 0; pass < 2; pass++) {
+    const lx = im[0] * pos.x + im[1] * pos.y + im[2] * pos.z + im[3], ly = im[4] * pos.x + im[5] * pos.y + im[6] * pos.z + im[7], lz = im[8] * pos.x + im[9] * pos.y + im[10] * pos.z + im[11];
+    const rx = R * c.ex + 1e-4, ry = R * c.ey + 1e-4, rz = R * c.ez + 1e-4, n = mcQuery(T, lx - rx, ly - ry, lz - rz, lx + rx, ly + ry, lz + rz), out = MCQ.out;
+    let moved = false;
+    for (let j = 0; j < n; j++) {
+      const t = out[j], W = mcTri(c, t);
+      if (W[1] < MC.YG && W[4] < MC.YG && W[7] < MC.YG) continue;                   // flat on the ground: the floor holds it
+      const X = pos.x, Y = pos.y, Z = pos.z;
+      mcClosest(X, Y, Z, W, Q);
+      const dx = X - Q[0], dy = Y - Q[1], dz = Z - Q[2], d2 = dx * dx + dy * dy + dz * dz;
+      if (d2 >= R * R) continue;
+      const e1x = W[3] - W[0], e1y = W[4] - W[1], e1z = W[5] - W[2], e2x = W[6] - W[0], e2y = W[7] - W[1], e2z = W[8] - W[2];
+      let nx = e1y * e2z - e1z * e2y, ny = e1z * e2x - e1x * e2z, nz = e1x * e2y - e1y * e2x; const nl = Math.sqrt(nx * nx + ny * ny + nz * nz);
+      if (!(nl > 1e-12)) continue;
+      nx /= nl; ny /= nl; nz /= nl;
+      const sC = (X - W[0]) * nx + (Y - W[1]) * ny + (Z - W[2]) * nz, sP = (sx - W[0]) * nx + (sy - W[1]) * ny + (sz - W[2]) * nz;
+      const side = !jump && Math.abs(sP) > 1e-5 ? (sP > 0 ? 1 : -1) : (sC >= 0 ? 1 : -1);   // the side it came from
+      let want = R, ux, uy, uz, dist;
+      if (T.A && T.A[t] >= 0) {                                                        // a leaf card: only where its leaves are drawn
+        const L = mcCard(T, t, W, X, Y, Z, nx, ny, nz, sC, R, Q); if (L < 0) continue;
+        want = Math.sqrt(Math.max(0, R * R - L * L)); ux = nx * side; uy = ny * side; uz = nz * side; dist = sC * side;
+      } else if (Q[6] || d2 < 1e-12) { ux = nx * side; uy = ny * side; uz = nz * side; dist = sC * side; }   // on its face: out on the side it came from
+      else { const d = Math.sqrt(d2); ux = dx / d; uy = dy / d; uz = dz / d; dist = d; }   // at its rim or a corner: straight out from there
+      if (dist >= want) continue;
+      const k = want - dist; pos.x += ux * k; pos.y += uy * k; pos.z += uz * k;
+      mcRespond(vel, ux, uy, uz);
+      moved = hit = true;
+    }
+    if (!moved) break;
+  }
+  if (hit) drone.w.multiplyScalar(0.9);
+  return hit;
+}
+/* shut inside c: every way out of the point (six of them, turned a little off the axes) goes through c's own surfaces an odd number
+   of times - the drone is within its walls (a leaf card is not a wall) */
+const _mcD = [[1, 0.013, 0.007], [-1, 0.011, -0.006], [0.009, 1, 0.014], [-0.012, -1, 0.008], [0.006, -0.01, 1], [-0.008, 0.012, -1]];
+function mcInside(c, x, y, z) {
+  const T = c.T, im = c.im, L = 2 * (c.r + c.h - c.y0) + 10;
+  for (const d of _mcD) {
+    const ex = x + d[0] * L, ey = y + d[1] * L, ez = z + d[2] * L;
+    const ax = im[0] * x + im[1] * y + im[2] * z + im[3], ay = im[4] * x + im[5] * y + im[6] * z + im[7], az = im[8] * x + im[9] * y + im[10] * z + im[11];
+    const bx = im[0] * ex + im[1] * ey + im[2] * ez + im[3], by = im[4] * ex + im[5] * ey + im[6] * ez + im[7], bz = im[8] * ex + im[9] * ey + im[10] * ez + im[11];
+    const n = mcQuery(T, Math.min(ax, bx), Math.min(ay, by), Math.min(az, bz), Math.max(ax, bx), Math.max(ay, by), Math.max(az, bz)), out = MCQ.out;
+    const dx = d[0] * L, dy = d[1] * L, dz = d[2] * L;
+    let cnt = 0;
+    for (let j = 0; j < n; j++) {
+      const t = out[j]; if (T.A && T.A[t] >= 0) continue;
+      const W = mcTri(c, t), e1x = W[3] - W[0], e1y = W[4] - W[1], e1z = W[5] - W[2], e2x = W[6] - W[0], e2y = W[7] - W[1], e2z = W[8] - W[2];
+      const px = dy * e2z - dz * e2y, py = dz * e2x - dx * e2z, pz = dx * e2y - dy * e2x, det = e1x * px + e1y * py + e1z * pz;
+      if (Math.abs(det) < 1e-14) continue;
+      const inv = 1 / det, tx = x - W[0], ty = y - W[1], tz = z - W[2], u = (tx * px + ty * py + tz * pz) * inv; if (u < 0 || u > 1) continue;
+      const kx = ty * e1z - tz * e1y, ky = tz * e1x - tx * e1z, kz = tx * e1y - ty * e1x, v = (dx * kx + dy * ky + dz * kz) * inv; if (v < 0 || u + v > 1) continue;
+      const tt = (e2x * kx + e2y * ky + e2z * kz) * inv; if (tt > 0 && tt <= 1) cnt++;
+    }
+    if (!(cnt & 1)) return false;
+  }
+  return true;
+}
+/* out of c the shortest way, through a surface above the ground, the drone's radius beyond it (on top of it when none is found) */
+function mcEject(c, pos, R) {
+  const T = c.T, im = c.im, Q = _mcQ, lim = 2 * (c.r + c.h - c.y0) + 2;
+  let best = Infinity, qx = 0, qy = 0, qz = 0;
+  const lx = im[0] * pos.x + im[1] * pos.y + im[2] * pos.z + im[3], ly = im[4] * pos.x + im[5] * pos.y + im[6] * pos.z + im[7], lz = im[8] * pos.x + im[9] * pos.y + im[10] * pos.z + im[11];
+  for (let r = 0.5; best === Infinity && r < 2 * lim; r *= 2) {
+    const n = mcQuery(T, lx - r * c.ex, ly - r * c.ey, lz - r * c.ez, lx + r * c.ex, ly + r * c.ey, lz + r * c.ez), out = MCQ.out;
+    for (let j = 0; j < n; j++) {
+      const t = out[j]; if (T.A && T.A[t] >= 0) continue;
+      const W = mcTri(c, t); if (W[1] < MC.YG && W[4] < MC.YG && W[7] < MC.YG) continue;
+      mcClosest(pos.x, pos.y, pos.z, W, Q);
+      const d = Math.hypot(pos.x - Q[0], pos.y - Q[1], pos.z - Q[2]);
+      if (d < best && d <= r) { best = d; qx = Q[0]; qy = Q[1]; qz = Q[2]; }
+    }
+  }
+  MC.out++;
+  if (!(best < Infinity) || best < 1e-6) { pos.y = c.h + R + 0.02; return; }
+  const k = (best + R + 0.01) / best;
+  pos.x += (qx - pos.x) * k; pos.y += (qy - pos.y) * k; pos.z += (qz - pos.z) * k;
+}
+/* is there a solid surface of c within M of the point (the world's frame) */
+function mcNear(c, x, y, z, M) {
+  if (x < c.x0 - M || x > c.x1 + M || z < c.z0 - M || z > c.z1 + M || y < c.y0 - M || y > c.h + M) return false;
+  const T = c.T, im = c.im, Q = _mcQ;
+  const lx = im[0] * x + im[1] * y + im[2] * z + im[3], ly = im[4] * x + im[5] * y + im[6] * z + im[7], lz = im[8] * x + im[9] * y + im[10] * z + im[11];
+  const n = mcQuery(T, lx - M * c.ex, ly - M * c.ey, lz - M * c.ez, lx + M * c.ex, ly + M * c.ey, lz + M * c.ez), out = MCQ.out;
+  for (let j = 0; j < n; j++) {
+    const t = out[j], W = mcTri(c, t); mcClosest(x, y, z, W, Q);
+    const dx = x - Q[0], dy = y - Q[1], dz = z - Q[2];
+    if (dx * dx + dy * dy + dz * dz <= M * M && (!T.A || T.A[t] < 0 || mcSeen(T, t, Q[3], Q[4], Q[5]))) return true;
+  }
+  return false;
+}
+/* the map itself: its own pieces that no model's colliders hold (the columns, beams and rails of the halls, the goals, ...) are
+   solid as they are drawn. The ground and the far landforms (hills, dunes, peaks and their snow: wider than 80 m both ways) stay scenery. */
+function mapMeshSolid() {
+  const g = world.group; if (!g) return 0;
+  const t0 = PCF.now(), B = world.bounds, cs = world.colliders, tpl = new Map(), bb = new THREE.Box3(), I = new THREE.Matrix4(), list = [];
+  /* what the colliders already set down hold: a piece wholly inside one of them needs nothing more */
+  const S = 8, G = new Map(), E = 0.06;
+  cs.forEach((c) => {
+    if (c.t === 3) return;
+    const e = c.t === 0 ? c.r : c.t === 2 ? Math.sqrt(c.br2 || 0) : 0, f = c.t === 1 ? [c.minx, c.maxx, c.minz, c.maxz] : [c.x - e, c.x + e, c.z - e, c.z + e];
+    if (!f.every(isFinite) || (f[1] - f[0]) * (f[3] - f[2]) > 4e4) return;
+    for (let a = Math.floor(f[0] / S); a <= Math.floor(f[1] / S); a++) for (let b = Math.floor(f[2] / S); b <= Math.floor(f[3] / S); b++) { const k = a * 100003 + b; let L = G.get(k); if (!L) G.set(k, (L = [])); L.push(c); }
+  });
+  const holds = (c) => {
+    if (bb.max.y > c.h + E || (c.y0 !== undefined && bb.min.y < c.y0 - E)) return false;
+    const xs = [bb.min.x, bb.max.x], zs = [bb.min.z, bb.max.z];
+    for (const x of xs) for (const z of zs) {
+      if (c.t === 0) { if (Math.hypot(x - c.x, z - c.z) > c.r + E) return false; }
+      else if (c.t === 1) { if (x < c.minx - E || x > c.maxx + E || z < c.minz - E || z > c.maxz + E) return false; }
+      else { const dx = x - c.x, dz = z - c.z; if (Math.abs(dx * c.c - dz * c.s) > c.hx + E || Math.abs(dx * c.s + dz * c.c) > c.hz + E) return false; }
+    }
+    return true;
+  };
+  const held = () => { const L = G.get(Math.floor((bb.min.x + bb.max.x) / 2 / S) * 100003 + Math.floor((bb.min.z + bb.max.z) / 2 / S)); return !!(L && L.some(holds)); };
+  g.updateMatrixWorld(true);
+  g.traverse((m) => {
+    if (!m.isMesh || !m.geometry || !m.geometry.attributes || !m.geometry.attributes.position) return;
+    for (let o = m; o; o = o.parent) { const u = o.userData || {}; if (o.visible === false || pcFillSkip(o) || u.tpl || u.nc) return; if (o === g) break; }
+    const mats = Array.isArray(m.material) ? m.material : [m.material];
+    if (!pcFillMat(m.material) || mats.some((q) => q && q.side === THREE.BackSide)) return;
+    if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+    const put = (M) => {
+      bb.copy(m.geometry.boundingBox).applyMatrix4(M);
+      if ((bb.max.x - bb.min.x > 80 && bb.max.z - bb.min.z > 80) || bb.max.y < PCF.YMIN || bb.min.y > (B && B.ymax ? B.ymax + 0.15 : 400)) return;   // the ground, a far hill or peak, over the ceiling
+      if (held()) return;
+      list.push({ geo: m.geometry, mat: m.material, M: M.clone() });
+    };
+    if (m.isInstancedMesh) { for (let i = 0; i < m.count; i++) { m.getMatrixAt(i, I); put(new THREE.Matrix4().multiplyMatrices(m.matrixWorld, I)); } }
+    else put(m.matrixWorld);
+  });
+  let n = 0, tris = 0;
+  list.forEach((q) => {
+    const mk = Array.isArray(q.mat) ? q.mat.map((x) => x && x.uuid).join(',') : q.mat && q.mat.uuid, key = q.geo.uuid + '|' + mk;
+    let T = tpl.get(key);
+    if (T === undefined) { T = mcMake([{ geo: q.geo, mx: null, mat: q.mat, vis: true }], 'map'); tpl.set(key, T); if (T) tris += T.n; }
+    const c = T && mcPlace(T, q.M, false); if (c) { c.map = true; cs.push(c); n++; }
+  });
+  MC.mapN = n; MC.mapTris = tris; MC.mapMs = PCF.now() - t0;
+  return n;
 }
 function placePropMesh(i) {
   const p = propData[i], g = propObjs[i]; if (!p || !g) return;
@@ -8720,7 +9141,7 @@ Object.keys(DLP).forEach((t) => { const q = DLP[t], T = { name: q[0], h: q[3], d
   PROP_TYPES[t] = T; });
 PROP_TYPES.dmGrass.nc = true;                                   // build 640: tall grass is flown through
 const DLC = { proto: {}, tint: {} };
-const DL_INVIS = new THREE.MeshBasicMaterial({ visible: false });
+const DL_INVIS = new THREE.MeshBasicMaterial({ visible: false }); DL_INVIS.userData.solidBox = true;   // build 648: a model's invisible solid box
 function dlProto(t) {                            // the model of a type, built once and laid out flat: [{ geo, mat, mx, nc, hid, tint }]
   if (DLC.proto[t]) return DLC.proto[t];
   const q = DLP[t], L = DL(); L.seed(1 + t.length * 97 + t.charCodeAt(2) * 13);
@@ -8964,7 +9385,7 @@ if (typeof buildForest === 'function') {
       Object.keys(byKind).forEach((k) => dmInstance(g, dlProto(k), byKind[k]));
       const under = { dmBush: [], dmShrub: [], dmRockM: [], dmRockS: [] }, uk = Object.keys(under);   // undergrowth, off the racing line
       for (let i = 0, t2 = 0; i < 140 && t2 < 3000; t2++) { const ang = rnd() * Math.PI * 2, dist = 20 + rnd() * 220, x = cx + Math.cos(ang) * dist, z = cz + Math.sin(ang) * dist;
-        if (polyDist(x, z, gts) < 11 || near(x, z, 3)) continue; const k = uk[i % uk.length], s = 0.8 + rnd() * 0.8; under[k].push({ x, z, yaw: rnd() * 6.28, s }); dmCollide(k, x, z, 0, s); i++; }
+        if (polyDist(x, z, gts) < 11 || near(x, z, 3)) continue; const k = uk[i % uk.length], s = 0.8 + rnd() * 0.8, yw = rnd() * 6.28; under[k].push({ x, z, yaw: yw, s }); dmCollide(k, x, z, yw / DEG, s); i++; }
       uk.forEach((k) => dmInstance(g, dlProto(k), under[k]));
       const mm = new THREE.MeshLambertMaterial({ color: 0x4a6b88 });
       for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2 + rnd() * 0.3, d = 1000 + rnd() * 200, h = 260 + rnd() * 240, mt = new THREE.Mesh(new THREE.ConeGeometry(180 + rnd() * 140, h, 7), mm); mt.position.set(cx + Math.cos(a) * d, h / 2 - 5, cz + Math.sin(a) * d); g.add(mt); }
@@ -9109,7 +9530,7 @@ if (typeof loadEnvironment === 'function') {
     try {
       const base = stage && (stage.base || stage.id);
       if (DBIRDS.on && sky.visible && world.group && ['redwood', 'city', 'field', 'town', 'ghost', 'bando', 'snow', 'football'].indexOf(base) >= 0) {
-        const n = gts && gts.length ? gts.length : 0, cx = n ? gts.reduce((s, q) => s + q.x, 0) / n : 0, cz = n ? gts.reduce((s, q) => s + q.z, 0) / n : 0;
+        const eg = envGatesOf(stage, gts), n = eg && eg.length ? eg.length : 0, cx = n ? eg.reduce((s, q) => s + q.x, 0) / n : 0, cz = n ? eg.reduce((s, q) => s + q.z, 0) / n : 0;
         dmFlocks(world.group, cx, cz, mulberry(base.length * 131 + 7));
       }
     } catch (e) { console.warn('[FPV maps] birds', e); }
@@ -10712,7 +11133,7 @@ function cgridBuild(cs) {
   const G = CGRID, S = G.cell, pad = 0.6; G.arr = cs; G.n = cs.length; G.m.clear(); G.all = [];
   for (let i = 0; i < cs.length; i++) {
     const c = cs[i], e = c.t === 0 ? c.r : c.t === 2 ? Math.sqrt(c.br2) : 0;
-    const f = c.t === 1 ? [c.minx, c.maxx, c.minz, c.maxz] : [c.x - e, c.x + e, c.z - e, c.z + e];
+    const f = c.t === 1 ? [c.minx, c.maxx, c.minz, c.maxz] : c.t === 3 ? [c.x0, c.x1, c.z0, c.z1] : [c.x - e, c.x + e, c.z - e, c.z + e];
     if (!f.every((v) => isFinite(v))) { G.all.push(i); continue; }
     const i0 = Math.floor((f[0] - pad) / S), i1 = Math.floor((f[1] + pad) / S), j0 = Math.floor((f[2] - pad) / S), j1 = Math.floor((f[3] + pad) / S);
     if ((i1 - i0 + 1) * (j1 - j0 + 1) > 400) { G.all.push(i); continue; }                // a very big one is always tested
@@ -10725,8 +11146,10 @@ function collideWorld() {
   const cs = world.colliders;
   if (cs !== CGRID.arr || cs.length !== CGRID.n) cgridBuild(cs);
   const near = CGRID.m.get(Math.floor(pos.x / CGRID.cell) * 100003 + Math.floor(pos.z / CGRID.cell)) || CGRID.none, big = CGRID.all, nn = near.length;
+  const fresh = !(Math.abs(_prev.x - MC.lx) + Math.abs(_prev.y - MC.ly) + Math.abs(_prev.z - MC.lz) < 1);   // build 648: set down since the last step (a start, a respawn)
   for (let q = 0; q < nn + big.length; q++) {
     const c = cs[q < nn ? near[q] : big[q - nn]];
+    if (c.t === 3) { mcCollide(c, R, pos, vel, fresh); continue; }   // build 648: its own triangles
     if (pos.y > c.h + R) continue;
     if (c.y0 !== undefined && pos.y < c.y0 - R) continue;                // a slab that starts above the floor: the drone can fly under it
     if (c.t === 0) {
@@ -11148,6 +11571,7 @@ function stepPhysics(dt) {
   collideWorld();
   collideGates();
   collideNets(dt);                                   // build 642: the finish gate's net
+  MC.lx = drone.pos.x; MC.ly = drone.pos.y; MC.lz = drone.pos.z;   // build 648: where this step left the drone
 
   // ----- race logic -----
   if (state === 'racing') {
@@ -13975,7 +14399,7 @@ function registerCustom(def) {
     art: 'linear-gradient(180deg,#232a33,#0f1317)',
     desc: def.desc ? String(def.desc).slice(0, 170) : 'מפה שנבנתה על ידי הטייס: התחל משני שערים והוסף, הזז וסובב שערים במצב עריכה.', udesc: def.desc ? String(def.desc).slice(0, 170) : '',   // build 461: udesc = the manager's own description, published to the players
     gen: () => (st.saved && st.saved.length >= 2 ? st.saved : defaultCustomGates()).map(gateCopy),
-    gate: { type: 'ring', outer: 4.5, inner: 4.1 }, parV: 14, menuCam: { r: 62, h: 26 }, saved: def.gates || null, objects: cleanProps(def.objects), ball: normBall(def.ball), lock: normLock(def.lock), gm: normGm(def.gm), laps: Number(def.laps) >= 1 && Number(def.laps) <= 20 ? Math.floor(Number(def.laps)) : 0
+    gate: { type: 'ring', outer: 4.5, inner: 4.1 }, parV: 14, menuCam: { r: 62, h: 26 }, saved: def.gates || null, envG: normEnvG(def.envG), objects: cleanProps(def.objects), ball: normBall(def.ball), lock: normLock(def.lock), gm: normGm(def.gm), laps: Number(def.laps) >= 1 && Number(def.laps) <= 20 ? Math.floor(Number(def.laps)) : 0
   };
   STAGES[def.id] = st;
   if (!envSettings[def.id]) envSettings[def.id] = { wind: 0, dir: 0, turb: 0 };
@@ -13985,7 +14409,7 @@ function registerCustom(def) {
 function saveCustomList() {
   try {
     localStorage.setItem(CUSTOM_KEY, JSON.stringify(CUSTOM_ORDER.filter((id) => !STAGES[id].pub).map((id) => {
-      const st = STAGES[id]; return { id, num: st.num, name: st.name, base: st.base, laps: st.laps || 0, gates: st.saved || null, objects: st.objects || [], ball: st.ball || null, lock: st.lock || null, gm: st.gm || null, desc: st.udesc || '' };
+      const st = STAGES[id]; return { id, num: st.num, name: st.name, base: st.base, laps: st.laps || 0, gates: st.saved || null, objects: st.objects || [], ball: st.ball || null, lock: st.lock || null, gm: st.gm || null, desc: st.udesc || '', envG: st.envG || null };
     })));
   } catch (e) { /* ignore */ }
 }
@@ -13995,7 +14419,7 @@ function saveCustomList() {
     const env = JSON.parse(localStorage.getItem(ENV_KEY) || 'null');
     if (Array.isArray(arr)) arr.forEach((d) => {
       if (!d || typeof d.id !== 'string' || !/^custom\d+$/.test(d.id)) return;
-      registerCustom({ id: d.id, num: d.num || 4, name: String(d.name || 'מסלול מותאם אישית').slice(0, 40), gates: Array.isArray(d.gates) ? d.gates : null, objects: d.objects, base: d.base, laps: d.laps, ball: d.ball, lock: d.lock, gm: d.gm, desc: d.desc });
+      registerCustom({ id: d.id, num: d.num || 4, name: String(d.name || 'מסלול מותאם אישית').slice(0, 40), gates: Array.isArray(d.gates) ? d.gates : null, objects: d.objects, base: d.base, laps: d.laps, ball: d.ball, lock: d.lock, gm: d.gm, desc: d.desc, envG: d.envG });
       if (env && env[d.id]) ['wind', 'dir', 'turb'].forEach((k) => { if (typeof env[d.id][k] === 'number' && isFinite(env[d.id][k])) envSettings[d.id][k] = env[d.id][k]; });
       if (env && env[d.id] && env[d.id].tod === 'sunset') envSettings[d.id].tod = 'sunset';   // build 629: the map's time of day
     });
@@ -14036,7 +14460,7 @@ function duplicateToCustom(id) {
   const st = STAGES[id]; if (!st) return null;
   let n = 1; while (STAGES['custom' + n]) n++;
   const num = 3 + CUSTOM_ORDER.length + 1;
-  const cp = registerCustom({ id: 'custom' + n, num, name: String(st.name).slice(0, 30) + ' (עותק)', base: st.base || id, gates: st.gen().map(gateCopy), objects: (st.objects || []).map((p) => Object.assign({}, p)), laps: st.laps });
+  const cp = registerCustom({ id: 'custom' + n, num, name: String(st.name).slice(0, 30) + ' (עותק)', base: st.base || id, gates: st.gen().map(gateCopy), objects: (st.objects || []).map((p) => Object.assign({}, p)), laps: st.laps, envG: st.envG || null });
   saveCustomList(); saveEnv();
   if (envSettings[id]) envSettings['custom' + n] = Object.assign({}, envSettings[id]);
   buildCards();
@@ -15665,11 +16089,11 @@ function nxImportPackage(pk, to) {                              // creates a cus
   if (updated) {
     const st = STAGES[id];
     st.name = nm; st.base = MAP_BASE_LIST.indexOf(m.base) >= 0 ? m.base : 'field'; st.saved = m.gates.map(gateCopy); st.objects = cleanProps(m.objects);
-    st.laps = Number(m.laps) >= 1 && Number(m.laps) <= 20 ? Math.floor(Number(m.laps)) : 1; st.ball = normBall(pk.ball || m.ball); st.gm = normGm(pk.gm || m.gm); st.lock = normLock(pk.lock || m.lock);
+    st.laps = Number(m.laps) >= 1 && Number(m.laps) <= 20 ? Math.floor(Number(m.laps)) : 1; st.ball = normBall(pk.ball || m.ball); st.gm = normGm(pk.gm || m.gm); st.lock = normLock(pk.lock || m.lock); st.envG = normEnvG(m.envG);
   } else {
     let n = 1; while (STAGES['custom' + n]) n++;
     id = 'custom' + n;
-    registerCustom({ id, num: 3 + CUSTOM_ORDER.length + 1, name: nm, gates: m.gates.map(gateCopy), objects: m.objects || [], base: m.base || 'field', laps: m.laps || 1, ball: pk.ball || m.ball, lock: pk.lock || m.lock, gm: pk.gm || m.gm });
+    registerCustom({ id, num: 3 + CUSTOM_ORDER.length + 1, name: nm, gates: m.gates.map(gateCopy), objects: m.objects || [], base: m.base || 'field', laps: m.laps || 1, ball: pk.ball || m.ball, lock: pk.lock || m.lock, gm: pk.gm || m.gm, envG: m.envG });
   }
   if (pk.env && envSettings[id]) ['wind', 'dir', 'turb'].forEach((k) => { if (typeof pk.env[k] === 'number') envSettings[id][k] = pk.env[k]; });
   try { saveCustomList(); saveEnv(); buildCards(); } catch (e) { /* ignore */ }
@@ -16035,7 +16459,7 @@ function nxSyncTracks(list, env) {
     if (CUSTOM_ORDER.some((id) => STAGES[id] && !STAGES[id].pub)) return;
     list.forEach((d, i) => {
       if (!d || typeof d.id !== 'string' || !/^custom\d+$/.test(d.id)) return;
-      registerCustom({ id: d.id, num: d.num || (4 + i), name: String(d.name || 'מסלול').slice(0, 40), gates: Array.isArray(d.gates) ? d.gates : null, objects: d.objects, base: d.base, laps: d.laps, ball: d.ball, lock: d.lock, gm: d.gm, desc: d.desc });
+      registerCustom({ id: d.id, num: d.num || (4 + i), name: String(d.name || 'מסלול').slice(0, 40), gates: Array.isArray(d.gates) ? d.gates : null, objects: d.objects, base: d.base, laps: d.laps, ball: d.ball, lock: d.lock, gm: d.gm, desc: d.desc, envG: d.envG });
       if (env && env[d.id]) ['wind', 'dir', 'turb'].forEach((k) => { if (typeof env[d.id][k] === 'number' && isFinite(env[d.id][k])) envSettings[d.id][k] = env[d.id][k]; });
       if (env && env[d.id] && env[d.id].tod === 'sunset') envSettings[d.id].tod = 'sunset';   // build 629: the map's time of day
     });
@@ -16051,7 +16475,7 @@ function nxSyncTracks(list, env) {
   });
   Object.keys(want).forEach((id) => {
     const d = want[id].d;
-    const st = registerCustom({ id, num: 100 + want[id].i, name: String(d.name || 'מסלול').slice(0, 40), gates: Array.isArray(d.gates) ? d.gates : null, objects: d.objects, base: d.base, laps: d.laps, ball: d.ball, lock: d.lock, gm: d.gm, pub: true });
+    const st = registerCustom({ id, num: 100 + want[id].i, name: String(d.name || 'מסלול').slice(0, 40), gates: Array.isArray(d.gates) ? d.gates : null, objects: d.objects, base: d.base, laps: d.laps, ball: d.ball, lock: d.lock, gm: d.gm, envG: d.envG, pub: true });
     st.saved = Array.isArray(d.gates) ? d.gates : null;
     st.desc = String(d.desc || '').slice(0, 170);      // build 450: no "prepared by the instructor" line; build 461: the manager's own description
   });
@@ -16346,7 +16770,7 @@ async function nxPublish() {
   const inCrs = nxCourseTrackIds(cfg);        // a track hidden from the free list is still published when a course uses it
   const tracks = CUSTOM_ORDER.filter((id) => STAGES[id] && !STAGES[id].pub && (!cfg.stages.off[id] || inCrs[id])).map((id) => {
     const st = STAGES[id];
-    return { id, name: st.name, desc: st.udesc || '', base: st.base || 'arena', laps: st.laps || 0, ball: st.ball || null, lock: st.lock || null, gm: st.gm || null, objects: cleanProps(st.objects), gates: st.gen().map((g) => Object.assign(gateCopy(g), { x: +g.x.toFixed(2), y: +g.y.toFixed(2), z: +g.z.toFixed(2) })) };
+    return { id, name: st.name, desc: st.udesc || '', base: st.base || 'arena', laps: st.laps || 0, ball: st.ball || null, lock: st.lock || null, gm: st.gm || null, envG: st.envG || normEnvG(st.gen().map((g) => [g.x, g.z])), objects: cleanProps(st.objects), gates: st.gen().map((g) => Object.assign(gateCopy(g), { x: +g.x.toFixed(2), y: +g.y.toFixed(2), z: +g.z.toFixed(2) })) };
   });
   try {
     if (!tracks.length) {                 // never wipe published tracks by accident
@@ -18984,7 +19408,7 @@ function edDeselect() {                              // nothing marked any more
 function edSetBase(b) {
   const st = currentStage;
   if (!st || !st.custom || st.pub || !ED_BASES[b] || st.base === b) return;
-  st.base = b;
+  st.base = b; st.envG = null;                                    // build 648: a new map type grows around the gates as they are now
   loadEnvironment(st, gates);
   rebuildTrack();
   placeStartPad();
