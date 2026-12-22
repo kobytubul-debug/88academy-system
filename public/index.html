@@ -2282,7 +2282,7 @@ html.nx-phone #nxDesk{display:flex;position:fixed;inset:0;z-index:999;flex-direc
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 656</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 657</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -7561,7 +7561,7 @@ const HOLD = { gi: -1, t: 0, st: '', in: false, near: false, zone: false, ang: 0
 const HOLD_GOLD = new THREE.Color(0xffc21a);
 const _hp = new THREE.Vector3(), _hq = new THREE.Vector3();
 function holdTime(d) { const t = Math.round(Number(d && d.ht)); return t >= 5 ? Math.min(600, t) : HOLD_DEF_T; }
-function holdSum() { let s = 0; for (const g of gates) if (g && g.k === 'hold') s += holdTime(g); else if (g && g.k === 'land') s += landTime(g); return s; }   // the par time waits for the holds too
+function holdSum() { let s = 0; const e = trackLaps() === 1 ? runEnd() : gates.length - 1; gates.forEach((g, i) => { if (i > e || !g) return; if (g.k === 'hold') s += holdTime(g); else if (g.k === 'land') s += landTime(g); }); return s; }   // the par time waits for the holds too (build 657: those before the finish)
 function holdFmt(s) { s = Math.max(0, Math.ceil(s - 1e-6)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
 function holdSpec(d, s) {
   const L = clamp(HOLD_SIDE * s, 0.6, 40), h = L / 2;
@@ -7652,7 +7652,7 @@ function holdDone(msg) {                                             // the hold
   holdReset();
   seq++; nextGate = seq % N; gsub = 0;
   if (k === 0) { startLap(0); Sound.gate(); gxGate(); showFlash(msg || 'העמידה הושלמה!', '#5fd08a'); }
-  else if (trackLaps() === 1 && k === N - 1) { Sound.gate(); gxGate(); completeLap(1, lapTime, 0); }
+  else if (trackLaps() === 1 && k === runEnd()) { Sound.gate(); gxGate(); completeLap(1, lapTime, 0); }
   else if (k % N === 0) completeLap(k / N, lapTime, 0);
   else { Sound.gate(); gxGate(); showFlash(msg || 'העמידה הושלמה!', '#5fd08a'); }
   updateGateColors();
@@ -13582,9 +13582,13 @@ function bestDisplay() {
   return best;
 }
 function trackLaps() { const n = currentStage && currentStage.laps; return n >= 1 && n <= 20 ? Math.floor(n) : LAPS; }     // 1 = one run: the last gate is the finish
+function runEnd() {                 // build 657: the gate that ends a one-lap run - the finish gate with the net when the track has one past the start, else the last gate
+  for (let i = 1; i < gates.length; i++) if (gates[i] && gates[i].k === 'mgFinish') return i;
+  return gates.length - 1;
+}
 function pathLength() {
   let L = 0;
-  for (let i = 0; i < gates.length - (trackLaps() === 1 ? 1 : 0); i++) {
+  for (let i = 0, e = trackLaps() === 1 ? runEnd() : gates.length; i < e; i++) {     // a one-lap run is measured up to its finish
     const a = gates[i], b = gates[(i + 1) % gates.length];
     L += Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z);
   }
@@ -13890,8 +13894,8 @@ function checkGate(prev, cur, dt) {
   if (first && k === 0) {
     startLap(since);
     Sound.gate(); gxGate();
-  } else if (last && trackLaps() === 1 && k === N - 1) {
-    Sound.gate(); gxGate(); completeLap(1, lapTime - since, since);                         // single run: the last gate ends the track
+  } else if (last && trackLaps() === 1 && k === runEnd()) {
+    Sound.gate(); gxGate(); completeLap(1, lapTime - since, since);                         // single run: the finish gate (or the last gate) ends the track
   } else if (first && k % N === 0) {
     completeLap(k / N, lapTime - since, since);
   } else {
@@ -21692,8 +21696,8 @@ function edPathMake(atHeight) {
   const size = clamp(Number($('edPcSize').value) || 1, 0.4, 4), gap = clamp(Number($('edPcGap').value) || 8, 3, 40);
   const arrow = $('edPcKind') && $('edPcKind').value === 'arrow', T = arrow ? 'patharrow' : 'pathdisc';     // build 464: arrow heads pointing to the next gate instead of discs
   const keep = propData.filter((p) => p.t !== 'pathdisc' && p.t !== 'patharrow'), segs = [];
-  for (let i = 0; i < gates.length - 1; i++) segs.push([gates[i], gates[i + 1]]);
   const loops = trackLaps() !== 1;
+  for (let i = 0, e = loops ? gates.length - 1 : runEnd(); i < e; i++) segs.push([gates[i], gates[i + 1]]);   // build 657: a one-lap course up to its finish
   if (loops && gates.length > 2) segs.push([gates[gates.length - 1], gates[0]]);
   const made = [];
   segs.forEach(([a, b]) => {
