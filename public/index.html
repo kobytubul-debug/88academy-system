@@ -2282,7 +2282,7 @@ html.nx-phone #nxDesk{display:flex;position:fixed;inset:0;z-index:999;flex-direc
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 657</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 658</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -7175,7 +7175,7 @@ function rebuildTrack() {
 }
 
 function startPose() {
-  const g = gates[0];
+  const g = gates[0] || { x: 0, z: -20, yaw: 0 };                 // build 658: no gates yet - the old start of a new track
   const yaw = (g.yaw || 0) * DEG;
   const fx = -Math.sin(yaw), fz = -Math.cos(yaw);
   return { x: g.x - fx * 16, y: 0.12, z: g.z - fz * 16, yaw: g.yaw || 0 };
@@ -7351,6 +7351,10 @@ function trackEdited() {
   if (window.__onTrackChanged) window.__onTrackChanged(true);
 }
 function addGate() {
+  if (!gates.length) {                                             // build 658: an empty track - the first gate, ahead of the start
+    gates.push({ x: 0, y: 6, z: -20, yaw: 0, pitch: 0 }); selected = 0; selProp = -1;
+    markCustom(); rebuildTrack(); if (window.__onTrackChanged) window.__onTrackChanged(); edHistPush(); return;
+  }
   const idx = selected >= 0 ? selected : gates.length - 1;
   const b = gates[idx];
   const yaw = (b.yaw || 0) * DEG;
@@ -7373,7 +7377,7 @@ function addGate() {
 function deleteGate() {
   if (edMultiN() > 1) { edGroupDelete(); return; }
   if (selProp >= 0) { deleteProp(); return; }
-  if (selected < 0 || gates.length <= 2) { setJSONMsg('מסלול דורש 2 שערים לפחות.', false); return; }
+  if (selected < 0 || !gates[selected]) return;                    // build 658: a track may be left with no gates while it is built
   gates.splice(selected, 1);
   selected = Math.min(selected, gates.length - 1);
   markCustom();
@@ -13820,7 +13824,10 @@ function placeDroneAtStart() {
 }
 
 function resetRace() {
-  if (!gates.length) return;
+  if (!gates.length && flightMode !== 'free') {                   // build 658: no gates yet - no race; free flight from the start
+    flightMode = 'free';
+    nxToast('אין שערים במסלול: הוסף שערים במצב עריכה כדי לטוס מרוץ');
+  }
   placeDroneAtStart();
   kb.throttle = 0; gpRateThrottle = 0; input.throttle = 0;
   resetProps(); restartT = 0; stableT = 0; poseHist.length = 0; respawnPose = null;
@@ -14866,9 +14873,9 @@ function setEditor(on) {
     $('crashMsg').classList.remove('on');
     $('flash').classList.remove('on');
     placeDroneAtStart();
-    const c = new THREE.Vector3();
-    gates.forEach((g) => c.add(new THREE.Vector3(g.x, g.y, g.z)));
-    c.multiplyScalar(1 / gates.length);
+    const c = new THREE.Vector3(), cg = gates.length ? gates : defaultCustomGates();   // build 658: no gates yet - the view a new track always opened with
+    cg.forEach((g) => c.add(new THREE.Vector3(g.x, g.y, g.z)));
+    c.multiplyScalar(1 / cg.length);
     orbit.target.copy(c);
     editCam.position.set(c.x + 10, c.y + 95, c.z + 120);
     if (world.bounds) editCam.position.set(c.x + 10, Math.min(c.y + 40, world.bounds.ymax - 2), c.z + 85);
@@ -15102,6 +15109,7 @@ function showScreen(name) {
 function drawMiniMap(cv, gts, color) {
   const g = cv.getContext('2d'), W = cv.width, H = cv.height;
   g.clearRect(0, 0, W, H);
+  if (!gts || !gts.length) return;                                 // build 658: a track with no gates yet
   let minx = 1e9, maxx = -1e9, minz = 1e9, maxz = -1e9;
   gts.forEach((q) => { minx = Math.min(minx, q.x); maxx = Math.max(maxx, q.x); minz = Math.min(minz, q.z); maxz = Math.max(maxz, q.z); });
   const rx = Math.max(maxx - minx, 1), rz = Math.max(maxz - minz, 1);
@@ -16363,8 +16371,8 @@ function registerCustom(def) {
   const st = {
     id: def.id, num: def.num, name: def.name, diff: 'מותאם', color: '#b48cf0', custom: true, pub: !!def.pub, base: MAP_BASE_LIST.indexOf(def.base) >= 0 ? def.base : 'arena',
     art: 'linear-gradient(180deg,#232a33,#0f1317)',
-    desc: def.desc ? String(def.desc).slice(0, 170) : 'מפה שנבנתה על ידי הטייס: התחל משני שערים והוסף, הזז וסובב שערים במצב עריכה.', udesc: def.desc ? String(def.desc).slice(0, 170) : '',   // build 461: udesc = the manager's own description, published to the players
-    gen: () => (st.saved && st.saved.length >= 2 ? st.saved : defaultCustomGates()).map(gateCopy),
+    desc: def.desc ? String(def.desc).slice(0, 170) : 'מפה שנבנתה על ידי הטייס: הוסף, הזז וסובב שערים במצב עריכה.', udesc: def.desc ? String(def.desc).slice(0, 170) : '',   // build 461: udesc = the manager's own description, published to the players
+    gen: () => (Array.isArray(st.saved) ? st.saved : defaultCustomGates()).map(gateCopy),   // build 658: an empty track stays empty
     gate: { type: 'ring', outer: 4.5, inner: 4.1 }, parV: 14, menuCam: { r: 62, h: 26 }, saved: def.gates || null, envG: normEnvG(def.envG), objects: cleanProps(def.objects), ball: normBall(def.ball), lock: normLock(def.lock), gm: normGm(def.gm), laps: Number(def.laps) >= 1 && Number(def.laps) <= 20 ? Math.floor(Number(def.laps)) : 0
   };
   STAGES[def.id] = st;
@@ -16417,7 +16425,7 @@ function createCustomTrack(base) {
   let n = 1; while (STAGES['custom' + n]) n++;
   const num = 3 + CUSTOM_ORDER.length + 1;
   const bs = typeof base === 'string' && MAP_BASE_LIST.indexOf(base) >= 0 ? base : 'field';   // build 597: the clean map is no longer offered
-  registerCustom({ id: 'custom' + n, num, name: 'מסלול מותאם אישית ' + n, gates: null, base: bs });
+  registerCustom({ id: 'custom' + n, num, name: 'מסלול מותאם אישית ' + n, gates: [], envG: defaultCustomGates().map((g) => [g.x, g.z]), base: bs });   // build 658: it opens empty, the pilot adds the gates (its world as before)
   saveCustomList(); saveEnv();
   buildCards(); selectTrack('custom' + n);
   startStage('custom' + n, true);                       // straight into the empty grid with Editor Mode on
@@ -20882,7 +20890,7 @@ function edGroupDelete() {
   const it = edMultiItems(); if (!it.length) return;
   const gi = it.filter((m) => m.kind === 'gate').map((m) => m.i).sort((a, b) => b - a), pi = it.filter((m) => m.kind === 'prop').map((m) => m.i).sort((a, b) => b - a);
   let skipped = 0;
-  gi.forEach((i) => { if (gates.length > 2) gates.splice(i, 1); else skipped++; });   // a course needs two gates at least
+  gi.forEach((i) => gates.splice(i, 1));                           // build 658: down to none
   pi.forEach((i) => propData.splice(i, 1));
   edMulti = []; edAlUndo = null; selected = Math.min(Math.max(selected, 0), gates.length - 1); selProp = -1;
   edGroupCommit();
@@ -21145,8 +21153,7 @@ function edReplaceWith(id) {
   if (selected >= 0 && gates[selected]) {
     const g = gates[selected];
     if (it.kind === 'gate') { setGateShape(it.k, g.sz || 1); updateEditorLabel(); return true; }
-    if (gates.length <= 2) { setJSONMsg('במסלול חייבים להישאר 2 שערים לפחות.', false); return false; }
-    const x = g.x, z = g.z, yaw = g.yaw || 0;
+    const x = g.x, z = g.z, yaw = g.yaw || 0;                      // build 658: a track may be left with no gates while it is built
     deleteGate();
     if (!edPlaceAt(it, x, z)) return false;
     if (propData[selProp]) { propData[selProp].yaw = yaw; propsChanged(true); }
@@ -21650,10 +21657,10 @@ function edpApply(what, v) {
   });
 })();
 
-function edClearAll() {                             // remove every element; a course needs two gates, so the first two stay
+function edClearAll() {                             // remove every element (build 658: the gates too - a track may be empty while it is built)
   edMulti = []; edMultiSync();
   propData.length = 0; selProp = -1;
-  if (gates.length > 2) gates.splice(2);
+  gates.length = 0;
   selected = -1;
   propsChanged(true);
   markCustom(); rebuildTrack();
