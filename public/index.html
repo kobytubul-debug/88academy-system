@@ -1825,8 +1825,28 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 #droneCards.v2 .ditem:hover:not(.sel){filter:brightness(1.22) drop-shadow(0 0 14px rgba(110,170,255,.85)) drop-shadow(0 8px 14px rgba(0,0,0,.6))}
 #droneCards.v2 .ditem:active{filter:brightness(1.4) drop-shadow(0 0 20px rgba(140,190,255,1))}
 </style>
+<style>/* build 655: FPV NEXUS is for a computer. On a phone or a tablet the page shows this notice only, and the game does not start */
+#nxDesk{display:none}
+html.nx-phone,html.nx-phone body{height:100%;overflow:hidden}
+html.nx-phone body>*:not(#nxDesk){display:none!important}
+html.nx-phone #nxDesk{display:flex;position:fixed;inset:0;z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 22px;box-sizing:border-box;direction:rtl;text-align:center;color:var(--tx,#d6d9de);font:16px/1.55 'Rubik','Segoe UI',Arial,sans-serif;background:radial-gradient(ellipse at 30% 35%,color-mix(in srgb,var(--ac,#4cc3e6) 16%,var(--bg,#0b0c0e)),var(--bg,#0b0c0e) 72%)}
+#nxDesk .dkLogo{width:min(330px,80vw);direction:ltr}#nxDesk .dkLogo svg{display:block;width:100%;height:auto}
+#nxDesk .dkSub{margin-top:-8px;color:var(--mu,#8b929c);font-size:14px;letter-spacing:.04em}
+#nxDesk .dkBox{width:min(380px,100%);background:var(--p1,#14161a);border:1px solid var(--ln,#2d3139);padding:24px 22px 22px;box-sizing:border-box;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+#nxDesk .dkBox svg{display:block;width:64px;height:auto;margin:0 auto 10px;color:var(--ac,#4cc3e6)}
+#nxDesk h3{margin:0 0 8px;font-size:22px;font-weight:700;color:#fff}
+#nxDesk p{margin:0;color:var(--tx,#d6d9de)}
+</style>
+<script>/* build 655: a phone or a tablet (also an iPad that calls itself a Mac, and a phone asking for the desktop site) gets the notice; a computer - Windows, Mac, Linux, a Chromebook, with or without a touch screen - gets the game */
+(function () { try { var ua = navigator.userAgent || '', d = navigator.userAgentData, mq = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
+  var phone = /Android|iPhone|iPad|iPod|Mobile|Silk|Kindle|BlackBerry|Opera Mini|IEMobile/i.test(ua) || !!(d && d.mobile) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ||
+    (/Linux|X11/.test(ua) && !/CrOS/.test(ua) && mq('(pointer: coarse)') && !mq('(any-pointer: fine)'));   // an Android phone asking for the desktop site: a touch screen and nothing else to point with
+  if (phone) document.documentElement.classList.add('nx-phone'); } catch (e) { /* then it is a computer */ } })();</script>
 </head>
 <body>
+<div id="nxDesk" role="alert"><div class="dkLogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="hlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="hlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#hlWord" x="9" y="9" fill="#020b10"></use><use href="#hlWord" x="8" y="8" fill="url(#hlSide)"></use><use href="#hlWord" x="7" y="7" fill="url(#hlSide)"></use><use href="#hlWord" x="6" y="6" fill="url(#hlSide)"></use><use href="#hlWord" x="5" y="5" fill="url(#hlSide)"></use><use href="#hlWord" x="4" y="4" fill="url(#hlSide)"></use><use href="#hlWord" x="3" y="3" fill="url(#hlSide)"></use><use href="#hlWord" x="2" y="2" fill="url(#hlSide)"></use><use href="#hlWord" x="1" y="1" fill="url(#hlSide)"></use><use href="#hlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#hlFace)" stroke="#ffffff" stroke-width="1.2"><g id="hlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="logoA" x="40" y="96">FPV</text><text id="logoB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="dkSub">סימולטור טיסה &middot; 88ACADEMY</div>
+  <div class="dkBox"><svg viewBox="0 0 64 52" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="56" height="34" rx="3"></rect><path d="M24 48h16M32 38v10"></path></svg>
+    <h3>המשחק מיועד למחשב</h3><p>FPV NEXUS לא פועל בטלפון או בטאבלט.<br>כדי לטוס, היכנסו מהמחשב.</p></div></div>
 <div id="app">
 <canvas id="c" tabindex="0"></canvas>
 <div id="gxVig"></div><div id="gxTint"></div><canvas id="gxSpd" width="480" height="270"></canvas><div id="gxPass"></div>
@@ -2262,7 +2282,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 654</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 655</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -2431,6 +2451,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <script>
 'use strict';
 (function () {
+if (document.documentElement.classList.contains('nx-phone')) return;   // build 655: a phone or a tablet gets the notice only; the game does not start
 if (typeof THREE === 'undefined' || !THREE.OrbitControls) {
   document.getElementById('loadErr').textContent = 'Failed to load Three.js from the CDN. Check your connection and reload.';
   return;
@@ -5389,6 +5410,886 @@ NB.port = {
     bk.finish(g);
     g.add(dc.mesh(S.decal));
     ptHills(g);
+    return g;
+  }
+};
+
+/* ---------- build 655: the abandoned factory - a big derelict cement works in a pine forest. A production hall under a concrete barrel
+   vault that the main road runs straight through, two concrete-frame blocks joined by a covered bridge, a tall concrete chimney and a
+   brick one, silo towers (one hollow, to dive into) with a conveyor gallery climbing over the road, a hopper on stilts with a funnel to
+   dive through, a brick hall with arched windows and a portico of columns, a roof skeleton of beams, a canopy on columns over the road,
+   round tanks, a pipe rack, rubble, weeds and bushes. Built with the port town's picture tools (pt*). ---------- */
+const FCM = {};                                                         // the factory's materials, made once
+function fcConcCv(k) {                                                  // 512 px = 4 m of cast concrete: formwork boards, tie holes, run-off stains, spalls with rust
+  return ptCv('fcConc' + k, 512, 512, (c, w, h) => {
+    const r = mulberry(800 + k.charCodeAt(0)), base = { g: [166, 162, 152], w: [214, 210, 200], d: [132, 127, 117] }[k];
+    c.fillStyle = ptRgb(base, 1); c.fillRect(0, 0, w, h);
+    ptLay(c, ptNoiseCv('m', 512, 3, 6, 101, 340), 'soft-light', 0.6, r() * 512, r() * 512);
+    ptLay(c, ptNoiseCv('st', 256, 24, 4, 77, 320), 'soft-light', 0.45, r() * 256, r() * 256);
+    for (let y = 0; y < h; y += 19 + Math.floor(r() * 3)) { c.fillStyle = 'rgba(0,0,0,.07)'; c.fillRect(0, y, w, 1); c.fillStyle = 'rgba(255,255,255,.05)'; c.fillRect(0, y + 1, w, 1); }   // the boards of the formwork
+    for (let x = 38; x < w; x += 154) { c.fillStyle = 'rgba(0,0,0,.035)'; c.fillRect(x, 0, 1.5, h); }
+    for (let y = 30; y < h; y += 77) for (let x = 38; x < w; x += 77) { if (r() < 0.35) continue; c.fillStyle = 'rgba(40,36,32,.32)'; c.beginPath(); c.arc(x + 0.5, y, 1.7, 0, 7); c.fill(); }   // tie holes
+    ptStreaks(c, w, h, r, 34, 0.16, 80, 300, '45,40,34');                                    // rain run-off
+    for (let i = 0; i < 5; i++) { const x = r() * w, sw = 20 + r() * 50, y0 = r() * h, L = 120 + r() * 260, a = 0.05 + r() * 0.06;
+      ptWrap(w, h, x, y0 + L / 2, Math.max(sw, L), (X, Y) => { const g = c.createLinearGradient(0, Y - L / 2, 0, Y + L / 2); g.addColorStop(0, `rgba(40,36,30,${a})`); g.addColorStop(1, 'rgba(40,36,30,0)'); c.fillStyle = g; c.fillRect(X - sw / 2, Y - L / 2, sw, L); }); }
+    ptStreaks(c, w, h, r, 10, 0.1, 40, 140, '235,232,222');                                  // lime leaching out, white
+    for (let i = 0; i < 3; i++) {                                                             // spalls: the skin gone, the rebar rusting
+      const x = r() * w, y = r() * h, s = 7 + r() * 12, P = []; for (let q = 0; q < 9; q++) { const a = q / 9 * 6.283, d = s * (0.5 + r() * 0.6); P.push([Math.cos(a) * d, Math.sin(a) * d * 0.6]); }
+      const bars = [r(), r()];
+      ptWrap(w, h, x, y, s * 2 + 40, (X, Y) => { c.fillStyle = ptRgb(base, 0.8, 0.75); c.beginPath(); P.forEach((p, q) => (q ? c.lineTo(X + p[0], Y + p[1]) : c.moveTo(X + p[0], Y + p[1]))); c.closePath(); c.fill();
+        c.strokeStyle = 'rgba(120,58,26,.7)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(X - s * 0.8, Y - 2 + bars[0] * 4); c.lineTo(X + s * 0.8, Y - 2 + bars[1] * 4); c.stroke();
+        const g = c.createLinearGradient(0, Y, 0, Y + 40); g.addColorStop(0, 'rgba(130,62,24,.18)'); g.addColorStop(1, 'rgba(130,62,24,0)'); c.fillStyle = g; c.fillRect(X - 3, Y + s * 0.4, 6, 40); }); }
+    ptCracks(c, w, h, r, 6, 0.28);
+    for (let i = 0; i < 9; i++) { const x = r() * w, y = r() * h, s = 8 + r() * 22; ptWrap(w, h, x, y, s, (X, Y) => { c.save(); c.filter = 'blur(5px)'; c.fillStyle = 'rgba(70,92,46,.16)'; c.beginPath(); c.ellipse(X, Y, s, s * 0.7, 0, 0, 7); c.fill(); c.restore(); }); }   // lichen and moss
+  });
+}
+function fcBrickCv(k) {                                                 // 512 px = 4 m of industrial brick: courses, mortar, soot, a few bricks gone
+  return ptCv('fcBrick' + k, 512, 512, (c, w, h) => {
+    const r = mulberry(820 + k.charCodeAt(0)), base = k === 'r' ? [146, 70, 50] : [112, 84, 66];
+    c.fillStyle = k === 'r' ? '#a9998a' : '#8c8278'; c.fillRect(0, 0, w, h);
+    for (let y = 0, row = 0; y < h; y += 8, row++) for (let x = row % 2 ? -16 : 0; x < w; x += 32) {
+      const v = 0.82 + r() * 0.3, b = [base[0] * v * (0.95 + r() * 0.1), base[1] * v, base[2] * v], gone = r() < 0.012;
+      c.fillStyle = gone ? 'rgba(38,30,26,1)' : ptRgb(b, 1); c.fillRect(x + 1, y + 1, 30, 6.5);
+      if (!gone && r() < 0.3) { c.fillStyle = 'rgba(30,22,18,.2)'; c.fillRect(x + 1, y + 1, 30, 6.5); }
+    }
+    ptLay(c, ptNoiseCv('m', 512, 3, 6, 101, 340), 'soft-light', 0.55, r() * 512, r() * 512);
+    ptLay(c, ptNoiseCv('st', 256, 24, 4, 77, 320), 'soft-light', 0.3, 0, 0);
+    ptStreaks(c, w, h, r, 26, 0.18, 70, 280, '30,24,20');
+    ptStreaks(c, w, h, r, 8, 0.12, 40, 120, '230,226,214');                                   // efflorescence
+    for (let i = 0; i < 6; i++) { const x = r() * w, y = r() * h, s = 30 + r() * 60; ptWrap(w, h, x, y, s, (X, Y) => { c.save(); c.filter = 'blur(10px)'; c.fillStyle = 'rgba(20,16,14,.12)'; c.beginPath(); c.ellipse(X, Y, s, s * 0.6, 0, 0, 7); c.fill(); c.restore(); }); }
+  });
+}
+/* industrial steel windows, 256 px = 2 m: a 4 x 4 grid of panes; many gone (clear: the drone flies through), some cracked open, the
+   rest dirty wired glass. v 0: mostly broken, 1: half, 2: mostly whole */
+function fcWinCv(v) {
+  return ptCv('fcWin' + v, 256, 256, (c, w, h) => {
+    const r = mulberry(840 + v), miss = [0.62, 0.4, 0.14][v], brk = [0.18, 0.2, 0.18][v], P = 64;
+    c.clearRect(0, 0, w, h);
+    for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) {
+      const x = a * P, y = b * P, q = r();
+      if (q < miss) continue;
+      const frost = r() < 0.45, g = c.createLinearGradient(x, y, x + P, y + P);
+      if (frost) { g.addColorStop(0, '#a3aaa5'); g.addColorStop(1, '#7e8782'); } else { g.addColorStop(0, '#76858a'); g.addColorStop(0.5, '#4d5a5e'); g.addColorStop(1, '#333c3e'); }   // dirty glass: the frosted panes hardly lighter than the clear
+      c.fillStyle = g; c.fillRect(x, y, P, P);
+      c.strokeStyle = 'rgba(60,60,58,.25)'; c.lineWidth = 1; for (let k = 6; k < P; k += 9) { c.beginPath(); c.moveTo(x + k, y); c.lineTo(x + k, y + P); c.moveTo(x, y + k); c.lineTo(x + P, y + k); c.stroke(); }   // the wire in it
+      for (let k = 0; k < 40; k++) { c.fillStyle = r() < 0.5 ? 'rgba(90,80,60,.14)' : 'rgba(255,255,255,.08)'; c.fillRect(x + r() * P, y + r() * P, 2 + r() * 6, 1 + r() * 4); }
+      const dg = c.createLinearGradient(0, y, 0, y + P); dg.addColorStop(0, 'rgba(60,50,36,0)'); dg.addColorStop(1, 'rgba(60,50,36,.3)'); c.fillStyle = dg; c.fillRect(x, y, P, P);
+      if (q < miss + brk) {                                                                   // a jagged hole
+        c.save(); c.globalCompositeOperation = 'destination-out'; c.beginPath(); const cx = x + P * (0.3 + r() * 0.4), cy = y + P * (0.3 + r() * 0.4), n = 9;
+        for (let k = 0; k < n; k++) { const an = k / n * 6.283, d = P * (0.18 + r() * 0.32); if (k) c.lineTo(cx + Math.cos(an) * d, cy + Math.sin(an) * d); else c.moveTo(cx + Math.cos(an) * d, cy + Math.sin(an) * d); }
+        c.closePath(); c.fill(); c.restore();
+      }
+    }
+    for (let k = 0; k <= 4; k++) {                                                            // the steel bars, rusting
+      const t = k === 0 || k === 4 ? 7 : 4;
+      [[k * P - t / 2, 0, t, h], [0, k * P - t / 2, w, t]].forEach(([x, y, bw, bh]) => { c.fillStyle = '#3b3631'; c.fillRect(x, y, bw, bh); c.fillStyle = 'rgba(150,80,40,.55)'; for (let i = 0; i < 12; i++) c.fillRect(x + (bw > bh ? r() * bw : 0), y + (bh > bw ? r() * bh : 0), bw > bh ? 6 + r() * 10 : bw, bh > bw ? 6 + r() * 10 : bh); });
+    }
+  });
+}
+function fcWinSpecCv(v) {                                                // where the window glass reflects: the clear panes fully, the frosted ones a little, never the bars or the holes
+  return ptCv('fcWinS' + v, 256, 256, (c, w, h) => {
+    const src = fcWinCv(v).getContext('2d').getImageData(0, 0, w, h).data, d = c.createImageData(w, h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4, bar = Math.min(x % 64, 64 - (x % 64)) < 4 || Math.min(y % 64, 64 - (y % 64)) < 4 || x < 4 || y < 4 || x > w - 5 || y > h - 5;
+      const lum = (src[i] + src[i + 1] + src[i + 2]) / 765, v8 = src[i + 3] < 128 || bar ? 0 : lum < 0.5 ? 255 : 80; d.data[i] = d.data[i + 1] = d.data[i + 2] = v8; d.data[i + 3] = 255; }
+    c.putImageData(d, 0, 0);
+  });
+}
+function fcBlockCv() {                                                   // 256 px = 2 m of glass blocks in a concrete frame, a few smashed
+  return ptCv('fcBlock', 256, 256, (c, w, h) => {
+    const r = mulberry(860); c.fillStyle = '#b9b6ae'; c.fillRect(0, 0, w, h);
+    for (let a = 0; a < 10; a++) for (let b = 0; b < 10; b++) { const x = a * 25.6 + 2, y = b * 25.6 + 2, s = 21.6, gone = r() < 0.08;
+      if (gone) { c.fillStyle = '#1f2224'; c.fillRect(x, y, s, s); continue; }
+      const g = c.createRadialGradient(x + s * 0.4, y + s * 0.35, 1, x + s / 2, y + s / 2, s * 0.8); g.addColorStop(0, '#e4eeea'); g.addColorStop(0.6, '#a9bcb8'); g.addColorStop(1, '#7e918e');
+      c.fillStyle = g; c.fillRect(x, y, s, s); c.strokeStyle = 'rgba(255,255,255,.35)'; c.strokeRect(x + 4, y + 4, s - 8, s - 8); }
+    ptLay(c, ptNoiseCv('m', 512, 3, 6, 101, 340), 'soft-light', 0.5, 0, 0, 0.5);
+    ptStreaks(c, w, h, r, 14, 0.2, 40, 160, '50,44,36');
+  });
+}
+function fcRustCv() {                                                    // 256 px = 2 m of rusting steel, old paint flaking off
+  return ptCv('fcRust', 256, 256, (c, w, h) => {
+    const r = mulberry(870), n = ptNoise(256, 8, 5, 871), d = c.createImageData(w, h);
+    for (let i = 0; i < w * h; i++) { const t = n[i]; d.data[i * 4] = 92 + t * 90; d.data[i * 4 + 1] = 46 + t * 38; d.data[i * 4 + 2] = 26 + t * 18; d.data[i * 4 + 3] = 255; }
+    c.putImageData(d, 0, 0);
+    for (let i = 0; i < 26; i++) { const x = r() * w, y = r() * h, s = 6 + r() * 18; ptWrap(w, h, x, y, s, (X, Y) => { c.fillStyle = 'rgba(96,104,96,.75)'; c.beginPath(); for (let k = 0; k < 8; k++) { const a = k / 8 * 6.283, q = s * (0.5 + r() * 0.6); if (k) c.lineTo(X + Math.cos(a) * q, Y + Math.sin(a) * q); else c.moveTo(X + Math.cos(a) * q, Y + Math.sin(a) * q); } c.closePath(); c.fill(); }); }
+    for (let i = 0; i < 500; i++) { c.fillStyle = 'rgba(40,20,10,.35)'; c.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
+  });
+}
+function fcCorrCv() {                                                    // 256 px = 2 m of corrugated cement sheet, ridges running down the slope
+  return ptCv('fcCorr', 256, 256, (c, w, h) => {
+    const r = mulberry(880);
+    for (let x = 0; x < w; x++) { const s = Math.sin(x / 256 * 6.2832 * 14), v = 158 + s * 22; c.fillStyle = `rgb(${v + 4},${v},${v - 8})`; c.fillRect(x, 0, 1, h); }
+    ptLay(c, ptNoiseCv('m', 512, 3, 6, 101, 340), 'soft-light', 0.6, r() * 512, 0, 0.5);
+    for (let i = 0; i < 30; i++) { const x = r() * w, y = r() * h, s = 3 + r() * 8; c.fillStyle = r() < 0.5 ? 'rgba(200,170,60,.5)' : 'rgba(80,90,60,.4)'; c.beginPath(); c.arc(x, y, s, 0, 7); c.fill(); }   // lichen
+    ptStreaks(c, w, h, r, 16, 0.2, 60, 200, '40,36,30');
+  });
+}
+function fcSandCv() { return ptCv('fcSand', 256, 256, (c, w, h) => { const r = mulberry(890); c.fillStyle = '#9e9584'; c.fillRect(0, 0, w, h); ptLay(c, ptNoiseCv('st', 256, 24, 4, 77, 320), 'soft-light', 0.8, 0, 0); for (let i = 0; i < 2600; i++) { c.fillStyle = `rgba(${90 + r() * 90},${85 + r() * 80},${75 + r() * 70},.5)`; c.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); } }); }
+function fcYardCv() {                                                    // 512 px = 8 m of yard: big cracked concrete panels, oil stains, weeds in the joints
+  return ptCv('fcYard', 512, 512, (c, w, h) => {
+    const r = mulberry(900); c.fillStyle = '#8d8a82'; c.fillRect(0, 0, w, h);
+    ptLay(c, ptNoiseCv('m', 512, 3, 6, 101, 340), 'soft-light', 0.7, r() * 512, r() * 512);
+    ptLay(c, ptNoiseCv('st', 256, 24, 4, 77, 320), 'soft-light', 0.5, 0, 0);
+    for (let i = 0; i < 5; i++) { const x = r() * w, y = r() * h, s = 20 + r() * 60; ptWrap(w, h, x, y, s, (X, Y) => { c.save(); c.filter = 'blur(12px)'; c.fillStyle = 'rgba(30,28,26,.13)'; c.beginPath(); c.ellipse(X, Y, s, s * 0.7, r(), 0, 7); c.fill(); c.restore(); }); }
+    const seam = (x0, y0, x1, y1) => { c.strokeStyle = 'rgba(40,38,34,.7)'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
+      for (let k = 0; k < 18; k++) { const t = r(), x = x0 + (x1 - x0) * t + (r() - 0.5) * 6, y = y0 + (y1 - y0) * t + (r() - 0.5) * 6; c.fillStyle = `hsla(${72 + r() * 30},${18 + r() * 18}%,${20 + r() * 14}%,.8)`; c.beginPath(); c.arc(x, y, 1.2 + r() * 3, 0, 7); c.fill(); } };
+    seam(0, 0, w, 0); seam(0, h / 2, w, h / 2); seam(0, 0, 0, h); seam(w / 2, 0, w / 2, h);
+    c.lineWidth = 1.3; for (let i = 0; i < 9; i++) { let x = r() * w, y = r() * h; const pts = [[x, y]]; for (let k = 0; k < 12; k++) { x += (r() - 0.5) * 30; y += (r() - 0.5) * 30; pts.push([x, y]); }
+      c.strokeStyle = 'rgba(36,34,30,.6)'; c.beginPath(); pts.forEach((p, k) => (k ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.stroke();
+      pts.forEach((p) => { if (r() < 0.25) { c.fillStyle = `hsla(${75 + r() * 30},24%,${22 + r() * 12}%,.75)`; c.beginPath(); c.arc(p[0], p[1], 1.5 + r() * 2.5, 0, 7); c.fill(); } }); }
+    for (let i = 0; i < 3000; i++) { c.fillStyle = r() < 0.5 ? 'rgba(255,255,255,.06)' : 'rgba(20,18,16,.08)'; c.fillRect(r() * w, r() * h, 1.5, 1.5); }
+  });
+}
+function fcMeadowCv() {                                                  // 1024 px = 24 m of overgrown meadow: green and straw, clumps a metre across with shade between them, bare patches
+  return ptCv('fcMeadow', 1024, 1024, (c, w, h) => {
+    const r = mulberry(910), N = 1024, n = ptNoise(N, 4, 4, 911), m = ptNoise(N, 16, 3, 912), k = ptNoise(N, 28, 3, 913), d = c.createImageData(N, N);
+    const green = [80, 96, 52], straw = [122, 118, 80], dirt = [104, 94, 72];
+    for (let i = 0; i < N * N; i++) { const t = n[i], q = m[i], cl = k[i], s = Math.max(0, Math.min(1, (t - 0.45) * 2.2)), e = Math.max(0, Math.min(1, (0.32 - t) * 4)), sh = 0.78 + 0.44 * Math.max(0, Math.min(1, (cl - 0.3) * 1.6));
+      for (let ch = 0; ch < 3; ch++) d.data[i * 4 + ch] = ((green[ch] * (1 - s) + straw[ch] * s) * (1 - e) + dirt[ch] * e + (q - 0.5) * 26) * sh;
+      d.data[i * 4 + 3] = 255; }
+    c.putImageData(d, 0, 0);
+    for (let i = 0; i < 52000; i++) { const x = r() * w, y = r() * h, a = -1.2 - r() * 0.7, L = 3 + r() * 8, v = r();
+      c.strokeStyle = v < 0.45 ? `rgba(${66 + r() * 30},${88 + r() * 30},${42 + r() * 16},.5)` : v < 0.66 ? `rgba(${136 + r() * 30},${128 + r() * 24},${84 + r() * 22},.38)` : `rgba(${34 + r() * 18},${48 + r() * 18},${26 + r() * 10},.55)`;
+      c.lineWidth = v > 0.66 ? 1.4 : 1; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); c.stroke(); }
+    for (let i = 0; i < 260; i++) { const x = r() * w, y = r() * h, col = r() < 0.6 ? 'rgba(236,230,200,.8)' : r() < 0.5 ? 'rgba(220,190,70,.8)' : 'rgba(170,140,200,.7)'; c.fillStyle = col; c.beginPath(); c.arc(x, y, 1.2 + r() * 1.3, 0, 7); c.fill(); }   // a few flowers
+  });
+}
+function fcSmallWinCv() {                                                // 64 px: a small square window in a tank: a rusted frame, the dark inside
+  return ptCv('fcSWin', 64, 64, (c, w, h) => { c.fillStyle = '#5b3424'; c.fillRect(0, 0, w, h); c.fillStyle = '#7d4528'; c.fillRect(2, 2, w - 4, 3); c.fillStyle = '#161616'; c.fillRect(6, 6, w - 12, h - 12); c.fillStyle = 'rgba(255,240,210,.1)'; c.fillRect(6, 6, w - 12, 9); });
+}
+function fcBalusterCv() {                                                // 256 x 128 = 2 x 1 m: a concrete balustrade, slats between a rail and a curb (alpha)
+  return ptCv('fcBal', 256, 128, (c, w, h) => {
+    const r = mulberry(920); c.clearRect(0, 0, w, h);
+    const sl = (x, y, bw, bh) => { const v = 0.85 + r() * 0.2; c.fillStyle = ptRgb([200, 196, 186], v); c.fillRect(x, y, bw, bh); c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(x + bw - 2, y, 2, bh); };
+    sl(0, 0, w, 16); sl(0, h - 14, w, 14); for (let x = 8; x < w; x += 22) sl(x, 16, 10, h - 30);
+    ptStreaks(c, w, h, r, 10, 0.25, 30, 90, '60,52,40');
+  });
+}
+
+function fcAsphaltCv() {                                                 // 512 px = 6 m of old asphalt: grey and coarse, patched, cracked, weeds in the cracks, a faded line
+  return ptCv('fcAsph', 512, 512, (c, w, h) => {
+    const r = mulberry(930); c.fillStyle = '#5d5c59'; c.fillRect(0, 0, w, h);
+    ptLay(c, ptNoiseCv('m', 512, 3, 6, 101, 340), 'soft-light', 0.65, r() * 512, r() * 512);
+    for (let i = 0; i < 9000; i++) { const v = 60 + r() * 90; c.fillStyle = `rgba(${v},${v},${v - 4},.35)`; c.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
+    { const x = r() * w, y = r() * h, pw = 70 + r() * 60, ph = 50 + r() * 50; ptWrap(w, h, x, y, Math.max(pw, ph), (X, Y) => { c.fillStyle = 'rgba(40,40,40,.16)'; c.fillRect(X, Y, pw, ph); c.strokeStyle = 'rgba(25,25,25,.3)'; c.lineWidth = 1.2; c.strokeRect(X, Y, pw, ph); }); }
+    c.lineWidth = 1.0; for (let i = 0; i < 12; i++) { let x = r() * w, y = r() * h; const pts = [[x, y]]; for (let k = 0; k < 14; k++) { x += (r() - 0.5) * 34; y += (r() - 0.5) * 34; pts.push([x, y]); }
+      c.strokeStyle = 'rgba(24,24,24,.42)'; c.beginPath(); pts.forEach((p, k) => (k ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.stroke();
+      pts.forEach((p) => { if (r() < 0.2) { c.fillStyle = `hsla(${75 + r() * 30},22%,${20 + r() * 12}%,.8)`; c.beginPath(); c.arc(p[0], p[1], 1.2 + r() * 2.5, 0, 7); c.fill(); } }); }
+    c.fillStyle = 'rgba(214,206,170,.32)'; for (let y = 0; y < h; y += 256) c.fillRect(w / 2 - 5, y + 40, 10, 150);   // the centre line, dashed and almost gone
+    ptStreaks(c, w, h, r, 6, 0.12, 80, 300, '30,30,30');
+  });
+}
+function fcFoliageCv() {                                                // 256 px: a pine's crown seen from outside: clumps of needles, dark between them
+  return ptCv('fcFol', 256, 256, (c, w, h) => {
+    const r = mulberry(940); c.fillStyle = '#26361f'; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 900; i++) { const x = r() * w, y = r() * h, s = 3 + r() * 9, v = r(); ptWrap(w, h, x, y, s, (X, Y) => { c.fillStyle = v < 0.5 ? `rgba(${48 + r() * 24},${70 + r() * 26},${34 + r() * 14},.85)` : `rgba(${70 + r() * 30},${92 + r() * 30},${46 + r() * 16},.7)`; c.beginPath(); c.ellipse(X, Y, s, s * 0.7, r() * 3, 0, 7); c.fill(); }); }
+    c.lineWidth = 1; for (let i = 0; i < 2500; i++) { const x = r() * w, y = r() * h, a = r() * 6.28, L = 2 + r() * 4; c.strokeStyle = r() < 0.6 ? 'rgba(120,150,80,.45)' : 'rgba(20,30,16,.5)'; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); c.stroke(); }
+  });
+}
+
+/* ---------- build 655 (realism): the forest floor, ivy, and an atlas of grime - drips, rust, damp, moss, soot, graffiti, oil, glass ---------- */
+function fcNeedlesCv() {                                                 // 512 px = 12 m under the pines: fallen needles, cones, dry twigs, thin grass
+  return ptCv('fcNeedles', 512, 512, (c, w, h) => {
+    const r = mulberry(980); c.fillStyle = '#6e5a40'; c.fillRect(0, 0, w, h);
+    ptLay(c, ptNoiseCv('m', 512, 3, 6, 101, 340), 'soft-light', 0.75, r() * 512, r() * 512);
+    for (let i = 0; i < 16000; i++) { const x = r() * w, y = r() * h, a = r() * 6.28, L = 2 + r() * 5, t = r(); c.strokeStyle = t < 0.5 ? `rgba(${120 + r() * 50},${86 + r() * 34},${48 + r() * 24},.6)` : t < 0.8 ? `rgba(${70 + r() * 30},${52 + r() * 20},${32 + r() * 14},.55)` : `rgba(${150 + r() * 40},${120 + r() * 30},${70 + r() * 20},.5)`;
+      c.lineWidth = 0.8; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); c.stroke(); }
+    for (let i = 0; i < 26; i++) { const x = r() * w, y = r() * h, s = 3 + r() * 3; ptWrap(w, h, x, y, s * 2, (X, Y) => { c.fillStyle = 'rgba(70,48,28,.9)'; c.beginPath(); c.ellipse(X, Y, s, s * 0.6, r() * 3, 0, 7); c.fill(); c.fillStyle = 'rgba(140,100,60,.5)'; c.beginPath(); c.ellipse(X - 1, Y - 1, s * 0.5, s * 0.3, 0, 0, 7); c.fill(); }); }   // cones
+    for (let i = 0; i < 1800; i++) { const x = r() * w, y = r() * h; c.strokeStyle = `rgba(${80 + r() * 40},${104 + r() * 40},${46 + r() * 20},.5)`; c.lineWidth = 1; c.beginPath(); c.moveTo(x, y); c.lineTo(x + (r() - 0.5) * 3, y - 3 - r() * 5); c.stroke(); }   // thin grass
+  });
+}
+/* ivy that has climbed a wall from the ground: thick at the foot, ragged and thinning upwards (alpha); 256 x 512, v 0..1 */
+function fcIvyCv(v) {
+  return ptCv('fcIvy' + v, 256, 512, (c, w, h) => {
+    const r = mulberry(990 + v * 7); c.clearRect(0, 0, w, h);
+    const top = []; for (let x = 0; x <= w; x += 8) { const e = Math.min(x, w - x) / (w * 0.5); top.push(h * (0.08 + 0.55 * Math.pow(r(), 1.4) * (0.4 + 0.6 * Math.abs(Math.sin(x / w * 3.1 + v))) + 0.5 * Math.pow(1 - e, 2.2))); }   // lower at the sides
+    const topAt = (x) => top[Math.min(top.length - 1, Math.max(0, Math.round(x / 8)))];
+    c.lineWidth = 1.6; for (let k = 0; k < 9; k++) { let x = 20 + r() * (w - 40), y = h; c.strokeStyle = 'rgba(78,60,40,.9)'; c.beginPath(); c.moveTo(x, y); while (y > topAt(x) + 10) { x += (r() - 0.5) * 14; y -= 6 + r() * 8; c.lineTo(x, y); } c.stroke(); }   // the vines
+    for (let i = 0; i < 2600; i++) {
+      const x = 6 + r() * (w - 12), y = topAt(x) + Math.pow(r(), 0.7) * (h - topAt(x)), s = 4 + r() * 5, a = r() * 6.28, dark = r(), edge = Math.max(0, 1 - (y - topAt(x)) / 40), side = Math.max(0, 1 - Math.min(x, w - x) / 26);
+      if (r() < edge * 0.7 || r() < side * 0.75) continue;
+      const L = dark < 0.6 ? 14 + r() * 10 : dark < 0.92 ? 24 + r() * 12 : 36 + r() * 10;
+      c.save(); c.translate(x, y); c.rotate(a);
+      c.fillStyle = `hsl(${88 + r() * 30},${24 + r() * 18}%,${L * 0.8}%)`;
+      c.beginPath(); c.moveTo(0, -s); c.quadraticCurveTo(s * 1.1, -s * 0.6, s * 0.75, s * 0.2); c.quadraticCurveTo(s * 0.4, s * 0.9, 0, s * 0.55); c.quadraticCurveTo(-s * 0.4, s * 0.9, -s * 0.75, s * 0.2); c.quadraticCurveTo(-s * 1.1, -s * 0.6, 0, -s); c.fill();
+      c.strokeStyle = 'rgba(20,30,14,.35)'; c.lineWidth = 0.7; c.beginPath(); c.moveTo(0, -s * 0.7); c.lineTo(0, s * 0.4); c.stroke();
+      c.restore();
+    }
+  });
+}
+function fcEraseCv() {                                                   // 256 px: blotches of alpha, to wear paint away
+  return ptCv('fcErase', 256, 256, (c, w, h) => { const n = ptNoise(256, 10, 4, 1013), m = ptNoise(256, 40, 2, 1014), d = c.createImageData(w, h);
+    for (let i = 0; i < w * h; i++) { const v = Math.max(0, Math.min(1, (n[i] - 0.5) * 3.2 + (m[i] - 0.5) * 1.6)); d.data[i * 4] = d.data[i * 4 + 1] = d.data[i * 4 + 2] = 0; d.data[i * 4 + 3] = Math.round(v * 255); }
+    c.putImageData(d, 0, 0); });
+}
+/* the grime atlas, 1024 px: [x, y, w, h] in pixels; FCA.cell(name, k) gives its [u0, v0, u1, v1] */
+const FCA = { S: 1024, drip0: [0, 0, 512, 256], drip1: [512, 0, 512, 256], rust: [0, 256, 256, 256], damp: [256, 256, 256, 256], moss: [512, 256, 512, 128], soot: [512, 384, 512, 128],
+  g0: [0, 512, 512, 128], g1: [512, 512, 512, 128], g2: [0, 640, 512, 128], g3: [512, 640, 512, 128], g4: [0, 768, 512, 128], g5: [0, 896, 512, 128],
+  oil: [512, 768, 256, 256], ao: [768, 768, 256, 64], glass: [768, 832, 256, 128],
+  cell(k) { const q = FCA[k], S = FCA.S, p = 3; return [(q[0] + p) / S, 1 - (q[1] + q[3] - p) / S, (q[0] + q[2] - p) / S, 1 - (q[1] + p) / S]; } };
+function fcGrimeCv() {
+  return ptCv('fcGrime', 1024, 1024, (c) => {
+    const r = mulberry(1010); c.clearRect(0, 0, 1024, 1024);
+    const clip = (k, fn) => { const q = FCA[k]; c.save(); c.beginPath(); c.rect(q[0] + 3, q[1] + 3, q[2] - 6, q[3] - 6); c.clip(); fn(q[0], q[1], q[2], q[3]); c.restore(); };
+    const drips = (x0, y0, w, h, col, n, lime) => {                                     // stains running down from a ledge: a damp band, broad soft runs, thin dark tails
+      c.save(); c.filter = 'blur(5px)';
+      for (let i = 0; i < n; i++) { const x = x0 + r() * w, sw = 10 + r() * 46, L = h * (0.3 + r() * 0.7), a = 0.08 + r() * 0.2, g = c.createLinearGradient(0, y0, 0, y0 + L);
+        g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(0.5, `rgba(${col},${a * 0.6})`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.fillRect(x - sw / 2, y0, sw * (0.6 + r() * 0.4), L); }
+      const band = c.createLinearGradient(0, y0, 0, y0 + h * 0.35); band.addColorStop(0, `rgba(${col},.4)`); band.addColorStop(1, `rgba(${col},0)`); c.fillStyle = band; c.fillRect(x0 - 10, y0, w + 20, h * 0.35);
+      c.restore();
+      for (let i = 0; i < n * 0.8; i++) { const x = x0 + r() * w, L = h * (0.2 + r() * 0.75), a = 0.15 + r() * 0.25, g = c.createLinearGradient(0, y0, 0, y0 + L);
+        g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.fillRect(x, y0, 1 + r() * 2.5, L); }
+      if (lime) for (let i = 0; i < 14; i++) { const x = x0 + r() * w, L = h * (0.2 + r() * 0.5), g = c.createLinearGradient(0, y0, 0, y0 + L); g.addColorStop(0, 'rgba(236,232,220,.4)'); g.addColorStop(1, 'rgba(236,232,220,0)'); c.fillStyle = g; c.fillRect(x, y0, 2 + r() * 5, L); }
+    };
+    clip('drip0', (x, y, w, h) => drips(x, y, w, h, '38,34,28', 46, false));
+    clip('drip1', (x, y, w, h) => drips(x, y, w, h, '44,40,32', 34, true));
+    clip('rust', (x, y, w, h) => { for (let i = 0; i < 9; i++) { const cx = x + w / 2 + (r() - 0.5) * 50, sw = 8 + r() * 30, L = h * (0.4 + r() * 0.55), g = c.createLinearGradient(0, y, 0, y + L);
+        g.addColorStop(0, 'rgba(126,58,22,.75)'); g.addColorStop(0.5, 'rgba(140,70,30,.35)'); g.addColorStop(1, 'rgba(140,70,30,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(cx - sw / 2, y + 6); c.lineTo(cx + sw / 2, y + 6); c.lineTo(cx + 2, y + L); c.lineTo(cx - 2, y + L); c.closePath(); c.fill(); }
+      c.fillStyle = 'rgba(90,40,16,.8)'; c.fillRect(x + w / 2 - 34, y + 4, 68, 6); });
+    clip('damp', (x, y, w, h) => { c.save(); c.filter = 'blur(14px)'; for (let i = 0; i < 7; i++) { c.fillStyle = `rgba(${36 + r() * 16},${40 + r() * 14},${30 + r() * 8},${0.16 + r() * 0.16})`; c.beginPath(); c.ellipse(x + w / 2 + (r() - 0.5) * 90, y + h / 2 + (r() - 0.5) * 90, 40 + r() * 50, 30 + r() * 40, r() * 3, 0, 7); c.fill(); } c.restore();
+      c.save(); c.filter = 'blur(6px)'; for (let i = 0; i < 9; i++) { c.fillStyle = 'rgba(78,96,46,.22)'; c.beginPath(); c.ellipse(x + w / 2 + (r() - 0.5) * 120, y + h * 0.6 + (r() - 0.5) * 80, 10 + r() * 22, 8 + r() * 16, 0, 0, 7); c.fill(); } c.restore(); });
+    clip('moss', (x, y, w, h) => { const g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, 'rgba(60,70,40,0)'); g.addColorStop(0.55, 'rgba(58,70,38,.35)'); g.addColorStop(1, 'rgba(40,46,30,.7)'); c.fillStyle = g; c.fillRect(x, y, w, h);
+      c.save(); c.filter = 'blur(4px)'; for (let i = 0; i < 60; i++) { c.fillStyle = `rgba(${70 + r() * 30},${90 + r() * 30},${36 + r() * 16},${0.2 + r() * 0.3})`; c.beginPath(); c.ellipse(x + r() * w, y + h * (0.45 + r() * 0.55), 6 + r() * 20, 4 + r() * 10, 0, 0, 7); c.fill(); } c.restore();
+      c.save(); c.filter = 'blur(3px)'; for (let i = 0; i < 12; i++) { const xx = x + r() * w, L = h * (0.2 + r() * 0.5), g2 = c.createLinearGradient(0, y + h - L, 0, y + h); g2.addColorStop(0, 'rgba(30,34,24,0)'); g2.addColorStop(1, 'rgba(30,34,24,.3)'); c.fillStyle = g2; c.fillRect(xx, y + h - L, 6 + r() * 16, L); } c.restore(); });
+    clip('soot', (x, y, w, h) => { c.save(); c.filter = 'blur(10px)'; for (let i = 0; i < 10; i++) { c.fillStyle = `rgba(18,16,14,${0.18 + r() * 0.2})`; c.beginPath(); c.ellipse(x + w / 2 + (r() - 0.5) * 220, y + h * (0.75 - r() * 0.6), 50 + r() * 80, 20 + r() * 30, 0, 0, 7); c.fill(); } c.restore();
+      c.save(); c.filter = 'blur(12px)'; const g = c.createLinearGradient(0, y + h, 0, y); g.addColorStop(0, 'rgba(14,12,10,.7)'); g.addColorStop(1, 'rgba(14,12,10,0)'); c.fillStyle = g; c.beginPath(); c.ellipse(x + w / 2, y + h, w * 0.32, h * 0.95, 0, 0, 7); c.fill(); c.restore(); });
+    /* graffiti: made-up letters, outlined, faded by the weather; no names, no brands */
+    const tag = (x, y, w, h, word, fill, line, hi) => {
+      c.save(); c.translate(x + w / 2, y + h / 2); c.rotate((r() - 0.5) * 0.12);
+      const fs = Math.min(h * 0.78, w / (word.length * 0.62)); c.font = `900 ${fs}px "Arial Black", Arial, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+      c.lineWidth = fs * 0.16; c.strokeStyle = line; c.strokeText(word, 0, 0);
+      const g = c.createLinearGradient(0, -fs / 2, 0, fs / 2); g.addColorStop(0, fill[0]); g.addColorStop(1, fill[1]); c.fillStyle = g; c.fillText(word, 0, 0);
+      c.lineWidth = fs * 0.035; c.strokeStyle = hi; c.strokeText(word, -fs * 0.02, -fs * 0.03);
+      for (let i = 0; i < 7; i++) { const dx = (r() - 0.5) * w * 0.7, L = 10 + r() * 40; c.fillStyle = fill[1]; c.fillRect(dx, fs * 0.32, 2.5, L); }   // the paint ran
+      c.restore();
+      ptLay(c, fcEraseCv(), 'destination-out', 0.85, r() * 256, r() * 256);   // weathered: flaked off in patches
+    };
+    clip('g0', (x, y, w, h) => tag(x + 60, y + 6, w - 120, h - 12, 'OZE', ['#e9b733', '#d0622c'], '#1b1b1d', 'rgba(255,255,255,.7)'));
+    clip('g1', (x, y, w, h) => tag(x + 50, y + 6, w - 100, h - 12, 'FPV', ['#3fa9c4', '#2a56a8'], '#eeeeea', 'rgba(20,20,24,.5)'));
+    clip('g2', (x, y, w, h) => tag(x + 40, y + 6, w - 80, h - 12, 'TWK', ['#c8487a', '#7c2c80'], '#151515', 'rgba(255,240,200,.6)'));
+    clip('g3', (x, y, w, h) => tag(x + 30, y + 6, w - 60, h - 12, 'KRAZ', ['#c9cbc8', '#8e9290'], '#121212', 'rgba(255,255,255,.8)'));   // a silver throw-up
+    clip('g4', (x, y, w, h) => tag(x + 70, y + 6, w - 140, h - 12, 'VEO', ['#6fb34a', '#3b7a2e'], '#f2f2ee', 'rgba(10,10,10,.5)'));
+    clip('g5', (x, y, w, h) => { c.strokeStyle = 'rgba(25,25,28,.85)'; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';   // a scrawled tag: loops along a line
+      for (let k = 0; k < 2; k++) { let px = x + 20 + k * 250; const py = y + h * 0.62; c.beginPath(); c.moveTo(px, py);
+        for (let i = 0; i < 6; i++) { const a = 14 + r() * 18, b = 18 + r() * 14; c.bezierCurveTo(px + b, py - a * 2, px + b * 1.6, py + a * 0.6, px + b * 0.6, py); c.bezierCurveTo(px + b * 0.2, py - a, px + b * 1.4, py - a * 0.4, px + b * 1.8, py + 4); px += b * 1.8; } c.stroke(); }
+      ptLay(c, fcEraseCv(), 'destination-out', 0.6, r() * 256, r() * 256); });
+    clip('oil', (x, y, w, h) => { c.save(); c.filter = 'blur(8px)'; for (let i = 0; i < 6; i++) { c.fillStyle = `rgba(30,26,22,${0.12 + r() * 0.14})`; c.beginPath(); c.ellipse(x + w / 2 + (r() - 0.5) * 80, y + h / 2 + (r() - 0.5) * 80, 30 + r() * 50, 20 + r() * 40, r() * 3, 0, 7); c.fill(); } c.restore(); });
+    clip('ao', (x, y, w, h) => { const g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, 'rgba(10,10,8,.6)'); g.addColorStop(1, 'rgba(10,10,8,0)'); c.fillStyle = g; c.fillRect(x, y, w, h); });
+    clip('glass', (x, y, w, h) => { for (let i = 0; i < 260; i++) { const px = x + r() * w, py = y + r() * h, s = 1 + r() * 4; c.fillStyle = r() < 0.5 ? `rgba(200,225,220,${0.4 + r() * 0.5})` : `rgba(90,110,105,${0.4 + r() * 0.4})`; c.beginPath(); c.moveTo(px, py - s); c.lineTo(px + s, py + s * 0.4); c.lineTo(px - s * 0.6, py + s * 0.8); c.closePath(); c.fill(); } });
+  });
+}
+
+/* ---------- materials ---------- */
+function fcShared() {
+  if (FCM.sh) return FCM.sh;
+  const L = (map, o) => new THREE.MeshLambertMaterial(Object.assign({ map }, o || {}));
+  const concT = { g: ptT(fcConcCv('g')), w: ptT(fcConcCv('w')), d: ptT(fcConcCv('d')) };
+  const sh = {
+    conc: { g: L(concT.g, { vertexColors: true }), w: L(concT.w, { vertexColors: true }), d: L(concT.d, { vertexColors: true }) },
+    concDS: L(concT.g, { vertexColors: true, side: THREE.DoubleSide }), concWDS: L(concT.w, { vertexColors: true, side: THREE.DoubleSide }),
+    brick: { r: L(ptT(fcBrickCv('r')), { vertexColors: true }), b: L(ptT(fcBrickCv('b')), { vertexColors: true }) },
+    win: [0, 1, 2].map((v) => L(ptT(fcWinCv(v)), { alphaTest: 0.5, side: THREE.DoubleSide, envMap: ptSkyCube(), combine: THREE.MixOperation, reflectivity: 0.3, specularMap: ptT(fcWinSpecCv(v)) })),   // the glass that is left holds the sky
+    block: L(ptT(fcBlockCv()), { side: THREE.DoubleSide }), rust: L(ptT(fcRustCv())), corr: L(ptT(fcCorrCv()), { side: THREE.DoubleSide }), sand: L(ptT(fcSandCv())),
+    swin: L(ptT(fcSmallWinCv())), bal: L(ptT(fcBalusterCv()), { alphaTest: 0.5, side: THREE.DoubleSide }),
+    steel: nbMat(0x3d3b38), insul: nbMat(0xa9a397), dark: nbMat(0x1b1b1b)
+  };
+  return (FCM.sh = sh);
+}
+/* a box with its picture in metres (4 m tiles) and vertex colours: grime rising from the ground, moss at the foot */
+function fcGeo(w, h, d, y0, tint, moss) {
+  const hs = Math.max(1, Math.min(24, Math.ceil(h / 1.3))), g = new THREE.BoxGeometry(w, h, d, 1, hs, 1), P = g.attributes.position, N = g.attributes.normal, uv = g.attributes.uv, col = new Float32Array(P.count * 3), T = 4, t = tint || [1, 1, 1], mo = moss === undefined ? 0.6 : moss;
+  for (let i = 0; i < P.count; i++) {
+    const x = P.getX(i), y = P.getY(i), z = P.getZ(i), nx = N.getX(i), ny = N.getY(i), nz = N.getZ(i), Y = y + h / 2 + y0, top = Math.abs(ny) > 0.5;
+    if (top) uv.setXY(i, (x + w / 2) / T, (z + d / 2) / T);
+    else if (Math.abs(nx) > 0.5) uv.setXY(i, (nx > 0 ? d / 2 - z : z + d / 2) / T, Y / T);
+    else uv.setXY(i, (nz > 0 ? x + w / 2 : w / 2 - x) / T, Y / T);
+    const f = top ? 1 : 0.72 + 0.28 * Math.min(1, Math.pow(Math.max(0, Y) / 2.8, 0.6)), m = top ? 0 : mo * Math.max(0, 1 - Math.max(0, Y) / 1.6);
+    col[i * 3] = t[0] * f * (1 - m * 0.35); col[i * 3 + 1] = t[1] * f * (1 - m * 0.12); col[i * 3 + 2] = t[2] * f * (1 - m * 0.45);
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3)); return g;
+}
+function fcB(grp, w, h, d, mat, x, y0, z, ry, tint, moss) { return ptPart(grp, fcGeo(w, h, d, y0, tint, moss), mat, x, y0 + h / 2, z, ry); }   // a box standing on y0
+function fcWinPlane(grp, len, hgt, x, y, z, ry, mat, off) {             // a window grid filling an opening (len along its wall)
+  const g = new THREE.PlaneGeometry(len, hgt), uv = g.attributes.uv, o = off || 0;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * len / 2 + o, uv.getY(i) * hgt / 2);
+  return ptPart(grp, g, mat, x, y, z, ry);
+}
+function fcExtrude(shape, depth) { const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 16 }); ptUvScale(g, 0.25); g.translate(0, 0, -depth / 2); return g; }
+function fcArchHole(x0, y0, w, h) { const p = new THREE.Path(), r = w / 2; p.moveTo(x0, y0); p.lineTo(x0 + w, y0); p.lineTo(x0 + w, y0 + h - r); p.absarc(x0 + r, y0 + h - r, r, 0, Math.PI, false); p.lineTo(x0, y0); return p; }
+/* an upright cylinder with its picture in metres and the grime rising from the ground; open ends unless asked */
+function fcCylGeo(r0, r1, h, y0, seg, th0, thL) {
+  const hs = Math.max(1, Math.min(24, Math.ceil(h / 2))), tl = thL || Math.PI * 2, g = new THREE.CylinderGeometry(r1, r0, h, seg, hs, true, th0 || 0, tl), P = g.attributes.position, uv = g.attributes.uv, col = new Float32Array(P.count * 3);
+  for (let i = 0; i < P.count; i++) { const Y = P.getY(i) + h / 2 + y0, f = 0.74 + 0.26 * Math.min(1, Math.pow(Math.max(0, Y) / 3, 0.6)), th = Math.atan2(P.getX(i), P.getZ(i)), t = Math.max(0, Math.min(1, (Y - y0) / h));
+    const st = 0.3 * Math.pow(Math.max(0, Math.sin(th * 7 + r0 * 3.1) * 0.6 + Math.sin(th * 17 + h) * 0.4), 2) * (0.3 + 0.7 * Math.pow(t, 0.7)), k = f * (1 - st);   // stains run down from the top
+    uv.setXY(i, uv.getX(i) * tl * r0 / 4, Y / 4); col[i * 3] = k; col[i * 3 + 1] = k * 0.99; col[i * 3 + 2] = k * 0.96; }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3)); return g;
+}
+function fcCyl(grp, r0, r1, h, mat, x, y0, z, seg, th0, thL) { return ptPart(grp, fcCylGeo(r0, r1, h, y0, seg || 28, th0, thL), mat, x, y0 + h / 2, z); }
+/* ---------- a concrete-frame block: columns, floors with a stair hole, edge beams, and in each bay a sill with a window, an open hole
+   or a filled panel. o: cx, cz, w (x), d (z), floors, nx, nz, frame ('g'|'w'), infill ('r'|'b'|'g'|'w'), blocks (glass blocks in the
+   openings), open [[side, floor, bay]] */
+function fcFrame(bk, rnd, o) {
+  const S = fcShared(), grp = new THREE.Group(), FH = 4.2, H = o.floors * FH, cm = S.conc[o.frame || 'g'], CS = 0.6;
+  const im = o.infill === 'r' || o.infill === 'b' ? S.brick[o.infill] : S.conc[o.infill || 'g'];
+  const x0 = o.cx - o.w / 2, x1 = o.cx + o.w / 2, z0 = o.cz - o.d / 2, z1 = o.cz + o.d / 2, X = (a) => x0 + a * o.w / o.nx, Z = (b) => z0 + b * o.d / o.nz;
+  const tint = [0.94 + rnd() * 0.08, 0.94 + rnd() * 0.06, 0.92 + rnd() * 0.06];
+  for (let a = 0; a <= o.nx; a++) for (let b = 0; b <= o.nz; b++) fcB(grp, CS, H, CS, cm, X(a), 0, Z(b), 0, tint);
+  for (let f = 1; f <= o.floors; f++) {                                                  // the floors: each with a hole (a stair well, or where it fell in), the roof whole
+    const y = f * FH - 0.3, slab = (ax, bx, az, bz) => { if (bx - ax > 0.2 && bz - az > 0.2) fcB(grp, bx - ax, 0.3, bz - az, cm, (ax + bx) / 2, y, (az + bz) / 2, 0, tint, 0); };
+    if (f === o.floors) { slab(x0, x1, z0, z1); continue; }
+    const hw = 3.5 + rnd() * 2.5, hd = 4 + rnd() * 3, hx = o.cx + (rnd() - 0.5) * (o.w - hw - 3), hz = o.cz + (rnd() - 0.5) * (o.d - hd - 3);
+    slab(x0, hx - hw / 2, z0, z1); slab(hx + hw / 2, x1, z0, z1); slab(hx - hw / 2, hx + hw / 2, z0, hz - hd / 2); slab(hx - hw / 2, hx + hw / 2, hz + hd / 2, z1);
+  }
+  const isOpen = (side, f, i) => (o.open || []).some((q) => q[0] === side && q[1] === f && q[2] === i);
+  const sides = [['z0', o.nx, (i) => [X(i), z0, X(i + 1), z0]], ['z1', o.nx, (i) => [X(i), z1, X(i + 1), z1]], ['x0', o.nz, (i) => [x0, Z(i), x0, Z(i + 1)]], ['x1', o.nz, (i) => [x1, Z(i), x1, Z(i + 1)]]];
+  const NRM = { z0: [0, -1], z1: [0, 1], x0: [-1, 0], x1: [1, 0] };
+  for (let f = 0; f < o.floors; f++) {
+    const yb = f * FH, yt = (f + 1) * FH;
+    sides.forEach(([sd, n, P]) => {
+      const alongX = sd[0] === 'z', len = alongX ? o.w : o.d, cxs = alongX ? o.cx : (sd === 'x0' ? x0 : x1), czs = alongX ? (sd === 'z0' ? z0 : z1) : o.cz, [nx, nz] = NRM[sd];
+      fcB(grp, alongX ? len + CS : 0.45, 0.7, alongX ? 0.45 : len + CS, cm, cxs, yt - 0.7, czs, 0, tint, 0);   // the edge beam
+      if (rnd() < 0.6) fcGrime(rnd, cxs + nx * 0.225, yt - 0.35, czs + nz * 0.225, nx, nz, len, 0.7, 'drip');   // grime on its face
+      if (f === 0 && FCD) FCD.floor.ao(cxs + nx * 0.3, czs + nz * 0.3, nx, nz, len + 0.6, 1.4);
+      for (let i = 0; i < n; i++) {
+        const [ax, az, bx, bz] = P(i), L = Math.hypot(bx - ax, bz - az) - CS, mx = (ax + bx) / 2, mz = (az + bz) / 2, q = rnd(), fx = mx + nx * 0.15, fz = mz + nz * 0.15;
+        if (isOpen(sd, f, i)) continue;
+        const kind = f === 0 ? (q < 0.28 ? 'open' : q < 0.72 ? 'win' : 'solid') : (q < 0.16 ? 'open' : q < 0.86 ? 'win' : 'solid');
+        if (kind === 'open') continue;
+        const wall = (y0, hh) => fcB(grp, alongX ? L : 0.3, hh, alongX ? 0.3 : L, im, mx, y0, mz, 0, tint, f === 0 ? 0.7 : 0);
+        if (f === 0 && rnd() < 0.65) fcGrime(rnd, fx, 0.45, fz, nx, nz, L, 0.9, 'moss');
+        if (kind === 'solid') { wall(yb, FH - 0.7); const hh = FH - 0.7;
+          if (rnd() < 0.75) fcGrime(rnd, fx, yb + hh * 0.55, fz, nx, nz, L, hh * 0.9, rnd() < 0.7 ? 'drip' : 'damp');
+          if (f === 0 && rnd() < 0.4) { const gw = Math.min(L * 0.9, 4.4); fcGrime(rnd, fx, 1.25, fz, nx, nz, gw, gw / 2, 'graf'); }
+          if (f === 0 && rnd() < 0.2) fcIvy(mx + nx * 0.225, mz + nz * 0.225, nx, nz, L * (0.6 + rnd() * 0.35), 3.5 + rnd() * 7, rnd() < 0.5 ? 0 : 1);
+          continue; }
+        wall(yb, 1.1);
+        if (rnd() < 0.55) fcGrime(rnd, fx, yb + 0.55, fz, nx, nz, L, 1.1, 'drip');
+        if (rnd() < 0.22) { const t = (rnd() - 0.5) * L * 0.6; fcGrime(rnd, fx + nz * t, yb + 0.6, fz - nx * t, nx, nz, 0.7, 1.0, 'rust'); }
+        const hgt = FH - 1.8, ry = alongX ? 0 : Math.PI / 2;
+        if (o.blocks && rnd() < 0.6) { const b = ptPart(grp, new THREE.PlaneGeometry(L, hgt), S.block, mx, yb + 1.1 + hgt / 2, mz, ry), uv = b.geometry.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) * L / 2, uv.getY(k) * hgt / 2); continue; }
+        fcWinPlane(grp, L, hgt, mx, yb + 1.1 + hgt / 2, mz, ry, S.win[rnd() < 0.45 ? 0 : rnd() < 0.7 ? 1 : 2], Math.floor(rnd() * 4) * 0.25);
+      }
+    });
+  }
+  [[o.w + CS, 0.3, o.cx, z0], [o.w + CS, 0.3, o.cx, z1], [0.3, o.d, x0, o.cz], [0.3, o.d, x1, o.cz]].forEach(([a, c, x, z]) => fcB(grp, a, 1.0, c, cm, x, H, z, 0, tint, 0));   // the parapet
+  if (FCD) {                                                                             // rain off the roof: a band under the parapet, streaks down the columns
+    [['z0', o.cx, z0, o.w], ['z1', o.cx, z1, o.w], ['x0', x0, o.cz, o.d], ['x1', x1, o.cz, o.d]].forEach(([sd, x, z, len]) => { const [nx, nz] = NRM[sd];
+      fcGrime(rnd, x + nx * 0.15, H + 0.5, z + nz * 0.15, nx, nz, len + 0.6, 1.0, 'drip');
+      const n = sd[0] === 'z' ? o.nx : o.nz;
+      for (let k = 0; k <= n; k++) { if (rnd() > 0.55) continue; const t = -len / 2 + k * len / n, hh = H * (0.35 + rnd() * 0.6), px = x + nz * t, pz = z - nx * t;
+        fcGrime(rnd, px + nx * 0.3, H - hh / 2, pz + nz * 0.3, nx, nz, 0.62, hh, 'drip'); } }); }
+  if (o.roofHouse) { const rx = o.cx + (rnd() - 0.5) * (o.w - 6), rz = o.cz + (rnd() - 0.5) * (o.d - 6); fcB(grp, 4, 3.4, 5, cm, rx, H, rz, 0, tint, 0); }
+  ptDone(bk, grp);
+}
+/* the covered bridge between two blocks: a floor, a roof, low walls and windows, open into both buildings */
+function fcBridge(bk, rnd, x, za, zb, y, w) {
+  const S = fcShared(), grp = new THREE.Group(), L = Math.abs(zb - za), zc = (za + zb) / 2, cm = S.conc.g;
+  fcB(grp, w, 0.35, L, cm, x, y - 0.35, zc, 0, null, 0); fcB(grp, w, 0.35, L, cm, x, y + 3.6, zc, 0, null, 0);
+  fcB(grp, w - 0.6, 0.9, 0.6, cm, x, y - 1.25, za - 0.6, 0, null, 0); fcB(grp, w - 0.6, 0.9, 0.6, cm, x, y - 1.25, zb + 0.6, 0, null, 0);   // the beams it hangs on at both ends
+  [-1, 1].forEach((s) => { fcB(grp, 0.3, 1.0, L, cm, x + s * (w / 2 - 0.15), y, zc, 0, null, 0); fcB(grp, 0.3, 0.6, L, cm, x + s * (w / 2 - 0.15), y + 3.0, zc, 0, null, 0);
+    const n = Math.max(3, Math.round(L / 4.5)), Ln = L / n;
+    for (let k = 0; k < n; k++) { fcWinPlane(grp, Ln - 0.35, 2.0, x + s * (w / 2 - 0.15), y + 2.0, zc - L / 2 + (k + 0.5) * Ln, Math.PI / 2, S.win[rnd() < 0.55 ? 0 : 1], k * 0.25);
+      if (k) fcB(grp, 0.32, 2.0, 0.35, cm, x + s * (w / 2 - 0.15), y + 1.0, zc - L / 2 + k * Ln, 0, null, 0); } });
+  ptDone(bk, grp);
+}
+/* ---------- the production hall: a long nave under a concrete barrel vault, tall steel windows, open ends for the road, a crane ---------- */
+function fcVault(bk, rnd, cx, za, zb) {                                   // za > zb: the hall runs from za (the near end) to zb
+  const S = fcShared(), grp = new THREE.Group(), W = 24, Hw = 9, rise = 5, L = za - zb, bays = 10, BL = L / bays, R = (W * W / 4 + rise * rise) / (2 * rise), yc = Hw + rise - R, al = Math.asin((W / 2) / R), cm = S.conc.g;
+  for (let k = 0; k <= bays; k++) { const z = za - k * BL; [-1, 1].forEach((s) => fcB(grp, 0.7, Hw, 0.7, cm, cx + s * W / 2, 0, z));   // the frames: columns and arched ribs
+    ptPart(grp, new THREE.TorusGeometry(R - 0.32, 0.32, 6, 22, 2 * al), S.concDS, cx, yc, z, 0, 0, Math.PI / 2 - al); }
+  [-1, 1].forEach((s) => fcB(grp, 0.7, 0.6, L + 0.7, cm, cx + s * W / 2, Hw - 0.6, (za + zb) / 2, 0, null, 0));   // ring beams
+  for (let k = 0; k < bays; k++) {                                                        // the side walls, bay by bay
+    const zc = za - (k + 0.5) * BL, Lc = BL - 0.7;
+    [-1, 1].forEach((s) => {
+      const door = (s < 0 && (k === 2 || k === 7)) || (s > 0 && k === 5), x = cx + s * W / 2, v = rnd() < 0.5 ? 0 : rnd() < 0.6 ? 1 : 2, off = Math.floor(rnd() * 4) * 0.25;
+      if (door) { fcB(grp, 0.35, 1.0, Lc, cm, x, 6.0, zc, 0, null, 0); fcWinPlane(grp, Lc, 1.4, x, 7.7, zc, Math.PI / 2, S.win[v], off); }   // a loading door: open below, a lintel, a strip of window
+      else { fcB(grp, 0.35, 2.6, Lc, cm, x, 0, zc, 0, null, 0.8); fcWinPlane(grp, Lc, 5.8, x, 5.5, zc, Math.PI / 2, S.win[v], off); }
+    });
+  }
+  for (let k = 0; k < bays; k++) {                                                        // the vault, bay by bay; three bays have lost their crown
+    const zc = za - (k + 0.5) * BL, hole = k === 3 || k === 6 || k === 8, parts = hole ? [[-al, -0.32 * al], [0.32 * al, al]] : [[-al, al]];
+    parts.forEach(([a0, a1]) => { const g = new THREE.CylinderGeometry(R, R, BL, 10, 1, true, Math.PI + a0, a1 - a0), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * R * (a1 - a0) / 4, uv.getY(i) * BL / 4);
+      ptPart(grp, g, S.concDS, cx, yc, zc, 0, Math.PI / 2); });
+  }
+  [za, zb].forEach((z, e) => {                                                            // the ends: a gable with a big door and a lunette window
+    const sh = new THREE.Shape(); sh.moveTo(-W / 2, 0); sh.lineTo(-5.5, 0); sh.lineTo(-5.5, 8); sh.lineTo(5.5, 8); sh.lineTo(5.5, 0); sh.lineTo(W / 2, 0); sh.lineTo(W / 2, Hw);
+    sh.absarc(0, yc, R, Math.PI / 2 - al, Math.PI / 2 + al, false); sh.lineTo(-W / 2, 0);
+    const lu = new THREE.Path(); lu.moveTo(-3.6, 9.2); lu.lineTo(3.6, 9.2); lu.absarc(0, 9.2, 3.6, 0, Math.PI, false); sh.holes.push(lu);
+    ptPart(grp, fcExtrude(sh, 0.45), S.conc.g, cx, 0, z);
+    fcWinPlane(grp, 7.4, 3.8, cx, 11.1, z, 0, S.win[e ? 1 : 0], 0);
+  });
+  if (FCD) {                                                                             // the weather on it: stains, moss, graffiti, ivy, the shade at its foot
+    for (let k = 0; k < bays; k++) { const zc = za - (k + 0.5) * BL, Lc = BL - 0.7;
+      [-1, 1].forEach((s) => { const door = (s < 0 && (k === 2 || k === 7)) || (s > 0 && k === 5), fx = cx + s * (W / 2 + 0.175); if (door) return;
+        if (rnd() < 0.6) fcGrime(rnd, fx, 0.45, zc, s, 0, Lc, 0.9, 'moss');
+        if (rnd() < 0.4) fcGrime(rnd, fx, 1.3, zc, s, 0, Lc, 2.6, 'drip');
+        if (rnd() < 0.24) fcGrime(rnd, fx, 1.3, zc, s, 0, Math.min(Lc * 0.9, 5), Math.min(Lc * 0.9, 5) / 2, 'graf'); }); }
+    [-1, 1].forEach((s) => FCD.floor.ao(cx + s * (W / 2 + 0.35), (za + zb) / 2, s, 0, L, 1.6));
+    [[za + 0.225, 1], [zb - 0.225, -1]].forEach(([z, nz]) => [-1, 1].forEach((s) => { const x = cx + s * 8.75;
+      fcGrime(rnd, x, 6.3, z, 0, nz, 6.4, 5.0, 'drip'); fcGrime(rnd, x, 0.45, z, 0, nz, 6.4, 0.9, 'moss');
+      if (rnd() < 0.6) fcGrime(rnd, x, 1.6, z, 0, nz, 4.6, 2.3, 'graf');
+      if (rnd() < 0.5) fcIvy(x + (rnd() - 0.5) * 2, z, 0, nz, 3.5 + rnd() * 1.5, 4 + rnd() * 4.5, rnd() < 0.5 ? 0 : 1);
+      FCD.floor.ao(x, z + nz * 0.15, 0, nz, 6.5, 1.4); }));
+  }
+  [-1, 1].forEach((s) => fcB(grp, 0.45, 0.6, L - 1, S.rust, cx + s * (W / 2 - 0.65), 6.9, (za + zb) / 2, 0, null, 0));   // crane rails on the walls
+  { const zc = za - L * 0.62; fcB(grp, W - 1.6, 0.9, 1.1, S.rust, cx, 7.5, zc, 0, null, 0); [-1, 1].forEach((s) => fcB(grp, 1.4, 0.9, 2.2, S.rust, cx + s * (W / 2 - 1.2), 7.5, zc, 0, null, 0));
+    fcB(grp, 1.6, 1.2, 2.0, S.rust, cx + 3.5, 6.3, zc, 0, null, 0); const c = ptPart(grp, new THREE.CylinderGeometry(0.04, 0.04, 3.2, 5), S.steel, cx + 3.5, 4.7, zc); c.userData.nc = true; }   // the crane bridge, its trolley, a cable
+  [[cx - 8.0, za - L * 0.3, 4.4, 2.8], [cx + 7.6, za - L * 0.48, 3.8, 2.3], [cx - 7.4, za - L * 0.82, 4.6, 3.1]].forEach(([x, z, r, h]) => ptPart(grp, ptUvScale(new THREE.ConeGeometry(r, h, 14, 1), 2), S.sand, x, h / 2, z));   // heaps of sand and clinker
+  { const b = fcB(grp, 0.5, 0.7, 9, cm, cx + 8.4, 0, za - L * 0.66, 0, null, 0); b.rotation.x = 0.12; b.rotation.y = 0.5; }   // a fallen beam
+  ptDone(bk, grp);
+}
+/* ---------- the brick hall with arched windows, a portico of columns along its front, and a roof of trusses half stripped ---------- */
+function fcBrickHall(bk, rnd, x0, x1, za, zb) {                           // x0: the front (the road side); za > zb
+  const S = fcShared(), grp = new THREE.Group(), W = x1 - x0, L = za - zb, Hw = 9, peak = 13.5, bm = S.brick.r, cm = S.conc.g, xc = (x0 + x1) / 2, zc = (za + zb) / 2, n = 8, sp = L / n;
+  const side = (xw, front) => {                                                         // a long wall along z with its arched windows (and a door in the front)
+    const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(L, 0); sh.lineTo(L, Hw); sh.lineTo(0, Hw); sh.lineTo(0, 0);
+    for (let i = 0; i < n; i++) { const u = (i + 0.5) * sp; if (front && i === 4) sh.holes.push(fcArchHole(u - 2.0, 0.6, 4.0, 6.2)); else sh.holes.push(fcArchHole(u - 1.25, 2.4, 2.5, 5.4)); }
+    const g = fcExtrude(sh, 0.55); g.rotateY(Math.PI / 2); ptPart(grp, g, bm, xw, 0, za);
+    for (let i = 0; i < n; i++) { if (front && i === 4) continue; const zz = za - (i + 0.5) * sp, q = rnd();
+      if (q < 0.4) fcWinPlane(grp, 2.5, 5.4, xw, 5.1, zz, Math.PI / 2, S.win[0], Math.floor(rnd() * 4) * 0.25);   // what is left of the steel windows
+      else if (q < 0.7) { const a = ptPart(grp, new THREE.BoxGeometry(0.1, 4.0, 0.1), S.steel, xw, 4.4, zz); const b = ptPart(grp, new THREE.BoxGeometry(0.1, 0.1, 2.5), S.steel, xw, 5.2, zz); a.userData.nc = b.userData.nc = true; } }
+  };
+  side(x0, true); side(x1, false);
+  [za, zb].forEach((z, e) => {                                                            // the gables: an oculus, and a wide door in the far one
+    const sh = new THREE.Shape(); sh.moveTo(0, 0);
+    if (e) { sh.lineTo(W / 2 - 3, 0); sh.lineTo(W / 2 - 3, 5.5); sh.lineTo(W / 2 + 3, 5.5); sh.lineTo(W / 2 + 3, 0); }
+    sh.lineTo(W, 0); sh.lineTo(W, Hw); sh.lineTo(W / 2, peak); sh.lineTo(0, Hw); sh.lineTo(0, 0);
+    const oc = new THREE.Path(); oc.absarc(W / 2, 10.3, 1.4, 0, Math.PI * 2, false); sh.holes.push(oc);
+    ptPart(grp, fcExtrude(sh, 0.55), bm, x0, 0, z);
+  });
+  const half = W / 2, sl = Math.hypot(half, peak - Hw), ang = Math.atan2(peak - Hw, half);
+  for (let k = 0; k <= n; k++) {                                                           // the roof: steel trusses, purlins, and sheets on some bays
+    const z = za - k * sp;
+    fcB(grp, W, 0.25, 0.25, S.rust, xc, Hw - 0.25, z, 0, null, 0);
+    [-1, 1].forEach((s) => { const r = ptPart(grp, new THREE.BoxGeometry(sl, 0.3, 0.25), S.rust, xc + s * half / 2, Hw + (peak - Hw) / 2, z); r.rotation.z = -s * ang; });
+    fcB(grp, 0.2, peak - Hw, 0.2, S.rust, xc, Hw, z, 0, null, 0);
+  }
+  [-1, 1].forEach((s) => { for (let p = 1; p < 5; p++) { const t = p / 5; fcB(grp, 0.2, 0.25, L, S.rust, xc + s * half * (1 - t), Hw + (peak - Hw) * t + 0.15, zc, 0, null, 0); }
+    for (let k = 0; k < n; k++) { if ((s < 0 && (k === 2 || k === 5)) || (s > 0 && (k === 3 || k === 6 || k === 7))) continue;
+      const sheet = new THREE.PlaneGeometry(sl, sp), uv = sheet.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getY(i) * sp / 2, uv.getX(i) * sl / 2);
+      const m = ptPart(grp, sheet, S.corr, xc + s * half / 2, Hw + (peak - Hw) / 2 + 0.55, za - (k + 0.5) * sp); m.rotation.set(-Math.PI / 2, 0, 0); m.rotateOnWorldAxis(new THREE.Vector3(0, 0, 1), -s * ang); } });
+  if (FCD) {                                                                             // the weather on it
+    [[x0 - 0.275, -1, true], [x1 + 0.275, 1, false]].forEach(([fx, nx, front]) => {
+      for (let i = 0; i < n; i++) { const zz = za - (i + 0.5) * sp;
+        if (rnd() < 0.75) fcGrime(rnd, fx, 8.4, zz, nx, 0, sp * 0.95, 1.2, 'drip');                             // from the eaves, over the arches
+        if (rnd() < 0.12) fcGrime(rnd, fx, 8.4, zz, nx, 0, 3.0, 1.2, 'soot');
+        if (!(front && i === 4)) { fcGrime(rnd, fx, 0.45, zz, nx, 0, sp * 0.95, 0.9, 'moss'); if (front ? rnd() < 0.5 : rnd() < 0.25) fcGrime(rnd, fx, 1.2, zz + (rnd() - 0.5) * 2, nx, 0, 4.2, 2.1, 'graf'); } }
+      for (let i = 0; i <= n; i++) { const zz = za - i * sp, w = i === 0 || i === n ? 2.4 : 4.6, z2 = i === 0 ? zz - 1.2 : i === n ? zz + 1.2 : zz;   // the piers between the windows
+        if (rnd() < 0.45) fcGrime(rnd, fx, 4.6, z2, nx, 0, w, 5.4, rnd() < 0.6 ? 'drip' : 'damp');
+        if (!front && rnd() < 0.4) fcIvy(fx, z2, nx, 0, w * 0.9, 4 + rnd() * 5, rnd() < 0.5 ? 0 : 1); }
+      FCD.floor.ao(fx + nx * 0.05, zc, nx, 0, L, 1.4);
+    });
+    [[za + 0.275, 1], [zb - 0.275, -1]].forEach(([z, nz]) => { [x0 + 3, x1 - 3].forEach((x) => { fcGrime(rnd, x, 3.6, z, 0, nz, 4.6, 6.0, rnd() < 0.5 ? 'drip' : 'damp'); fcGrime(rnd, x, 0.45, z, 0, nz, 5.2, 0.9, 'moss');
+      if (rnd() < 0.6) fcIvy(x, z, 0, nz, 3.6, 5 + rnd() * 3.5, rnd() < 0.5 ? 0 : 1); }); FCD.floor.ao(xc, z + nz * 0.05, 0, nz, W, 1.4); });
+  }
+  const px = x0 - 3.6;                                                                     // the portico: columns, a beam, a slab with a balustrade
+  for (let i = 0; i <= n; i++) fcB(grp, 0.55, 6.2, 0.55, cm, px, 0, za - i * sp, 0, null, 0.9);
+  fcB(grp, 0.55, 0.6, L + 0.55, cm, px, 6.2, zc, 0, null, 0); fcB(grp, 3.6, 0.3, L + 0.55, cm, (px + x0) / 2, 6.5, zc, 0, null, 0);
+  { const g = new THREE.PlaneGeometry(L, 1.0), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * L / 2, uv.getY(i)); ptPart(grp, g, S.bal, px - 0.05, 7.3, zc, Math.PI / 2); }
+  ptDone(bk, grp);
+}
+/* a chimney: a tapered shaft with bands and a ladder, on a square base; closed with soot a little under its rim */
+function fcChimney(bk, x, z, h, r0, r1, mat, bandMat) {
+  const S = fcShared(), grp = new THREE.Group(), g = new THREE.CylinderGeometry(r1, r0, h, 28, Math.ceil(h / 4), true), uv = g.attributes.uv, P = g.attributes.position, col = new Float32Array(P.count * 3);
+  for (let i = 0; i < uv.count; i++) { const y = P.getY(i) + h / 2; uv.setXY(i, uv.getX(i) * 2 * Math.PI * r0 / 4, y / 4); const f = 0.78 + 0.22 * Math.min(1, y / 6), soot = Math.max(0, (y - h + 8) / 8) * 0.55; for (let k = 0; k < 3; k++) col[i * 3 + k] = f * (1 - soot); }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  ptPart(grp, g, mat, x, 4 + h / 2, z);
+  fcB(grp, r0 * 2 + 2.4, 4, r0 * 2 + 2.4, S.conc.d, x, 0, z);
+  if (FCD) { const hb = r0 + 1.2, r = mulberry(Math.round(x * 31 + z)); [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([nx, nz], k) => { fcGrime(r, x + nx * hb, 2.2, z + nz * hb, nx, nz, hb * 2, 3.6, 'drip'); fcGrime(r, x + nx * hb, 0.45, z + nz * hb, nx, nz, hb * 2, 0.9, 'moss');
+    if (k === 1 || r() < 0.3) fcGrime(r, x + nx * hb, 1.4, z + nz * hb, nx, nz, hb * 1.6, hb * 0.8, 'graf'); FCD.floor.ao(x + nx * hb, z + nz * hb, nx, nz, hb * 2, 1.2); }); }
+  for (let y = 14; y < h - 2; y += 12) { const r = r0 + (r1 - r0) * (y / h) + 0.12; ptPart(grp, new THREE.CylinderGeometry(r, r, 0.6, 28, 1, true), bandMat, x, 4 + y, z); }
+  ptPart(grp, new THREE.CylinderGeometry(r1 + 0.25, r1 + 0.1, 0.9, 28, 1, true), bandMat, x, 4 + h - 0.45, z);
+  ptPart(grp, new THREE.CylinderGeometry(r1 - 0.25, r1 - 0.25, 2.5, 24, 1, true), S.dark, x, 4 + h - 1.25, z);   // the inside, dark with soot
+  ptPart(grp, new THREE.CircleGeometry(r1 - 0.2, 24), S.dark, x, 4 + h - 2.5, z, 0, -Math.PI / 2);
+  const lx = (y) => r0 - (r0 - r1) * (y / h) + 0.16;                                      // a ladder up one side: two rails, rungs to look at
+  [-0.25, 0.25].forEach((dz) => { const rl = ptPart(grp, new THREE.BoxGeometry(0.06, h - 3, 0.06), S.rust, x + (lx(0) + lx(h)) / 2, 4 + (h - 3) / 2 + 1, z + dz); rl.rotation.z = Math.atan2(r0 - r1, h); });
+  for (let y = 1.4; y < h - 3; y += 0.5) { const rg = ptPart(grp, new THREE.BoxGeometry(0.05, 0.05, 0.5), S.rust, x + lx(y), 4 + y, z); rg.userData.nc = true; }
+  ptDone(bk, grp);
+}
+
+/* ---------- the silos: three concrete cylinders in a row, a head house over two of them with a row of glass-block windows; the third
+   has lost its roof: dive in from the top and out through the breach at its foot (on the road side) ---------- */
+function fcSilos(bk, rnd, x, zs, r, h) {
+  const S = fcShared(), grp = new THREE.Group();
+  zs.forEach((z, i) => {
+    if (i < zs.length - 1) { fcCyl(grp, r, r, h, S.conc.w, x, 0, z, 32); return; }
+    const gap = 0.62, th0 = Math.PI / 2 + gap / 2;                                        // the open one: the wall doubled inside, a breach facing +x up to 5 m
+    fcCyl(grp, r, r, 5, S.concWDS, x, 0, z, 32, th0, Math.PI * 2 - gap); fcCyl(grp, r, r, h - 5, S.concWDS, x, 5, z, 32);
+    ptPart(grp, new THREE.TorusGeometry(r, 0.22, 5, 32), S.conc.w, x, h, z, 0, Math.PI / 2);   // its rim, broken off clean
+  });
+  const z0 = zs[0] + r + 0.6, z1 = zs[zs.length - 2] - r - 0.6, d = z0 - z1, hx = x, hw = r * 2 + 1.6, hh = 4.6;
+  fcB(grp, hw, 0.4, d, S.conc.w, hx, h, (z0 + z1) / 2, 0, null, 0); fcB(grp, hw, 0.4, d, S.conc.w, hx, h + hh - 0.4, (z0 + z1) / 2, 0, null, 0);   // the head house
+  [-1, 1].forEach((s) => { fcB(grp, 0.4, 1.0, d, S.conc.w, hx + s * (hw / 2 - 0.2), h + 0.4, (z0 + z1) / 2, 0, null, 0); fcB(grp, 0.4, 0.8, d, S.conc.w, hx + s * (hw / 2 - 0.2), h + hh - 1.2, (z0 + z1) / 2, 0, null, 0);
+    const b = ptPart(grp, new THREE.PlaneGeometry(d, hh - 2.6), S.block, hx + s * (hw / 2 - 0.2), h + 1.4 + (hh - 2.6) / 2, (z0 + z1) / 2, Math.PI / 2), uv = b.geometry.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) * d / 2, uv.getY(k) * (hh - 2.6) / 2); });
+  [z0, z1].forEach((z) => fcB(grp, hw, hh - 0.8, 0.4, S.conc.w, hx, h + 0.4, z, 0, null, 0));
+  for (let k = 0; k < 3; k++) { const yy = 4 + k * 9; zs.slice(0, 2).forEach((z) => { const w = ptPart(grp, new THREE.PlaneGeometry(0.9, 1.1), S.swin, x + r + 0.03, yy, z, Math.PI / 2); w.userData.nc = true; }); }   // small square windows
+  ptDone(bk, grp);
+  return { x0: x - r - 1, x1: x + r + 1, z0: zs[zs.length - 1] - r - 1, z1: zs[0] + r + 1, top: h + hh };
+}
+/* ---------- the conveyor gallery: a long box of corrugated sheet and windows climbing from the yard to the silos' head house, over the
+   road, on bents of two columns. a: the low end [x, y, z], b: the high end ---------- */
+function fcGallery(bk, rnd, a, b, w, hgt, skip) {
+  const S = fcShared(), grp = new THREE.Group(), dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], Lh = Math.hypot(dx, dz), L = Math.hypot(Lh, dy), yaw = Math.atan2(-dz, dx), pitch = Math.atan2(dy, Lh);
+  const tube = new THREE.Group(); tube.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); tube.rotation.set(0, yaw, pitch, 'YXZ'); grp.add(tube);
+  const box = (sx, sy, sz, mat, x, y, z) => ptPart(tube, ptBoxM(sx, sy, sz, 4), mat, x, y, z);
+  box(L, 0.3, w, S.conc.g, 0, 0.15, 0); box(L, 0.25, w + 0.3, S.corr, 0, hgt - 0.1, 0);
+  const n = Math.round(L / 3);
+  [-1, 1].forEach((s) => {
+    box(L, 0.15, 0.15, S.steel, 0, hgt - 0.3, s * w / 2); box(L, 0.15, 0.15, S.steel, 0, 0.35, s * w / 2);
+    for (let k = 0; k < n; k++) { const u = -L / 2 + (k + 0.5) * L / n, gone = rnd() < 0.22;
+      if (k) box(0.14, hgt - 0.3, 0.14, S.steel, -L / 2 + k * L / n, hgt / 2, s * w / 2);
+      if (gone) continue;
+      ptPart(tube, new THREE.PlaneGeometry(L / n - 0.15, 1.1), S.corr, u, 0.9, s * w / 2);
+      fcWinPlane(tube, L / n - 0.15, 1.0, u, 1.95, s * w / 2, 0, S.win[rnd() < 0.5 ? 0 : 1], k * 0.25);
+      ptPart(tube, new THREE.PlaneGeometry(L / n - 0.15, hgt - 2.85), S.corr, u, 2.45 + (hgt - 2.85) / 2, s * w / 2); }
+  });
+  for (let u = 4; u < L - 2; u += 0.45) { const t = ptPart(tube, new THREE.BoxGeometry(0.12, 0.08, 0.9), S.rust, -L / 2 + u, 0.36, -w / 4); t.userData.nc = true; }   // the belt's rollers
+  ptPart(tube, ptBoxM(L - 4, 0.06, 0.8, 2), S.dark, 2, 0.46, -w / 4);
+  const bents = [];
+  for (let k = 1; k < 9; k++) { const t = k / 9, x = a[0] + dx * t, z = a[2] + dz * t, y = a[1] + dy * t; if (skip && skip(x, z)) continue; bents.push([x, y, z]); }
+  bents.forEach(([x, y, z]) => { const c = Math.cos(yaw), sn = Math.sin(yaw);
+    [-1, 1].forEach((s) => fcB(grp, 0.5, y - 0.4, 0.5, S.conc.g, x - sn * s * (w / 2 + 0.3), 0, z - c * s * (w / 2 + 0.3), 0, null, 0.7));
+    const cb = fcB(grp, 0.5, 0.6, w + 1.6, S.conc.g, x, y - 0.6, z, 0, null, 0); cb.rotation.y = yaw; });
+  ptDone(bk, grp);
+}
+/* ---------- the hopper: a concrete bin on four stilts, a funnel inside it open at the bottom (1.8 m): dive in from the top ---------- */
+function fcHopper(bk, x, z, s) {
+  const S = fcShared(), grp = new THREE.Group(), y0 = 9.5, H = 4.2, hole = 1.8;
+  [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b]) => fcB(grp, 0.8, y0 + 0.2, 0.8, S.conc.g, x + a * (s / 2 - 0.4), 0, z + b * (s / 2 - 0.4)));
+  [[s, 0.35, 0, -(s / 2 - 0.175)], [s, 0.35, 0, s / 2 - 0.175], [0.35, s - 0.7, -(s / 2 - 0.175), 0], [0.35, s - 0.7, s / 2 - 0.175, 0]].forEach(([w, d, ox, oz]) => fcB(grp, w, H, d, S.conc.g, x + ox, y0, z + oz, 0, null, 0));
+  [[s, 0.6, 0, -(s / 2 - 0.3)], [s, 0.6, 0, s / 2 - 0.3], [0.6, s, -(s / 2 - 0.3), 0], [0.6, s, s / 2 - 0.3, 0]].forEach(([w, d, ox, oz]) => fcB(grp, w, 0.7, d, S.conc.g, x + ox, y0 - 0.7, z + oz, 0, null, 0));   // the ring beam it sits on
+  const fh = 4.0, ft = (s - 0.7) / Math.SQRT2, fb = hole / Math.SQRT2, fun = new THREE.CylinderGeometry(ft, fb, fh, 4, 1, true, Math.PI / 4);
+  ptUvScale(fun, 2.5); ptPart(grp, fun, S.concDS, x, y0 + 0.4 - fh / 2, z);
+  const sp = new THREE.CylinderGeometry(fb, fb, 1.2, 4, 1, true, Math.PI / 4); ptPart(grp, sp, S.rust, x, y0 + 0.4 - fh - 0.6, z);   // the spout under it, rusted
+  ptDone(bk, grp);
+}
+/* ---------- the canopy: a concrete pergola on two rows of columns across the road, a grid of beams without a roof ---------- */
+function fcCanopy(bk, rnd, xa, xb, z, d, h) {
+  const S = fcShared(), grp = new THREE.Group(), cm = S.conc.w, L = xb - xa, xc = (xa + xb) / 2;
+  [-1, 1].forEach((s) => { for (let x = xa; x <= xb + 0.01; x += 5.5) { if (Math.abs(x) < 1) continue; fcB(grp, 0.6, h, 0.6, cm, x, 0, z + s * (d / 2 - 0.3), 0, null, 0.8); }
+    fcB(grp, L + 0.6, 0.9, 0.6, cm, xc, h, z + s * (d / 2 - 0.3), 0, null, 0); });
+  for (let x = xa; x <= xb + 0.01; x += 2.75) fcB(grp, 0.28, 0.6, d + 1.4, cm, x, h + 0.9, z, 0, null, 0);
+  [-1, 1].forEach((s) => fcB(grp, L + 0.6, 0.3, 0.28, cm, xc, h + 1.2, z + s * (d / 2 + 0.7), 0, null, 0));
+  ptDone(bk, grp);
+}
+/* ---------- the roof skeleton: columns, two main beams and parallel concrete beams across them, a few fallen ---------- */
+function fcSkeleton(bk, rnd, x0, x1, za, zb, h) {
+  const S = fcShared(), grp = new THREE.Group(), cm = S.conc.g, L = x1 - x0, d = za - zb, zc = (za + zb) / 2;
+  [za, zb].forEach((z) => { for (let x = x0; x <= x1 + 0.01; x += L / 5) fcB(grp, 0.7, h, 0.7, cm, x, 0, z); fcB(grp, L + 0.7, 0.9, 0.7, cm, (x0 + x1) / 2, h, z, 0, null, 0); });
+  let k = 0; for (let x = x0 + 1.2; x < x1 - 0.5; x += 2.4, k++) {
+    if (k === 4 || k === 9) { const len = d - 1, a = Math.asin((h + 0.9) / len), hz = len / 2 * Math.cos(a), zz = k === 4 ? za - 0.4 - hz : zb + 0.4 + hz;   // two have come down: one end on the ground, the other on a main beam
+      const b = ptPart(grp, fcGeo(0.32, 0.6, len, 0, null, 0), cm, x + 0.6, (h + 0.9) / 2, zz); b.rotation.set(k === 4 ? -a : a, 0.06, 0); continue; }
+    if (k === 7) continue;
+    fcB(grp, 0.32, 0.6, d + 0.7, cm, x, h + 0.9, zc, 0, null, 0);
+  }
+  ptDone(bk, grp);
+}
+/* ---------- tanks: stained concrete cylinders, a shallow cone roof, little square windows with rusty frames, a ladder ---------- */
+function fcTanks(bk, rnd, x, zs, r, h) {
+  const S = fcShared(), grp = new THREE.Group();
+  zs.forEach((z, i) => {
+    fcCyl(grp, r, r, h, S.conc.d, x, 0, z, 36);
+    const roof = new THREE.ConeGeometry(r + 0.25, 1.6, 36, 1, true); ptUvScale(roof, 3); ptPart(grp, roof, S.conc.d, x, h + 0.8, z);
+    ptPart(grp, new THREE.TorusGeometry(r + 0.05, 0.16, 5, 36), S.conc.g, x, h, z, 0, Math.PI / 2);
+    [3.2, 7.8, 11.8].forEach((y, row) => { for (let k = 0; k < 10; k++) { if (rnd() < (row === 1 ? 0.55 : 0.25)) continue; const a = k / 10 * Math.PI * 2 + i * 0.3 + row * 0.31, w = ptPart(grp, new THREE.PlaneGeometry(0.8, 0.8), S.swin, x + Math.sin(a) * (r + 0.03), y, z + Math.cos(a) * (r + 0.03), a); w.userData.nc = true; } });
+    const la = Math.PI / 2 + 0.4 * i, lx = x + Math.sin(la) * (r + 0.35), lz = z + Math.cos(la) * (r + 0.35);
+    [-0.25, 0.25].forEach((o) => ptPart(grp, new THREE.BoxGeometry(0.06, h, 0.06), S.rust, lx + Math.cos(la) * o, h / 2, lz - Math.sin(la) * o));
+    for (let y = 0.6; y < h; y += 0.5) { const rg = ptPart(grp, new THREE.BoxGeometry(0.5, 0.05, 0.05), S.rust, lx, y, lz, la); rg.userData.nc = true; }
+  });
+  ptDone(bk, grp);
+}
+/* ---------- a pipe rack: bents of two steel columns and a beam, three pipes along it (two lagged, one bare and rusted) ---------- */
+function fcPipes(bk, xa, xb, z, y) {
+  const S = fcShared(), grp = new THREE.Group(), L = xb - xa, xc = (xa + xb) / 2;
+  for (let x = xa + 3; x < xb - 1; x += 8) { [-1.3, 1.3].forEach((o) => fcB(grp, 0.35, y, 0.35, S.rust, x, 0, z + o, 0, null, 0)); fcB(grp, 0.4, 0.4, 3.2, S.rust, x, y - 0.4, z, 0, null, 0); }
+  [[-0.8, 0.38, S.insul], [0, 0.3, S.rust], [0.8, 0.38, S.insul]].forEach(([o, r, m]) => { const p = new THREE.CylinderGeometry(r, r, L, 14, 1, true); ptUvScale(p, 2); ptPart(grp, p, m, xc, y + r, z + o, 0, 0, Math.PI / 2); });
+  ptDone(bk, grp);
+}
+/* ---------- the entrance: a concrete wall with broken stretches across the front, the gate's leaves rusting open, a gatehouse ---------- */
+function fcEntrance(bk, rnd, z, xa, xb, gate) {
+  const S = fcShared(), grp = new THREE.Group();
+  for (let x = xa; x < xb; x += 4) { if (Math.abs(x + 2) < gate + 2) continue; if (rnd() < 0.18) continue; const h = rnd() < 0.15 ? 0.8 + rnd() * 1.2 : 2.4;
+    fcB(grp, 3.8, h, 0.25, S.conc.g, x + 2, 0, z, 0, null, 0.9); fcB(grp, 0.4, Math.max(h, 2.6), 0.4, S.conc.g, x, 0, z, 0, null, 0.9);
+    if (FCD) [1, -1].forEach((nz) => { const fz = z + nz * 0.125;                         // graffiti on the side to the road in, moss at the foot, ivy inside
+      if (rnd() < 0.55) fcGrime(rnd, x + 2, h * 0.5, fz, 0, nz, 3.8, h, 'drip'); fcGrime(rnd, x + 2, Math.min(0.45, h / 2), fz, 0, nz, 3.8, Math.min(0.9, h), 'moss');
+      if (nz > 0 && h > 2 && rnd() < 0.45) fcGrime(rnd, x + 2, 1.2, fz, 0, nz, 3.4, 1.7, 'graf');
+      if (nz < 0 && h > 2 && rnd() < 0.14) fcIvy(x + 2, fz, 0, nz, 3.2, 1.6 + rnd() * 1.4, rnd() < 0.5 ? 0 : 1);
+      FCD.floor.ao(x + 2, fz, 0, nz, 3.8, 0.9); }); }
+  [-1, 1].forEach((s) => { fcB(grp, 0.8, 3.2, 0.8, S.conc.g, s * (gate + 0.4), 0, z, 0, null, 0.9);
+    const leaf = new THREE.Group(); leaf.position.set(s * gate, 0, z); leaf.rotation.y = s * 1.1; grp.add(leaf);
+    ptPart(leaf, new THREE.BoxGeometry(gate - 0.6, 0.1, 0.1), S.rust, -s * (gate - 0.6) / 2, 2.3, 0); ptPart(leaf, new THREE.BoxGeometry(gate - 0.6, 0.1, 0.1), S.rust, -s * (gate - 0.6) / 2, 0.3, 0);
+    for (let k = 0; k <= 10; k++) { const b = ptPart(leaf, new THREE.BoxGeometry(0.05, 2.0, 0.05), S.rust, -s * k * (gate - 0.6) / 10, 1.3, 0); if (k % 5) b.userData.nc = true; } });
+  const gx = gate + 7, gz = z - 5, bm = S.brick.b;                                       // the gatehouse inside the wall: brick, a flat roof, a door, a window to the road with no glass
+  fcB(grp, 5.2, 3.4, 0.3, bm, gx, 0, gz + 2.35); fcB(grp, 0.3, 3.4, 5.0, bm, gx + 2.45, 0, gz);
+  fcB(grp, 1.4, 3.4, 0.3, bm, gx - 1.9, 0, gz - 2.35); fcB(grp, 2.6, 3.4, 0.3, bm, gx + 1.3, 0, gz - 2.35); fcB(grp, 1.2, 0.9, 0.3, bm, gx - 0.6, 2.5, gz - 2.35);
+  fcB(grp, 0.3, 1.0, 5.0, bm, gx - 2.45, 0, gz); fcB(grp, 0.3, 0.9, 5.0, bm, gx - 2.45, 2.5, gz); fcB(grp, 0.3, 1.5, 1.7, bm, gx - 2.45, 1.0, gz + 1.65); fcB(grp, 0.3, 1.5, 1.7, bm, gx - 2.45, 1.0, gz - 1.65);
+  fcB(grp, 5.8, 0.3, 5.6, S.conc.g, gx, 3.4, gz, 0, null, 0);
+  if (FCD) { fcGrime(rnd, gx, 1.5, gz + 2.5, 0, 1, 4.4, 2.2, 'graf'); fcGrime(rnd, gx, 2.4, gz + 2.5, 0, 1, 5.2, 2.0, 'drip'); fcIvy(gx + 2.6, gz, 1, 0, 3.6, 3.2, 1); fcGrime(rnd, gx - 2.6, 0.45, gz, -1, 0, 5, 0.9, 'moss'); }
+  ptDone(bk, grp);
+}
+
+/* ---------- build 655 (realism): the ground blends its surfaces (meadow, cracked concrete, dry earth, the forest floor) with ragged
+   edges, as one mesh; grime, graffiti and ivy on the walls; puddles that hold the sky; pines with real needles round the works ---------- */
+let FCD = null, FCI = null;                                                // while the factory is built: its decals (walls, floor) and its ivy
+function fcDecals() {
+  const P = [], N = [], U = [];
+  const v = (p, n, uv) => { P.push(p[0], p[1], p[2]); N.push(n[0], n[1], n[2]); U.push(uv[0], uv[1]); };
+  return {
+    n: () => P.length / 9,
+    /* a picture on a wall facing (nx, nz), its centre at (cx, cy, cz) on the face, w x h metres */
+    wall(cx, cy, cz, nx, nz, w, h, cell, flip) {
+      const rx = nz, rz = -nx, hw = w / 2, hh = h / 2, o = 0.03, X = cx + nx * o, Z = cz + nz * o, n = [nx, 0, nz], c = flip ? [cell[2], cell[1], cell[0], cell[3]] : cell;
+      const bl = [X - rx * hw, cy - hh, Z - rz * hw], br = [X + rx * hw, cy - hh, Z + rz * hw], tr = [X + rx * hw, cy + hh, Z + rz * hw], tl = [X - rx * hw, cy + hh, Z - rz * hw];
+      v(bl, n, [c[0], c[1]]); v(br, n, [c[2], c[1]]); v(tr, n, [c[2], c[3]]); v(bl, n, [c[0], c[1]]); v(tr, n, [c[2], c[3]]); v(tl, n, [c[0], c[3]]);
+    },
+    /* a picture lying on the ground: centre (cx, cz), w along the direction `ang`, d across it */
+    floor(cx, cz, w, d, ang, cell, y) {
+      const ux = Math.cos(ang), uz = -Math.sin(ang), vx = Math.sin(ang), vz = Math.cos(ang), Y = y || 0.045, n = [0, 1, 0], hw = w / 2, hd = d / 2;
+      const p = (a, b) => [cx + ux * a + vx * b, Y, cz + uz * a + vz * b];
+      v(p(-hw, hd), n, [cell[0], cell[1]]); v(p(hw, hd), n, [cell[2], cell[1]]); v(p(hw, -hd), n, [cell[2], cell[3]]); v(p(-hw, hd), n, [cell[0], cell[1]]); v(p(hw, -hd), n, [cell[2], cell[3]]); v(p(-hw, -hd), n, [cell[0], cell[3]]);
+    },
+    /* the shade along a wall's foot: from the face at (fx, fz), facing (nx, nz), len long, wd out */
+    ao(fx, fz, nx, nz, len, wd) { this.floor(fx + nx * wd / 2, fz + nz * wd / 2, len, wd, Math.atan2(-nz, nx) + Math.PI / 2, FCA.cell('ao')); },
+    mesh(mat) {
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.computeBoundingSphere();
+      const m = new THREE.Mesh(g, mat); m.receiveShadow = true; m.castShadow = false; m.renderOrder = -1; m.userData.nc = true; return m;
+    }
+  };
+}
+function fcDecalMat(floor) {
+  const k = floor ? 'decF' : 'decW'; if (FCM[k]) return FCM[k];
+  if (!FCM.grimeT) { FCM.grimeT = new THREE.CanvasTexture(fcGrimeCv()); FCM.grimeT.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); FCM.grimeT.premultiplyAlpha = true; }
+  return (FCM[k] = new THREE.MeshLambertMaterial({ map: FCM.grimeT, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
+    polygonOffset: true, polygonOffsetFactor: floor ? -4 : -1, polygonOffsetUnits: floor ? -8 : -4 }));
+}
+/* a wall's dirt, by chance: c gives the kinds and their odds, e.g. { drip: 0.6, graf: 0.2 } */
+const FCG = ['g0', 'g1', 'g2', 'g3', 'g4', 'g5'];
+function fcGrime(r, cx, cy, cz, nx, nz, w, h, k) {
+  if (!FCD) return; const W = FCD.wall, flip = r() < 0.5;
+  if (k === 'drip') W.wall(cx, cy, cz, nx, nz, w, h, FCA.cell(r() < 0.6 ? 'drip0' : 'drip1'), flip);
+  else if (k === 'damp') W.wall(cx, cy, cz, nx, nz, w, h, FCA.cell('damp'), flip);
+  else if (k === 'moss') W.wall(cx, cy, cz, nx, nz, w, h, FCA.cell('moss'), flip);
+  else if (k === 'rust') W.wall(cx, cy, cz, nx, nz, w, h, FCA.cell('rust'), flip);
+  else if (k === 'soot') W.wall(cx, cy, cz, nx, nz, w, h, FCA.cell('soot'), flip);
+  else if (k === 'graf') W.wall(cx, cy, cz, nx, nz, w, h * 0.5, FCA.cell(FCG[Math.floor(r() * FCG.length)]), false);   // the tags are 4:1
+}
+function fcIvy(x, z, nx, nz, w, h, v, y0) { if (FCI) FCI.push({ x, z, nx, nz, w, h, v: v || 0, y0: y0 || 0 }); }
+function fcIvyBuild(bk) {
+  if (!FCI || !FCI.length) return;
+  if (!FCM.ivy) FCM.ivy = [0, 1].map((v) => new THREE.MeshLambertMaterial({ map: ptT(fcIvyCv(v)), alphaTest: 0.45, side: THREE.DoubleSide }));
+  const grp = new THREE.Group();
+  FCI.forEach((q) => { const m = ptPart(grp, new THREE.PlaneGeometry(q.w, q.h), FCM.ivy[q.v], q.x + q.nx * 0.07, q.y0 + q.h / 2, q.z + q.nz * 0.07, Math.atan2(q.nx, q.nz)); m.userData.nc = true; });
+  ptDone(bk, grp);
+}
+/* ---------- the ground: one mesh, four surfaces blended by weights at its corners and broken up by noise (onBeforeCompile on Lambert) ---------- */
+function fcGroundMat() {
+  if (FCM.gmat) return FCM.gmat;
+  const tN = ptT(ptNoiseCv('m', 512, 3, 6, 101, 340));
+  const m = new THREE.MeshLambertMaterial({ map: ptT(fcMeadowCv()), vertexColors: true, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+  const T = { tYard: { value: ptT(fcYardCv()) }, tDry: { value: ptT(ptLandCv()) }, tForest: { value: ptT(fcNeedlesCv()) }, tNoise: { value: tN } };
+  m.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, T);
+    sh.vertexShader = sh.vertexShader.replace('#include <uv_pars_vertex>', '#include <uv_pars_vertex>\nattribute vec3 splat;\nvarying vec3 vSplat;').replace('#include <uv_vertex>', '#include <uv_vertex>\nvSplat = splat;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <map_pars_fragment>', '#include <map_pars_fragment>\nuniform sampler2D tYard;\nuniform sampler2D tDry;\nuniform sampler2D tForest;\nuniform sampler2D tNoise;\nvarying vec3 vSplat;')
+      .replace('#include <map_fragment>', `#ifdef USE_MAP
+  vec2 wp = vUv;
+  float nA = texture2D(tNoise, wp * 0.071).r, nB = texture2D(tNoise, wp * 0.017 + vec2(0.37, 0.61)).r;
+  vec4 cM = texture2D(map, wp * 0.04167), cY = texture2D(tYard, wp * 0.125), cD = texture2D(tDry, wp * 0.04167), cF = texture2D(tForest, wp * 0.0833);
+  float wF = smoothstep(0.38, 0.62, vSplat.z + (nB - 0.5) * 0.7);
+  float wD = smoothstep(0.40, 0.60, vSplat.y + (nA - 0.5) * 0.8 + (nB - 0.5) * 0.3);
+  float wY = smoothstep(0.46, 0.54, vSplat.x + (nA - 0.5) * 0.62);
+  vec4 texelColor = mix(mix(mix(cM, cF, wF), cD, wD), cY, wY);
+  texelColor = mapTexelToLinear(texelColor);
+  diffuseColor *= texelColor;
+#endif`);
+  };
+  m.customProgramCacheKey = () => 'fcGround1';
+  return (FCM.gmat = m);
+}
+/* the weights: x the yard's concrete, y dry earth and grass, z the forest floor; and a colour for the slow changes across the land */
+function fcSplat(x, z, yardW, U, forest) {
+  const dry = Math.max(0, Math.min(1, (U.fbm(x / 55 + 7.1, z / 55 + 3.3, 3) - 0.53) * 4.5)), edge = yardW > 0 && yardW < 1 ? 1 - Math.abs(yardW - 0.5) * 2 : 0;
+  const tone = 0.9 + 0.22 * (U.fbm(x / 95 + 4.4, z / 95 + 2.8, 3) - 0.5) * 2, shade = 1 - 0.18 * Math.min(1, forest);
+  return { s: [yardW, Math.max(dry * (1 - forest), edge * 0.95), Math.min(1, forest)], c: [tone * shade * 1.02, tone * shade, tone * shade * 0.94] };
+}
+function fcGround(g, yardW, under) {
+  const U = DL().U, x0 = -420, x1 = 420, z0 = -790, z1 = 380, nx = 140, nz = 195, geo = new THREE.PlaneGeometry(x1 - x0, z1 - z0, nx, nz);
+  geo.rotateX(-Math.PI / 2); geo.translate((x0 + x1) / 2, 0, (z0 + z1) / 2);
+  const P = geo.attributes.position, uv = geo.attributes.uv, sp = new Float32Array(P.count * 3), col = new Float32Array(P.count * 3);
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i), q = fcSplat(x, z, yardW(x, z), U, under(x, z)); uv.setXY(i, x, -z); sp.set(q.s, i * 3); col.set(q.c, i * 3); }
+  geo.setAttribute('splat', new THREE.BufferAttribute(sp, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const m = new THREE.Mesh(geo, fcGroundMat()); m.receiveShadow = true; m.userData.nc = true; g.add(m);
+}
+/* ---------- puddles on the concrete, holding the sky ---------- */
+function fcPuddles(g, list) {
+  if (!list.length) return;
+  if (!FCM.puddle) { const n = ptT(ptWaterNormCv()); FCM.puddle = new THREE.MeshPhongMaterial({ color: 0x262a29, specular: 0x6a7a80, shininess: 90, normalMap: n, normalScale: new THREE.Vector2(0.1, 0.1), envMap: ptSkyCube(), combine: THREE.MixOperation, reflectivity: 0.4, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -10 }); }
+  const P = [], N = [], UV = [];
+  list.forEach(([cx, cz, rad, seed]) => { const r = mulberry(seed), k = 18, R0 = []; for (let i = 0; i < k; i++) R0.push(rad * (0.62 + r() * 0.5));
+    const R = R0.map((q, i) => (R0[(i + k - 1) % k] + q * 2 + R0[(i + 1) % k]) / 4);   // a smooth, uneven edge
+    if (FCD) FCD.floor.floor(cx, cz, rad * 2.8, rad * 2.6, r() * 6.28, FCA.cell('damp'));   // the wet concrete round it
+    for (let i = 0; i < k; i++) { const a0 = i / k * 6.2832, a1 = (i + 1) / k * 6.2832, r0 = R[i], r1 = R[(i + 1) % k];
+      [[cx, cz], [cx + Math.cos(a0) * r0, cz - Math.sin(a0) * r0], [cx + Math.cos(a1) * r1, cz - Math.sin(a1) * r1]].forEach(([x, z]) => { P.push(x, 0.04, z); N.push(0, 1, 0); UV.push(x / 8, -z / 8); }); } });   // facing up
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2));
+  geo.computeBoundingSphere(); const m = new THREE.Mesh(geo, FCM.puddle); m.receiveShadow = true; m.userData.nc = true; g.add(m);
+}
+/* ---------- a pine round the works (about 150 triangles): a leaning trunk in the stone pine's bark, two limbs, a dark core of soft clumps
+   and around it the stone pine's own needle cards, swaying. Three shapes, each drawn as instanced meshes; solid through trunk and core ---------- */
+function fcPineProto(v) {
+  const key = 'fcPine' + v; if (FCM[key]) return FCM[key];
+  const src = dlProto('dmStonePine'), bark = (src.find((e) => !(e.mat.alphaTest > 0)) || {}).mat || nbMat(0x5b4a3b), needles = (src.find((e) => e.mat.alphaTest > 0) || {}).mat;
+  const r = mulberry(960 + v * 17), bk = dmBaker(), grp = new THREE.Group(), H = 7.2 + v * 0.9, lean = (r() - 0.5) * 0.2;
+  if (!FCM.crown) FCM.crown = new THREE.MeshLambertMaterial({ map: ptT(fcFoliageCv()), vertexColors: true, color: 0xb8c4a8 });
+  const tr = ptPart(grp, new THREE.CylinderGeometry(0.17, 0.32, H, 6, 1, true), bark, Math.sin(lean) * H / 2, H / 2, 0); tr.rotation.z = -lean;
+  const top = [Math.sin(lean) * H, H, 0];
+  for (let k = 0; k < 2; k++) { const a = r() * 6.28, L = 2.6 + r() * 1.2, lm = ptPart(grp, new THREE.CylinderGeometry(0.06, 0.12, L, 4, 1, true), bark, top[0] + Math.cos(a) * L * 0.3, H - 1.4 + L * 0.35, Math.sin(a) * L * 0.3); lm.rotation.set(Math.sin(a) * 0.9, 0, -Math.cos(a) * 0.9); }
+  const blobs = [[0, 1.5, 0, 2.2]]; for (let k = 0; k < 5; k++) { const a = k / 5 * 6.28 + r() * 0.8, d = 1.4 + r() * 1.0; blobs.push([Math.cos(a) * d, -0.7 + r() * 1.6, Math.sin(a) * d, 1.6 + r() * 0.7]); }
+  blobs.forEach(([bx, by, bz, br], bi) => {
+    const g = new THREE.IcosahedronGeometry(1, 0), P = g.attributes.position, N = g.attributes.normal, col = new Float32Array(P.count * 3), ry = 0.72, s = 0.82;   // the core: a little inside the needles
+    for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), j = 0.85 + 0.3 * ((Math.sin(x * 12.9 + y * 78.2 + z * 37.7 + v) * 43758.5) % 1 + 1) % 1;
+      P.setXYZ(i, x * br * j * s, y * br * ry * j * s, z * br * j * s); const n = new THREE.Vector3(x, y / ry, z).normalize(); N.setXYZ(i, n.x, n.y, n.z);
+      const ao = 0.42 + 0.4 * Math.max(0, Math.min(1, (y + 0.6) / 1.4)); col[i * 3] = ao; col[i * 3 + 1] = ao; col[i * 3 + 2] = ao; }
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3)); ptPart(grp, g, FCM.crown, top[0] + bx, H + by, bz);
+    if (!needles) return;
+    const cards = bi === 0 ? 3 : 2;
+    for (let k = 0; k < cards; k++) {                                                 // needle cards over the clump: tilted every way, the top ones flatter
+      const c = new THREE.PlaneGeometry(br * 2.5, br * 2.5), cc = new Float32Array(12), sh = 0.62 + 0.38 * Math.max(0, Math.min(1, (by + 1.6) / 2.8)); for (let q = 0; q < 12; q++) cc[q] = sh * (q % 3 === 2 ? 0.94 : 1);
+      c.setAttribute('color', new THREE.BufferAttribute(cc, 3));
+      const tilt = k === 1 && bi > 0 ? 1.05 + r() * 0.35 : (r() - 0.5) * 1.1, m = ptPart(grp, c, needles, top[0] + bx, H + by + br * (k === 1 ? 0 : 0.25), bz); m.rotation.set(-Math.PI / 2 + tilt, r() * 6.28, (r() - 0.5) * 0.6, 'YXZ');
+    }
+  });
+  grp.updateMatrixWorld(true); grp.traverse((m) => { if (m.isMesh) bk.add(m.geometry, m.material, m.matrixWorld); });
+  const out = new THREE.Group(); bk.finish(out);
+  return (FCM[key] = out.children.map((m) => ({ geo: m.geometry, mat: m.material })));
+}
+function fcPines(g, list, solid) {
+  const byV = [[], [], []]; list.forEach((q, i) => byV[i % 3].push(q));
+  const grp = new THREE.Group();
+  byV.forEach((L, v) => { if (!L.length) return; fcPineProto(v).forEach(({ geo, mat }) => { const im = new THREE.InstancedMesh(geo, mat, L.length); L.forEach((q, i) => im.setMatrixAt(i, dmMatrix(q.x, q.y || 0, q.z, q.yaw, q.s)));
+    im.instanceMatrix.needsUpdate = true; im.frustumCulled = false; im.castShadow = im.receiveShadow = true; const dm = dlDepth(mat); if (dm) im.customDepthMaterial = dm; grp.add(im); }); });
+  g.add(grp); if (solid) pushSolid(grp);
+}
+/* ---------- a heap of broken concrete and brick on a mound of dust and gravel, R metres across its foot ---------- */
+function fcRubble(bk, rnd, x, z, R) {
+  const S = fcShared(), grp = new THREE.Group(), mh = R * 0.32;
+  ptPart(grp, ptUvScale(new THREE.ConeGeometry(R, mh, 10, 1), 2), S.sand, x, mh / 2, z, rnd() * 6);
+  const n = Math.round(8 + R * 7);
+  for (let i = 0; i < n; i++) { const a = rnd() * 6.28, d = Math.sqrt(rnd()) * R * 0.9, s = (0.2 + rnd() * 0.6) * (1 - d / R * 0.4), y = mh * (1 - d / R) + s * 0.15, q = rnd();
+    const m = ptPart(grp, ptBoxM(s * (0.8 + rnd() * 0.9), s * (0.35 + rnd() * 0.5), s * (0.8 + rnd() * 0.9), 2), q < 0.28 ? S.brick.r : q < 0.6 ? S.conc.d : S.conc.g, x + Math.cos(a) * d, y, z + Math.sin(a) * d);
+    m.rotation.set((rnd() - 0.5) * 1.2, rnd() * 6.28, (rnd() - 0.5) * 1.2); }
+  for (let i = 0; i < 3; i++) { const a = rnd() * 6.28, L = 0.8 + rnd() * 1.4, m = ptPart(grp, new THREE.CylinderGeometry(0.012, 0.012, L, 4), S.rust, x + Math.cos(a) * R * 0.3, mh * 0.8, z + Math.sin(a) * R * 0.3);   // bent rebar sticking out
+    m.rotation.set(0.4 + rnd() * 0.8, rnd() * 6.28, 0); m.userData.nc = true; }
+  ptDone(bk, grp);
+}
+
+/* ---------- forested hills all round the works, past the yard: the height, and the ground itself (not solid, like the port's hills) ---------- */
+function fcHillY(x, z) {
+  const U = DL().U, dx = Math.max(0, Math.abs(x) - 120), dz = Math.max(0, z - 70, -480 - z), d = Math.hypot(dx, dz), e0 = Math.max(0, Math.min(1, (d - 230) / 320)), e = e0 * e0 * (3 - 2 * e0);
+  return e * (16 + 120 * U.fbm(x / 420 + 4.1, z / 420 + 8.7, 4) + 12 * U.fbm(x / 90 + 2.3, z / 90 + 5.9, 3)) - (1 - e) * 1.2;
+}
+function fcHills(g) {
+  const U = DL().U, S = 3400, geo = new THREE.PlaneGeometry(S, S, 110, 110);
+  geo.rotateX(-Math.PI / 2); geo.translate(0, 0, -200);
+  const P = geo.attributes.position, uv = geo.attributes.uv;
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i); P.setY(i, fcHillY(x, z)); uv.setXY(i, x, -z); }
+  geo.computeVertexNormals();
+  const N = geo.attributes.normal, col = new Float32Array(P.count * 3), sp = new Float32Array(P.count * 3);
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i), y = P.getY(i), sl = 1 - N.getY(i), f = Math.max(0, Math.min(1, y / 30)), sc = U.fbm(x / 70 + 1.3, z / 70 + 6.1, 3);
+    const forest = Math.max(0, Math.min(1, f * 1.4 + (sc - 0.5) * 2)), rock = Math.max(0, Math.min(1, (sl - 0.2) * 5)), q = fcSplat(x, z, 0, U, 0), c = [1, 1, 1];   // from afar a wooded slope is its canopy: dark green
+    for (let k = 0; k < 3; k++) c[k] = q.c[k] * ((1 - forest) + [0.36, 0.48, 0.32][k] * forest);
+    sp.set([0, Math.max(q.s[1] * (1 - forest), rock * 0.8), 0], i * 3); col.set(c, i * 3); }
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.setAttribute('splat', new THREE.BufferAttribute(sp, 3));
+  const m = new THREE.Mesh(geo, fcGroundMat()); m.receiveShadow = true; m.userData.nc = true; g.add(m);
+}
+NB.factory = {
+  name: 'מפעל נטוש', desc: 'מפעל מלט נטוש ביער אורנים: אולם עם גג קשתי שהכביש עובר דרכו, בנייני בטון וגשר מקורה, ממגורות, מסוע מעל הכביש, משפך על עמודים, ארובות, אולם לבנים עם קשתות',
+  atm() {
+    scene.fog = new THREE.Fog(0xc4d0d8, 170, 1500); scene.background = null; sky.visible = true; sky.material.map = skyTexture('day');
+    ambientLight.color.set(0xe6ecf5); ambientLight.intensity = 0.2; hemiLight.color.set(0xd2e2f8); hemiLight.groundColor.set(0x5d6447); hemiLight.intensity = 0.46;
+    sun.color.set(0xfff0d6); sun.intensity = 1.0;
+    ground.material.map = FCM.meadow || (FCM.meadow = ptT(fcMeadowCv(), 3200 / 24));   // an overgrown meadow round the works
+  },
+  build() {
+    const g = new THREE.Group(), rnd = mulberry(6550), bk = dmBaker(), S = fcShared();
+    FCD = { wall: fcDecals(), floor: fcDecals() }; FCI = [];
+    const flat = (mat, w, l, x, z, y, ru, rv) => { const pg = new THREE.PlaneGeometry(w, l); pg.rotateX(-Math.PI / 2); const uv = pg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / ru, uv.getY(i) * l / (rv || ru)); const m = new THREE.Mesh(pg, mat); m.position.set(x, y, z); m.receiveShadow = true; g.add(m); return m; };
+    flat(FCM.asph || (FCM.asph = new THREE.MeshLambertMaterial({ map: ptT(fcAsphaltCv()), polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })), 10, 760, 0, -75, 0.026, 6);   // the road in, through the works
+    const keep = [];                                                                       // footprints where nothing grows or lies
+    const foot = (x0, x1, z0, z1) => keep.push([Math.min(x0, x1), Math.max(x0, x1), Math.min(z0, z1), Math.max(z0, z1)]);
+    const free = (x, z, m) => !keep.some(([a, b, c, d]) => x > a - m && x < b + m && z > c - m && z < d + m);
+    /* the entrance, the brick hall with its portico on the road, the brick chimney behind it */
+    fcEntrance(bk, rnd, 32, -104, 104, 6); foot(-104, 104, 31, 33); foot(11, 17, 24, 30);
+    fcBrickHall(bk, rnd, 16, 36, -8, -72); foot(11.5, 37, -8.5, -72.5);
+    fcChimney(bk, 54, -86, 46, 2.7, 1.8, S.brick.r, S.brick.b); foot(49, 59, -91, -81);
+    /* two concrete blocks west of the road, joined by a covered bridge on the third floor */
+    fcFrame(bk, rnd, { cx: -34, cz: -28, w: 26, d: 34, floors: 4, nx: 5, nz: 6, frame: 'g', infill: 'r', open: [['z0', 2, 2]], roofHouse: true }); foot(-47.5, -20.5, -11.5, -45.5);
+    fcFrame(bk, rnd, { cx: -34, cz: -82, w: 26, d: 34, floors: 4, nx: 5, nz: 6, frame: 'g', infill: 'g', open: [['z1', 2, 2]] }); foot(-47.5, -20.5, -64.5, -99.5);
+    fcBridge(bk, rnd, -34, -45, -65, 8.4, 4.2);
+    /* the production hall over the road, the pipe rack to the tanks */
+    fcVault(bk, rnd, 0, -140, -220); foot(-12.5, 12.5, -139.5, -220.5);
+    fcPipes(bk, 12.5, 59, -182, 7); fcTanks(bk, rnd, 66, [-158, -178, -198], 6.5, 14); foot(59, 73, -151, -205);
+    /* the silos and the conveyor gallery that climbs to them over the road, from its transfer house */
+    const si = fcSilos(bk, rnd, -44, [-238, -248, -258], 4.6, 30); foot(si.x0, si.x1, si.z0, si.z1);
+    { const grp = new THREE.Group(); fcB(grp, 12, 7.5, 9, S.conc.w, 46, 0, -243, 0, null, 0.8);
+      [[46, -238.5, 0], [46, -247.5, Math.PI]].forEach(([x, z, ry]) => [-3, 1].forEach((o) => fcWinPlane(grp, 2.6, 2.2, x + o, 4.6, z + (ry ? -0.02 : 0.02), ry, S.win[1], 0)));
+      ptDone(bk, grp); foot(39.5, 52.5, -248, -238); }
+    fcGallery(bk, rnd, [40, 4.2, -243], [-38.6, 30.4, -243], 3.2, 3.2, (x) => Math.abs(x) < 9);
+    /* the banded concrete chimney and the white boiler house with glass blocks */
+    fcChimney(bk, 26, -292, 66, 3.3, 2.2, S.conc.g, S.conc.d); foot(20.5, 31.5, -297.5, -286.5);
+    fcFrame(bk, rnd, { cx: 46, cz: -292, w: 20, d: 16, floors: 3, nx: 4, nz: 3, frame: 'w', infill: 'w', blocks: true }); foot(35.5, 56.5, -300.5, -283.5);
+    /* the hopper on stilts, the canopy across the road, the roof skeleton */
+    fcHopper(bk, -24, -300, 8); foot(-28.5, -19.5, -304.5, -295.5);
+    fcCanopy(bk, rnd, -22, 22, -340, 9, 6.5); keep.push([-22.5, 22.5, -345, -335]);
+    fcSkeleton(bk, rnd, -70, -40, -318, -338, 9); foot(-70.5, -39.5, -317.5, -338.5);
+    /* heaps of gravel and sand in the far yard */
+    { const grp = new THREE.Group(); [[-30, -400, 9, 5.5], [-12, -418, 7, 4.2], [26, -395, 10, 6], [40, -425, 6, 3.6]].forEach(([x, z, r, h]) => { ptPart(grp, ptUvScale(new THREE.ConeGeometry(r, h, 18, 1), 3), S.sand, x, h / 2, z); foot(x - r, x + r, z - r, z + r); }); ptDone(bk, grp); }
+    /* the ground: the yard's cracked concrete round the buildings and along the road; elsewhere the meadow has broken through it, more
+       so towards the edges, with dry earth where they meet; the forest floor under the pines. One mesh, blended (fcGround) */
+    const U = DL().U, wild = (x, z) => { const de = Math.min(110 - Math.abs(x), 40 - z, z + 462); return U.fbm(x / 38 + 3.7, z / 38 + 1.9, 3) + Math.max(0, 1 - de / 30) * 0.5; };
+    const yardW = (x, z) => (x < -110 || x > 110 || z > 40 || z < -462 ? 0 : Math.abs(x) < 10 || !free(x, z, 4) ? 1 : Math.max(0, Math.min(1, (0.66 - wild(x, z)) / 0.12)));
+    { const pd = [];                                                                       // puddles where the slab has sunk a little
+      for (let i = 0; i < 400 && pd.length < 14; i++) { const x = (rnd() - 0.5) * 200, z = 30 - rnd() * 480; if (yardW(x, z) < 1 || !free(x, z, 3) || pd.some((q) => Math.hypot(q[0] - x, q[1] - z) < 30)) continue; pd.push([x, z, 1.4 + rnd() * 2.4, 700 + i]); }
+      fcPuddles(g, pd); }
+    for (let i = 0, n = 0; i < 300 && n < 16; i++) { const x = (rnd() - 0.5) * 200, z = 30 - rnd() * 480; if (yardW(x, z) < 1 || !free(x, z, 2)) continue; n++; FCD.floor.floor(x, z, 3 + rnd() * 4, 3 + rnd() * 4, rnd() * 6.28, FCA.cell('oil')); }   // old oil
+    [[-11.2, -180, 1], [11.2, -180, -1], [-11.2, -160, 1], [11.2, -200, -1]].forEach(([x, z, s]) => FCD.floor.floor(x, z, 14, 1.6, Math.PI / 2, FCA.cell('glass')));   // glass under the hall's windows
+    /* rubble, poles along the road, weeds, bushes; pines in and around the works */
+    const rub = [], tufts = [], bushes = { dmBush: [], dmShrub: [] }, trees = { dmStonePine: [], dmBirch: [], dmPoplar: [] }, lite = [];
+    for (let i = 0; i < 90 && rub.length < 34; i++) { const x = (rnd() - 0.5) * 200, z = 30 - rnd() * 480, R = 1.2 + rnd() * 2.2; if (Math.abs(x) < 7 + R || !free(x, z, R + 0.5)) continue; rub.push([x, z, R]); }
+    [[-38, -20, 2.6], [-28, -36, 1.8], [-40, -90, 2.4], [-6.8, -170, 2.0], [7.5, -205, 1.6], [28, -30, 1.8], [44, -294, 1.6], [-58, -330, 2.4]].forEach((q) => rub.push(q));   // and inside the buildings
+    rub.forEach(([x, z, R]) => fcRubble(bk, rnd, x, z, R));
+    for (let z = 20; z > -440; z -= 34) { dmPut(bk, rnd() < 0.5 ? 'dmPoleU' : 'dmPoleW', 8.2, z, 90 + (rnd() - 0.5) * 8, 1); }
+    for (let i = 0; i < 1300; i++) { const x = (rnd() - 0.5) * 208, z = 38 - rnd() * 490; if (Math.abs(x) < 2.5 || !free(x, z, 0.2)) continue; if (wild(x, z) < 0.5 && rnd() < 0.4) continue; tufts.push({ x, z, yaw: rnd() * 6.28, s: 0.7 + rnd() * 0.9 }); }
+    for (let i = 0; i < 900; i++) { const x = (rnd() - 0.5) * 300, z = 110 - rnd() * 640, d = Math.hypot(Math.max(0, Math.abs(x) - 110), Math.max(0, z - 42, -462 - z)); if (d <= 0 || d > 40 || Math.abs(x) < 6.5) continue; tufts.push({ x, z, yaw: rnd() * 6.28, s: 0.8 + rnd() * 1.0 }); }   // the long grass past the yard
+    for (let i = 0; i < 230; i++) { const x = (rnd() - 0.5) * 206, z = 36 - rnd() * 488; if (Math.abs(x) < 7 || !free(x, z, 1.2)) continue; if (wild(x, z) < 0.56 && rnd() < 0.6) continue; bushes[rnd() < 0.2 ? 'dmBush' : 'dmShrub'].push({ x, z, yaw: rnd() * 6.28, s: 0.6 + rnd() * 0.7 }); }
+    for (let i = 0, n = 0; i < 600 && n < 40; i++) { const x = (rnd() - 0.5) * 210, z = 30 - rnd() * 486; if (Math.abs(x) < 10 || !free(x, z, 4) || wild(x, z) < 0.68) continue; n++;   // in the yard, where the meadow broke through
+      const q = { x, z, yaw: rnd() * 6.28, s: 0.7 + rnd() * 0.45 }; if (n % 4 === 0) trees.dmStonePine.push(q); else if (n % 4 === 1) trees[rnd() < 0.6 ? 'dmBirch' : 'dmPoplar'].push(q); else lite.push(q); }
+    for (let i = 0, n = 0; i < 400 && n < 10; i++) { const x = (rnd() - 0.5) * 200, z = 30 - rnd() * 480; if (Math.abs(x) < 9 || free(x, z, 2.5) || !free(x, z, 0.8)) continue; n++; trees[rnd() < 0.5 ? 'dmBirch' : 'dmPoplar'].push({ x, z, yaw: rnd() * 6.28, s: 0.6 + rnd() * 0.3 }); }   // and against the walls
+    const dOut = (x, z) => Math.hypot(Math.max(0, Math.abs(x) - 112), Math.max(0, z - 44, -464 - z));
+    for (let i = 0, n = 0; n < 280 && i < 20000; i++) {                                    // the forest: the trees at its edge, against the yard
+      const x = (rnd() - 0.5) * 320, z = 100 - rnd() * 640, d = dOut(x, z);
+      if (d <= 0 || d > 45 || (Math.abs(x) < 9 && z > 30)) continue; n++;
+      const q = { x, z, yaw: rnd() * 6.28, s: 0.85 + rnd() * 0.5 }; if (n % 18 === 0) trees.dmStonePine.push(q); else lite.push(q); }
+    for (let i = 0, n = 0; n < 1000 && i < 40000; i++) {                                   // and behind them, thick, thinning out up to the hills
+      const x = (rnd() - 0.5) * 760, z = 160 - rnd() * 860, d = dOut(x, z);
+      if (d <= 38 || (Math.abs(x) < 9 && z > 30) || rnd() > 1.25 - d / 300) continue; n++;
+      lite.push({ x, y: Math.max(0, fcHillY(x, z)) - 0.2, z, yaw: rnd() * 6.28, s: 0.8 + rnd() * 0.55 }); }
+    { const TG = new Map(), cell = (x, z) => Math.floor(x / 10) + ',' + Math.floor(z / 10);       // the ground, now that the trees are known: needles under them
+      lite.concat(trees.dmStonePine, trees.dmBirch, trees.dmPoplar).forEach((q) => { const k = cell(q.x, q.z); if (!TG.has(k)) TG.set(k, []); TG.get(k).push(q); });
+      const under = (x, z) => { let best = 0; const cx = Math.floor(x / 10), cz = Math.floor(z / 10);
+        for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const L = TG.get((cx + a) + ',' + (cz + b)); if (L) for (const q of L) { const R = 4.6 * (q.s || 1), d = Math.hypot(q.x - x, q.z - z); best = Math.max(best, 1 - Math.max(0, Math.min(1, (d - R * 0.55) / (R * 0.9)))); } }
+        return best; };
+      fcGround(g, yardW, under); }
+    Object.keys(trees).forEach((k) => { if (!trees[k].length) return; dmInstance(g, dlProto(k), trees[k]); trees[k].forEach((q) => dmCollide(k, q.x, q.z, q.yaw / DEG, q.s)); });
+    Object.keys(bushes).forEach((k) => { if (!bushes[k].length) return; dmInstance(g, dlProto(k), bushes[k]); bushes[k].forEach((q) => dmCollide(k, q.x, q.z, q.yaw / DEG, q.s)); });
+    if (tufts.length) dmInstance(g, dlProto('dmGrass'), tufts);
+    fcPines(g, lite, true);
+    fcIvyBuild(bk);
+    g.add(FCD.wall.mesh(fcDecalMat(false))); g.add(FCD.floor.mesh(fcDecalMat(true)));
+    FCD = null; FCI = null;
+    const far = [];                                                                        // the forest on the hills: to look at
+    for (let i = 0, n = 0; n < 300 && i < 12000; i++) { const x = (rnd() - 0.5) * 1700, z = -200 + (rnd() - 0.5) * 1700, y = fcHillY(x, z); if (y < 3 || U.fbm(x / 160 + 9.1, z / 160 + 2.2, 3) < 0.45) continue; n++; far.push({ x, y: y - 0.3, z, yaw: rnd() * 6.28, s: 1.1 + rnd() * 0.6 }); }
+    fcPines(g, far, false);
+    bk.finish(g);
+    fcHills(g);
     return g;
   }
 };
@@ -16309,7 +17210,7 @@ const GX = {
   cfg: null, lastStage: null, combo: 0, comboT: -99, spdA: 0, spdOn: false, bgClock: 0, bgDraw: 0, ac: [76, 195, 230], acT: -9,
   lastHover: null, lastTick: 0, audioInit: false, streaks: null
 };
-const GX_AUTO = { arena: 'neon', clean: 'cine', redwood: 'cine', city: 'neon', field: 'sunset', desert: 'apoc', snow: 'frost', dusk: 'sunset', blue: 'cine', hallbig: 'neon', hallsmall: 'neon', gym: 'cine', football: 'sunset', town: 'cine', ghost: 'apoc', bando: 'apoc' };
+const GX_AUTO = { arena: 'neon', clean: 'cine', redwood: 'cine', city: 'neon', field: 'sunset', desert: 'apoc', snow: 'frost', dusk: 'sunset', blue: 'cine', hallbig: 'neon', hallsmall: 'neon', gym: 'cine', football: 'sunset', town: 'cine', ghost: 'apoc', bando: 'apoc', factory: 'off' };
 const GX_GRADES = {
   off: { name: 'ללא', f: 'none', t: 'none' },
   cine: { name: 'קולנועי', f: 'contrast(1.1) saturate(1.2) brightness(1.02)', t: 'linear-gradient(180deg,rgba(255,176,96,.16),rgba(40,96,190,.2))' },
