@@ -1876,7 +1876,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
   <div class="btns plist"><button class="b" id="btnPanelSettings">הגדרות</button><button class="b" id="btnPanelOsd">עורך OSD מתקדם</button><button class="b" id="btnPanelHud">הסתר / הצג HUD <kbd>H</kbd></button></div>
   </details>
   <details class="pacc" id="keysAcc"><summary>קיצורי מקשים</summary>
-  <div class="keys"><kbd>Tab</kbd> תפריט &nbsp; <kbd>R</kbd> אתחול &nbsp; <kbd>M</kbd> השתקה &nbsp; <kbd>H</kbd> הסתרת HUD</div>
+  <div class="keys"><kbd>Tab</kbd> תפריט &nbsp; <kbd>R</kbd> מרוץ / ביטול &nbsp; <kbd>M</kbd> השתקה &nbsp; <kbd>H</kbd> הסתרת HUD</div>
   </details>
   <details class="pacc adm-only" id="edAcc"><summary>עורך מסלולים</summary>
   <div style="color:#c4d2e8;margin-bottom:6px">מסלול: <b id="trackLabel" style="color:#e6b450">-</b></div>
@@ -2076,7 +2076,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
     <div class="ctrlgrid">
       <div><h3>מקלדת &mdash; משחק</h3><div class="keys">
         <kbd>Esc</kbd> השהיה / חזרה<br>
-        <kbd>R</kbd><kbd>Space</kbd> אתחול המרוץ (גם אחרי התרסקות)<br>
+        <kbd>R</kbd><kbd>Space</kbd> התחלת מרוץ; לחיצה נוספת מבטלת אותו<br>
         <kbd>F</kbd> אקרו / זווית / אופק <br>
         <kbd>+</kbd><kbd>-</kbd> זווית מצלמה &nbsp; <kbd>C</kbd> סגנון כוונת &nbsp; <kbd>H</kbd>/<kbd>O</kbd> הסתרת HUD<br>
         <kbd>M</kbd> השתקה &nbsp; <kbd>G</kbd> עורך מסלולים<br>
@@ -2113,7 +2113,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
       <div class="sk-g">
         <div class="sk-s"><h5>בזמן טיסה</h5>
           <div class="sk-r"><span>פתיחה וסגירה של התפריט</span><span class="ks"><kbd>Esc</kbd><span>או</span><kbd>Tab</kbd></span></div>
-          <div class="sk-r"><span>התחל מחדש</span><span class="ks"><kbd>R</kbd><span>או</span><kbd>Space</kbd></span></div>
+          <div class="sk-r"><span>התחלת מרוץ / ביטול שלו</span><span class="ks"><kbd>R</kbd><span>או</span><kbd>Space</kbd></span></div>
           <div class="sk-r"><span>החלפת מצב טיסה (Acro / Angle / Horizon)</span><span class="ks"><kbd>F</kbd></span></div>
           <div class="sk-r"><span>זווית מצלמה: הורדה / הרמה</span><span class="ks"><kbd>&minus;</kbd><span>/</span><kbd>+</kbd></span></div>
           <div class="sk-r"><span>סגנון כוונת</span><span class="ks"><kbd>C</kbd></span></div>
@@ -2261,7 +2261,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 652</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 653</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -13893,7 +13893,9 @@ function updateOSD() {
   updateQuickRates();
   drawPropHud();
   $('btnRace').style.display = (!inMenu && !paused && !editorMode && flightMode === 'free' && (state === 'free' || state === 'crashed')) ? '' : 'none';
-  $('btnStartRace').style.display = (!inMenu && !paused && !editorMode && flightMode === 'free' && (state === 'free' || state === 'crashed')) ? 'block' : 'none';
+  { const ro = raceOn(), sb = $('btnStartRace'), lb = ro ? 'STOP' : 'START';   // build 653: up during the race too, to call it off
+    sb.style.display = (!inMenu && !paused && !editorMode && ((flightMode === 'free' && (state === 'free' || state === 'crashed')) || ro)) ? 'block' : 'none';
+    if (sb.textContent !== lb) sb.textContent = lb; }
   osd.arm.textContent = flying ? 'ARMED' : state === 'crashed' ? 'CRASH' : 'DISARMED';
   osd.arm.style.color = flying ? '#fff' : state === 'crashed' ? '#ff4d4d' : '#ffb020';
   osd.tilt.textContent = settings.tilt;
@@ -14116,7 +14118,7 @@ document.querySelectorAll('#editorBox [data-act]').forEach((b) => {
   });
 });
 $('menuBtn').addEventListener('click', () => { $('menuBtn').blur(); pauseMenuKey('Tab'); });   // build 619: the same menu as Esc and Tab
-$('btnStartRace').addEventListener('click', (e) => { e.target.blur(); startRace(); });
+$('btnStartRace').addEventListener('click', (e) => { e.target.blur(); if (raceOn()) backToFree(); else startRace(); });   // build 653: a second press calls the race off
 loadCross();
 
 /* ============================================================
@@ -16025,10 +16027,13 @@ function resumeGame() {
   hidePause();
   canvas.focus();
 }
+function raceOn() { return flightMode === 'race' && (state === 'countdown' || state === 'racing' || state === 'crashed'); }   // build 653: a race starting or under way
 function restart() {
   if (inMenu || editorMode || paused || fadeBusy || state === 'select') return;
+  if (raceOn()) { backToFree(); return; }                          // build 653: pressed again: the race is called off, free flight from the start
   hideResults();
-  resetRace();
+  if (flightMode === 'free') { startRace(); return; }              // build 653: in free flight it starts the race, like START
+  resetRace();                                                     // after a finished race: the next one
 }
 window.__gpReset = restart;
 
