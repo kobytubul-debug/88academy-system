@@ -731,7 +731,7 @@ body.nx-staff #admPub,body.nx-staff #admPrev{display:none}
 .plst{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mu);margin:6px 0}
 #who{display:none;position:fixed;inset:0;z-index:140;background:radial-gradient(ellipse at 30% 40%,color-mix(in srgb,var(--ac) 14%,var(--bg)),var(--bg) 72%);align-items:center;justify-content:center;direction:rtl;overflow:auto}
 #who.on{display:flex}
-#crashWin{display:none;position:fixed;inset:0;z-index:60;pointer-events:none;background:rgba(6,7,26,.35);align-items:center;justify-content:center}#crashWin.on{display:flex}#crashWin .cwb{width:140px;height:140px;border-radius:16px;background:#e5484d}#crashWin svg{width:100%;height:100%;display:block}   /* build 474: crash picture */
+#crashWin{display:none;position:fixed;inset:0;z-index:60;pointer-events:none;background:rgba(6,7,26,.35);align-items:center;justify-content:center}#crashWin.on{display:flex}#crashWin .cwb{width:140px;height:140px;border-radius:16px;background:#e5484d}#crashWin svg{width:100%;height:100%;display:block}#uwater{position:fixed;inset:0;z-index:58;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s,visibility 0s .12s;overflow:hidden;background:radial-gradient(ellipse at 50% 8%,rgba(96,172,182,.82),rgba(24,84,100,.94) 42%,rgba(5,28,38,.985) 100%)}#uwater.on{opacity:1;visibility:visible;transition:opacity .12s}#uwater i{position:absolute;bottom:-40px;border-radius:50%;border:2px solid rgba(225,246,250,.7);background:rgba(225,246,250,.14);animation:uwb linear infinite;animation-play-state:paused}#uwater.on i{animation-play-state:running}@keyframes uwb{from{transform:translate(0,0)}50%{transform:translate(8px,-55vh)}to{transform:translate(-6px,-112vh)}}   /* build 651: under the sea */   /* build 474: crash picture */
 #nxRc .rccols{display:flex;justify-content:center;gap:14px;margin-top:8px}#nxRc .rccols button{width:34px;height:34px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.22);cursor:pointer;transition:transform .15s,border-color .15s}#nxRc .rccols button:hover{transform:scale(1.08)}#nxRc .rccols button.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.18)}#nxRc .rc3d{cursor:grab;touch-action:none;aspect-ratio:4/3;width:100%;height:auto;display:block}#nxRc{display:none;position:fixed;inset:0;z-index:140;background:color-mix(in srgb,var(--bg) 92%,transparent);align-items:center;justify-content:center;direction:rtl}   /* build 472: the radio explainer after signing in */
 #nxRc.on{display:flex}
 #nxRc .rcbox{width:min(980px,96vw);max-height:96vh;overflow:auto;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:20px 22px 18px;color:var(--tx);font:15px var(--ui)}
@@ -2261,7 +2261,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 650</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 651</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -2272,7 +2272,7 @@ body:has(#scrMissions.on.v2) #trkBg{top:116px!important;bottom:116px!important;h
     </div>
   </div>
 </div>
-<div id="crashWin" aria-hidden="true"><div class="cwb"><svg viewBox="0 0 140 140" aria-hidden="true"><g transform="translate(70 70) scale(1.15)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M-6 -9 L-30 -33 M-6 9 L-30 33 M6 9 L30 33 M6 -9 L11 -14" stroke-width="5"/><rect x="-11" y="-17" width="22" height="34" rx="4" stroke-width="4.5"/><rect x="-6" y="-26" width="12" height="8" rx="2" stroke-width="3.5"/><circle cx="-36" cy="-36" r="12" stroke-width="4"/><circle cx="-36" cy="-36" r="2.5" fill="#fff" stroke="none"/><circle cx="-36" cy="36" r="12" stroke-width="4"/><circle cx="-36" cy="36" r="2.5" fill="#fff" stroke="none"/><circle cx="36" cy="36" r="12" stroke-width="4"/><circle cx="36" cy="36" r="2.5" fill="#fff" stroke="none"/><path d="M51.0 -36.5 L41.4 -30.2 L49.5 -24.6 L38.4 -24.8 L45.4 -12.8 L34.7 -20.1 L33.0 -11.3 L28.5 -18.0 L21.1 -9.9 L23.3 -22.1 L12.6 -18.4 L19.5 -26.7 L10.2 -29.7 L20.2 -32.7 L10.9 -41.9 L22.2 -38.7 L21.7 -47.5 L28.3 -40.9 L32.7 -51.2 L34.2 -39.7 L44.2 -46.8 L39.2 -36.1Z" fill="#fff" stroke="#fff" stroke-width="2"/><path d="M35.4 -30.8 L42.6 -28.3 L35.5 -27.5 L37.9 -23.2 L33.6 -24.4 L33.5 -18.4 L30.0 -24.3 L26.8 -18.9 L26.8 -24.9 L21.8 -22.8 L25.0 -27.7 L17.8 -28.2 L23.6 -30.9 L20.3 -34.4 L25.4 -33.9 L23.6 -39.8 L28.3 -35.6 L29.9 -42.1 L31.7 -35.8 L36.5 -40.2 L34.7 -34.2 L40.1 -34.7Z" fill="#e5484d" stroke="none"/></g></svg></div></div>
+<div id="uwater" aria-hidden="true"><i style="left:8%;width:10px;height:10px;animation-duration:1.90s;animation-delay:-0.30s"></i><i style="left:17%;width:18px;height:18px;animation-duration:2.40s;animation-delay:-1.10s"></i><i style="left:26%;width:7px;height:7px;animation-duration:1.60s;animation-delay:-0.70s"></i><i style="left:34%;width:14px;height:14px;animation-duration:2.10s;animation-delay:-1.60s"></i><i style="left:43%;width:22px;height:22px;animation-duration:2.70s;animation-delay:-0.20s"></i><i style="left:49%;width:9px;height:9px;animation-duration:1.70s;animation-delay:-1.30s"></i><i style="left:56%;width:16px;height:16px;animation-duration:2.20s;animation-delay:-0.90s"></i><i style="left:63%;width:6px;height:6px;animation-duration:1.50s;animation-delay:-0.50s"></i><i style="left:70%;width:20px;height:20px;animation-duration:2.60s;animation-delay:-1.80s"></i><i style="left:78%;width:11px;height:11px;animation-duration:1.80s;animation-delay:-0.40s"></i><i style="left:86%;width:15px;height:15px;animation-duration:2.30s;animation-delay:-1.40s"></i><i style="left:93%;width:8px;height:8px;animation-duration:1.60s;animation-delay:-1.00s"></i></div><div id="crashWin" aria-hidden="true"><div class="cwb"><svg viewBox="0 0 140 140" aria-hidden="true"><g transform="translate(70 70) scale(1.15)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M-6 -9 L-30 -33 M-6 9 L-30 33 M6 9 L30 33 M6 -9 L11 -14" stroke-width="5"/><rect x="-11" y="-17" width="22" height="34" rx="4" stroke-width="4.5"/><rect x="-6" y="-26" width="12" height="8" rx="2" stroke-width="3.5"/><circle cx="-36" cy="-36" r="12" stroke-width="4"/><circle cx="-36" cy="-36" r="2.5" fill="#fff" stroke="none"/><circle cx="-36" cy="36" r="12" stroke-width="4"/><circle cx="-36" cy="36" r="2.5" fill="#fff" stroke="none"/><circle cx="36" cy="36" r="12" stroke-width="4"/><circle cx="36" cy="36" r="2.5" fill="#fff" stroke="none"/><path d="M51.0 -36.5 L41.4 -30.2 L49.5 -24.6 L38.4 -24.8 L45.4 -12.8 L34.7 -20.1 L33.0 -11.3 L28.5 -18.0 L21.1 -9.9 L23.3 -22.1 L12.6 -18.4 L19.5 -26.7 L10.2 -29.7 L20.2 -32.7 L10.9 -41.9 L22.2 -38.7 L21.7 -47.5 L28.3 -40.9 L32.7 -51.2 L34.2 -39.7 L44.2 -46.8 L39.2 -36.1Z" fill="#fff" stroke="#fff" stroke-width="2"/><path d="M35.4 -30.8 L42.6 -28.3 L35.5 -27.5 L37.9 -23.2 L33.6 -24.4 L33.5 -18.4 L30.0 -24.3 L26.8 -18.9 L26.8 -24.9 L21.8 -22.8 L25.0 -27.7 L17.8 -28.2 L23.6 -30.9 L20.3 -34.4 L25.4 -33.9 L23.6 -39.8 L28.3 -35.6 L29.9 -42.1 L31.7 -35.8 L36.5 -40.2 L34.7 -34.2 L40.1 -34.7Z" fill="#e5484d" stroke="none"/></g></svg></div></div>
 <div id="nxRc" role="dialog" aria-label="הסבר על השלט"><div class="rcbox">
 <div class="rchd"><div><div class="rcen">RADIO · MODE 2</div><h3>הכר את השלט</h3></div><div class="rcmu">4 צירים</div></div>
 <div class="rcgrid"><div class="rcradw"><canvas id="rcRadio" class="rcsvg rc3d" width="880" height="660" aria-label="השלט · גרור כדי לסובב"></canvas><div class="rccols" id="rcCols" aria-label="צבע השלט"></div></div><div class="rcdv"><div id="rcDv"></div><span>מה הרחפן עושה</span></div></div>
@@ -3890,6 +3890,7 @@ function loadEnvironment(stage, gts) {
   scene.add(grp);
   world.group = grp;
   world.stage = stage.id;
+  world.water = (typeof NEW_BASES !== 'undefined' && NEW_BASES[base] && NEW_BASES[base].water) || null;   // build 651: a sea that drowns the drone
 }
 
 /* ============================================================
@@ -4690,6 +4691,7 @@ function ptLighthouse(bk, x, z) {                                      // white 
 }
 NB.port = {
   name: 'עיר נמל', desc: 'עיר נמל נמוכה: בתים בני 1–3 קומות, סמטאות וקשתות, שוק עם סוככים, כיכר עם מזרקה, טיילת דקלים, מזח שעוברים מתחתיו, סירות ומגדלור',
+  water: { y: 0.03, over: (x, z) => x > 46.05, shore: (x, z) => ({ x: 38, z: Math.max(-700, Math.min(130, z)) }) },   // build 651: the sea is water
   atm() {
     scene.fog = new THREE.Fog(0xcfe2ec, 220, 1700); scene.background = null; sky.visible = true; sky.material.map = skyTexture('day');
     ambientLight.color.set(0xfff4e6); ambientLight.intensity = 0.37; hemiLight.color.set(0xdcecff); hemiLight.groundColor.set(0x7a6a4a); hemiLight.intensity = 0.42;
@@ -11397,11 +11399,13 @@ function gateRespawnPose(i, dist) {    // build 616: on the floor, `dist` metres
 }
 function respawnDrone() {          // levelled, stationary, props repaired; race progress is kept
   const gp = state === 'racing' ? gateRespawnPose(nextGate, 2) : null;   // build 616: a crash in a track starts again 2 m before the gate to pass next, facing it
-  const p = gp || respawnPose || {       /* free flight (and a track with no gate): back at the spot of the crash, as before */ x: drone.pos.x, y: Math.max(drone.pos.y, 0.4), z: drone.pos.z, yaw: 0 };
+  let p = gp || respawnPose || {       /* free flight (and a track with no gate): back at the spot of the crash, as before */ x: drone.pos.x, y: Math.max(drone.pos.y, 0.4), z: drone.pos.z, yaw: 0 };
+  p = waterSafePose(p);                                            // build 651: never in the sea
   drone.pos.set(p.x, 0.12, p.z);          // on the floor
   drone.quat.setFromEuler(new THREE.Euler(0, p.yaw, 0, 'YXZ'));
   drone.vel.set(0, 0, 0); drone.w.set(0, 0, 0); drone.wd.set(0, 0, 0); drone.tp.set(0, 0, 0); drone.thrAct = 0; realReset();
   resetProps(); poseHist.length = 0; poseAcc = 0; respawnPose = null;
+  waterPlaced(false);
   $('flash').classList.remove('on');
 }
 const crashBar = (cv) => 3.2 + 1.7 * cv;                    // build 616: speed into the surface (m/s) above which a hit is a crash (was 3.2 + 1.0125 * crashV)
@@ -11760,6 +11764,92 @@ function realStep(dt, p, A, LK, armed, thrStick) {
   _acc.copy(_rf).multiplyScalar(1 / Q.m); _acc.y -= G;
   drone.vel.addScaledVector(_acc, dt); drone.pos.addScaledVector(drone.vel, dt);
 }
+/* ---------- build 651: water. A drone that touches the sea goes under: a splash, a moment afloat, then it sinks with its motors
+   dead and the picture goes murky. It is a crash: counted in a race, and the flight starts again as after any crash - but never in the
+   water (before the next gate if that is on land, else the last place it flew over land, else the shore). A drone set down on the
+   water (a track that starts at sea) may lift off from it: the water counts once it has been half a metre up. ---------- */
+var WTR = { sink: null, grace: false, land: null, q: null, v: null, spin: null, fx: null };
+var _wtq = null, _wtv = null;
+function waterInit() { if (!WTR.q) { WTR.q = new THREE.Quaternion(); WTR.v = new THREE.Vector3(); WTR.spin = new THREE.Vector3(); _wtq = new THREE.Quaternion(); _wtv = new THREE.Vector3(); } }
+function waterOver(x, z) { const W = world.water; return !!(W && W.over(x, z)); }
+function waterFacing(p, gi) {                                   // turn a pose to look at gate gi
+  const g = gates[gi]; if (!g) return p; const fx = g.x - p.x, fz = g.z - p.z, l = Math.hypot(fx, fz); if (l < 0.01) return p;
+  return { x: p.x, y: p.y, z: p.z, yaw: Math.atan2(-fx / l, -fz / l) };
+}
+function waterSafePose(p) {                                     // a place to start again that is not in the water
+  const W = world.water; if (!W || !p || !W.over(p.x, p.z)) return p;
+  if (state === 'racing' && gates[nextGate]) {
+    for (const d of [4, 7, 10, 14, 19, 25, 32, 40, 50, 62, 76]) { const q = gateRespawnPose(nextGate, d); if (q && !W.over(q.x, q.z)) return q; }
+    if (WTR.land && !W.over(WTR.land.x, WTR.land.z)) return waterFacing(WTR.land, nextGate);
+    if (W.shore) return waterFacing(Object.assign({ y: 0.4, yaw: p.yaw || 0 }, W.shore(p.x, p.z)), nextGate);
+    return p;
+  }
+  if (WTR.land && !W.over(WTR.land.x, WTR.land.z)) return WTR.land;
+  if (W.shore) { const s = W.shore(p.x, p.z); return { x: s.x, y: 0.4, z: s.z, yaw: Math.atan2(-1, 0) }; }   // facing the sea
+  return p;
+}
+function waterPlaced(fresh) {                                   // after a start or a restart: dry, and allowed to lift off from the water if set down on it
+  waterInit(); WTR.sink = null; waterFxClear(); if (fresh) WTR.land = null;
+  WTR.grace = waterOver(drone.pos.x, drone.pos.z);
+  const el = typeof document !== 'undefined' && document.getElementById('uwater'); if (el && el.classList.contains('on')) el.classList.remove('on');
+}
+function waterCheck() {                                         // true when the drone has just gone into the water
+  const W = world.water, over = W.over(drone.pos.x, drone.pos.z);
+  if (!over || drone.pos.y > W.y + 0.5) WTR.grace = false;
+  if (!over || WTR.grace || drone.pos.y > W.y + 0.07) return false;
+  waterInit();
+  const sp = drone.vel.length();
+  if (state === 'racing') atCrash++;
+  restartT = 1.7; lastDmg = nowSec;
+  respawnPose = WTR.land ? Object.assign({}, WTR.land) : null;
+  WTR.sink = { t: 0, float: sp > 7 ? 0.08 : 0.32 };
+  WTR.q.copy(drone.quat); WTR.v.set(drone.vel.x * 0.3, 0, drone.vel.z * 0.3);
+  WTR.spin.set(-(0.45 + Math.random() * 0.4), (Math.random() - 0.5) * 0.3, (Math.random() < 0.5 ? -1 : 1) * (0.15 + Math.random() * 0.35));
+  drone.pos.y = W.y + 0.1; drone.vel.copy(WTR.v); drone.w.set(0, 0, 0);         // a moment afloat (the camera a hand above the water: closer, the near plane cuts it)
+  waterSplash(drone.pos.x, W.y, drone.pos.z, sp);
+  return true;
+}
+function waterSinkStep(dt) {                                    // under the water: no motors, the water's drag, sinking, a slow tumble
+  const S = WTR.sink, W = world.water; S.t += dt;
+  drone.pos.copy(_prev);
+  const f = Math.exp(-3 * dt); WTR.v.x *= f; WTR.v.z *= f;
+  if (S.t > S.float) WTR.v.y = Math.max(WTR.v.y - 2.2 * dt, -0.75);
+  drone.pos.addScaledVector(WTR.v, dt);
+  if (W && drone.pos.y < W.y - 3) { drone.pos.y = W.y - 3; WTR.v.y = 0; }
+  const a = WTR.spin.length() * dt * (S.t < S.float ? 0.6 : 1);
+  if (a > 0) { _wtq.setFromAxisAngle(_wtv.copy(WTR.spin).normalize(), a); WTR.q.multiply(_wtq).normalize(); }
+  drone.quat.copy(WTR.q); drone.vel.copy(WTR.v); drone.w.set(0, 0, 0); drone.thrAct = 0;
+  for (let i = 0; i < 4; i++) SNDM.r[i] = 0; SNDM.wash = 0; SNDM.alt = drone.pos.y;
+  if (Sound.ctx) Sound.muteUntil = Sound.ctx.currentTime + 0.15;   // drowned motors make no sound
+  MC.lx = drone.pos.x; MC.ly = drone.pos.y; MC.lz = drone.pos.z;
+  waterFxStep(dt);
+}
+function waterSplash(x, y, z, sp) {                             // droplets thrown up, a ring and foam spreading on the water
+  waterFxClear();
+  const g = new THREE.Group(), n = 34, P = new Float32Array(n * 3), V = [];
+  for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, r = 0.6 + Math.random() * 1.8 + Math.min(sp, 15) * 0.06; P[i * 3] = x; P[i * 3 + 1] = y + 0.05; P[i * 3 + 2] = z; V.push([Math.cos(a) * r, 1.6 + Math.random() * 2.8 + Math.min(sp, 12) * 0.18, Math.sin(a) * r]); }
+  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(P, 3));
+  const pts = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xf2fbff, size: 0.07, transparent: true, opacity: 0.95, depthWrite: false })); pts.frustumCulled = false; g.add(pts);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.46, 40), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8, depthWrite: false, side: THREE.DoubleSide }));
+  ring.rotation.x = -Math.PI / 2; ring.position.set(x, y + 0.012, z); g.add(ring);
+  const foam = new THREE.Mesh(new THREE.CircleGeometry(0.45, 28), new THREE.MeshBasicMaterial({ color: 0xe8f6f8, transparent: true, opacity: 0.55, depthWrite: false }));
+  foam.rotation.x = -Math.PI / 2; foam.position.set(x, y + 0.01, z); g.add(foam);
+  scene.add(g); WTR.fx = { g, t: 0, P, V, pts, ring, foam, y };
+}
+function waterFxStep(dt) {
+  const F = WTR.fx; if (!F) return; F.t += dt; const t = F.t;
+  for (let i = 0; i < F.V.length; i++) { const v = F.V[i]; v[1] -= 9.8 * dt; F.P[i * 3] += v[0] * dt; F.P[i * 3 + 1] = Math.max(F.y, F.P[i * 3 + 1] + v[1] * dt); F.P[i * 3 + 2] += v[2] * dt; }
+  F.pts.geometry.attributes.position.needsUpdate = true; F.pts.material.opacity = Math.max(0, 0.95 * (1 - t / 1.1));
+  F.ring.scale.setScalar(1 + t * 6); F.ring.material.opacity = Math.max(0, 0.8 * (1 - t / 1.3));
+  F.foam.scale.setScalar(1 + t * 2.2); F.foam.material.opacity = Math.max(0, 0.55 * (1 - t / 1.6));
+  if (t > 1.7) waterFxClear();
+}
+function waterFxClear() { const F = WTR.fx; if (!F) return; scene.remove(F.g); F.g.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); WTR.fx = null; }
+function waterHud() {                                           // the picture goes murky when the camera is under the water
+  const el = $('uwater'); if (!el) return;
+  const W = world.water, on = !!(WTR.sink && W && !inMenu && !editorMode && activeCam === fpvCam && fpvCam.position.y < W.y + 0.055);
+  if (el.classList.contains('on') !== on) el.classList.toggle('on', on);
+}
 function stepPhysics(dt) {
   const p = PRESETS[settings.preset];
   updateWind(dt);
@@ -11776,6 +11866,7 @@ function stepPhysics(dt) {
       poseAcc = 0; _eu2.setFromQuaternion(drone.quat, 'YXZ');
       poseHist.push({ x: drone.pos.x, y: Math.max(drone.pos.y, 0.4), z: drone.pos.z, yaw: _eu2.y });
       if (poseHist.length > 10) poseHist.shift();
+      if (world.water && !world.water.over(drone.pos.x, drone.pos.z)) WTR.land = poseHist[poseHist.length - 1];   // build 651: the last place over land
     }
   }
   const thrStick = input.throttle;
@@ -11886,6 +11977,8 @@ function stepPhysics(dt) {
   }
   if (currentStage && currentStage.ball && (state === 'racing' || state === 'free')) ballStep(dt, currentStage.ball);   // no drone: a ball rolls forward by itself
 
+  const _wsk = WTR.sink ? (waterSinkStep(dt), true) : !!(world.water && armed && restartT <= 0 && waterCheck());   // build 651: in the sea there is no ground and nothing to hit
+  if (!_wsk) {
   SNDM.alt = drone.pos.y;
   // ----- ground contact -----
   drone.onGround = false;
@@ -11913,6 +12006,7 @@ function stepPhysics(dt) {
   collideGates();
   collideNets(dt);                                   // build 642: the finish gate's net
   MC.lx = drone.pos.x; MC.ly = drone.pos.y; MC.lz = drone.pos.z;   // build 648: where this step left the drone
+  } else { MC.lx = drone.pos.x; MC.ly = drone.pos.y; MC.lz = drone.pos.z; }
 
   // ----- race logic -----
   if (state === 'racing') {
@@ -11927,9 +12021,11 @@ function stepPhysics(dt) {
         rec.push(drone.pos.x, drone.pos.y, drone.pos.z, drone.quat.x, drone.quat.y, drone.quat.z, drone.quat.w);
       }
     }
+    if (!_wsk) {                                                  // build 651: not while under the water (the clock still runs)
     holdTick(dt);                                                 // build 645: the hold point
     checkGate(_prev, drone.pos, dt);
     checkWrongWay(_prev, drone.pos, dt);
+    }
   }
 }
 
@@ -12195,6 +12291,7 @@ function placeDroneAtStart() {
     const L = currentStage.lock; drone.pos.y = L.alt; drone.thrAct = 0;                          // motors idle until the race starts, then they spin up to the fixed throttle
     if (L.v0 > 0) drone.vel.set(-Math.sin(s.yaw * DEG) * L.v0, 0, -Math.cos(s.yaw * DEG) * L.v0);          // already moving when the stage begins
   }          // starts airborne at the track's height, in flight at its fixed throttle
+  waterPlaced(true);                                               // build 651
 }
 
 function resetRace() {
@@ -13186,6 +13283,7 @@ function updateOSD() {
   // sticks + crosshair
   osd.sticks.style.display = editorMode ? 'none' : 'flex';
   { const cw = $('crashWin'), on = restartT > 0 && (state === 'racing' || state === 'free'); if (cw && cw.classList.contains('on') !== on) cw.classList.toggle('on', on); }   // build 474: the crash picture
+  waterHud();                                                     // build 651: under the sea
   if (!editorMode) {
     drawGimbal(gimL, input.yaw, input.throttle * 2 - 1, true);
     drawGimbal(gimR, input.roll, input.pitch, false);
