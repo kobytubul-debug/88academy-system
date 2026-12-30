@@ -2579,7 +2579,7 @@ html.nx-mob #results .rbox{max-height:96vh;overflow-y:auto;padding:12px 18px!imp
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 669</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 670</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -22255,7 +22255,8 @@ function edDeselect() {                              // nothing marked any more
 /* ============================================================
    BUILD 669: HANDLES ROUND THE SELECTED ELEMENT (the editor, on the map itself). A gate or an element picked on the map gets
    arrows round it, by mode:
-   - move: three arrows out of its middle point, one for each axis: red to its right, blue the way it faces, green up;
+   - move: three thin arrows out of a point at its bottom, one for each axis: red to its right, blue the way it faces, green up;
+     the white point where they meet moves it freely along the ground (build 670);
    - turn: a dial round it - its degrees every 5, 15 and 45, the turn so far filled in, a knob to drag;
    - size: double arrows at its corners, out to grow it and in to shrink it (an element also stretches up and down).
    A click on an arrow moves it one step that way (Shift: five); dragged, it follows the mouse along that axis, both ways. A small round
@@ -22274,11 +22275,12 @@ const GZ_MVL = 2.4;                                             // the axis arro
 function gzMat(c, o) { return new THREE.MeshBasicMaterial({ color: c, depthTest: false, depthWrite: false, transparent: true, opacity: o == null ? 1 : o, fog: false }); }
 function gzArrow(col, id, len) {                               // an arrow along +Z from its base (about 1.1 long, or len): shaft, head, a dark rim, and a fat handle to click
   const g = new THREE.Group(), m = gzMat(col), rim = gzMat(0x05070b, 0.62); rim.side = THREE.BackSide;
-  const sh = len ? len - 0.44 : 0.62, shG = new THREE.CylinderGeometry(0.08, 0.08, sh, 12), hdG = new THREE.ConeGeometry(0.25, 0.46, 22);
-  const put = (geo, mat, z, k, ro) => { const o = new THREE.Mesh(geo, mat); o.rotation.x = Math.PI / 2; o.position.z = z; if (k) o.scale.set(k, 1 + (k - 1) * 0.25, k); o.renderOrder = ro; g.add(o); return o; };
-  put(shG, rim, sh / 2, 1.75, 990); put(hdG, rim, sh + 0.21, 1.28, 990);
-  put(shG, m, sh / 2, 0, 991); put(hdG, m, sh + 0.21, 0, 991);
-  const h0 = len ? 0.35 : 0, hit = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, sh + 0.56 - h0, 8), m); hit.rotation.x = Math.PI / 2; hit.position.z = h0 + (sh + 0.56 - h0) / 2;   // an axis arrow: its middle is left to the element itself
+  const HL = 0.34, sh = len ? len - HL + 0.02 : 0.74, shG = new THREE.CylinderGeometry(0.02, 0.02, sh, 8), hdG = new THREE.ConeGeometry(0.12, HL, 18);   // build 670: thin
+  const put = (geo, mat, z, k, kl, ro) => { const o = new THREE.Mesh(geo, mat); o.rotation.x = Math.PI / 2; o.position.z = z; if (k) o.scale.set(k, kl, k); o.renderOrder = ro; g.add(o); return o; };
+  const hz = sh + HL / 2 - 0.02;
+  put(shG, rim, sh / 2, 2.4, 1.03, 990); put(hdG, rim, hz, 1.4, 1.2, 990);
+  put(shG, m, sh / 2, 0, 1, 991); put(hdG, m, hz, 0, 1, 991);
+  const tl = sh + HL + 0.08, h0 = len ? 0.42 : 0, hit = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, tl - h0, 8), m); hit.rotation.x = Math.PI / 2; hit.position.z = h0 + (tl - h0) / 2;   // an axis arrow: the point where they meet is its own handle
   hit.visible = false; hit.userData.gz = id; hit.userData.arrow = g; g.add(hit);
   g.userData.mat = m; g.userData.col = col; g.userData.hit = hit; g.userData.len = len || 1.1;
   return g;
@@ -22286,12 +22288,14 @@ function gzArrow(col, id, len) {                               // an arrow along
 function gzInit() {
   const root = new THREE.Group(); root.visible = false; root.renderOrder = 990; scene.add(root); GZ.g = root;
   const mk = (n) => { const o = new THREE.Group(); root.add(o); GZ.sub[n] = o; return o; };
-  /* move: four along the ground (they turn with the element), up and down */
+  /* move: three arrows out of one point at the element's bottom (they turn with it); the point itself moves it freely */
   const mv = mk('mv'); mk('vt');
   [['x', Math.PI / 2, GZ_COL.x], ['z', Math.PI, GZ_COL.z]].forEach(([n, a, c]) => { const o = gzArrow(c, 'mv', GZ_MVL); o.rotation.y = a; mv.add(o); GZ.sub['mv_' + n] = o; });
   { const up = gzArrow(GZ_COL.y, 'up', GZ_MVL); up.rotation.x = -Math.PI / 2; mv.add(up); GZ.sub.up = up;
-    const mg = new THREE.Group(), bg = new THREE.SphereGeometry(0.2, 16, 10), b1 = new THREE.Mesh(bg, gzMat(0x05070b, 0.7)), b2 = new THREE.Mesh(bg, gzMat(0xffffff));
-    b1.scale.setScalar(1.45); b1.renderOrder = 992; b2.renderOrder = 993; mg.add(b1, b2); mv.add(mg); GZ.sub.mid = mg; }
+    const mg = new THREE.Group(), bg = new THREE.SphereGeometry(0.05, 12, 8), bm = gzMat(0xffffff), b1 = new THREE.Mesh(bg, gzMat(0x05070b, 0.7)), b2 = new THREE.Mesh(bg, bm);
+    b1.scale.setScalar(1.8); b1.renderOrder = 992; b2.renderOrder = 993; mg.add(b1, b2); mv.add(mg); GZ.sub.mid = mg;
+    const bh = new THREE.Mesh(new THREE.SphereGeometry(0.34, 10, 8), bm); bh.visible = false; bh.userData.gz = 'free'; bh.userData.arrow = mg; bh.userData.pt = 1; mg.add(bh);
+    mg.userData.mat = bm; mg.userData.col = 0xffffff; mg.userData.hit = bh; }
   /* turn: a dial lying flat round it, the turn filled in, a knob and its needle */
   const rt = mk('rt');
   GZ.dialCv = document.createElement('canvas'); GZ.dialCv.width = GZ.dialCv.height = 1024;
@@ -22348,7 +22352,7 @@ function gzCardHtml(e) {
     (e.kind === 'prop' ? '<div class="gzr"><label>גובה ×</label><button type="button" data-act="sy-">&minus;</button><input type="number" data-k="sy" step="0.05" min="0.05"><button type="button" data-act="sy+">+</button></div>' : '') +
     '<div class="gzk">חיצים החוצה: מגדיל. פנימה: מקטין.' + (e.kind === 'prop' ? ' החץ שלמעלה: גובה בלבד.' : '') + '</div>';
   return '<div class="gzh">' + GZ_ICON.move + '<span>הזזה</span></div>' + f('x', 'X', 0.5) + f('z', 'Z', 0.5) + f('y', e.kind === 'gate' ? 'גובה' : 'מהקרקע', 0.5) +
-    '<div class="gzk">כל צבע הוא ציר: <b style="color:#ff6b84">ימינה</b>, <b style="color:#7d9dff">קדימה</b>, <b style="color:#3fdc8c">למעלה</b>. לחיצה על חץ: ' + (parseFloat($('edStep').value) || 1) + " מ' לכיוונו. גרירה: לשני הכיוונים.</div>";
+    '<div class="gzk">כל צבע הוא ציר: <b style="color:#ff6b84">ימינה</b>, <b style="color:#7d9dff">קדימה</b>, <b style="color:#3fdc8c">למעלה</b>. לחיצה על חץ: ' + (parseFloat($('edStep').value) || 1) + " מ' לכיוונו. גרירה: לשני הכיוונים. <b style=\"color:#fff\">הנקודה הלבנה:</b> הזזה חופשית.</div>";
 }
 function gzCardSync(e) {
   const card = $('gzCard'), key = GZ.mode + '|' + e.kind;
@@ -22397,11 +22401,12 @@ function gzStepAct(act, big) {                                  // the card's bu
 /* ---------- where the element is and how big it is ---------- */
 function gzObj(e) { return e.kind === 'gate' ? (gateObjs[selected] && gateObjs[selected].group) : propObjs[selProp]; }
 function gzMeasure(e) {                                          // its footprint round its point, its top and bottom, from what is drawn
-  const o = gzObj(e), d = e.d; GZ.foot = 1; GZ.top = 1; GZ.bot = 0; GZ.mid.set(0, 0.5, 0);
+  const o = gzObj(e), d = e.d; GZ.foot = 1; GZ.top = 1; GZ.bot = 0; GZ.mid.set(0, 0, 0);
   if (!o) return;
   const c = new THREE.Vector3(d.x, e.kind === 'gate' ? d.y : d.y || 0, d.z), b = new THREE.Box3();
   o.updateMatrixWorld(true);
-  o.traverse((m) => { if ((m.isMesh || m.isInstancedMesh) && m.visible !== false && m.geometry && !(m.isSprite) && m.matrixWorld.elements.every(isFinite)) {   // a part with a broken frame is not drawn: not measured either
+  const skip = new Set(); if (e.kind === 'gate' && gateObjs[selected]) { if (gateObjs[selected].arrow) skip.add(gateObjs[selected].arrow); if (typeof GMK !== 'undefined' && GMK.grp) GMK.grp.traverse((q) => skip.add(q)); }   // a gate's marks (its exit arrow on the ground, the arrows in its opening) are not the gate
+  o.traverse((m) => { if ((m.isMesh || m.isInstancedMesh) && m.visible !== false && m.geometry && !(m.isSprite) && !skip.has(m) && m.matrixWorld.elements.every(isFinite)) {   // a part with a broken frame is not drawn: not measured either
     if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); const bb = m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld);
     if (isFinite(bb.min.x + bb.min.y + bb.min.z + bb.max.x + bb.max.y + bb.max.z)) b.union(bb); } });
   if (b.isEmpty()) return;
@@ -22409,9 +22414,7 @@ function gzMeasure(e) {                                          // its footprin
   GZ.foot = Math.min(60, Math.max(0.3, Math.hypot(dx, dz) * 0.82));
   GZ.top = Math.max(0.2, b.max.y - c.y); GZ.bot = Math.min(0, b.min.y - c.y);
   if (!isFinite(GZ.foot + GZ.top + GZ.bot)) { GZ.foot = 1; GZ.top = 1; GZ.bot = 0; }
-  const sp = e.kind === 'gate' && gateObjs[selected] ? gateObjs[selected].spec : null;
-  if (sp && !sp.ox) { const oy = gateOpenCY(sp); GZ.mid.set(0, isFinite(oy) ? oy : 0, 0); }      // a gate: the middle of its opening, where the drone passes
-  else { b.getCenter(GZ.mid).sub(c); if (!isFinite(GZ.mid.x + GZ.mid.y + GZ.mid.z)) GZ.mid.set(0, 0.5, 0); }   // an element (or a pole to pass beside): the middle of what is drawn
+  GZ.mid.set(0, GZ.bot, 0);                                      // build 670: the arrows start at its bottom, under its own point (a gate's middle, a tree's trunk, a pole)
 }
 function gzCenter(e) { const d = e.d; return GZ.c.set(d.x, e.kind === 'gate' ? d.y : (d.y || 0), d.z); }
 /* ---------- every frame ---------- */
@@ -22434,7 +22437,7 @@ function gzFrame() {
   if (m === 'move') {
     GZ.sub.mv.position.copy(GZ.mid); if (szr !== 1) GZ.sub.mv.position.multiplyScalar(szr); GZ.sub.mv.rotation.y = yawR;
     for (const o of [GZ.sub.mv_x, GZ.sub.mv_z, GZ.sub.up]) { o.scale.setScalar(s); GZ.hits.push(o.userData.hit); }
-    GZ.sub.mid.scale.setScalar(s);
+    GZ.sub.mid.scale.setScalar(s); GZ.hits.push(GZ.sub.mid.userData.hit);
   } else if (m === 'rot') {
     const yd = edpYaw(d.yaw || 0), H = R / 0.89;
     if (GZ.dialYaw !== yd) { GZ.dialYaw = yd; gzDialDraw(yd); }
@@ -22529,10 +22532,10 @@ function gzPick(cx, cy) {
   const sp = (v) => { v.project(editCam); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; };
   for (const it of h) {
     const o = it.object, ar = o.userData.arrow; let d;
-    if (ar && ar !== GZ.sub.knob) { const A = sp(ar.localToWorld(_gzQ.set(0, 0, 0.25))), B = sp(ar.localToWorld(_gzQ.set(0, 0, ar.userData.len || 1.1)));
+    if (ar && ar !== GZ.sub.knob && !o.userData.pt) { const A = sp(ar.localToWorld(_gzQ.set(0, 0, 0.25))), B = sp(ar.localToWorld(_gzQ.set(0, 0, ar.userData.len || 1.1)));
       const vx = B[0] - A[0], vy = B[1] - A[1], L2 = vx * vx + vy * vy, t = L2 > 1e-6 ? clamp(((cx - A[0]) * vx + (cy - A[1]) * vy) / L2, 0, 1) : 0;
       d = Math.hypot(cx - A[0] - vx * t, cy - A[1] - vy * t); }
-    else if (ar === GZ.sub.knob) { const K = sp(ar.getWorldPosition(_gzQ)); d = Math.hypot(cx - K[0], cy - K[1]) - 4; }
+    else if (ar === GZ.sub.knob || o.userData.pt) { const K = sp(ar.getWorldPosition(_gzQ)); d = Math.hypot(cx - K[0], cy - K[1]) - (o.userData.pt ? 7 : 4); }
     else d = 40;                                                 // the dial's band: only when nothing else is there
     if (d < bd) { bd = d; best = o; }
   }
@@ -22551,7 +22554,7 @@ function gzHot(o) {
   if (GZ.hot && GZ.hot.userData.arrow) { const a = GZ.hot.userData.arrow; a.userData.mat.color.setHex(a.userData.col); }
   GZ.hot = o;
   if (o && o.userData.arrow) { const a = o.userData.arrow; a.userData.mat.color.setHex(a.userData.col === GZ_COL.rot ? 0xffffff : 0xffe14d); }
-  canvas.style.cursor = o ? 'pointer' : '';
+  canvas.style.cursor = o ? (o.userData.gz === 'free' ? 'move' : 'pointer') : '';
 }
 function gzDown(ev) {
   if (!editorMode || ev.button !== 0 || ev.target !== canvas || ev.shiftKey && !GZ.hot) return;
@@ -22568,6 +22571,7 @@ function gzDown(ev) {
     if (D.n.lengthSq() < 1e-6) D.n = h === 'up' ? gzVertNormal() : new THREE.Vector3(0, 1, 0);
     D.n.normalize(); D.pc = c.clone().add(GZ.mid);
   }
+  else if (h === 'free') { D.n = new THREE.Vector3(0, 1, 0); D.pc = c.clone().add(GZ.mid); }   // the white point: anywhere along the ground, its height kept
   else if (h === 'sy+' || h === 'sy-') D.n = gzVertNormal();
   else D.n = new THREE.Vector3(0, 1, 0);
   D.p0 = gzRayPlane(ev.clientX, ev.clientY, D.n, D.pc || c);
@@ -22588,6 +22592,7 @@ function gzMove(ev) {
   const p = gzRayPlane(ev.clientX, ev.clientY, D.n, D.pc || D.c); if (!p) return;
   const S = D.start, h = D.h;
   if (h === 'mv') { const t = (p.x - D.p0.x) * D.dir.x + (p.z - D.p0.z) * D.dir.z; gzSet(e, 'x', S.x + D.dir.x * t); gzSet(e, 'z', S.z + D.dir.z * t); }
+  else if (h === 'free') { gzSet(e, 'x', S.x + (p.x - D.p0.x)); gzSet(e, 'z', S.z + (p.z - D.p0.z)); }
   else if (h === 'up') gzSet(e, 'y', S.y + (p.y - D.p0.y));
   else if (h === 'rot') { let v = S.yaw + (gzAng(p, D.c) - D.a0); v = ev.shiftKey ? Math.round(v / 15) * 15 : Math.round(v); gzSet(e, 'yaw', v); }
   else if (h === 'sz+' || h === 'sz-') { const k = Math.max(0.05, Math.hypot(p.x - D.c.x, p.z - D.c.z) / D.r0);
@@ -22608,6 +22613,7 @@ function gzTagFor(ev, e, D) {
   if (h === 'rot') { const yd = edpYaw(d.yaw || 0); let dl = ((d.yaw || 0) - S.yaw) % 360; if (dl > 180) dl -= 360; if (dl < -180) dl += 360;
     gzTag(ev, yd + '°', Math.round(yd / 3.6) + '% מסיבוב שלם · שינוי ' + gzSigned(Math.round(dl), '°')); }
   else if (h === 'mv') gzTag(ev, gzSigned(Math.hypot(d.x - S.x, d.z - S.z) * Math.sign((d.x - S.x) * D.dir.x + (d.z - S.z) * D.dir.z || 1), " מ'"), 'X ' + round2(d.x) + ' · Z ' + round2(d.z));
+  else if (h === 'free') gzTag(ev, round2(Math.hypot(d.x - S.x, d.z - S.z)) + " מ'", 'X ' + round2(d.x) + ' · Z ' + round2(d.z));
   else if (h === 'up') gzTag(ev, (e.kind === 'gate' ? 'גובה ' : 'מהקרקע ') + round2(d.y || 0) + " מ'", 'שינוי ' + gzSigned((d.y || 0) - S.y, " מ'"));
   else if (h === 'sz+' || h === 'sz-') { const v = e.kind === 'gate' ? (D.szv || S.sz) : d.s || 1, v0 = e.kind === 'gate' ? S.sz : S.s; gzTag(ev, '×' + round2(v), Math.round(v / v0 * 100) + '% מהגודל הקודם'); }
   else if (h === 'sy+' || h === 'sy-') gzTag(ev, 'גובה ×' + round2(d.sy || 1), Math.round((d.sy || 1) / S.sy * 100) + '% מהגובה הקודם');
