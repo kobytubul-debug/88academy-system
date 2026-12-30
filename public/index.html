@@ -2105,6 +2105,39 @@ html.nx-mob #pause #pList>*{width:auto!important;max-width:none!important;margin
 html.nx-mob #results .rbox{max-height:96vh;overflow-y:auto;padding:12px 18px!important}
 }
 </style>
+<style id="gzCss">/* build 669: the button, menu and card beside the selected element in the editor */
+#gzUi{position:fixed;left:0;top:0;width:0;height:0;z-index:44;pointer-events:none;direction:rtl;font-family:var(--ui)}
+#gzUi>*{pointer-events:auto}
+#gzBtn{position:fixed;width:40px;height:40px;padding:0;border-radius:50%;border:2px solid #fff;background:var(--acfill);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.55)}
+#gzBtn svg{width:22px;height:22px}
+#gzBtn:hover{filter:brightness(1.15)}
+#gzMenu{position:fixed;display:none;flex-direction:column;gap:2px;min-width:150px;padding:6px;background:rgba(9,11,15,.97);border:1px solid var(--ln);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.6)}
+#gzMenu.open{display:flex}
+#gzMenu button{display:flex;align-items:center;gap:10px;padding:9px 12px;border:0;border-radius:8px;background:transparent;color:var(--tx);font:600 15px var(--ui);cursor:pointer;text-align:right}
+#gzMenu button svg{width:20px;height:20px;flex:0 0 20px}
+#gzMenu button:hover{background:rgba(255,255,255,.08)}
+#gzMenu button.on{background:var(--acfill);color:#fff}
+#gzCard{position:fixed;min-width:178px;max-width:240px;padding:9px 11px 10px;background:rgba(9,11,15,.93);border:1px solid var(--ln);border-radius:12px;color:var(--tx);font:13px var(--ui);box-shadow:0 10px 28px rgba(0,0,0,.55)}
+#gzCard .gzh{display:flex;align-items:center;gap:7px;margin-bottom:6px;color:#fff;font-weight:700;font-size:14px}
+#gzCard .gzh svg{width:17px;height:17px;color:var(--ac)}
+#gzCard .gzr{display:flex;align-items:center;gap:6px;margin-top:5px}
+#gzCard label{flex:0 0 52px;color:var(--mu);font-size:12px}
+#gzCard input{width:76px;min-width:0;padding:4px 6px;border:1px solid var(--ln);border-radius:7px;background:#05070a;color:#fff;font:600 14px var(--mono);text-align:center}
+#gzCard input:focus{outline:2px solid var(--ac);outline-offset:0}
+#gzCard .gzrot{gap:4px}
+#gzCard .gzrot b{font:700 24px var(--mono);color:#ffc93d}
+#gzCard .gzbig{width:96px;font-size:26px;padding:2px 6px;color:#ffc93d}
+#gzCard .gzpct{color:var(--mu);font:600 12px var(--ui);margin-right:4px}
+#gzCard .gzbtns{gap:5px}
+#gzCard button{flex:0 0 auto;padding:4px 9px;border:1px solid var(--ln);border-radius:7px;background:var(--p2);color:var(--tx);font:700 13px var(--ui);cursor:pointer}
+#gzCard button:hover{border-color:var(--ac);color:#fff}
+#gzCard .gzk{margin-top:7px;color:var(--mu);font-size:11px;line-height:1.4}
+#gzTag{position:fixed;display:none;pointer-events:none;padding:5px 10px 6px;border-radius:9px;background:rgba(9,11,15,.9);border:1px solid var(--ln);color:#fff;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.5);direction:rtl}
+#gzTag b{display:block;font:700 19px var(--mono);color:#ffc93d;direction:ltr;text-align:right}
+#gzTag span{display:block;font:600 11.5px var(--ui);color:var(--mu)}
+#gzCard .gzdeg{display:inline-flex;align-items:center;gap:2px;direction:ltr}
+#gzCard .gzbtns button{direction:ltr}
+</style>
 </head>
 <body>
 <div id="nxDesk" role="alert"><div class="dkLogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="dk_hlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="dk_hlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#dk_hlWord" x="9" y="9" fill="#020b10"></use><use href="#dk_hlWord" x="8" y="8" fill="url(#dk_hlSide)"></use><use href="#dk_hlWord" x="7" y="7" fill="url(#dk_hlSide)"></use><use href="#dk_hlWord" x="6" y="6" fill="url(#dk_hlSide)"></use><use href="#dk_hlWord" x="5" y="5" fill="url(#dk_hlSide)"></use><use href="#dk_hlWord" x="4" y="4" fill="url(#dk_hlSide)"></use><use href="#dk_hlWord" x="3" y="3" fill="url(#dk_hlSide)"></use><use href="#dk_hlWord" x="2" y="2" fill="url(#dk_hlSide)"></use><use href="#dk_hlWord" x="1" y="1" fill="url(#dk_hlSide)"></use><use href="#dk_hlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#dk_hlFace)" stroke="#ffffff" stroke-width="1.2"><g id="dk_hlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="dk_logoA" x="40" y="96">FPV</text><text id="dk_logoB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="dkSub">סימולטור טיסה &middot; 88ACADEMY</div>
@@ -2546,7 +2579,7 @@ html.nx-mob #results .rbox{max-height:96vh;overflow-y:auto;padding:12px 18px!imp
 <div id="nxTab" title="F9">&#9881; ממשק מנהל</div>
 <div id="mzDock"><div id="mzSpkWrap"><button class="mzb" id="mzSpk" type="button"></button><div id="mzVolBox"><input type="range" id="mzVol" min="0" max="100" step="1" value="50"></div></div><button class="mzb" id="mzNote" type="button" title="רשימת השמעה"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.7v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg></button></div>
 <div id="mzList"><div class="mzh"><span>&#9835; מוזיקה</span><span><button id="mzPrev" type="button">&#9198;</button><button id="mzNext" type="button">&#9197;</button><button id="mzClose" type="button">&#10005;</button></span></div><div id="mzListBody"></div><div id="mzVolRow"><input type="range" id="mzVol2" min="0" max="100" step="1" value="50"></div></div>
-<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 667</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
+<div id="adm"><div class="admh"><b>ממשק מנהל <small>FPV NEXUS CONTROL · build 669</small></b><button id="admPub">נשמר &#10003;</button><button id="admPrev">מצב שחקן</button><button id="admX">&#10005;</button></div><div id="admTabs"></div><div id="admBody"></div></div>
 <div id="who"><canvas id="whoBg" width="480" height="270"></canvas>
   <div class="whoWrap">
     <div class="whoBrand"><div class="whoLogo nxlogo"><svg class="nxlogosvg" role="img" aria-label="FPV NEXUS" viewBox="0 0 640 214"><defs><linearGradient id="wlFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#d6f4ff"></stop><stop offset=".5" style="stop-color:color-mix(in srgb,var(--ac) 45%,#fff)"></stop><stop offset=".53" style="stop-color:var(--ac)"></stop><stop offset=".8" style="stop-color:color-mix(in srgb,var(--ac) 55%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 25%,#fff)"></stop></linearGradient><linearGradient id="wlSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ac) 35%,#000)"></stop><stop offset="1" style="stop-color:color-mix(in srgb,var(--ac) 10%,#000)"></stop></linearGradient></defs><g transform="translate(30 0) skewX(-12)"><use href="#wlWord" x="9" y="9" fill="#020b10"></use><use href="#wlWord" x="8" y="8" fill="url(#wlSide)"></use><use href="#wlWord" x="7" y="7" fill="url(#wlSide)"></use><use href="#wlWord" x="6" y="6" fill="url(#wlSide)"></use><use href="#wlWord" x="5" y="5" fill="url(#wlSide)"></use><use href="#wlWord" x="4" y="4" fill="url(#wlSide)"></use><use href="#wlWord" x="3" y="3" fill="url(#wlSide)"></use><use href="#wlWord" x="2" y="2" fill="url(#wlSide)"></use><use href="#wlWord" x="1" y="1" fill="url(#wlSide)"></use><use href="#wlWord" fill="none" stroke="#03141c" stroke-width="7" stroke-linejoin="round"></use><g fill="url(#wlFace)" stroke="#ffffff" stroke-width="1.2"><g id="wlWord" font-family="Orbitron, 'Russo One', Rubik, sans-serif" font-weight="900" font-size="100" font-style="normal" letter-spacing="0"><text id="wlA" x="40" y="96">FPV</text><text id="wlB" x="600" y="190" text-anchor="end">NEXUS</text></g></g></g></svg></div><div class="whoSub">סימולטור טיסה &middot; 88ACADEMY</div></div>
@@ -7309,13 +7342,47 @@ function disposeRaceLine() {
   if (raceLineTex) { raceLineTex.dispose(); raceLineTex = null; }
   raceLine = null; raceChev = null;
 }
+/* build 668: where the route passes each gate - the middle of its opening (beside a pole, a flag, a pyramid or a tower: on the side
+   it is passed, never through it; each pass of a gate of several), and the way it is flown (gate forward = local -Z). A hold point
+   and a landing pad are stood in / landed on: just their place. */
+const ROUTE_LEAD = 5;                                          // metres of straight line before and after a gate's opening (less where the gates are close); beside a pole or a flag none, so a slalom weaves in soft arcs
+function routeStops() {
+  const out = [];
+  for (let i = 0; i < gates.length; i++) {
+    const g = gates[i], go = gateObjs[i], sp = go && go.spec;
+    if (!sp || sp.hold || sp.land) { out.push({ p: new THREE.Vector3(g.x, g.y, g.z), f: null }); continue; }
+    const pa = sp.race || sp.flag ? 0 : (g.pitch || 0) * DEG, ya = (g.yaw || 0) * DEG, cP = Math.cos(pa), sP = Math.sin(pa), cY = Math.cos(ya), sY = Math.sin(ya);
+    const rot = (vx, vy, vz) => { const y1 = vy * cP - vz * sP, z1 = vy * sP + vz * cP; return [vx * cY + z1 * sY, y1, -vx * sY + z1 * cY]; };   // as the gate is turned (YXZ)
+    const add = (ox, oy, oz, nx, ny, nz) => {
+      const o = rot(ox, oy, oz), n = rot(nx, ny, nz), fx = -n[0], fz = -n[2], h = Math.hypot(fx, fz);
+      out.push({ p: new THREE.Vector3(g.x + o[0], g.y + o[1], g.z + o[2]), f: h > 0.35 ? new THREE.Vector3(fx / h, 0, fz / h) : null, side: !!sp.ox });   // a pass flown up or down: no lead
+    };
+    if (go.steps && go.steps.length) { go.steps.forEach((st) => { const op = st.op, sg = st.r ? -1 : 1; add(op.x, op.y, op.z, op.n === 'x' ? -sg : 0, op.n === 'y' ? sg : 0, op.n === 'z' ? sg : 0); }); continue; }
+    add(sp.ox || 0, sp.ox ? gateOpenCY(sp) : 0, 0, 0, 0, 1);
+  }
+  return out;
+}
+function routeCurvePts() {                                     // the points the route's curve goes through: each opening with its lead before and after
+  const S = routeStops(), n = S.length, loop = trackLaps() !== 1, pts = [];
+  for (let i = 0; i < n; i++) {
+    const st = S[i];
+    if (!st.f || st.side || n < 2) { pts.push(st.p.clone()); continue; }   // beside a pole, a flag ...: the line just passes the middle of its opening
+    const pv = S[(i - 1 + n) % n].p, nx = S[(i + 1) % n].p;
+    const dp = i > 0 || loop ? Math.hypot(st.p.x - pv.x, st.p.z - pv.z) : Infinity, dn = i < n - 1 || loop ? Math.hypot(nx.x - st.p.x, nx.z - st.p.z) : Infinity;
+    const L = Math.min(ROUTE_LEAD, 0.3 * dp, 0.3 * dn);
+    if (L > 0.4) pts.push(st.p.clone().addScaledVector(st.f, -L));
+    pts.push(st.p.clone());
+    if (L > 0.4) pts.push(st.p.clone().addScaledVector(st.f, L));
+  }
+  return pts;
+}
 /* 3D racing line: closed CatmullRom spline through every gate centre (gate 1 -> 2 -> ... -> 1),
    rendered as a glowing tube whose dash texture scrolls forward along the flight direction */
 function buildRaceLine() {
   disposeRaceLine();
   if (gates.length < 2) return;
   const hp = typeof nxTrackHud === 'function' ? nxTrackHud('pos') / 100 : 1;          // build 463: 0 = the line lies on the floor, 1 = through the gate centres
-  const pts = gates.map((g) => new THREE.Vector3(g.x, 0.6 + (g.y - 0.6) * hp, g.z));
+  const pts = routeCurvePts().map((p) => new THREE.Vector3(p.x, 0.6 + (p.y - 0.6) * hp, p.z));   // build 668: through the openings, with wider arcs
   const loop = trackLaps() !== 1, curve = new THREE.CatmullRomCurve3(pts, loop, 'centripetal');       // one lap: the line stops at the last gate
   const len = curve.getLength();
   const segs = Math.min(1600, Math.max(240, Math.ceil(len / 1.2)));
@@ -7376,7 +7443,7 @@ function buildRoute() {
     c.geometry.dispose(); c.material.dispose();
   }
   if (gates.length < 2) return;
-  const pts = gates.map((g) => new THREE.Vector3(g.x, g.y, g.z));
+  const pts = routeCurvePts();                                   // build 668: through the openings (beside a pole, not through it), with wider arcs
   const curve = new THREE.CatmullRomCurve3(pts, trackLaps() !== 1, 'centripetal');          // one lap: the line stops at the last gate
   const samples = curve.getSpacedPoints(Math.max(160, gates.length * 28));
   const ground = samples.map((p) => new THREE.Vector3(p.x, 0.12, p.z));
@@ -22185,6 +22252,393 @@ function edDeselect() {                              // nothing marked any more
   window.addEventListener('pointercancel', edDragEnd, true);
 })();
 
+/* ============================================================
+   BUILD 669: HANDLES ROUND THE SELECTED ELEMENT (the editor, on the map itself). A gate or an element picked on the map gets
+   arrows round it, by mode:
+   - move: three arrows out of its middle point, one for each axis: red to its right, blue the way it faces, green up;
+   - turn: a dial round it - its degrees every 5, 15 and 45, the turn so far filled in, a knob to drag;
+   - size: double arrows at its corners, out to grow it and in to shrink it (an element also stretches up and down).
+   A click on an arrow moves it one step that way (Shift: five); dragged, it follows the mouse along that axis, both ways. A small round
+   button beside it opens the menu of the three modes, and a card beside it shows the numbers and takes typed ones.
+   One element at a time: several picked together keep their drag and the centering tools.
+   ============================================================ */
+const GZ = { mode: 'move', g: null, sub: {}, hits: [], drag: null, hot: null, ui: null, cardKey: '', entKey: '', c: new THREE.Vector3(), mid: new THREE.Vector3(),
+  R: 1, s: 1, foot: 1, top: 1, bot: 0, dialCv: null, dialTex: null, dialYaw: null, menuOpen: false };
+const GZ_COL = { x: 0xff4d6a, z: 0x3a6bff, y: 0x3fdc8c, rot: 0xffc93d, sz: 0xc08cff, sy: 0x9ee8ff };
+const GZ_ICON = {
+  move: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg>',
+  rot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20.5 4.5v4.2h-4.2"/></svg>',
+  size: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>' };
+const GZ_NAME = { move: 'הזזה', rot: 'סיבוב', size: 'גודל' };
+const GZ_MVL = 2.4;                                             // the axis arrows: longer than the others, out of the middle point
+function gzMat(c, o) { return new THREE.MeshBasicMaterial({ color: c, depthTest: false, depthWrite: false, transparent: true, opacity: o == null ? 1 : o, fog: false }); }
+function gzArrow(col, id, len) {                               // an arrow along +Z from its base (about 1.1 long, or len): shaft, head, a dark rim, and a fat handle to click
+  const g = new THREE.Group(), m = gzMat(col), rim = gzMat(0x05070b, 0.62); rim.side = THREE.BackSide;
+  const sh = len ? len - 0.44 : 0.62, shG = new THREE.CylinderGeometry(0.08, 0.08, sh, 12), hdG = new THREE.ConeGeometry(0.25, 0.46, 22);
+  const put = (geo, mat, z, k, ro) => { const o = new THREE.Mesh(geo, mat); o.rotation.x = Math.PI / 2; o.position.z = z; if (k) o.scale.set(k, 1 + (k - 1) * 0.25, k); o.renderOrder = ro; g.add(o); return o; };
+  put(shG, rim, sh / 2, 1.75, 990); put(hdG, rim, sh + 0.21, 1.28, 990);
+  put(shG, m, sh / 2, 0, 991); put(hdG, m, sh + 0.21, 0, 991);
+  const h0 = len ? 0.35 : 0, hit = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, sh + 0.56 - h0, 8), m); hit.rotation.x = Math.PI / 2; hit.position.z = h0 + (sh + 0.56 - h0) / 2;   // an axis arrow: its middle is left to the element itself
+  hit.visible = false; hit.userData.gz = id; hit.userData.arrow = g; g.add(hit);
+  g.userData.mat = m; g.userData.col = col; g.userData.hit = hit; g.userData.len = len || 1.1;
+  return g;
+}
+function gzInit() {
+  const root = new THREE.Group(); root.visible = false; root.renderOrder = 990; scene.add(root); GZ.g = root;
+  const mk = (n) => { const o = new THREE.Group(); root.add(o); GZ.sub[n] = o; return o; };
+  /* move: four along the ground (they turn with the element), up and down */
+  const mv = mk('mv'); mk('vt');
+  [['x', Math.PI / 2, GZ_COL.x], ['z', Math.PI, GZ_COL.z]].forEach(([n, a, c]) => { const o = gzArrow(c, 'mv', GZ_MVL); o.rotation.y = a; mv.add(o); GZ.sub['mv_' + n] = o; });
+  { const up = gzArrow(GZ_COL.y, 'up', GZ_MVL); up.rotation.x = -Math.PI / 2; mv.add(up); GZ.sub.up = up;
+    const mg = new THREE.Group(), bg = new THREE.SphereGeometry(0.2, 16, 10), b1 = new THREE.Mesh(bg, gzMat(0x05070b, 0.7)), b2 = new THREE.Mesh(bg, gzMat(0xffffff));
+    b1.scale.setScalar(1.45); b1.renderOrder = 992; b2.renderOrder = 993; mg.add(b1, b2); mv.add(mg); GZ.sub.mid = mg; }
+  /* turn: a dial lying flat round it, the turn filled in, a knob and its needle */
+  const rt = mk('rt');
+  GZ.dialCv = document.createElement('canvas'); GZ.dialCv.width = GZ.dialCv.height = 1024;
+  GZ.dialTex = new THREE.CanvasTexture(GZ.dialCv); GZ.dialTex.anisotropy = 4;
+  { const dm = new THREE.MeshBasicMaterial({ map: GZ.dialTex, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide, fog: false });
+    const dial = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), dm); dial.rotation.x = -Math.PI / 2; dial.renderOrder = 985; rt.add(dial); GZ.sub.dial = dial;
+    const band = new THREE.Mesh(new THREE.RingGeometry(0.62, 1.22, 64), dm); band.rotation.x = -Math.PI / 2; band.visible = false; band.userData.gz = 'rot'; rt.add(band); GZ.sub.band = band;
+    const km = gzMat(GZ_COL.rot), rim = gzMat(0x05070b, 0.62); rim.side = THREE.BackSide;
+    const knob = new THREE.Group(), kg = new THREE.SphereGeometry(0.27, 22, 14);
+    const k1 = new THREE.Mesh(kg, rim); k1.scale.setScalar(1.28); k1.renderOrder = 990; knob.add(k1);
+    const k2 = new THREE.Mesh(kg, km); k2.renderOrder = 991; knob.add(k2);
+    const kh = new THREE.Mesh(new THREE.SphereGeometry(0.62, 10, 8), km); kh.visible = false; kh.userData.gz = 'rot'; kh.userData.arrow = knob; knob.add(kh);
+    knob.userData.mat = km; knob.userData.col = GZ_COL.rot; knob.userData.hit = kh;
+    rt.add(knob); GZ.sub.knob = knob;
+    const nd = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), gzMat(GZ_COL.rot, 0.9)); nd.renderOrder = 989; rt.add(nd); GZ.sub.needle = nd; }
+  /* size: a double arrow at each corner (they turn with the element), and up / down to stretch an element */
+  const sz = mk('sz'), sy = mk('sy');
+  for (let k = 0; k < 4; k++) { const a = Math.PI / 4 + k * Math.PI / 2;
+    const o = gzArrow(GZ_COL.sz, 'sz+'); o.userData.a = a; o.userData.out = 1; sz.add(o);
+    const i = gzArrow(GZ_COL.sz, 'sz-'); i.userData.a = a; i.userData.out = 0; sz.add(i); }
+  { const up = gzArrow(GZ_COL.sy, 'sy+'); up.rotation.x = -Math.PI / 2; sy.add(up); GZ.sub.syUp = up;
+    const dn = gzArrow(GZ_COL.sy, 'sy-'); dn.rotation.x = Math.PI / 2; sy.add(dn); GZ.sub.syDn = dn; }
+  root.traverse((o) => { if (o.isGroup) o.renderOrder = 990; });   // three.js sorts by the nearest group's order first: every group of them last, over the route line too
+  gzUiInit();
+}
+/* ---------- the button, its menu and the card of numbers ---------- */
+function gzUiInit() {
+  const ui = document.createElement('div'); ui.id = 'gzUi'; ui.style.display = 'none';
+  ui.innerHTML = '<button type="button" id="gzBtn" title="מצב העריכה: הזזה, סיבוב או גודל" aria-haspopup="true" aria-expanded="false"></button>' +
+    '<div id="gzMenu" role="menu">' + ['move', 'rot', 'size'].map((m) => '<button type="button" role="menuitemradio" data-m="' + m + '">' + GZ_ICON[m] + '<span>' + GZ_NAME[m] + '</span></button>').join('') + '</div>' +
+    '<div id="gzCard"></div><div id="gzTag" aria-live="polite"></div>';
+  document.body.appendChild(ui); GZ.ui = ui;
+  const btn = $('gzBtn'), menu = $('gzMenu');
+  btn.addEventListener('click', () => { GZ.menuOpen = !GZ.menuOpen; menu.classList.toggle('open', GZ.menuOpen); btn.setAttribute('aria-expanded', GZ.menuOpen ? 'true' : 'false'); btn.blur(); });
+  menu.addEventListener('click', (ev) => { const b = ev.target.closest('button[data-m]'); if (!b) return; gzSetMode(b.dataset.m); });
+  const card = $('gzCard');
+  card.addEventListener('change', (ev) => { const t = ev.target; if (t.tagName !== 'INPUT') return; gzTyped(t.dataset.k, parseFloat(t.value)); });
+  card.addEventListener('keydown', (ev) => { if (ev.target.tagName === 'INPUT' && (ev.code === 'Enter' || ev.code === 'NumpadEnter')) ev.target.blur(); ev.stopPropagation(); });
+  card.addEventListener('click', (ev) => { const b = ev.target.closest('button[data-act]'); if (!b) return; gzStepAct(b.dataset.act, ev.shiftKey); b.blur(); });
+}
+function gzSetMode(m) {
+  if (!GZ_NAME[m]) return;
+  GZ.mode = m; GZ.menuOpen = false; GZ.cardKey = ''; GZ.hot = null;
+  const menu = $('gzMenu'), btn = $('gzBtn'); if (menu) menu.classList.remove('open'); if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+function gzCardHtml(e) {
+  const f = (k, lbl, step, cls) => '<div class="gzr"><label>' + lbl + '</label><input type="number" data-k="' + k + '" step="' + step + '"' + (cls ? ' class="' + cls + '"' : '') + '></div>';
+  if (GZ.mode === 'rot') return '<div class="gzh">' + GZ_ICON.rot + '<span>סיבוב</span></div>' +
+    '<div class="gzr gzrot"><span class="gzdeg"><input type="number" data-k="yaw" step="1" min="0" max="359" class="gzbig" aria-label="סיבוב במעלות"><b>°</b></span><span class="gzpct" data-v="pct"></span></div>' +
+    '<div class="gzr gzbtns"><button type="button" data-act="yaw-">&minus;15°</button><button type="button" data-act="yaw0">0°</button><button type="button" data-act="yaw+">+15°</button></div>' +
+    '<div class="gzk">גררו את העיגול הצהוב על המד, או לחצו על המד בכיוון הרצוי. Shift: קפיצות של 15°.</div>';
+  if (GZ.mode === 'size') return '<div class="gzh">' + GZ_ICON.size + '<span>גודל</span></div>' +
+    '<div class="gzr"><label>גודל ×</label><button type="button" data-act="sz-">&minus;</button><input type="number" data-k="sz" step="0.05" min="0.05"><button type="button" data-act="sz+">+</button></div>' +
+    (e.kind === 'prop' ? '<div class="gzr"><label>גובה ×</label><button type="button" data-act="sy-">&minus;</button><input type="number" data-k="sy" step="0.05" min="0.05"><button type="button" data-act="sy+">+</button></div>' : '') +
+    '<div class="gzk">חיצים החוצה: מגדיל. פנימה: מקטין.' + (e.kind === 'prop' ? ' החץ שלמעלה: גובה בלבד.' : '') + '</div>';
+  return '<div class="gzh">' + GZ_ICON.move + '<span>הזזה</span></div>' + f('x', 'X', 0.5) + f('z', 'Z', 0.5) + f('y', e.kind === 'gate' ? 'גובה' : 'מהקרקע', 0.5) +
+    '<div class="gzk">כל צבע הוא ציר: <b style="color:#ff6b84">ימינה</b>, <b style="color:#7d9dff">קדימה</b>, <b style="color:#3fdc8c">למעלה</b>. לחיצה על חץ: ' + (parseFloat($('edStep').value) || 1) + " מ' לכיוונו. גרירה: לשני הכיוונים.</div>";
+}
+function gzCardSync(e) {
+  const card = $('gzCard'), key = GZ.mode + '|' + e.kind;
+  if (key !== GZ.cardKey) { GZ.cardKey = key; card.innerHTML = gzCardHtml(e); }
+  const d = e.d, sz = e.kind === 'gate' ? (GZ.drag && GZ.drag.szv ? GZ.drag.szv : d.sz || 1) : d.s || 1, yaw = edpYaw(d.yaw || 0);
+  const vals = { x: round2(d.x), z: round2(d.z), y: round2(d.y || 0), yaw, sz: round2(sz), sy: round2(d.sy || 1) };
+  card.querySelectorAll('input[data-k]').forEach((el) => { if (el !== document.activeElement) { const v = vals[el.dataset.k]; if (v !== undefined && String(el.value) !== String(v)) el.value = v; } });
+  const pc = card.querySelector('[data-v="pct"]'); if (pc) pc.textContent = Math.round(yaw / 3.6) + '% מסיבוב שלם';
+  const menu = $('gzMenu'); menu.querySelectorAll('button[data-m]').forEach((b) => { const on = b.dataset.m === GZ.mode; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
+  const btn = $('gzBtn'); if (btn.dataset.m !== GZ.mode) { btn.dataset.m = GZ.mode; btn.innerHTML = GZ_ICON[GZ.mode]; }
+}
+/* ---------- the changes: live while dragging, one step of history when done ---------- */
+function gzLive(e) {
+  if (e.kind === 'gate') { refreshGateTransform(selected); buildRoute(); } else { placePropMesh(selProp); updatePropSel(); }
+  updateEditorLabel();
+}
+function gzCommit(e) {
+  if (!e) return;
+  if (e.kind === 'gate') {
+    const go = gateObjs[selected];
+    if (GZ.drag && GZ.drag.szv && go) { const v = GZ.drag.szv; GZ.drag.szv = 0; go.group.scale.setScalar(1); setGateShape(e.d.k, round2(clamp(v, 0.1, gateSzMax(e.d.k)))); }
+    else { rebuildTrack(); trackEdited(); }
+  } else { refreshPropColliders(); propsChanged(false); }
+  edpKey = ''; GZ.entKey = '';
+}
+function gzSet(e, k, v) {                                       // one value of the element, as the old controls set it
+  const d = e.d;
+  if (k === 'x' || k === 'z') { const l = edLimit(k === 'x' ? v : d.x, k === 'z' ? v : d.z); d.x = l[0]; d.z = l[1]; }
+  else if (k === 'y') { if (e.kind === 'gate') d.y = Math.max(d.k === 'land' ? 0 : 0.5, round2(v)); else { const y = clamp(round2(v), 0, 300); if (y > 0.05) d.y = y; else delete d.y; } }
+  else if (k === 'yaw') d.yaw = edpYaw(v);
+  else if (k === 'sz') { if (e.kind === 'prop') d.s = clamp(round2(v), propSzMin(), propSzMax(d.t)); }
+  else if (k === 'sy') { if (e.kind === 'prop') { const y = clamp(round2(v), propSzMin(), propSzMax(d.t)); if (Math.abs(y - 1) > 0.001) d.sy = y; else delete d.sy; } }
+}
+function gzTyped(k, v) {                                        // a number typed in the card
+  const e = edpEntity(); if (!e || !isFinite(v)) return;
+  if (k === 'sz' && e.kind === 'gate') { if (v > 0) setGateShape(e.d.k, round2(clamp(v, 0.1, gateSzMax(e.d.k)))); edpKey = ''; GZ.entKey = ''; return; }
+  if ((k === 'sz' || k === 'sy') && !(v > 0)) return;
+  gzSet(e, k, v); gzLive(e); gzCommit(e);
+}
+function gzStepAct(act, big) {                                  // the card's buttons
+  const e = edpEntity(); if (!e) return; const d = e.d, f = big ? 1.5 : 1.1;
+  if (act === 'yaw-' || act === 'yaw+' || act === 'yaw0') { gzSet(e, 'yaw', act === 'yaw0' ? 0 : (d.yaw || 0) + (act === 'yaw+' ? 15 : -15)); gzLive(e); gzCommit(e); return; }
+  if (act === 'sz+' || act === 'sz-') { const s0 = e.kind === 'gate' ? d.sz || 1 : d.s || 1; gzTyped('sz', act === 'sz+' ? s0 * f : s0 / f); return; }
+  if (act === 'sy+' || act === 'sy-') { const s0 = d.sy || 1; gzTyped('sy', act === 'sy+' ? s0 * f : s0 / f); }
+}
+/* ---------- where the element is and how big it is ---------- */
+function gzObj(e) { return e.kind === 'gate' ? (gateObjs[selected] && gateObjs[selected].group) : propObjs[selProp]; }
+function gzMeasure(e) {                                          // its footprint round its point, its top and bottom, from what is drawn
+  const o = gzObj(e), d = e.d; GZ.foot = 1; GZ.top = 1; GZ.bot = 0; GZ.mid.set(0, 0.5, 0);
+  if (!o) return;
+  const c = new THREE.Vector3(d.x, e.kind === 'gate' ? d.y : d.y || 0, d.z), b = new THREE.Box3();
+  o.updateMatrixWorld(true);
+  o.traverse((m) => { if ((m.isMesh || m.isInstancedMesh) && m.visible !== false && m.geometry && !(m.isSprite) && m.matrixWorld.elements.every(isFinite)) {   // a part with a broken frame is not drawn: not measured either
+    if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); const bb = m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld);
+    if (isFinite(bb.min.x + bb.min.y + bb.min.z + bb.max.x + bb.max.y + bb.max.z)) b.union(bb); } });
+  if (b.isEmpty()) return;
+  const dx = Math.max(Math.abs(b.max.x - c.x), Math.abs(b.min.x - c.x)), dz = Math.max(Math.abs(b.max.z - c.z), Math.abs(b.min.z - c.z));
+  GZ.foot = Math.min(60, Math.max(0.3, Math.hypot(dx, dz) * 0.82));
+  GZ.top = Math.max(0.2, b.max.y - c.y); GZ.bot = Math.min(0, b.min.y - c.y);
+  if (!isFinite(GZ.foot + GZ.top + GZ.bot)) { GZ.foot = 1; GZ.top = 1; GZ.bot = 0; }
+  const sp = e.kind === 'gate' && gateObjs[selected] ? gateObjs[selected].spec : null;
+  if (sp && !sp.ox) { const oy = gateOpenCY(sp); GZ.mid.set(0, isFinite(oy) ? oy : 0, 0); }      // a gate: the middle of its opening, where the drone passes
+  else { b.getCenter(GZ.mid).sub(c); if (!isFinite(GZ.mid.x + GZ.mid.y + GZ.mid.z)) GZ.mid.set(0, 0.5, 0); }   // an element (or a pole to pass beside): the middle of what is drawn
+}
+function gzCenter(e) { const d = e.d; return GZ.c.set(d.x, e.kind === 'gate' ? d.y : (d.y || 0), d.z); }
+/* ---------- every frame ---------- */
+function gzEntity() { return editorMode && !edPlace && edMultiN() <= 1 && !(typeof VID !== 'undefined' && VID.play) ? edpEntity() : null; }
+function gzFrame() {
+  if (!GZ.g) gzInit();
+  const e = gzEntity();
+  if (GZ.g.visible !== !!e) { GZ.g.visible = !!e; GZ.ui.style.display = e ? '' : 'none'; }
+  if (!e) { if (GZ.hot) gzHot(null); if (GZ.menuOpen) gzSetMode(GZ.mode); if (GZ.drag) { GZ.drag = null; orbit.enabled = editorMode; gzTag(null); } return; }
+  const d = e.d, ek = e.kind + (e.kind === 'gate' ? selected : selProp) + '|' + (d.k || d.t || '') + '|' + (d.sz || d.s || 1) + '|' + (d.sy || 1) + '|' + round2(d.yaw || 0) + '|' + (d.y || 0);
+  if (ek !== GZ.entKey && !(GZ.drag && GZ.drag.moved && (GZ.drag.h === 'sz+' || GZ.drag.h === 'sz-'))) { GZ.entKey = ek; gzMeasure(e); }
+  const c = gzCenter(e); GZ.g.position.copy(c);
+  const szr = GZ.drag && GZ.drag.szr ? GZ.drag.szr : 1;              // a gate being resized: drawn bigger before it is rebuilt
+  const fpx = (canvas.clientHeight || 800) / 2 / Math.tan((editCam.fov || 60) * DEG / 2);    // screen pixels per metre at one metre: the handles keep their size on the screen
+  const s = Math.max(0.1, editCam.position.distanceTo(c) * (document.documentElement.classList.contains('nx-mob') ? 46 : 54) / (1.1 * fpx)), foot = GZ.foot * szr, top = GZ.top * szr, bot = GZ.bot * szr;
+  const R = Math.max(foot + 0.45 * s, 1.7 * s); GZ.s = s; GZ.R = R;
+  const yawR = (d.yaw || 0) * DEG, m = GZ.mode;
+  GZ.sub.mv.visible = GZ.sub.vt.visible = m === 'move'; GZ.sub.rt.visible = m === 'rot'; GZ.sub.sz.visible = m === 'size'; GZ.sub.sy.visible = m === 'size' && e.kind === 'prop';
+  GZ.hits = [];
+  if (m === 'move') {
+    GZ.sub.mv.position.copy(GZ.mid); if (szr !== 1) GZ.sub.mv.position.multiplyScalar(szr); GZ.sub.mv.rotation.y = yawR;
+    for (const o of [GZ.sub.mv_x, GZ.sub.mv_z, GZ.sub.up]) { o.scale.setScalar(s); GZ.hits.push(o.userData.hit); }
+    GZ.sub.mid.scale.setScalar(s);
+  } else if (m === 'rot') {
+    const yd = edpYaw(d.yaw || 0), H = R / 0.89;
+    if (GZ.dialYaw !== yd) { GZ.dialYaw = yd; gzDialDraw(yd); }
+    GZ.sub.dial.scale.set(2 * H, 2 * H, 1); GZ.sub.band.scale.set(R, R, 1);
+    const kx = -Math.sin(yawR) * R, kz = -Math.cos(yawR) * R;
+    GZ.sub.knob.position.set(kx, 0, kz); GZ.sub.knob.scale.setScalar(s);
+    GZ.sub.needle.position.set(kx / 2, 0, kz / 2); GZ.sub.needle.rotation.set(0, yawR, 0); GZ.sub.needle.scale.set(0.07 * s, 0.07 * s, R);
+    GZ.hits.push(GZ.sub.knob.userData.hit, GZ.sub.band);
+  } else {
+    GZ.sub.sz.rotation.y = yawR;
+    const Rc = R + 0.55 * s;
+    GZ.sub.sz.children.forEach((o) => { const a = o.userData.a, out = o.userData.out, r = out ? Rc + 0.06 * s : Rc - 0.06 * s;
+      o.rotation.y = out ? a : a + Math.PI; o.position.set(Math.sin(a) * r, 0, Math.cos(a) * r); o.scale.setScalar(s * 0.92); GZ.hits.push(o.userData.hit); });
+    if (e.kind === 'prop') { const yb = top + 1.25 * s;
+      GZ.sub.syUp.position.set(0, yb + 0.06 * s, 0); GZ.sub.syUp.scale.setScalar(s * 0.92);
+      GZ.sub.syDn.position.set(0, yb - 0.06 * s, 0); GZ.sub.syDn.scale.setScalar(s * 0.92);
+      GZ.hits.push(GZ.sub.syUp.userData.hit, GZ.sub.syDn.userData.hit); }
+  }
+  gzCardSync(e);
+  gzPlaceUi(e, top, bot, R);
+}
+function gzDialDraw(yaw) {                                       // the dial: its band, the turn so far, ticks every 5, 15 and 45 degrees, and their numbers
+  const cv = GZ.dialCv, x = cv.getContext('2d'), N = cv.width, C = N / 2, r0 = C * 0.80, r1 = C * 0.98, a0 = -Math.PI / 2;
+  x.clearRect(0, 0, N, N);
+  x.beginPath(); x.arc(C, C, r1, 0, Math.PI * 2); x.arc(C, C, r0, 0, Math.PI * 2, true); x.fillStyle = 'rgba(6,8,12,0.58)'; x.fill('evenodd');
+  if (yaw > 0) { const a1 = a0 - yaw * DEG; x.beginPath(); x.arc(C, C, r1, a0, a1, true); x.arc(C, C, r0, a1, a0, false); x.closePath(); x.fillStyle = 'rgba(255,201,61,0.5)'; x.fill(); }
+  for (let dg = 0; dg < 360; dg += 5) {
+    const big = dg % 45 === 0, mid = dg % 15 === 0, a = a0 - dg * DEG, ri = big ? r0 : mid ? r0 + (r1 - r0) * 0.38 : r0 + (r1 - r0) * 0.64;
+    x.beginPath(); x.moveTo(C + Math.cos(a) * ri, C + Math.sin(a) * ri); x.lineTo(C + Math.cos(a) * r1, C + Math.sin(a) * r1);
+    x.strokeStyle = big ? '#ffffff' : 'rgba(255,255,255,0.78)'; x.lineWidth = big ? 7 : mid ? 4 : 2.5; x.stroke();
+  }
+  x.font = '700 ' + Math.round(N * 0.058) + 'px Rubik, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+  for (let dg = 0; dg < 360; dg += 45) { const a = a0 - dg * DEG, rr = r0 - N * 0.06, tx = C + Math.cos(a) * rr, ty = C + Math.sin(a) * rr;
+    x.lineWidth = 9; x.strokeStyle = 'rgba(0,0,0,0.75)'; x.strokeText(dg + '°', tx, ty); x.fillStyle = '#ffffff'; x.fillText(dg + '°', tx, ty); }
+  GZ.dialTex.needsUpdate = true;
+}
+const _gzP = new THREE.Vector3();
+function gzPlaceUi(e, top, bot, R) {                          // the button and the card beside the handles (never on them), inside the free part of the screen
+  const btn = $('gzBtn'), menu = $('gzMenu'), card = $('gzCard'), r = canvas.getBoundingClientRect();
+  const hp = [], pts = [], scr = (v, to) => { v.project(editCam); if (v.z <= 1) to.push(r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height); };
+  GZ.g.updateMatrixWorld(true);                                                              // the handles on the screen: the button and the card keep off them
+  for (const h of GZ.hits) {
+    if (h === GZ.sub.band) { for (let k = 0; k < 16; k++) { const a = k * Math.PI / 8; scr(_gzP.set(GZ.c.x + Math.sin(a) * R * 1.12, GZ.c.y, GZ.c.z + Math.cos(a) * R * 1.12), hp); } continue; }
+    scr(h.getWorldPosition(_gzP), hp); const ar = h.userData.arrow; if (ar && ar !== GZ.sub.knob) scr(ar.localToWorld(_gzP.set(0, 0, ar.userData.len || 1.1)), hp);
+  }
+  scr(_gzP.copy(GZ.c), pts); scr(_gzP.copy(GZ.c).setY(GZ.c.y + top), pts); scr(_gzP.copy(GZ.c).add(GZ.mid), pts);   // and the element itself
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;                                             // a box round all of it
+  for (const L of [hp, pts]) for (let k = 0; k < L.length; k += 2) { const sx = L[k], sy = L[k + 1]; if (sx < x0) x0 = sx; if (sx > x1) x1 = sx; if (sy < y0) y0 = sy; if (sy > y1) y1 = sy; }
+  const off = !hp.length || x1 < r.left || x0 > r.right || y1 < r.top || y0 > r.bottom;
+  const hide = off ? 'hidden' : ''; if (btn.style.visibility !== hide) btn.style.visibility = hide;
+  if (off && card.style.visibility !== 'hidden') card.style.visibility = 'hidden';
+  if (off) { if (GZ.menuOpen) { menu.classList.remove('open'); GZ.menuOpen = false; } return; }
+  let lo = r.left + 8, hi = r.right - 8; const tp = r.top + 64, bt = r.bottom - 8;
+  const eb = $('editorBox'), er = $('edRight');
+  const shown = (el) => el && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden';   // both panels are fixed: offsetParent is null for them
+  if (shown(eb)) { const q = eb.getBoundingClientRect(); if (q.width && q.right > r.left && q.right < r.left + r.width / 2) lo = Math.max(lo, q.right + 8); }
+  if (shown(er)) { const q = er.getBoundingClientRect(); if (q.width && q.left < r.right && q.left > r.left + r.width / 2) hi = Math.min(hi, q.left - 8); }
+  const bw = 40, cw = card.offsetWidth || 190, ch = card.offsetHeight || 120;
+  const near = (x, y, w, h, m) => { let c = 0; for (let k = 0; k < hp.length; k += 2) if (hp[k] > x - m && hp[k] < x + w + m && hp[k + 1] > y - m && hp[k + 1] < y + h + m) c++; return c; };
+  const tx = pts.length >= 4 ? pts[2] : (x0 + x1) / 2, ty = pts.length >= 4 ? pts[3] : y0;   // the button: beside the element's top, else at the corner of it all
+  let bx = 0, by = 0, bsc = 1e9;
+  for (const q of [[tx + 30, ty - 46], [tx - 70, ty - 46], [tx + 30, ty - 4], [tx - 70, ty - 4], [x1 + 6, y0 - 6], [x0 - 46, y0 - 6]]) {
+    const qx = clamp(q[0], lo, hi - bw), qy = clamp(q[1], tp, bt - bw), sc = near(qx, qy, bw, bw, 16);
+    if (sc < bsc) { bsc = sc; bx = qx; by = qy; if (!sc) break; }
+  }
+  if (btn._x !== bx || btn._y !== by) { btn._x = bx; btn._y = by; btn.style.left = bx + 'px'; btn.style.top = by + 'px'; }
+  const cands = [[bx + bw + 8, by], [x0 - 10 - cw, by], [(x0 + x1) / 2 - cw / 2, y0 - 10 - ch], [(x0 + x1) / 2 - cw / 2, y1 + 10],
+    [lo, tp], [hi - cw, tp], [lo, bt - ch], [hi - cw, bt - ch]];
+  let best = null, bs = 1e9;
+  for (const q of cands) {                                                                   // the first place that covers no handle and not the button
+    const cx = clamp(q[0], lo, Math.max(lo, hi - cw)), cy = clamp(q[1], tp, Math.max(tp, bt - ch));
+    const sc = ((cx < bx + bw + 4 && cx + cw > bx - 4 && cy < by + bw + 4 && cy + ch > by - 4) ? 50 : 0) + near(cx, cy, cw, ch, 22);
+    if (sc < bs) { bs = sc; best = [cx, cy]; if (!sc) break; }
+  }
+  const cx = best[0], cy = best[1], fits = hi - lo >= cw + 8 && bt - tp >= ch;               // no room for it between the panels (a phone with both open): only the button
+  const cv = !fits ? 'hidden' : ''; if (card.style.visibility !== cv) card.style.visibility = cv;
+  if (card._x !== cx || card._y !== cy) { card._x = cx; card._y = cy; card.style.left = cx + 'px'; card.style.top = cy + 'px'; }
+  if (GZ.menuOpen) { const mw = menu.offsetWidth || 160, mh = menu.offsetHeight || 130; const mx = clamp(bx + bw - mw, lo, Math.max(lo, hi - mw));
+    let my = by + bw + 6; if (my + mh > bt) my = Math.max(r.top + 8, by - mh - 6);
+    menu.style.left = mx + 'px'; menu.style.top = my + 'px'; }
+}
+/* ---------- the mouse on the handles ---------- */
+const _gzRay = new THREE.Raycaster(), _gzN = new THREE.Vector2(), _gzQ = new THREE.Vector3(), _gzD = new THREE.Vector3();
+function gzPick(cx, cy) {
+  if (!GZ.g || !GZ.g.visible || !GZ.hits.length) return null;
+  const r = canvas.getBoundingClientRect(); _gzN.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
+  _gzRay.setFromCamera(_gzN, editCam);
+  GZ.g.updateMatrixWorld(true);
+  const h = _gzRay.intersectObjects(GZ.hits, false);
+  if (h.length < 2) return h.length ? h[0].object : null;
+  let best = null, bd = 1e9;                                     // several under the mouse (an arrow seen end on, over another): the one drawn nearest to it on the screen
+  const sp = (v) => { v.project(editCam); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; };
+  for (const it of h) {
+    const o = it.object, ar = o.userData.arrow; let d;
+    if (ar && ar !== GZ.sub.knob) { const A = sp(ar.localToWorld(_gzQ.set(0, 0, 0.25))), B = sp(ar.localToWorld(_gzQ.set(0, 0, ar.userData.len || 1.1)));
+      const vx = B[0] - A[0], vy = B[1] - A[1], L2 = vx * vx + vy * vy, t = L2 > 1e-6 ? clamp(((cx - A[0]) * vx + (cy - A[1]) * vy) / L2, 0, 1) : 0;
+      d = Math.hypot(cx - A[0] - vx * t, cy - A[1] - vy * t); }
+    else if (ar === GZ.sub.knob) { const K = sp(ar.getWorldPosition(_gzQ)); d = Math.hypot(cx - K[0], cy - K[1]) - 4; }
+    else d = 40;                                                 // the dial's band: only when nothing else is there
+    if (d < bd) { bd = d; best = o; }
+  }
+  return best;
+}
+function gzRayPlane(cx, cy, normal, point) {
+  const r = canvas.getBoundingClientRect(); _gzN.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
+  _gzRay.setFromCamera(_gzN, editCam);
+  const pl = new THREE.Plane().setFromNormalAndCoplanarPoint(normal, point);
+  return _gzRay.ray.intersectPlane(pl, new THREE.Vector3());
+}
+function gzVertNormal() { const n = new THREE.Vector3(); editCam.getWorldDirection(n); n.y = 0; if (n.lengthSq() < 1e-6) n.set(0, 0, 1); return n.normalize(); }
+function gzAng(p, c) { return Math.atan2(-(p.x - c.x), -(p.z - c.z)) / DEG; }
+function gzHot(o) {
+  if (GZ.hot === o) return;
+  if (GZ.hot && GZ.hot.userData.arrow) { const a = GZ.hot.userData.arrow; a.userData.mat.color.setHex(a.userData.col); }
+  GZ.hot = o;
+  if (o && o.userData.arrow) { const a = o.userData.arrow; a.userData.mat.color.setHex(a.userData.col === GZ_COL.rot ? 0xffffff : 0xffe14d); }
+  canvas.style.cursor = o ? 'pointer' : '';
+}
+function gzDown(ev) {
+  if (!editorMode || ev.button !== 0 || ev.target !== canvas || ev.shiftKey && !GZ.hot) return;
+  const e = gzEntity(); if (!e) return;
+  const o = gzPick(ev.clientX, ev.clientY); if (!o) return;
+  ev.stopPropagation(); ev.preventDefault();
+  const d = e.d, c = gzCenter(e).clone(), h = o.userData.gz;
+  const D = { h, o, x0: ev.clientX, y0: ev.clientY, moved: false, c, start: { x: d.x, y: d.y || 0, z: d.z, yaw: d.yaw || 0, s: d.s || 1, sz: d.sz || 1, sy: d.sy || 1 }, shift: ev.shiftKey };
+  if (h === 'mv' || h === 'up') {                                 // an axis arrow: along its axis, on the plane through it that faces the camera most
+    o.userData.arrow.getWorldDirection(_gzD);
+    D.dir = h === 'up' ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(_gzD.x, 0, _gzD.z).normalize();
+    const cd = new THREE.Vector3(); editCam.getWorldDirection(cd);
+    D.n = cd.sub(D.dir.clone().multiplyScalar(cd.dot(D.dir)));
+    if (D.n.lengthSq() < 1e-6) D.n = h === 'up' ? gzVertNormal() : new THREE.Vector3(0, 1, 0);
+    D.n.normalize(); D.pc = c.clone().add(GZ.mid);
+  }
+  else if (h === 'sy+' || h === 'sy-') D.n = gzVertNormal();
+  else D.n = new THREE.Vector3(0, 1, 0);
+  D.p0 = gzRayPlane(ev.clientX, ev.clientY, D.n, D.pc || c);
+  if (!D.p0) return;
+  if (h === 'rot') D.a0 = gzAng(D.p0, c);
+  if (h === 'sz+' || h === 'sz-') D.r0 = Math.max(0.05, Math.hypot(D.p0.x - c.x, D.p0.z - c.z));
+  GZ.drag = D; orbit.enabled = false; gzHot(o);
+  try { canvas.setPointerCapture(ev.pointerId); } catch (er) { /* ignore */ }
+}
+function gzMove(ev) {
+  if (!editorMode) return;
+  const D = GZ.drag;
+  if (!D) { if (ev.target === canvas && !edDrag && !edMarq && ev.buttons === 0) gzHot(gzPick(ev.clientX, ev.clientY)); return; }
+  ev.stopPropagation();
+  if (!D.moved && Math.hypot(ev.clientX - D.x0, ev.clientY - D.y0) < 5) return;
+  D.moved = true;
+  const e = edpEntity(); if (!e) return;
+  const p = gzRayPlane(ev.clientX, ev.clientY, D.n, D.pc || D.c); if (!p) return;
+  const S = D.start, h = D.h;
+  if (h === 'mv') { const t = (p.x - D.p0.x) * D.dir.x + (p.z - D.p0.z) * D.dir.z; gzSet(e, 'x', S.x + D.dir.x * t); gzSet(e, 'z', S.z + D.dir.z * t); }
+  else if (h === 'up') gzSet(e, 'y', S.y + (p.y - D.p0.y));
+  else if (h === 'rot') { let v = S.yaw + (gzAng(p, D.c) - D.a0); v = ev.shiftKey ? Math.round(v / 15) * 15 : Math.round(v); gzSet(e, 'yaw', v); }
+  else if (h === 'sz+' || h === 'sz-') { const k = Math.max(0.05, Math.hypot(p.x - D.c.x, p.z - D.c.z) / D.r0);
+    if (e.kind === 'prop') gzSet(e, 'sz', S.s * k);
+    else { const v = round2(clamp(S.sz * k, 0.1, gateSzMax(e.d.k))), go = gateObjs[selected]; D.szv = v; D.szr = v / S.sz; if (go) go.group.scale.setScalar(D.szr); gzTagFor(ev, e, D); return; } }
+  else if (h === 'sy+' || h === 'sy-') { const hgt = Math.max(0.3, GZ.top); gzSet(e, 'sy', Math.max(0.05, S.sy * (1 + (p.y - D.p0.y) / hgt))); }
+  gzLive(e); gzTagFor(ev, e, D);
+}
+function gzTag(ev, big, small) {                              // the numbers beside the mouse while a handle is dragged
+  const t = $('gzTag'); if (!t) return;
+  if (!ev) { if (t.style.display !== 'none') t.style.display = 'none'; return; }
+  t.innerHTML = '<b>' + big + '</b>' + (small ? '<span>' + small + '</span>' : '');
+  t.style.display = 'block'; t.style.left = (ev.clientX + 20) + 'px'; t.style.top = (ev.clientY - 46) + 'px';
+}
+function gzSigned(v, u) { const r = Math.round(v * 10) / 10; return (r > 0 ? '+' : r < 0 ? '\u2212' : '') + Math.abs(r) + u; }
+function gzTagFor(ev, e, D) {
+  const d = e.d, S = D.start, h = D.h;
+  if (h === 'rot') { const yd = edpYaw(d.yaw || 0); let dl = ((d.yaw || 0) - S.yaw) % 360; if (dl > 180) dl -= 360; if (dl < -180) dl += 360;
+    gzTag(ev, yd + '°', Math.round(yd / 3.6) + '% מסיבוב שלם · שינוי ' + gzSigned(Math.round(dl), '°')); }
+  else if (h === 'mv') gzTag(ev, gzSigned(Math.hypot(d.x - S.x, d.z - S.z) * Math.sign((d.x - S.x) * D.dir.x + (d.z - S.z) * D.dir.z || 1), " מ'"), 'X ' + round2(d.x) + ' · Z ' + round2(d.z));
+  else if (h === 'up') gzTag(ev, (e.kind === 'gate' ? 'גובה ' : 'מהקרקע ') + round2(d.y || 0) + " מ'", 'שינוי ' + gzSigned((d.y || 0) - S.y, " מ'"));
+  else if (h === 'sz+' || h === 'sz-') { const v = e.kind === 'gate' ? (D.szv || S.sz) : d.s || 1, v0 = e.kind === 'gate' ? S.sz : S.s; gzTag(ev, '×' + round2(v), Math.round(v / v0 * 100) + '% מהגודל הקודם'); }
+  else if (h === 'sy+' || h === 'sy-') gzTag(ev, 'גובה ×' + round2(d.sy || 1), Math.round((d.sy || 1) / S.sy * 100) + '% מהגובה הקודם');
+}
+function gzUp(ev) {
+  const D = GZ.drag; if (!D) return;
+  ev.stopPropagation();
+  GZ.drag = null; orbit.enabled = editorMode; gzTag(null);
+  try { canvas.releasePointerCapture(ev.pointerId); } catch (er) { /* ignore */ }
+  const e = edpEntity(); if (!e) return;
+  if (!D.moved && ev.type !== 'pointerup') return;           // cancelled before anything moved
+  if (!D.moved) {                                              // a click: one step that way
+    const o0 = D.o, big = D.shift || ev.shiftKey, step = (parseFloat($('edStep').value) || 1) * (big ? 5 : 1), f = big ? 1.5 : 1.1, d = e.d, h = D.h;
+    if (h === 'mv') { gzSet(e, 'x', d.x + D.dir.x * step); gzSet(e, 'z', d.z + D.dir.z * step); }
+    else if (h === 'up') gzSet(e, 'y', (d.y || 0) + step);
+    else if (h === 'sz+' || h === 'sz-') { gzStepAct(h, big); GZ.drag = null; return; }
+    else if (h === 'sy+' || h === 'sy-') { gzStepAct(h, big); return; }
+    else if (h === 'rot') { if (o0 === GZ.sub.knob.userData.hit) return; const p = gzRayPlane(ev.clientX, ev.clientY, D.n, D.c); if (!p) return;   // a click on the dial: face there
+      gzSet(e, 'yaw', Math.round(gzAng(p, D.c) / 5) * 5); }
+    else return;
+    gzLive(e); GZ.drag = D; gzCommit(e); GZ.drag = null; return;
+  }
+  GZ.drag = D; gzCommit(e); GZ.drag = null;
+}
+(function wireGz() {
+  window.addEventListener('pointerdown', gzDown, true);           // before the camera and the editor's own drag see it
+  window.addEventListener('pointermove', gzMove, true);
+  window.addEventListener('pointerup', gzUp, true);
+  window.addEventListener('pointercancel', gzUp, true);
+})();
+
 /* ---------- map type ---------- */
 function edSetBase(b) {
   const st = currentStage;
@@ -22290,6 +22744,7 @@ function edSetGm(f, v) {
 }
 function edSyncBody(dt) {                             // runs every frame: the editor dock follows editorMode, whichever way it was entered or left
   edSyncTestFlight();
+  try { gzFrame(); } catch (e) { if (!GZ.err) { GZ.err = 1; console.warn('gz', e); } }   // build 669: the handles round the selected element (never stop the editor)
   if (editorMode) {
     if (dt) edKeyMove(dt);
     if (edMulti.length && edMultiCounts !== gates.length + '|' + propData.length) edMultiClear();
